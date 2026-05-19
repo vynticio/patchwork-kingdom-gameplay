@@ -75,9 +75,11 @@ export function selectCharactersForCurrentEra(state: GameState): CharacterWithEv
   const era = selectCurrentEra(state);
   const eraId = selectCurrentEraId(state);
 
-  const involvedIds = [...new Set(
-    Object.values(era.dilemmas).flatMap(d => d.characters_involved)
-  )];
+  // Characters are scoped to the current dilemma, not all era dilemmas
+  const currentDilemma = selectCurrentDilemma(state);
+  const involvedIds = currentDilemma
+    ? [...new Set(currentDilemma.characters_involved)]
+    : [];
 
   return involvedIds.flatMap(charId => {
     const character = gameData.registry.characters[charId];

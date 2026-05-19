@@ -3,7 +3,88 @@
 
 ---
 
-## 1. Current State
+## 0. Status as of 2026-05-19 (post commit `5358b3f`)
+
+### What is fully implemented
+
+**Game Engine — complete (GL-1 through GL-6)**
+
+| File | Contents | Status |
+|------|----------|--------|
+| `src/types/index.ts` | Full TypeScript schema: Player, GameState, Era, Dilemma, Character, Patch, Metrics, all GamePhases | ✅ Done |
+| `src/store/gameReducer.ts` | Full reducer covering all 16 action types (SETUP → ERA_INTRO → CATALYST_GATE → DASHBOARD → CHARACTER_DETECTIVE → DILEMMA_VOTE → DILEMMA_REVEAL → ERA_SCORE_BOARD → GAME_OVER) | ✅ Done |
+| `src/store/GameContext.tsx` | React context + dispatch wrapper | ✅ Done |
+| `src/engine/selectors.ts` | All selectors: current era/dilemma/catalyst/character, patch details, scoring, last-era/last-dilemma detection | ✅ Done |
+| `src/engine/scoring.ts` | `scoreVote` (+20 correct / −penalty wrong), `scoreDeduction` (patch-conditional), `glossaryAnswerPoints` (10) | ✅ Done |
+| `src/data/metrics.ts` | 4 metric configs with labels, colors, goodHigh flags | ✅ Done |
+| `src/data/eraMeta.ts` | Icons + accent colors for all 6 eras including the 4 not yet populated | ✅ Done |
+| `src/data/playerConfig.ts` | Player color palette | ✅ Done |
+| `src/data/map.ts` | Map helper stubs | ✅ Done |
+| `src/data/gameData.ts` | 2 eras fully populated (see below) | ⚠️ Partial |
+
+**Data — 2 of 6 eras in `gameData.ts`**
+
+| Era ID | Name | Years | Dilemmas | Characters w/ evolution | Catalysts |
+|--------|------|-------|----------|------------------------|-----------|
+| `E_GILDED` | The Gilded Age | 1875–1891 | 3 | 3 | 0 |
+| `E_PROGRESSIVE` | The Progressive Era | 1910–1920 | 2 | 3 | 1 (Flexner Report) |
+
+Active patches in `gameData.ts`:
+- `P_VAX_MANDATE` — Compulsory Vaccination Precedent (1882)
+- `P_EMPLOYER_TIE` — Employment-Tied Healthcare Template (1887)
+- `P_PATENT_MED_VOID` — Patent Medicine Regulatory Void (1891)
+- `P_FLEXNER_MONOPOLY` — AMA Licensing Monopoly (1912)
+- `P_NHI_DEFEAT` — National Health Insurance Defeat (1917)
+
+**Data example files — ready for integration**
+
+The following example JSONs exist in `docs/data-examples/` and contain the full structure for the remaining 4 eras. They are *not yet imported* into `gameData.ts` or split into per-era files:
+
+| File | Era |
+|------|-----|
+| `e_new_deal.example.json` | E_NEW_DEAL |
+| `e_great_society.example.json` | E_GREAT_SOCIETY |
+| `e_managed_care.example.json` | E_MANAGED_CARE |
+| `e_aca_era.example.json` | E_ACA_ERA |
+| `characters_extended.example.json` | All 6 eras — character evolution_history |
+
+**Historical research — newly completed (2026-05-19)**
+
+Full historical research now available in `docs/vault/` and `docs/HISTORICAL_RESEARCH.md`:
+- 4 era deep-dives with verified facts, dilemma design, patch impacts, character behavior
+- 9 dilemmas documented with both historical options and what each side got right
+- 5 institutional player profiles (AMA, insurance industry, labor unions, employers, PhRMA)
+- 40+ web sources catalogued in `docs/vault/sources/web_sources.md`
+- Verified historical quotes for catalyst event text in `docs/vault/quotes/verified_quotes.md`
+- Complete patch dependency graph (13 patches, time-lag analysis) in `docs/vault/patches/patch_index.md`
+
+### What is missing / not yet built
+
+| Component | Status | Blocking |
+|-----------|--------|---------|
+| `src/data/eras/e_new_deal.ts` | ❌ Not created | Highest priority |
+| `src/data/eras/e_great_society.ts` | ❌ Not created | |
+| `src/data/eras/e_managed_care.ts` | ❌ Not created | |
+| `src/data/eras/e_aca_era.ts` | ❌ Not created | |
+| `src/data/characters.ts` | ❌ Not created (evolutions for eras 3–6) | Needed before era 3 |
+| `src/data/index.ts` | ❌ Not created (assembler) | After per-era files exist |
+| `src/data/patches.ts` (DAG) | ❌ Not created | After all eras exist |
+| `src/data/glossary.ts` (expanded) | ❌ Not created (only inline in gameData.ts) | |
+| `src/data/stats/` | ❌ Empty | Plan B task |
+| UI components (Dashboard, Dilemma, Character screens) | ⚠️ Stubs only | Plan A track |
+| State map (50-state updates per era) | ❌ Only NY/MA/TX/PA/IL/CA in E_GILDED | |
+
+### `eraOrder` in `gameData.ts` — needs expansion
+
+Currently: `export const eraOrder = ['E_GILDED', 'E_PROGRESSIVE'] as const;`
+
+Must become: `['E_GILDED', 'E_PROGRESSIVE', 'E_NEW_DEAL', 'E_GREAT_SOCIETY', 'E_MANAGED_CARE', 'E_ACA_ERA']`
+
+This is the single line that controls game length. Do not expand it until the era data for each added era is complete.
+
+---
+
+## 1. Current State (legacy section — superseded by section 0 above)
 
 Two eras are fully implemented in `src/data/gameData.ts`:
 
@@ -225,19 +306,62 @@ Source for political control data: MIT Election Data Science Lab
 
 ---
 
-## 8. Implementation Priority Order
+## 8. Implementation Priority Order (updated 2026-05-19)
+
+**Pre-condition met:** Historical research complete. `docs/vault/` and `docs/HISTORICAL_RESEARCH.md` contain all content needed for eras 3–6. `docs/data-examples/` contains structural JSON skeletons for all 4 eras. Game engine is 100% complete — no blocking code work remains.
+
+**Next step is data authoring only.**
 
 ```
-1. Add E_NEW_DEAL era data (highest historical density)
-2. Add PATCH_DEPENDENCIES graph + render in Dashboard
-3. Extend character evolution_history for all 3 chars through E_NEW_DEAL
-4. Add WIDGET_INSURANCE_COVERAGE with real data
-5. Add E_GREAT_SOCIETY era data
-6. Add E_MANAGED_CARE era data (includes AIDS/HIV catalyst)
-7. Add E_ACA_ERA era data
-8. Complete character evolution_history for all 6 eras
-9. Fill all state_political_geography entries (50 states per era)
-10. Add remaining glossary terms
+Priority 1 — Data: Create src/data/characters.ts
+  - Extract character registry from gameData.ts
+  - Add evolution_history entries for E_NEW_DEAL through E_ACA_ERA for all 3 chars
+  - Source content: docs/HISTORICAL_RESEARCH.md (Character Behavior sections per era)
+  - Constraint: Era N deduction answers must only reference patches from Era N-1 or earlier
+
+Priority 2 — Data: Create src/data/eras/e_new_deal.ts
+  - Source: docs/data-examples/e_new_deal.example.json + docs/vault/eras/era3_new_deal.md
+  - 3 dilemmas: D3.1 Social Security, D3.2 Tax Exclusion, D3.3 Blue Cross founding
+  - Patches: P_SOCIAL_SEC_NO_HEALTH, P_BLUECROSS_BIRTH, P_WAGE_FREEZE_TAX
+  - Catalyst: Blue Cross founding (1929) → unlocks WIDGET_INSURANCE_COVERAGE
+  - State geo: Add TX (Baylor/Blue Cross origin), IL, OH, PA for New Deal political map
+
+Priority 3 — Data: Create src/data/eras/e_great_society.ts
+  - Source: docs/data-examples/e_great_society.example.json + docs/vault/eras/era4_great_society.md
+  - 3 dilemmas: D4.1 FFS price controls, D4.2 Federal vs State Medicaid, D4.3 Drug coverage
+  - Patches: P_MEDICARE_MEDICAID, P_FEE_FOR_SERVICE, P_DUAL_SYSTEM
+  - Catalyst: LBJ signs Medicare (July 30 1965) — Harry Truman receives Card #1
+
+Priority 4 — Data: Create src/data/eras/e_managed_care.ts
+  - Source: docs/data-examples/e_managed_care.example.json + docs/vault/eras/era5_managed_care.md
+  - Dilemmas: D5.1 HMO for-profit/non-profit, D5.2 ERISA preemption, D5.3 Clintoncare
+  - Patches: P_HMO_ACT, P_ERISA_PREEMPTION, P_HOSPITAL_CORP, P_CLINTONCARE_FAIL
+  - Catalyst: AIDS epidemic (1981) → unlocks WIDGET_UNINSURED_RATE
+
+Priority 5 — Data: Create src/data/eras/e_aca_era.ts
+  - Source: docs/data-examples/e_aca_era.example.json + docs/vault/eras/era6_aca_era.md
+  - Dilemmas: D6.1 Public option, D6.2 Medicaid mandatory/optional, D6.3 Mandate enforcement
+  - Patches: P_ACA_PASSED, P_MEDICAID_GAP, P_MANDATE_GUTTED, P_COVID_EXPOSED
+
+Priority 6 — Data: Create src/data/index.ts assembler
+  - Import all per-era files + characters + gameData stubs
+  - Expand eraOrder to all 6 eras
+
+Priority 7 — Data: Create src/data/patches.ts (PATCH_DEPENDENCIES DAG)
+  - Full graph available in docs/vault/patches/patch_index.md
+  - Render as visual in Dashboard (SVG DAG)
+
+Priority 8 — Plan B: Statistical data
+  - Do NOT start until Priority 6 complete (patch graph must be locked)
+  - Source guide: PLAN_B_STATISTICAL_RESEARCH.md
+  - Output: src/data/stats/ TypeScript arrays
+
+Priority 9 — Glossary expansion
+  - New terms: fee_for_service, managed_care, individual_mandate, adverse_selection,
+    moral_hazard, single_payer, ERISA_preemption, Medicare_Part_D, surprise_billing
+
+Priority 10 — State political geography (50 states per era)
+  - Currently only 5–6 states per era. Low priority — game plays without full map.
 ```
 
 ---

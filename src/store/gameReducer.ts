@@ -3,60 +3,7 @@ import { gameData, eraOrder as defaultEraOrder } from '../data/gameData';
 import { playerColors } from '../data/playerConfig';
 import { scoreVote, scoreDeduction } from '../engine/scoring';
 
-// ─── Initial State ─────────────────────────────────────────────────────────────
-export const initialState: GameState = {
-  phase: 'SETUP',
-  language: 'en',
-  players: [],
-  eraOrder: [...defaultEraOrder],
-  currentEraIndex: 0,
-  currentCatalystKeys: [],
-  currentCatalystIndex: 0,
-  currentDilemmaKeys: [],
-  currentDilemmaIndex: 0,
-  activePatchIds: [],
-  unlockedWidgets: [],
-  macroMetrics: {
-    royal_treasury_or_federal_power: 50,
-    social_cohesion_or_labor_protection: 50,
-    market_capitalization_private: 50,
-    institutional_debt_index: 0,
-  },
-  chartData: {},
-  currentVotes: [],
-  votingPlayerIndex: 0,
-  showPassScreen: false,
-  characterAnswers: {},
-  selectedStateCode: null,
-  activeGlossaryTerm: null,
-};
-
-// ─── Action Types ──────────────────────────────────────────────────────────────
-export type GameAction =
-  | { type: 'SET_LANGUAGE'; lang: 'en' | 'he' }
-  | { type: 'SETUP_PLAYERS'; players: Array<{ name: string }> }
-  | { type: 'START_ERA' }
-  | { type: 'ADVANCE_FROM_ERA_INTRO' }   // goes to CATALYST_GATE or DASHBOARD
-  | { type: 'TRIGGER_CATALYST' }
-  | { type: 'DISMISS_CATALYST' }
-  | { type: 'OPEN_DASHBOARD' }
-  | { type: 'GO_TO_CHARACTERS' }
-  | { type: 'SUBMIT_CHARACTER_ANSWER'; characterId: string; optionId: string }
-  | { type: 'START_DILEMMA' }
-  | { type: 'CAST_VOTE'; playerId: string; choiceId: string }
-  | { type: 'CONFIRM_VOTE' }          // moves to pass screen or resolution
-  | { type: 'PASS_CONFIRMED' }         // pass screen dismissed, next player votes
-  | { type: 'REVEAL_DILEMMA' }
-  | { type: 'APPLY_DILEMMA_OUTCOME' }  // applies patch + scores, advances index
-  | { type: 'NEXT_DILEMMA' }           // alias for APPLY_DILEMMA_OUTCOME
-  | { type: 'END_ERA' }
-  | { type: 'NEXT_ERA' }
-  | { type: 'SELECT_STATE'; code: string | null }
-  | { type: 'OPEN_GLOSSARY'; termId: string }
-  | { type: 'CLOSE_GLOSSARY'; playerId?: string; correct?: boolean }
-  | { type: 'RESTART_GAME' };
-
-// ─── Helpers ───────────────────────────────────────────────────────────────────
+// ─── Helpers (must be above initialState) ────────────────────────────────────
 function applyMetrics(current: MacroMetrics, mods: MetricModifiers): MacroMetrics {
   const clamp = (v: number) => Math.max(0, Math.min(100, v));
   return {
@@ -90,6 +37,64 @@ function initChartData(eraId: string): Record<string, Array<{ year: number; us_v
   return result;
 }
 
+// ─── Initial State — auto-starts at ERA_INTRO, no setup screen ───────────────
+const firstEraId = defaultEraOrder[0];
+const firstEra = gameData.timeline.eras[firstEraId];
+
+export const initialState: GameState = {
+  phase: 'ERA_INTRO',
+  language: 'en',
+  players: [
+    { id: 'P1', name: 'Player 1', score: 0, color: playerColors[0] },
+    { id: 'P2', name: 'Player 2', score: 0, color: playerColors[1] },
+    { id: 'P3', name: 'Player 3', score: 0, color: playerColors[2] },
+  ],
+  eraOrder: [...defaultEraOrder],
+  currentEraIndex: 0,
+  currentCatalystKeys: Object.keys(firstEra.catalyst_events),
+  currentCatalystIndex: 0,
+  currentDilemmaKeys: Object.keys(firstEra.dilemmas),
+  currentDilemmaIndex: 0,
+  currentDilemmaPlayerCount: 1,
+  activePatchIds: [],
+  unlockedWidgets: [],
+  macroMetrics: {
+    royal_treasury_or_federal_power: 50,
+    social_cohesion_or_labor_protection: 50,
+    market_capitalization_private: 50,
+    institutional_debt_index: 0,
+  },
+  chartData: initChartData(firstEraId),
+  currentVotes: [],
+  votingPlayerIndex: 0,
+  showPassScreen: false,
+  characterAnswers: {},
+  selectedStateCode: null,
+  activeGlossaryTerm: null,
+};
+
+// ─── Action Types ──────────────────────────────────────────────────────────────
+export type GameAction =
+  | { type: 'SET_LANGUAGE'; lang: 'en' | 'he' }
+  | { type: 'ADVANCE_FROM_ERA_INTRO' }        // → CATALYST_GATE or DASHBOARD
+  | { type: 'DISMISS_CATALYST' }
+  | { type: 'OPEN_DASHBOARD' }
+  | { type: 'GO_TO_DILEMMA_SETUP' }           // Dashboard CTA → DILEMMA_PLAYER_SELECT
+  | { type: 'SET_DILEMMA_PLAYER_COUNT'; count: number }  // → CHARACTER_DETECTIVE
+  | { type: 'SUBMIT_CHARACTER_ANSWER'; characterId: string; optionId: string }
+  | { type: 'START_DILEMMA' }                 // CHARACTER_DETECTIVE CTA → DILEMMA_VOTE
+  | { type: 'CAST_VOTE'; playerId: string; choiceId: string }
+  | { type: 'CONFIRM_VOTE' }
+  | { type: 'PASS_CONFIRMED' }
+  | { type: 'REVEAL_DILEMMA' }
+  | { type: 'APPLY_DILEMMA_OUTCOME' }
+  | { type: 'NEXT_DILEMMA' }                  // alias for APPLY_DILEMMA_OUTCOME
+  | { type: 'NEXT_ERA' }
+  | { type: 'SELECT_STATE'; code: string | null }
+  | { type: 'OPEN_GLOSSARY'; termId: string }
+  | { type: 'CLOSE_GLOSSARY'; playerId?: string; correct?: boolean }
+  | { type: 'RESTART_GAME' };
+
 // ─── Reducer ───────────────────────────────────────────────────────────────────
 export function gameReducer(state: GameState, action: GameAction): GameState {
   switch (action.type) {
@@ -97,55 +102,9 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     case 'SET_LANGUAGE':
       return { ...state, language: action.lang };
 
-    case 'SETUP_PLAYERS': {
-      const players: Player[] = action.players.map((p, i) => ({
-        id: `P${i}`,
-        name: p.name,
-        score: 0,
-        color: playerColors[i] ?? '#94a3b8',
-      }));
-      // Also initialize era 0 data
-      const eraId = state.eraOrder[0];
-      const era = gameData.timeline.eras[eraId];
-      return {
-        ...state,
-        players,
-        currentCatalystKeys: Object.keys(era.catalyst_events),
-        currentCatalystIndex: 0,
-        currentDilemmaKeys: Object.keys(era.dilemmas),
-        currentDilemmaIndex: 0,
-        chartData: initChartData(eraId),
-        phase: 'ERA_INTRO',
-      };
-    }
-
     case 'ADVANCE_FROM_ERA_INTRO': {
       const hasCatalysts = state.currentCatalystKeys.length > 0;
       return { ...state, phase: hasCatalysts ? 'CATALYST_GATE' : 'DASHBOARD' };
-    }
-
-    case 'START_ERA': {
-      const eraId = state.eraOrder[state.currentEraIndex];
-      const era = gameData.timeline.eras[eraId];
-      const catalystKeys = Object.keys(era.catalyst_events);
-      const dilemmaKeys = Object.keys(era.dilemmas);
-      const chartData = initChartData(eraId);
-      return {
-        ...state,
-        currentCatalystKeys: catalystKeys,
-        currentCatalystIndex: 0,
-        currentDilemmaKeys: dilemmaKeys,
-        currentDilemmaIndex: 0,
-        chartData,
-        currentVotes: [],
-        votingPlayerIndex: 0,
-        characterAnswers: {},
-        phase: 'ERA_INTRO',
-      };
-    }
-
-    case 'TRIGGER_CATALYST': {
-      return { ...state, phase: 'CATALYST_GATE' };
     }
 
     case 'DISMISS_CATALYST': {
@@ -158,10 +117,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       if (catalyst?.graph_progression_update) {
         const { target_chart_id, new_data_points } = catalyst.graph_progression_update;
         const existing = newChartData[target_chart_id] ?? [];
-        newChartData = {
-          ...newChartData,
-          [target_chart_id]: [...existing, ...new_data_points],
-        };
+        newChartData = { ...newChartData, [target_chart_id]: [...existing, ...new_data_points] };
       }
 
       const newWidgets = catalyst?.widget_unlock
@@ -183,8 +139,17 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     case 'OPEN_DASHBOARD':
       return { ...state, phase: 'DASHBOARD' };
 
-    case 'GO_TO_CHARACTERS':
-      return { ...state, phase: 'CHARACTER_DETECTIVE' };
+    // Dashboard CTA → player count picker for first dilemma
+    case 'GO_TO_DILEMMA_SETUP':
+      return { ...state, phase: 'DILEMMA_PLAYER_SELECT', characterAnswers: {} };
+
+    // Player picks 1–3 → show characters for this dilemma
+    case 'SET_DILEMMA_PLAYER_COUNT':
+      return {
+        ...state,
+        currentDilemmaPlayerCount: action.count,
+        phase: 'CHARACTER_DETECTIVE',
+      };
 
     case 'SUBMIT_CHARACTER_ANSWER': {
       const { characterId, optionId } = action;
@@ -197,10 +162,11 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       const selected = challenge.options.find(o => o.thesis_id === optionId);
       const isCorrect = scoreDeduction(selected, state.activePatchIds);
 
-      // Award to ALL players who answered this correctly (single answer for group in hot-seat)
+      // Award to the active players for this dilemma (first N by index)
       let players = state.players;
       if (isCorrect) {
-        for (const p of state.players) {
+        const activePlayers = state.players.slice(0, state.currentDilemmaPlayerCount);
+        for (const p of activePlayers) {
           players = addPoints(players, p.id, challenge.points_value);
         }
       }
@@ -212,6 +178,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       };
     }
 
+    // CHARACTER_DETECTIVE CTA → start the hot-seat vote
     case 'START_DILEMMA':
       return {
         ...state,
@@ -231,7 +198,8 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
 
     case 'CONFIRM_VOTE': {
       const nextVoterIndex = state.votingPlayerIndex + 1;
-      const allVoted = nextVoterIndex >= state.players.length;
+      // Use per-dilemma player count, not total players
+      const allVoted = nextVoterIndex >= state.currentDilemmaPlayerCount;
       if (allVoted) {
         return { ...state, showPassScreen: false, phase: 'DILEMMA_REVEAL' };
       }
@@ -241,9 +209,8 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     case 'PASS_CONFIRMED':
       return { ...state, showPassScreen: false };
 
-    case 'REVEAL_DILEMMA': {
+    case 'REVEAL_DILEMMA':
       return { ...state, phase: 'DILEMMA_REVEAL' };
-    }
 
     case 'APPLY_DILEMMA_OUTCOME':
     case 'NEXT_DILEMMA': {
@@ -258,13 +225,11 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       let players = state.players;
 
       if (truth) {
-        // Apply patch
         const debt = truth.structural_debt_generated;
         macroMetrics = applyMetrics(macroMetrics, debt.metrics_modifiers);
         if (!activePatchIds.includes(debt.patch_id)) {
           activePatchIds = [...activePatchIds, debt.patch_id];
         }
-
         for (const vote of state.currentVotes) {
           const delta = scoreVote(vote, truth);
           players = addPoints(players, vote.playerId, delta);
@@ -283,40 +248,29 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         currentVotes: [],
         votingPlayerIndex: 0,
         showPassScreen: false,
-        phase: hasMoreDilemmas ? 'DILEMMA_VOTE' : 'ERA_SCORE_BOARD',
+        characterAnswers: {},
+        // Each new dilemma gets its own player count selection
+        phase: hasMoreDilemmas ? 'DILEMMA_PLAYER_SELECT' : 'ERA_SCORE_BOARD',
       };
-    }
-
-    case 'END_ERA': {
-      // Apply patch from the LAST dilemma if we haven't yet
-      return { ...state, phase: 'ERA_SCORE_BOARD' };
     }
 
     case 'NEXT_ERA': {
       const nextEraIndex = state.currentEraIndex + 1;
       const isGameOver = nextEraIndex >= state.eraOrder.length;
-      if (isGameOver) {
-        return { ...state, phase: 'GAME_OVER' };
-      }
+      if (isGameOver) return { ...state, phase: 'GAME_OVER' };
 
       const nextEraId = state.eraOrder[nextEraIndex];
       const nextEra = gameData.timeline.eras[nextEraId];
-      const catalystKeys = Object.keys(nextEra.catalyst_events);
-      const dilemmaKeys = Object.keys(nextEra.dilemmas);
-
-      // Merge chart data from next era's baseline
-      const nextChartData = initChartData(nextEraId);
-      // Preserve previous chart data for charts that continue
-      const mergedChartData = { ...state.chartData, ...nextChartData };
 
       return {
         ...state,
         currentEraIndex: nextEraIndex,
-        currentCatalystKeys: catalystKeys,
+        currentCatalystKeys: Object.keys(nextEra.catalyst_events),
         currentCatalystIndex: 0,
-        currentDilemmaKeys: dilemmaKeys,
+        currentDilemmaKeys: Object.keys(nextEra.dilemmas),
         currentDilemmaIndex: 0,
-        chartData: mergedChartData,
+        currentDilemmaPlayerCount: 1,
+        chartData: { ...state.chartData, ...initChartData(nextEraId) },
         currentVotes: [],
         votingPlayerIndex: 0,
         characterAnswers: {},

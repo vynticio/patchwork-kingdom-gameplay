@@ -1,16 +1,12 @@
 import { useGame } from '../store/GameContext';
-import { gameData } from '../data/gameData';
 import { eraMeta } from '../data/eraMeta';
 
 export function EraIntro() {
-  const { state, dispatch, t } = useGame();
-  const eraId = state.eraOrder[state.currentEraIndex];
-  const era = gameData.timeline.eras[eraId];
+  const { state, dispatch, t, currentEra } = useGame();
   const dir = state.language === 'he' ? 'rtl' : 'ltr';
 
   return (
     <div dir={dir} className="min-h-screen bg-ink-950 flex items-center justify-center px-4">
-      {/* Language Toggle */}
       <button
         onClick={() => dispatch({ type: 'SET_LANGUAGE', lang: state.language === 'en' ? 'he' : 'en' })}
         className="fixed top-4 right-4 font-mono text-xs text-ink-400 border border-ink-700 px-3 py-1 hover:border-amber-500 hover:text-amber-400 transition-colors z-10"
@@ -19,7 +15,6 @@ export function EraIntro() {
       </button>
 
       <div className="w-full max-w-2xl">
-        {/* Era badge */}
         <div className="flex items-center gap-3 mb-6">
           <div className="font-mono text-xs text-ink-500 border border-ink-700 px-3 py-1">
             {t('era_label')} {state.currentEraIndex + 1} / {state.eraOrder.length}
@@ -27,20 +22,18 @@ export function EraIntro() {
           <div className="h-px flex-1 bg-ink-700" />
         </div>
 
-        {/* Main card */}
         <div className="border border-amber-600 bg-ink-900 p-8 mb-4">
-          <div className="text-5xl mb-4">{eraMeta[eraId]?.icon ?? '🏛️'}</div>
+          <div className="text-5xl mb-4">{eraMeta[currentEra.id]?.icon ?? '🏛️'}</div>
           <div className="font-mono text-amber-500 text-xs tracking-widest uppercase mb-2">
-            {t('years_label')}: {era.years}
+            {t('years_label')}: {currentEra.years}
           </div>
-          <h1 className="font-mono text-3xl font-bold text-white mb-4">{era.name}</h1>
+          <h1 className="font-mono text-3xl font-bold text-white mb-4">{currentEra.name}</h1>
           <div className="font-mono text-xs text-ink-500 uppercase tracking-widest mb-2">
             {t('theme_label')}
           </div>
-          <p className="text-ink-300 leading-relaxed">{era.theme_description}</p>
+          <p className="text-ink-300 leading-relaxed">{currentEra.theme_description}</p>
         </div>
 
-        {/* Player scores strip */}
         <div className="border border-ink-700 bg-ink-900 px-6 py-3 flex flex-wrap gap-6 mb-4">
           {state.players.map(p => (
             <div key={p.id} className="flex items-center gap-2">
@@ -57,7 +50,7 @@ export function EraIntro() {
           onClick={() => dispatch({ type: 'ADVANCE_FROM_ERA_INTRO' })}
           className="w-full border border-amber-600 bg-amber-600 hover:bg-amber-500 text-ink-950 font-mono font-bold py-3 tracking-wider uppercase transition-colors"
         >
-          {state.language === 'en' ? 'Begin Investigation →' : 'התחל חקירה ←'}
+          {t('begin_investigation')}
         </button>
       </div>
     </div>

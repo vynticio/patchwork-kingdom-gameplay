@@ -187,10 +187,10 @@ export interface GameData {
 
 // ─── Game Engine State ────────────────────────────────────────────────────────
 export type GamePhase =
-  | 'SETUP'
   | 'ERA_INTRO'
   | 'CATALYST_GATE'
   | 'DASHBOARD'
+  | 'DILEMMA_PLAYER_SELECT'
   | 'CHARACTER_DETECTIVE'
   | 'DILEMMA_VOTE'
   | 'DILEMMA_REVEAL'
@@ -214,6 +214,7 @@ export interface GameState {
   currentCatalystIndex: number;
   currentDilemmaKeys: string[];  // keys of dilemmas in current era
   currentDilemmaIndex: number;
+  currentDilemmaPlayerCount: number; // 1–3 players voting this dilemma
   activePatchIds: string[];
   unlockedWidgets: WidgetUnlock[];
   macroMetrics: MacroMetrics;

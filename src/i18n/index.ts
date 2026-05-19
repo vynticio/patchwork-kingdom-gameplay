@@ -20,6 +20,7 @@ const translations = {
     years_label: 'Years',
     theme_label: 'Historical Context',
     proceed_to_dashboard: 'Proceed to Investigation',
+    begin_investigation: 'Begin Investigation →',
 
     // Catalyst Gate
     breaking_news: '⚡ BREAKING HISTORICAL EVENT',
@@ -35,7 +36,12 @@ const translations = {
     widgets_tab: 'Unlocked Widgets',
     infant_mortality: 'Infant Mortality Rate',
     life_expectancy: 'Life Expectancy (US)',
-    proceed_to_characters: 'Proceed to Character Registry',
+    proceed_to_characters: 'Begin This Dilemma',
+    dilemma_player_select_title: "Who's Playing This Round?",
+    dilemma_player_select_subtitle: 'Choose how many players are participating in this dilemma.',
+    player_count_solo: '1 — Solo',
+    player_count_two: '2 — Pair',
+    player_count_three: '3 — Group',
     us_data: 'United States',
     global_avg: 'Global Average',
     state_info_title: 'State Information',
@@ -123,6 +129,7 @@ const translations = {
     years_label: 'שנים',
     theme_label: 'הקשר היסטורי',
     proceed_to_dashboard: 'המשך לחקירה',
+    begin_investigation: 'התחל חקירה ←',
 
     // Catalyst Gate
     breaking_news: '⚡ אירוע היסטורי מתפרץ',
@@ -138,7 +145,12 @@ const translations = {
     widgets_tab: 'ווידג\'טים שנפתחו',
     infant_mortality: 'תמותת תינוקות',
     life_expectancy: 'תוחלת חיים (ארה"ב)',
-    proceed_to_characters: 'המשך למאגר הדמויות',
+    proceed_to_characters: 'התחל דילמה זו',
+    dilemma_player_select_title: 'מי משחק בסיבוב הזה?',
+    dilemma_player_select_subtitle: 'בחר כמה שחקנים משתתפים בדילמה זו.',
+    player_count_solo: '1 — לבד',
+    player_count_two: '2 — זוג',
+    player_count_three: '3 — קבוצה',
     us_data: 'ארצות הברית',
     global_avg: 'ממוצע עולמי',
     state_info_title: 'מידע מדינה',

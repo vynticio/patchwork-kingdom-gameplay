@@ -1,0 +1,44 @@
+import { useGame } from '../store/GameContext'
+
+export function Layout({ children }: { children: React.ReactNode }) {
+  const { state, dispatch, t, currentEra } = useGame()
+  const dir = state.language === 'he' ? 'rtl' : 'ltr'
+
+  return (
+    <div dir={dir} className="min-h-screen bg-ink-950 flex flex-col">
+      <header className="border-b border-ink-700 bg-ink-900 px-4 py-2 flex items-center gap-4 flex-shrink-0">
+        <div className="flex items-center gap-3 flex-1 min-w-0">
+          <span className="font-mono text-amber-500 text-xs font-bold tracking-widest hidden sm:block">
+            ◈ PATCHWORK KINGDOM
+          </span>
+          <span className="font-mono text-ink-500 text-xs hidden sm:block">|</span>
+          <span className="font-mono text-ink-300 text-xs truncate">{currentEra.name}</span>
+          <span className="font-mono text-ink-600 text-xs">{currentEra.years}</span>
+        </div>
+
+        <div className="flex items-center gap-3 flex-shrink-0">
+          {state.players.map(p => (
+            <div key={p.id} className="flex items-center gap-1.5">
+              <div className="w-2 h-2 rounded-full flex-shrink-0" style={{ backgroundColor: p.color }} />
+              <span className="font-mono text-xs text-ink-400 hidden md:block">{p.name}</span>
+              <span className="font-mono text-xs font-bold" style={{ color: p.color }}>
+                {p.score}
+              </span>
+            </div>
+          ))}
+        </div>
+
+        <button
+          onClick={() => dispatch({ type: 'SET_LANGUAGE', lang: state.language === 'en' ? 'he' : 'en' })}
+          className="font-mono text-xs text-ink-400 border border-ink-700 px-2 py-1 hover:border-amber-500 hover:text-amber-400 transition-colors flex-shrink-0"
+        >
+          {t('lang_toggle')}
+        </button>
+      </header>
+
+      <main className="flex-1 overflow-auto">
+        {children}
+      </main>
+    </div>
+  )
+}

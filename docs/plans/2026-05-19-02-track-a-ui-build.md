@@ -4,7 +4,11 @@
 
 **Goal:** Build every missing React component so the full Era 0 → Era 1 → Game Over loop plays in-browser without crash.
 
-**Architecture:** Single `GameContext` provides `{ state, dispatch, t }` to all components via `useGame()`. Components are pure views — no local async, no network calls. Phase routing lives in `App.tsx`. All game logic is already implemented in `gameReducer.ts`.
+**Prerequisite:** The Game Logic Engine plan (`2026-05-19-game-logic-engine.md`) must be complete first. Track A components consume the enriched context API — they do not compute game state themselves.
+
+**Architecture:** Components are pure view layers. `useGame()` provides everything: derived state (`currentEra`, `currentDilemma`, `sortedPlayers`, etc.), action helpers (`actions.submitVote`, etc.), and the translation function `t`. Components never import `gameData` directly, never index into `state.eraOrder`, never duplicate scoring logic.
+
+**Naming:** All identifiers in `camelCase`. Display config comes from `src/data/` files (`metricConfig`, `stateGrid`, `eraMeta`) — never hardcoded in components.
 
 **Tech Stack:** React 18, TypeScript 5.3, Tailwind CSS 3.4, Recharts 2.10, Vite 5, IBM Plex Mono font (loaded via index.html)
 

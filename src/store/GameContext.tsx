@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useReducer } from 'react';
 import type { GameState } from '../types';
-import type { Era, Dilemma, Player, CatalystEvent } from '../types';
+import type { Era, Dilemma, Player, CatalystEvent, GlossaryTerm } from '../types';
+import { gameData } from '../data/gameData';
 import { gameReducer, initialState } from './gameReducer';
 import type { GameAction } from './gameReducer';
 import { useT } from '../i18n';
@@ -37,6 +38,7 @@ interface GameContextValue {
   charactersForEra: CharacterWithEvolution[];
   isLastDilemma: boolean;
   isLastEra: boolean;
+  activeGlossaryTermData: GlossaryTerm | null;
 
   // Action helpers — call these instead of raw dispatch
   actions: {
@@ -44,6 +46,7 @@ interface GameContextValue {
     submitDeduction: (characterId: string, optionId: string) => void;
     dismissCatalyst: () => void;
     advanceFromReveal: () => void;
+    selectPlayerCount: (count: number) => void;
   };
 }
 
@@ -67,6 +70,9 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
     advanceFromReveal() {
       dispatch({ type: 'APPLY_DILEMMA_OUTCOME' });
     },
+    selectPlayerCount(count: number) {
+      dispatch({ type: 'SET_DILEMMA_PLAYER_COUNT', count });
+    },
   };
 
   const value: GameContextValue = {
@@ -83,6 +89,9 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
     charactersForEra: selectCharactersForCurrentEra(state),
     isLastDilemma: selectIsLastDilemma(state),
     isLastEra: selectIsLastEra(state),
+    activeGlossaryTermData: state.activeGlossaryTerm
+      ? (gameData.glossary.clickable_terms[state.activeGlossaryTerm] ?? null)
+      : null,
     actions,
   };
 
