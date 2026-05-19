@@ -7,13 +7,16 @@ const translations = {
     game_subtitle: 'A Causal History of American Healthcare',
     lang_toggle: 'עברית',
 
-    // Player Setup
-    setup_title: 'Assemble Your Council',
-    setup_subtitle: 'Each player will make judgments on the course of American history.',
-    player_count_label: 'Number of Players',
-    player_name_label: 'Player Name',
-    player_placeholder: 'Enter name…',
-    start_game: 'Begin the Era',
+    // Landing / Player Setup
+    setup_tagline: 'A Causal History of American Healthcare',
+    setup_pitch_1: 'Six eras. Fifteen real decisions. One system that no one designed.',
+    setup_pitch_2: 'Each turn, a genuine historical dilemma is presented — a moment where the outcome was contested. You vote on what you think actually happened. Then the historical record reveals itself, unconditionally.',
+    setup_pitch_3: 'You are scored on the quality of your prediction, not on changing history. The patches accumulate. The structural debt compounds. By the end, you will understand why the system is the way it is.',
+    setup_players_label: 'WHO\'S PLAYING?',
+    setup_player_placeholder: 'Player {n}',
+    setup_add_player: '+ Add Player',
+    setup_remove_player: 'Remove',
+    start_game: 'Begin the Era →',
 
     // Era Intro
     era_label: 'Era',
@@ -116,13 +119,16 @@ const translations = {
     game_subtitle: 'היסטוריה סיבתית של הבריאות האמריקאית',
     lang_toggle: 'English',
 
-    // Player Setup
-    setup_title: 'אסוף את המועצה',
-    setup_subtitle: 'כל שחקן יקבל שיפוטים על מהלך ההיסטוריה האמריקאית.',
-    player_count_label: 'מספר שחקנים',
-    player_name_label: 'שם שחקן',
-    player_placeholder: 'הכנס שם…',
-    start_game: 'פתח את העידן',
+    // Landing / Player Setup
+    setup_tagline: 'היסטוריה סיבתית של בריאות אמריקה',
+    setup_pitch_1: 'שישה עידנים. חמישה עשר החלטות אמיתיות. מערכת אחת שאף אחד לא תכנן.',
+    setup_pitch_2: 'בכל תור מוצגת דילמה היסטורית אמיתית — רגע שבו התוצאה הייתה שנויה במחלוקת. אתם מצביעים על מה שלדעתכם קרה בפועל. ואז הרשומה ההיסטורית מתגלה, ללא תנאי.',
+    setup_pitch_3: 'הניקוד שלכם מבוסס על איכות התחזית, לא על שינוי ההיסטוריה. הטלאים מצטברים. החוב המבני מתחזק. בסוף, תבינו למה המערכת היא כפי שהיא.',
+    setup_players_label: 'מי משחק?',
+    setup_player_placeholder: 'שחקן {n}',
+    setup_add_player: '+ הוסף שחקן',
+    setup_remove_player: 'הסר',
+    start_game: 'פתח את העידן →',
 
     // Era Intro
     era_label: 'עידן',

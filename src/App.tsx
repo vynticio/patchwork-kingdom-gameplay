@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { GameProvider, useGame } from './store/GameContext'
+import { PlayerSetup }           from './components/PlayerSetup'
 import { EraIntro }              from './components/EraIntro'
 import { CatalystGate }          from './components/CatalystGate'
 import { Dashboard }             from './components/Dashboard'
@@ -32,6 +33,7 @@ function GameRouter() {
   return (
     <div style={{ opacity: visible ? 1 : 0, transition: 'opacity 150ms ease-in-out' }}>
       {state.activeGlossaryTerm && <GlossaryQuiz />}
+      {phase === 'SETUP'                  && <PlayerSetup />}
       {phase === 'ERA_INTRO'              && <EraIntro />}
       {phase === 'CATALYST_GATE'          && <CatalystGate />}
       {phase === 'DASHBOARD'              && <Dashboard />}

@@ -187,6 +187,7 @@ export interface GameData {
 
 // ─── Game Engine State ────────────────────────────────────────────────────────
 export type GamePhase =
+  | 'SETUP'
   | 'ERA_INTRO'
   | 'CATALYST_GATE'
   | 'DASHBOARD'

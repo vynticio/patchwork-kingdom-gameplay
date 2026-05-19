@@ -42,7 +42,7 @@ const firstEraId = defaultEraOrder[0];
 const firstEra = gameData.timeline.eras[firstEraId];
 
 export const initialState: GameState = {
-  phase: 'ERA_INTRO',
+  phase: 'SETUP',
   language: 'en',
   players: [
     { id: 'P1', name: 'Player 1', score: 0, color: playerColors[0] },
@@ -76,6 +76,7 @@ export const initialState: GameState = {
 // ─── Action Types ──────────────────────────────────────────────────────────────
 export type GameAction =
   | { type: 'SET_LANGUAGE'; lang: 'en' | 'he' }
+  | { type: 'CONFIRM_SETUP'; playerNames: string[] } // SETUP → ERA_INTRO
   | { type: 'ADVANCE_FROM_ERA_INTRO' }        // → CATALYST_GATE or DASHBOARD
   | { type: 'DISMISS_CATALYST' }
   | { type: 'OPEN_DASHBOARD' }
@@ -101,6 +102,16 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
 
     case 'SET_LANGUAGE':
       return { ...state, language: action.lang };
+
+    case 'CONFIRM_SETUP': {
+      const players = action.playerNames.map((name, i) => ({
+        id: `P${i + 1}`,
+        name: name.trim() || `Player ${i + 1}`,
+        score: 0,
+        color: playerColors[i],
+      }));
+      return { ...state, players, phase: 'ERA_INTRO' };
+    }
 
     case 'ADVANCE_FROM_ERA_INTRO': {
       const hasCatalysts = state.currentCatalystKeys.length > 0;
@@ -293,7 +304,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     }
 
     case 'RESTART_GAME':
-      return { ...initialState };
+      return { ...initialState, language: state.language };
 
     default:
       return state;
