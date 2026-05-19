@@ -76,10 +76,22 @@ export function GameOver() {
 
         <button
           onClick={() => dispatch({ type: 'RESTART_GAME' })}
-          className="w-full bg-amber-500 hover:bg-amber-400 text-ink-950 font-mono font-bold py-3 tracking-wider uppercase transition-colors"
+          className="w-full bg-amber-500 hover:bg-amber-400 text-ink-950 font-mono font-bold py-3 tracking-wider uppercase transition-colors mb-3"
         >
           {t('play_again')} →
         </button>
+
+        <div className="text-center">
+          <button
+            onClick={() => {
+              localStorage.removeItem('pk_walkthrough_seen')
+              window.location.reload()
+            }}
+            className="font-mono text-xs text-ink-600 hover:text-ink-400 transition-colors underline"
+          >
+            {t('replay_tutorial')}
+          </button>
+        </div>
       </div>
     </Layout>
   )
