@@ -1,0 +1,240 @@
+{
+  "id": "E_MANAGED_CARE",
+  "name": "The Managed Care Era",
+  "years": "1973 – 1993",
+  "theme_description": "Healthcare costs explode and the market responds — not the government. Nixon's HMO Act of 1973 seeds the managed care revolution. Corporations take over hospital chains. Reagan deregulates. The AIDS epidemic exposes catastrophic gaps in coverage, kills 200,000 Americans, and forces the country to confront who the healthcare system is actually for. Hillary Clinton's 1993 Health Security Act — the most ambitious reform attempt since 1917 — is killed in six months by industry-funded television ads featuring two fictional characters named Harry and Louise.",
+
+  "era_dashboard": {
+    "demographics": {
+      "infant_mortality_rate": "10.9 per 1,000 live births",
+      "life_expectancy_us": "74.6 years"
+    },
+    "historical_charts": {
+      "CHART_LIFE_EXP": {
+        "chart_title": "US Life Expectancy vs. Global Average (Years)",
+        "axis_x_label": "Year",
+        "axis_y_label": "Life Expectancy (Years)",
+        "historical_data_up_to_now": {
+          "1973": { "us_value": 71.4, "global_value": 59.0 },
+          "1980": { "us_value": 73.7, "global_value": 62.0 },
+          "1985": { "us_value": 74.7, "global_value": 64.0 },
+          "1990": { "us_value": 75.4, "global_value": 65.5 },
+          "1993": { "us_value": 75.5, "global_value": 66.0 }
+        }
+      },
+      "CHART_INFANT_MORT": {
+        "chart_title": "Infant Mortality Rate (per 1,000 live births)",
+        "axis_x_label": "Year",
+        "axis_y_label": "Deaths per 1,000",
+        "historical_data_up_to_now": {
+          "1973": { "us_value": 17.7, "global_value": 28.0 },
+          "1980": { "us_value": 12.6, "global_value": 18.0 },
+          "1985": { "us_value": 10.6, "global_value": 14.0 },
+          "1990": { "us_value": 9.2,  "global_value": 10.5 },
+          "1993": { "us_value": 8.4,  "global_value": 9.0 }
+        }
+      }
+    },
+    "geo_distribution": {
+      "state_political_geography": {
+        "CA": {
+          "state_name": "California",
+          "political_control": "MIX",
+          "fill_color_hex": "#3b5998",
+          "active_local_regulations": [
+            {
+              "reg_id": "CA_KAISER",
+              "title": "Kaiser Permanente HMO Model",
+              "impact_description": "California's Kaiser Permanente is the nation's largest HMO — the template Nixon's HMO Act tries to replicate nationally."
+            }
+          ]
+        },
+        "TX": {
+          "state_name": "Texas",
+          "political_control": "REP",
+          "fill_color_hex": "#b91c1c",
+          "active_local_regulations": [
+            {
+              "reg_id": "TX_HCA",
+              "title": "Hospital Corporation of America (Nashville, expands to TX)",
+              "impact_description": "HCA's for-profit hospital chain model spreads to Texas, converting non-profit community hospitals into investor-owned facilities."
+            }
+          ]
+        },
+        "NY": {
+          "state_name": "New York",
+          "political_control": "DEM",
+          "fill_color_hex": "#1d4ed8",
+          "active_local_regulations": [
+            {
+              "reg_id": "NY_AIDS_EPICENTER",
+              "title": "AIDS Epicenter (1981–1993)",
+              "impact_description": "New York City becomes the US epicenter of the AIDS crisis. City hospitals overwhelmed; insurance companies begin excluding HIV-positive individuals."
+            }
+          ]
+        }
+      },
+      "map_markers": [
+        {
+          "marker_id": "MK_CDC_AIDS",
+          "location_name": "Atlanta, GA (CDC)",
+          "marker_type": "origin",
+          "title": "AIDS First Identified (June 5, 1981)",
+          "description": "CDC's Morbidity and Mortality Weekly Report describes five young gay men in Los Angeles with a rare pneumonia. The epidemic will kill 200,000 Americans by 1993."
+        },
+        {
+          "marker_id": "MK_HARRY_LOUISE",
+          "location_name": "Washington, DC",
+          "marker_type": "policy",
+          "title": "Harry and Louise Ads (1993)",
+          "description": "The Health Insurance Association of America spends $14 million on TV ads featuring fictional couple Harry and Louise worrying about 'government-run healthcare.' The Clinton plan's poll numbers collapse."
+        }
+      ]
+    }
+  },
+
+  "catalyst_events": {
+    "CE_AIDS_CRISIS": {
+      "id": "CE_AIDS_CRISIS",
+      "title": "The AIDS Epidemic Exposes Healthcare's Gaps",
+      "year": 1981,
+      "narrative_context": "In June 1981, the CDC reports five unusual pneumonia cases among young gay men in Los Angeles. Within two years, thousands are dead from a syndrome that has no name, no treatment, and no insurance coverage. AIDS reveals what the patchwork system hides in good times: if you lose your job, you lose your insurance, and if you're sick, no insurer will cover you. Activism born from the crisis — ACT UP, the Names Project — permanently changes how patients relate to the medical establishment. The uninsured rate, invisible during prosperity, is suddenly impossible to ignore.",
+      "widget_unlock": {
+        "widget_id": "WIDGET_UNINSURED_RATE",
+        "type": "BAR_CHART",
+        "title": "Uninsured Rate by Population Group (%)",
+        "title_he": "שיעור חסרי הביטוח לפי קבוצה",
+        "description": "Shows which Americans fall through the coverage gaps — by race, income bracket, and employment status. The AIDS crisis made these gaps impossible to ignore."
+      },
+      "graph_progression_update": {
+        "target_chart_id": "CHART_LIFE_EXP",
+        "new_data_points": [
+          { "year": 1981, "us_value": 74.1, "global_value": 63.5 }
+        ]
+      }
+    },
+    "CE_CLINTONCARE_INTRO": {
+      "id": "CE_CLINTONCARE_INTRO",
+      "title": "Clinton Introduces the Health Security Act",
+      "year": 1993,
+      "narrative_context": "On September 22, 1993, Hillary Clinton presents the Health Security Act to a joint session of Congress. The plan is built on managed competition — using private insurers but with universal coverage, employer mandates, and cost controls. It is the most comprehensive healthcare reform proposal since 1917. The insurance industry calls it socialism. The plan never receives a single committee vote. It is dead by August 1994.",
+      "widget_unlock": {
+        "widget_id": "WIDGET_HEALTHCARE_GDP_COMPARE",
+        "type": "LINE_CHART",
+        "title": "Healthcare as % of GDP — US vs. Peer Nations",
+        "title_he": "הוצאות בריאות כאחוז מהתמ\"ג — ארה\"ב מול מדינות דומות",
+        "description": "By 1993, the US spends 13% of GDP on healthcare — more than any other nation. Every peer country with universal coverage spends 7–9%. This chart is the most damning argument for reform — and the one the industry doesn't want shown."
+      },
+      "graph_progression_update": {
+        "target_chart_id": "CHART_LIFE_EXP",
+        "new_data_points": [
+          { "year": 1993, "us_value": 75.5, "global_value": 66.0 }
+        ]
+      }
+    }
+  },
+
+  "dilemmas": {
+    "D_HMO_ACT": {
+      "id": "D_HMO_ACT",
+      "topic": "HMO Act of 1973",
+      "characters_involved": ["C_PATENT_DOC", "C_RAILROAD_CORP"],
+      "the_historical_dilemma": "Nixon is facing healthcare cost inflation and wants a market solution to undercut Ted Kennedy's push for national health insurance. His advisors propose the Health Maintenance Organization — prepaid group practices that profit from keeping patients healthy. The proposed HMO Act would require all employers above 25 employees to offer an HMO option alongside traditional insurance. The AMA opposes it as 'corporate medicine.' Should the Act mandate the HMO option?",
+      "options": {
+        "O_MANDATE_HMO": {
+          "title": "Require employers to offer an HMO option — federal mandate",
+          "represented_interest": "Nixon administration, Kaiser Permanente, market reformers"
+        },
+        "O_VOLUNTARY_HMO": {
+          "title": "Make HMO offering voluntary — federal subsidies only",
+          "represented_interest": "AMA, traditional insurers, employer groups"
+        },
+        "O_NO_HMO": {
+          "title": "Reject the HMO framework entirely — pursue fee-for-service cost controls instead",
+          "represented_interest": "Physician community, small insurance companies"
+        }
+      },
+      "historical_truth_node": {
+        "historical_choice_id": "O_MANDATE_HMO",
+        "narrative_reveal": "The HMO Act passes in December 1973 with the employer mandate. HMOs spread rapidly — 6 million enrollees in 1976, 29 million by 1987. But managed care creates a new pathology: the insurance company now sits between doctor and patient, approving or denying treatments for profit. 'Prior authorization' is born. The managed care backlash of the 1990s — and the subsequent loosening of HMO restrictions — allows costs to resume their climb.",
+        "structural_debt_generated": {
+          "patch_id": "P_HMO_ACT",
+          "patch_name": "HMO Act — Managed Care Spreads (1973)",
+          "penalty_points": 10,
+          "metrics_modifiers": {
+            "market_capitalization_private": 15,
+            "social_cohesion_or_labor_protection": -10,
+            "institutional_debt_index": 10
+          }
+        }
+      }
+    },
+
+    "D_ERISA": {
+      "id": "D_ERISA",
+      "topic": "ERISA Preemption of State Insurance Law (1974)",
+      "characters_involved": ["C_RAILROAD_CORP", "C_LABOR_LEADER"],
+      "the_historical_dilemma": "The Employee Retirement Income Security Act (ERISA), designed primarily to protect pension funds, contains a clause that preempts state laws 'relating to' employee benefit plans. Large employers want to self-insure nationally without complying with 50 different state insurance mandates. States want to require mental health parity, infertility coverage, and other benefits. Should ERISA preemption extend to health benefits?",
+      "options": {
+        "O_BROAD_PREEMPTION": {
+          "title": "Broad ERISA preemption — self-insured employers exempt from state mandates",
+          "represented_interest": "Large corporations, National Association of Manufacturers"
+        },
+        "O_NARROW_PREEMPTION": {
+          "title": "Narrow ERISA preemption — states retain authority over health benefit mandates",
+          "represented_interest": "State insurance commissioners, patient advocates, mental health lobby"
+        }
+      },
+      "historical_truth_node": {
+        "historical_choice_id": "O_BROAD_PREEMPTION",
+        "narrative_reveal": "Congress writes ERISA with broad preemption language, and courts interpret it expansively. By 1990, over 60% of insured workers are in self-insured plans exempt from state insurance mandates. States cannot require these plans to cover mental health, mammograms, or emergency care. The patchwork of state coverage requirements applies only to the fully-insured market — the shrinking minority. ERISA preemption will be cited as the single largest obstacle to state healthcare reform in every decade that follows.",
+        "structural_debt_generated": {
+          "patch_id": "P_ERISA_PREEMPTION",
+          "patch_name": "ERISA Preempts State Insurance Regulation (1974)",
+          "penalty_points": 15,
+          "metrics_modifiers": {
+            "market_capitalization_private": 10,
+            "social_cohesion_or_labor_protection": -10,
+            "royal_treasury_or_federal_power": -5,
+            "institutional_debt_index": 12
+          }
+        }
+      }
+    },
+
+    "D_CLINTONCARE": {
+      "id": "D_CLINTONCARE",
+      "topic": "Clinton Health Security Act (1993–1994)",
+      "characters_involved": ["C_PATENT_DOC", "C_LABOR_LEADER", "C_RAILROAD_CORP"],
+      "the_historical_dilemma": "The Health Security Act has been presented to Congress. Polls show 67% public support in September 1993. The health insurance industry launches a $14 million television ad campaign. Pharmaceutical companies, small business associations, and the AMA lobby against it. The Senate majority leader says he will not bring a bill to the floor unless there are 60 votes — there are not. Should the Clinton administration compromise to a smaller bill or hold for comprehensive reform?",
+      "options": {
+        "O_COMPREHENSIVE": {
+          "title": "Hold firm for comprehensive reform — universal coverage or nothing",
+          "represented_interest": "Single-payer advocates, labor movement, Hillary Clinton"
+        },
+        "O_COMPROMISE_BILL": {
+          "title": "Accept a scaled-back compromise — insurance market reforms without universal mandate",
+          "represented_interest": "Moderate Democrats, some Republican centrists"
+        },
+        "O_KILL_BILL": {
+          "title": "The bill dies without a floor vote — no reform",
+          "represented_interest": "Insurance industry, pharmaceutical lobby, Republican leadership"
+        }
+      },
+      "historical_truth_node": {
+        "historical_choice_id": "O_KILL_BILL",
+        "narrative_reveal": "The Health Security Act never receives a single committee vote. By August 1994, it is formally abandoned. The Harry and Louise ads, the insurance industry's $14 million campaign, and the complexity of a 1,342-page bill combine to collapse public support from 67% to 43% in under a year. The defeat ends comprehensive healthcare reform as a Democratic priority for sixteen years — until Barack Obama's team studies the failure and designs the ACA to pass without a single Republican vote.",
+        "structural_debt_generated": {
+          "patch_id": "P_CLINTONCARE_FAIL",
+          "patch_name": "Clinton Health Security Act Defeated (1994)",
+          "penalty_points": 20,
+          "metrics_modifiers": {
+            "royal_treasury_or_federal_power": -20,
+            "social_cohesion_or_labor_protection": -10,
+            "institutional_debt_index": 20
+          }
+        }
+      }
+    }
+  }
+}

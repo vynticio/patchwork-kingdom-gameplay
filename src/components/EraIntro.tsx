@@ -1,15 +1,11 @@
 import { useGame } from '../store/GameContext';
-import { GAME_DATA } from '../data/gameData';
-
-const ERA_ICONS: Record<string, string> = {
-  E_GILDED: '⚙️',
-  E_PROGRESSIVE: '📋',
-};
+import { gameData } from '../data/gameData';
+import { eraMeta } from '../data/eraMeta';
 
 export function EraIntro() {
   const { state, dispatch, t } = useGame();
   const eraId = state.eraOrder[state.currentEraIndex];
-  const era = GAME_DATA.timeline.eras[eraId];
+  const era = gameData.timeline.eras[eraId];
   const dir = state.language === 'he' ? 'rtl' : 'ltr';
 
   return (
@@ -33,7 +29,7 @@ export function EraIntro() {
 
         {/* Main card */}
         <div className="border border-amber-600 bg-ink-900 p-8 mb-4">
-          <div className="text-5xl mb-4">{ERA_ICONS[eraId] ?? '🏛️'}</div>
+          <div className="text-5xl mb-4">{eraMeta[eraId]?.icon ?? '🏛️'}</div>
           <div className="font-mono text-amber-500 text-xs tracking-widest uppercase mb-2">
             {t('years_label')}: {era.years}
           </div>

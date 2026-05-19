@@ -1,0 +1,19 @@
+[
+  { "year": 1929, "oop_per_capita_2022usd": 200  },
+  { "year": 1940, "oop_per_capita_2022usd": 310  },
+  { "year": 1950, "oop_per_capita_2022usd": 450  },
+  { "year": 1960, "oop_per_capita_2022usd": 620  },
+  { "year": 1965, "oop_per_capita_2022usd": 800  },
+  { "year": 1970, "oop_per_capita_2022usd": 900  },
+  { "year": 1975, "oop_per_capita_2022usd": 1000 },
+  { "year": 1980, "oop_per_capita_2022usd": 1200 },
+  { "year": 1985, "oop_per_capita_2022usd": 1500 },
+  { "year": 1990, "oop_per_capita_2022usd": 1700 },
+  { "year": 1995, "oop_per_capita_2022usd": 1900 },
+  { "year": 2000, "oop_per_capita_2022usd": 2100 },
+  { "year": 2005, "oop_per_capita_2022usd": 2400 },
+  { "year": 2010, "oop_per_capita_2022usd": 2800 },
+  { "year": 2015, "oop_per_capita_2022usd": 3000 },
+  { "year": 2020, "oop_per_capita_2022usd": 3200 },
+  { "year": 2022, "oop_per_capita_2022usd": 3500 }
+]

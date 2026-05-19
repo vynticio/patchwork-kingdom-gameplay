@@ -1,0 +1,21 @@
+[
+  { "year": 1860, "us_schools_total": 65,  "us_schools_accredited": null, "graduates_per_year": null },
+  { "year": 1870, "us_schools_total": 75,  "us_schools_accredited": null, "graduates_per_year": null },
+  { "year": 1880, "us_schools_total": 100, "us_schools_accredited": null, "graduates_per_year": null },
+  { "year": 1890, "us_schools_total": 133, "us_schools_accredited": null, "graduates_per_year": null },
+  { "year": 1900, "us_schools_total": 160, "us_schools_accredited": null, "graduates_per_year": 5200 },
+  { "year": 1905, "us_schools_total": 166, "us_schools_accredited": null, "graduates_per_year": 5600 },
+  { "year": 1910, "us_schools_total": 131, "us_schools_accredited": 82,   "graduates_per_year": 4400 },
+  { "year": 1915, "us_schools_total": 95,  "us_schools_accredited": 66,   "graduates_per_year": 3500 },
+  { "year": 1920, "us_schools_total": 85,  "us_schools_accredited": 61,   "graduates_per_year": 3000 },
+  { "year": 1930, "us_schools_total": 76,  "us_schools_accredited": 68,   "graduates_per_year": 4500 },
+  { "year": 1940, "us_schools_total": 77,  "us_schools_accredited": 77,   "graduates_per_year": 5000 },
+  { "year": 1950, "us_schools_total": 79,  "us_schools_accredited": 79,   "graduates_per_year": 5500 },
+  { "year": 1960, "us_schools_total": 85,  "us_schools_accredited": 85,   "graduates_per_year": 7500 },
+  { "year": 1970, "us_schools_total": 99,  "us_schools_accredited": 99,   "graduates_per_year": 8400 },
+  { "year": 1980, "us_schools_total": 126, "us_schools_accredited": 126,  "graduates_per_year": 15100 },
+  { "year": 1990, "us_schools_total": 127, "us_schools_accredited": 127,  "graduates_per_year": 15600 },
+  { "year": 2000, "us_schools_total": 125, "us_schools_accredited": 125,  "graduates_per_year": 16000 },
+  { "year": 2010, "us_schools_total": 134, "us_schools_accredited": 134,  "graduates_per_year": 17000 },
+  { "year": 2020, "us_schools_total": 155, "us_schools_accredited": 155,  "graduates_per_year": 19500 }
+]

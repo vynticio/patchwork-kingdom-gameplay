@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-ssr/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Editor
+.DS_Store
+*.local
+
+# ── Game data files (user-supplied, not tracked) ──────────────────────────────
+# Stat datasets: place JSON files here, see docs/data-examples/*.example.json
+src/data/stats/*.json
+
+# Era data: place JSON files here, see docs/data-examples/*.example.json
+src/data/eras/*.json
+
+# Extended character data
+src/data/characters_extended.json
+
+# Example files ARE tracked (*.example.json is not excluded by the above patterns)

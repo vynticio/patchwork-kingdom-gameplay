@@ -1,6 +1,6 @@
 import type { GameData } from '../types';
 
-export const GAME_DATA: GameData = {
+export const gameData: GameData = {
   // ─── CHARACTER REGISTRY ────────────────────────────────────────────────────
   registry: {
     characters: {
@@ -834,7 +834,5 @@ export const GAME_DATA: GameData = {
 };
 
 // Derived helpers
-export const ERA_ORDER = ['E_GILDED', 'E_PROGRESSIVE'] as const;
-export type EraId = typeof ERA_ORDER[number];
-
-export const PLAYER_COLORS = ['#f59e0b', '#10b981', '#3b82f6', '#f43f5e'];
+export const eraOrder = ['E_GILDED', 'E_PROGRESSIVE'] as const;
+export type EraId = typeof eraOrder[number];

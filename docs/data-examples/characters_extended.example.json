@@ -1,0 +1,334 @@
+{
+  "C_PATENT_DOC": {
+    "E_NEW_DEAL": {
+      "displayed_name": "AMA President, Dr. E. Ward — Anti-New-Deal",
+      "avatar_emoji": "🎙️",
+      "meta_vibe": "Reactionary Gatekeeper",
+      "symptom_hint": "He calls compulsory health insurance 'the kind of state medicine practiced in Germany' — a country currently run by the Nazis. The AMA's PR firm taught him this talking point.",
+      "deduction_challenge": {
+        "question": "The AMA successfully lobbied to have health insurance removed from the Social Security Act. What does this tell us about the AMA's structural position by 1935?",
+        "options": [
+          {
+            "thesis_id": "T_ND1",
+            "text": "The AMA had become so powerful via the Flexner licensing monopoly that it could credibly threaten to sink the entire Social Security Act — proving monopoly power is more dangerous than market competition.",
+            "is_correct_if_patch_present": "P_FLEXNER_MONOPOLY"
+          },
+          {
+            "thesis_id": "T_ND2",
+            "text": "The AMA simply had more members than any union and out-voted labor in the Senate.",
+            "is_correct_if_patch_present": null
+          },
+          {
+            "thesis_id": "T_ND3",
+            "text": "FDR personally disliked physicians and chose to exclude health as a personal vendetta.",
+            "is_correct_if_patch_present": null
+          }
+        ],
+        "points_value": 25
+      }
+    },
+    "E_GREAT_SOCIETY": {
+      "displayed_name": "AMA Lobbyist — 'Operation Coffee Cup'",
+      "avatar_emoji": "📻",
+      "meta_vibe": "Anti-Medicare Propagandist",
+      "symptom_hint": "He's distributed a vinyl LP of Ronald Reagan warning housewives about 'socialized medicine.' Medicare passes anyway. He immediately pivots to demanding fee-for-service with no cost controls.",
+      "deduction_challenge": {
+        "question": "The AMA opposed Medicare but then accepted it with the fee-for-service structure intact. What does this reveal about the AMA's true strategic priority?",
+        "options": [
+          {
+            "thesis_id": "T_GS1",
+            "text": "Coverage expansion was always acceptable; physician income controls were the actual threat. The AMA opposed government authority over fees, not government payment itself.",
+            "is_correct_if_patch_present": "P_FLEXNER_MONOPOLY"
+          },
+          {
+            "thesis_id": "T_GS2",
+            "text": "The AMA changed its position because a new generation of physicians was more progressive.",
+            "is_correct_if_patch_present": null
+          },
+          {
+            "thesis_id": "T_GS3",
+            "text": "The AMA supported Medicare all along but wanted credit for the design.",
+            "is_correct_if_patch_present": null
+          }
+        ],
+        "points_value": 25
+      }
+    },
+    "E_MANAGED_CARE": {
+      "displayed_name": "PhRMA VP — Drug Patent Strategist",
+      "avatar_emoji": "💊",
+      "meta_vibe": "Rent-Seeking Innovator",
+      "symptom_hint": "He no longer practices medicine. He negotiates patent extension legislation. His firm spends $1 on R&D for every $2 spent on marketing.",
+      "deduction_challenge": {
+        "question": "The pharmaceutical industry emerged as a major healthcare lobby in the 1980s–90s. Which earlier patch best explains why pharmaceutical companies had the structural leverage to resist price controls?",
+        "options": [
+          {
+            "thesis_id": "T_MC1",
+            "text": "ERISA preemption meant that even state drug pricing laws could be challenged as interfering with employer benefit plans, eliminating the most natural regulatory vector.",
+            "is_correct_if_patch_present": "P_ERISA_PREEMPTION"
+          },
+          {
+            "thesis_id": "T_MC2",
+            "text": "The FDA simply approved too many drugs, creating a natural monopoly for each company.",
+            "is_correct_if_patch_present": null
+          },
+          {
+            "thesis_id": "T_MC3",
+            "text": "Reagan personally liked pharmaceutical executives and exempted them from antitrust law.",
+            "is_correct_if_patch_present": null
+          }
+        ],
+        "points_value": 25
+      }
+    },
+    "E_ACA_ERA": {
+      "displayed_name": "Health Insurance CEO — 'We Support Reform'",
+      "avatar_emoji": "🏢",
+      "meta_vibe": "Market Defender",
+      "symptom_hint": "His company publicly supported the ACA — because the individual mandate guaranteed 20 million new customers. He opposed the public option with $14 million in TV ads. Both positions are entirely consistent.",
+      "deduction_challenge": {
+        "question": "Large insurers publicly supported the ACA while funding opposition to the public option. Which structural patch explains why private insurers could simultaneously benefit from and shape a government health reform?",
+        "options": [
+          {
+            "thesis_id": "T_ACA1",
+            "text": "The employer-tied insurance patch made private insurers the default delivery mechanism for any coverage expansion — the government could not build coverage without them, giving them leverage over the bill's design.",
+            "is_correct_if_patch_present": "P_EMPLOYER_TIE"
+          },
+          {
+            "thesis_id": "T_ACA2",
+            "text": "Insurers supported the ACA because they are fundamentally altruistic organizations.",
+            "is_correct_if_patch_present": null
+          },
+          {
+            "thesis_id": "T_ACA3",
+            "text": "The ACA was written entirely by insurance company lawyers with no government input.",
+            "is_correct_if_patch_present": null
+          }
+        ],
+        "points_value": 25
+      }
+    }
+  },
+
+  "C_LABOR_LEADER": {
+    "E_NEW_DEAL": {
+      "displayed_name": "CIO Union Negotiator — Bargaining for Benefits",
+      "avatar_emoji": "🤝",
+      "meta_vibe": "Pragmatic Bargainer",
+      "symptom_hint": "He won health benefits for autoworkers through collective bargaining — not legislation. His members are covered. Everyone else's members aren't. He's not sure he sees the problem.",
+      "deduction_challenge": {
+        "question": "CIO unions in the 1940s fought for employer health benefits instead of national health insurance. What long-term structural consequence did this create?",
+        "options": [
+          {
+            "thesis_id": "T_ND4",
+            "text": "Unionized workers gained coverage, reducing labor's political incentive to fight for universal coverage — splitting the working class into insured and uninsured factions and weakening the national health insurance coalition.",
+            "is_correct_if_patch_present": "P_WAGE_FREEZE_TAX"
+          },
+          {
+            "thesis_id": "T_ND5",
+            "text": "Bargaining for benefits gave unions more members, making them stronger advocates for universal coverage.",
+            "is_correct_if_patch_present": null
+          },
+          {
+            "thesis_id": "T_ND6",
+            "text": "Employer benefits were a temporary measure; unions always planned to replace them with Medicare-for-all.",
+            "is_correct_if_patch_present": null
+          }
+        ],
+        "points_value": 25
+      }
+    },
+    "E_GREAT_SOCIETY": {
+      "displayed_name": "AFL-CIO Lobbyist — Medicare Champion",
+      "avatar_emoji": "📣",
+      "meta_vibe": "Insider Reformer",
+      "symptom_hint": "He supported Medicare passionately — for his members who were too old to work and had lost their employer coverage. He said less about the 25% of workers without any coverage at all.",
+      "deduction_challenge": {
+        "question": "The AFL-CIO strongly backed Medicare but did not push for universal coverage in 1965. What explains this narrower ambition?",
+        "options": [
+          {
+            "thesis_id": "T_GS4",
+            "text": "Union members already had employer coverage; Medicare filled the gap for retirees. Pushing for universal coverage would have required dismantling the union benefit system that gave organized labor its political power.",
+            "is_correct_if_patch_present": "P_EMPLOYER_TIE"
+          },
+          {
+            "thesis_id": "T_GS5",
+            "text": "The AFL-CIO simply forgot to ask for universal coverage — it was an oversight.",
+            "is_correct_if_patch_present": null
+          },
+          {
+            "thesis_id": "T_GS6",
+            "text": "Union leaders believed Medicare would automatically expand to cover all Americans within five years.",
+            "is_correct_if_patch_present": null
+          }
+        ],
+        "points_value": 25
+      }
+    },
+    "E_MANAGED_CARE": {
+      "displayed_name": "Union Negotiator — Losing Leverage",
+      "avatar_emoji": "📉",
+      "meta_vibe": "Declining Power",
+      "symptom_hint": "Union membership has fallen from 35% of workers in 1954 to 16% in 1990. The benefits he negotiated for members are being clawed back. He has less leverage every year — and the non-union workers never had benefits at all.",
+      "deduction_challenge": {
+        "question": "As union membership declined in the 1980s–90s, employer health benefits eroded for workers. Which structural patch explains why declining union power translated directly into declining healthcare coverage?",
+        "options": [
+          {
+            "thesis_id": "T_MC4",
+            "text": "The employer-tied insurance model meant coverage was a labor negotiation outcome, not a legal right — when labor's bargaining power declined, coverage declined with it. Countries with statutory universal coverage did not face this problem.",
+            "is_correct_if_patch_present": "P_EMPLOYER_TIE"
+          },
+          {
+            "thesis_id": "T_MC5",
+            "text": "Workers voluntarily chose to give up health benefits in exchange for higher wages.",
+            "is_correct_if_patch_present": null
+          },
+          {
+            "thesis_id": "T_MC6",
+            "text": "Reagan passed a law making employer benefits illegal for non-union workers.",
+            "is_correct_if_patch_present": null
+          }
+        ],
+        "points_value": 20
+      }
+    },
+    "E_ACA_ERA": {
+      "displayed_name": "Progressive Think Tank Fellow",
+      "avatar_emoji": "📊",
+      "meta_vibe": "Analytical Advocate",
+      "symptom_hint": "He left the union movement when membership fell below 11%. He now publishes papers arguing for a public option. His papers are very well-cited. The public option did not pass.",
+      "deduction_challenge": {
+        "question": "Labor's influence on the ACA debate was significantly weaker than in 1965. Which sequence of patches best explains why?",
+        "options": [
+          {
+            "thesis_id": "T_ACA4",
+            "text": "ERISA preemption weakened state-level labor laws, while the employment-insurance link meant union decline directly translated to coverage insecurity — reducing labor's membership and its political leverage simultaneously.",
+            "is_correct_if_patch_present": "P_ERISA_PREEMPTION"
+          },
+          {
+            "thesis_id": "T_ACA5",
+            "text": "Labor simply chose not to participate in ACA negotiations.",
+            "is_correct_if_patch_present": null
+          },
+          {
+            "thesis_id": "T_ACA6",
+            "text": "The AFL-CIO became a Republican organization and opposed the ACA.",
+            "is_correct_if_patch_present": null
+          }
+        ],
+        "points_value": 25
+      }
+    }
+  },
+
+  "C_RAILROAD_CORP": {
+    "E_NEW_DEAL": {
+      "displayed_name": "U.S. Chamber of Commerce — New Deal Opposition",
+      "avatar_emoji": "🏛️",
+      "meta_vibe": "Anti-Government Crusader",
+      "symptom_hint": "He opposed the National Industrial Recovery Act, the Wagner Act, the Social Security Act, and the Fair Labor Standards Act. He has a 100% record of failure. He calls each defeat 'a temporary setback.'",
+      "deduction_challenge": {
+        "question": "Large employers opposed both the Social Security Act's health provisions AND private union-negotiated health benefits in the 1930s. But WWII forced them to offer benefits. What changed their calculation?",
+        "options": [
+          {
+            "thesis_id": "T_ND7",
+            "text": "The wage freeze made benefits a legal alternative to wage increases — suddenly employer health benefits were a cost-controlled recruitment tool, not a threat. The Chamber of Commerce discovered that voluntary benefits are easier to control than legislated ones.",
+            "is_correct_if_patch_present": "P_WAGE_FREEZE_TAX"
+          },
+          {
+            "thesis_id": "T_ND8",
+            "text": "Employers had a sudden moral awakening about worker welfare during the Depression.",
+            "is_correct_if_patch_present": null
+          },
+          {
+            "thesis_id": "T_ND9",
+            "text": "Congress made employer health benefits mandatory in 1942 through the Works Progress Administration.",
+            "is_correct_if_patch_present": null
+          }
+        ],
+        "points_value": 25
+      }
+    },
+    "E_GREAT_SOCIETY": {
+      "displayed_name": "Hospital Corporation of America (HCA)",
+      "avatar_emoji": "🏥",
+      "meta_vibe": "For-Profit Consolidator",
+      "symptom_hint": "He has discovered that the fee-for-service Medicare blank check — with no cost controls — makes hospitals extraordinarily profitable. He is buying community hospitals and converting them to investor-owned facilities.",
+      "deduction_challenge": {
+        "question": "For-profit hospital corporations like HCA emerged immediately after Medicare's fee-for-service structure was implemented. Which patch explains why this was inevitable?",
+        "options": [
+          {
+            "thesis_id": "T_GS7",
+            "text": "Medicare's fee-for-service model paid whatever hospitals billed with no cost controls — making hospitals guaranteed-revenue businesses. Private capital flows to guaranteed returns; the for-profit hospital industry was a predictable consequence of uncapped government payments.",
+            "is_correct_if_patch_present": "P_FEE_FOR_SERVICE"
+          },
+          {
+            "thesis_id": "T_GS8",
+            "text": "For-profit hospitals were invented by HCA's founder as a purely entrepreneurial idea with no relationship to Medicare.",
+            "is_correct_if_patch_present": null
+          },
+          {
+            "thesis_id": "T_GS9",
+            "text": "Community hospitals voluntarily converted to for-profit status to avoid union organizing.",
+            "is_correct_if_patch_present": null
+          }
+        ],
+        "points_value": 25
+      }
+    },
+    "E_MANAGED_CARE": {
+      "displayed_name": "Columbia/HCA — Hospital Chain CEO",
+      "avatar_emoji": "📈",
+      "meta_vibe": "Corporate Consolidator",
+      "symptom_hint": "His company owns 340 hospitals. He says he's bringing efficiency. His company is currently under federal investigation for Medicare billing fraud ($1.7 billion settlement in 2000). He calls this 'aggressive but legal accounting.'",
+      "deduction_challenge": {
+        "question": "For-profit hospital chains systematically overbilled Medicare throughout the 1980s–90s. Which structural factor made this fraud both possible and difficult to prosecute?",
+        "options": [
+          {
+            "thesis_id": "T_MC7",
+            "text": "The fee-for-service patch meant Medicare paid whatever was billed with minimal pre-authorization review — and ERISA preemption limited states' ability to impose additional oversight on self-insured plans that used these same hospitals.",
+            "is_correct_if_patch_present": "P_FEE_FOR_SERVICE"
+          },
+          {
+            "thesis_id": "T_MC8",
+            "text": "Medicare simply had no fraud detection unit before 2000.",
+            "is_correct_if_patch_present": null
+          },
+          {
+            "thesis_id": "T_MC9",
+            "text": "Hospital billing was encrypted and could not be audited by the government.",
+            "is_correct_if_patch_present": null
+          }
+        ],
+        "points_value": 25
+      }
+    },
+    "E_ACA_ERA": {
+      "displayed_name": "Private Equity Healthcare Fund",
+      "avatar_emoji": "💰",
+      "meta_vibe": "Financialized Predator",
+      "symptom_hint": "He acquired 47 hospitals, 200 physician practices, and 3 air ambulance companies since 2010. His air ambulances are deliberately not in-network at any hospital. He calls the resulting surprise bills 'an unfortunate billing complexity.'",
+      "deduction_challenge": {
+        "question": "Private equity firms dramatically increased healthcare acquisitions after 2010. Which combination of patches explains why the ACA era paradoxically accelerated private equity's entry into healthcare?",
+        "options": [
+          {
+            "thesis_id": "T_ACA7",
+            "text": "The ACA's coverage expansion created millions of newly-insured patients (guaranteed revenue), while ERISA preemption and fee-for-service pricing continued to limit cost controls — making healthcare a low-risk, high-return investment exactly when private equity was flush with cheap capital.",
+            "is_correct_if_patch_present": "P_ACA_PASSED"
+          },
+          {
+            "thesis_id": "T_ACA8",
+            "text": "The ACA specifically invited private equity investment as part of its market competition design.",
+            "is_correct_if_patch_present": null
+          },
+          {
+            "thesis_id": "T_ACA9",
+            "text": "Private equity avoided healthcare until 2010 because it was unprofitable before the ACA.",
+            "is_correct_if_patch_present": null
+          }
+        ],
+        "points_value": 30
+      }
+    }
+  }
+}

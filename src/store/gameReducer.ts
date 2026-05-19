@@ -1,12 +1,14 @@
 import type { GameState, Player, PlayerVote, MacroMetrics, MetricModifiers } from '../types';
-import { GAME_DATA, ERA_ORDER, PLAYER_COLORS } from '../data/gameData';
+import { gameData, eraOrder as defaultEraOrder } from '../data/gameData';
+import { playerColors } from '../data/playerConfig';
+import { scoreVote, scoreDeduction } from '../engine/scoring';
 
 // ─── Initial State ─────────────────────────────────────────────────────────────
-export const INITIAL_STATE: GameState = {
+export const initialState: GameState = {
   phase: 'SETUP',
   language: 'en',
   players: [],
-  eraOrder: [...ERA_ORDER],
+  eraOrder: [...defaultEraOrder],
   currentEraIndex: 0,
   currentCatalystKeys: [],
   currentCatalystIndex: 0,
@@ -45,7 +47,8 @@ export type GameAction =
   | { type: 'CONFIRM_VOTE' }          // moves to pass screen or resolution
   | { type: 'PASS_CONFIRMED' }         // pass screen dismissed, next player votes
   | { type: 'REVEAL_DILEMMA' }
-  | { type: 'NEXT_DILEMMA' }
+  | { type: 'APPLY_DILEMMA_OUTCOME' }  // applies patch + scores, advances index
+  | { type: 'NEXT_DILEMMA' }           // alias for APPLY_DILEMMA_OUTCOME
   | { type: 'END_ERA' }
   | { type: 'NEXT_ERA' }
   | { type: 'SELECT_STATE'; code: string | null }
@@ -75,7 +78,7 @@ function addPoints(players: Player[], playerId: string, delta: number): Player[]
 }
 
 function initChartData(eraId: string): Record<string, Array<{ year: number; us_value: number; global_value: number }>> {
-  const era = GAME_DATA.timeline.eras[eraId];
+  const era = gameData.timeline.eras[eraId];
   const result: Record<string, Array<{ year: number; us_value: number; global_value: number }>> = {};
   for (const [chartId, chart] of Object.entries(era.era_dashboard.historical_charts)) {
     result[chartId] = Object.entries(chart.historical_data_up_to_now).map(([yr, vals]) => ({
@@ -99,11 +102,11 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         id: `P${i}`,
         name: p.name,
         score: 0,
-        color: PLAYER_COLORS[i] ?? '#94a3b8',
+        color: playerColors[i] ?? '#94a3b8',
       }));
       // Also initialize era 0 data
       const eraId = state.eraOrder[0];
-      const era = GAME_DATA.timeline.eras[eraId];
+      const era = gameData.timeline.eras[eraId];
       return {
         ...state,
         players,
@@ -123,7 +126,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
 
     case 'START_ERA': {
       const eraId = state.eraOrder[state.currentEraIndex];
-      const era = GAME_DATA.timeline.eras[eraId];
+      const era = gameData.timeline.eras[eraId];
       const catalystKeys = Object.keys(era.catalyst_events);
       const dilemmaKeys = Object.keys(era.dilemmas);
       const chartData = initChartData(eraId);
@@ -147,7 +150,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
 
     case 'DISMISS_CATALYST': {
       const eraId = state.eraOrder[state.currentEraIndex];
-      const era = GAME_DATA.timeline.eras[eraId];
+      const era = gameData.timeline.eras[eraId];
       const catalystKey = state.currentCatalystKeys[state.currentCatalystIndex];
       const catalyst = era.catalyst_events[catalystKey];
 
@@ -186,15 +189,13 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     case 'SUBMIT_CHARACTER_ANSWER': {
       const { characterId, optionId } = action;
       const eraId = state.eraOrder[state.currentEraIndex];
-      const char = GAME_DATA.registry.characters[characterId];
+      const char = gameData.registry.characters[characterId];
       const evolution = char?.evolution_history[eraId];
       if (!evolution) return state;
 
       const challenge = evolution.deduction_challenge;
       const selected = challenge.options.find(o => o.thesis_id === optionId);
-      const isCorrect =
-        selected?.is_correct_if_patch_present != null &&
-        state.activePatchIds.includes(selected.is_correct_if_patch_present);
+      const isCorrect = scoreDeduction(selected, state.activePatchIds);
 
       // Award to ALL players who answered this correctly (single answer for group in hot-seat)
       let players = state.players;
@@ -244,10 +245,10 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       return { ...state, phase: 'DILEMMA_REVEAL' };
     }
 
+    case 'APPLY_DILEMMA_OUTCOME':
     case 'NEXT_DILEMMA': {
-      // Apply the structural debt from the revealed dilemma
       const eraId = state.eraOrder[state.currentEraIndex];
-      const era = GAME_DATA.timeline.eras[eraId];
+      const era = gameData.timeline.eras[eraId];
       const dilemmaKey = state.currentDilemmaKeys[state.currentDilemmaIndex];
       const dilemma = era.dilemmas[dilemmaKey];
       const truth = dilemma?.historical_truth_node;
@@ -264,14 +265,9 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
           activePatchIds = [...activePatchIds, debt.patch_id];
         }
 
-        // Score players based on their votes
         for (const vote of state.currentVotes) {
-          const correct = vote.choiceId === truth.historical_choice_id;
-          if (correct) {
-            players = addPoints(players, vote.playerId, 20);
-          } else {
-            players = addPoints(players, vote.playerId, -debt.penalty_points);
-          }
+          const delta = scoreVote(vote, truth);
+          players = addPoints(players, vote.playerId, delta);
         }
       }
 
@@ -304,7 +300,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       }
 
       const nextEraId = state.eraOrder[nextEraIndex];
-      const nextEra = GAME_DATA.timeline.eras[nextEraId];
+      const nextEra = gameData.timeline.eras[nextEraId];
       const catalystKeys = Object.keys(nextEra.catalyst_events);
       const dilemmaKeys = Object.keys(nextEra.dilemmas);
 
@@ -343,7 +339,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     }
 
     case 'RESTART_GAME':
-      return { ...INITIAL_STATE };
+      return { ...initialState };
 
     default:
       return state;

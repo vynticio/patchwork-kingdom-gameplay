@@ -1,0 +1,174 @@
+{
+  "id": "E_GREAT_SOCIETY",
+  "name": "The Great Society",
+  "years": "1960 – 1968",
+  "theme_description": "JFK is assassinated. LBJ weaponizes grief and his legendary Senate mastery to pass the most ambitious social legislation since the New Deal. Medicare and Medicaid finally bring government health coverage to the elderly and the poor — but the AMA's 'Operation Coffee Cup' campaign forces a fatal structural compromise: Medicare will pay physicians their 'usual, customary, and reasonable' fees with no cost controls whatsoever. The blank check to fee-for-service medicine is written. Costs will never stop rising.",
+
+  "era_dashboard": {
+    "demographics": {
+      "infant_mortality_rate": "26 per 1,000 live births",
+      "life_expectancy_us": "70.2 years"
+    },
+    "historical_charts": {
+      "CHART_LIFE_EXP": {
+        "chart_title": "US Life Expectancy vs. Global Average (Years)",
+        "axis_x_label": "Year",
+        "axis_y_label": "Life Expectancy (Years)",
+        "historical_data_up_to_now": {
+          "1960": { "us_value": 69.7, "global_value": 52.0 },
+          "1965": { "us_value": 70.2, "global_value": 53.0 },
+          "1968": { "us_value": 70.2, "global_value": 53.5 }
+        }
+      },
+      "CHART_INFANT_MORT": {
+        "chart_title": "Infant Mortality Rate (per 1,000 live births)",
+        "axis_x_label": "Year",
+        "axis_y_label": "Deaths per 1,000",
+        "historical_data_up_to_now": {
+          "1960": { "us_value": 26.0, "global_value": 45.0 },
+          "1965": { "us_value": 24.7, "global_value": 42.0 },
+          "1968": { "us_value": 21.8, "global_value": 39.0 }
+        }
+      }
+    },
+    "geo_distribution": {
+      "state_political_geography": {
+        "NY": {
+          "state_name": "New York",
+          "political_control": "DEM",
+          "fill_color_hex": "#1d4ed8",
+          "active_local_regulations": [
+            {
+              "reg_id": "NY_MEDICAID_GENEROUS",
+              "title": "New York Medicaid Expansion",
+              "impact_description": "NY sets Medicaid eligibility far above federal minimums — illustrating the state-variation problem built into the law."
+            }
+          ]
+        },
+        "MS": {
+          "state_name": "Mississippi",
+          "political_control": "DEM",
+          "fill_color_hex": "#1e3a5f",
+          "active_local_regulations": [
+            {
+              "reg_id": "MS_MEDICAID_MINIMAL",
+              "title": "Minimal Medicaid Implementation",
+              "impact_description": "Mississippi implements Medicaid at bare federal minimums, excluding able-bodied adults. The same law, fifty different outcomes."
+            }
+          ]
+        },
+        "CA": {
+          "state_name": "California",
+          "political_control": "DEM",
+          "fill_color_hex": "#1d4ed8",
+          "active_local_regulations": []
+        }
+      },
+      "map_markers": [
+        {
+          "marker_id": "MK_MEDICARE_SIGNING",
+          "location_name": "Independence, Missouri",
+          "marker_type": "policy",
+          "title": "Medicare Signed (July 30, 1965)",
+          "description": "LBJ signs Medicare at the Truman Library. Harry Truman, age 81, receives the first Medicare card. 19 million Americans gain coverage immediately."
+        },
+        {
+          "marker_id": "MK_OPERATION_COFFEE_CUP",
+          "location_name": "Washington, DC",
+          "marker_type": "origin",
+          "title": "Operation Coffee Cup (1961)",
+          "description": "Ronald Reagan records an LP record for the AMA urging housewives to write Congress opposing Medicare. 'One of the traditional methods of imposing statism or socialism on a people is by way of medicine.' The campaign fails; Medicare passes anyway."
+        }
+      ]
+    }
+  },
+
+  "catalyst_events": {
+    "CE_MEDICARE_SIGNED": {
+      "id": "CE_MEDICARE_SIGNED",
+      "title": "LBJ Signs Medicare and Medicaid Into Law",
+      "year": 1965,
+      "narrative_context": "On July 30, 1965, President Johnson signs the Social Security Amendments at the Harry Truman Library in Independence, Missouri. Truman — who had proposed national health insurance in 1945 and been defeated — receives the first Medicare card at age 81. In one stroke, the elderly and the poorest Americans gain coverage. But the AMA had won the structural fight: Medicare pays fee-for-service with no cost controls, and Medicaid is delegated to fifty separate state bureaucracies. The coverage gap is real. The cost spiral is now inevitable.",
+      "widget_unlock": {
+        "widget_id": "WIDGET_HEALTHCARE_GDP",
+        "type": "LINE_CHART",
+        "title": "Healthcare as % of GDP — US vs. OECD",
+        "title_he": "הוצאות בריאות כאחוז מהתמ\"ג",
+        "description": "Tracks how US healthcare spending diverges from peer nations after 1965. The blank check to fee-for-service Medicare creates a cost spiral no subsequent reform has reversed."
+      },
+      "graph_progression_update": {
+        "target_chart_id": "CHART_LIFE_EXP",
+        "new_data_points": [
+          { "year": 1965, "us_value": 70.2, "global_value": 53.0 }
+        ]
+      }
+    }
+  },
+
+  "dilemmas": {
+    "D_MEDICARE_FEES": {
+      "id": "D_MEDICARE_FEES",
+      "topic": "Medicare Physician Payment Structure (1965)",
+      "characters_involved": ["C_PATENT_DOC", "C_RAILROAD_CORP"],
+      "the_historical_dilemma": "The Medicare bill is being drafted. The AMA demands that Medicare pay physicians their 'usual, customary, and reasonable' fees — whatever the physician decides to charge — with no government-imposed price schedule. Wilbur Mills, Chairman of the House Ways and Means Committee, must decide whether to include cost controls or accept fee-for-service to win AMA acquiescence.",
+      "options": {
+        "O_FEE_SCHEDULE": {
+          "title": "Impose a negotiated fee schedule with cost controls",
+          "represented_interest": "Budget hawks, public health economists, Treasury"
+        },
+        "O_UCR_FEES": {
+          "title": "Accept usual, customary, and reasonable fee-for-service with no controls",
+          "represented_interest": "AMA, physician lobby, hospital industry"
+        },
+        "O_CAPITATION": {
+          "title": "Pay physicians a fixed per-patient capitation rate",
+          "represented_interest": "HMO advocates, Kaiser Permanente model"
+        }
+      },
+      "historical_truth_node": {
+        "historical_choice_id": "O_UCR_FEES",
+        "narrative_reveal": "Wilbur Mills accepts the AMA's demand to avoid a physicians' boycott of Medicare. The 'usual, customary, and reasonable' fee structure gives physicians carte blanche to bill whatever they wish, with Medicare reimbursing without question. Within five years, physician fees double. Within fifteen, healthcare costs consume a larger share of GDP than any peer nation. The fee-for-service patch is now embedded in every subsequent reform's assumptions.",
+        "structural_debt_generated": {
+          "patch_id": "P_FEE_FOR_SERVICE",
+          "patch_name": "Fee-for-Service Medicare with No Cost Controls (1965)",
+          "penalty_points": 25,
+          "metrics_modifiers": {
+            "market_capitalization_private": 20,
+            "institutional_debt_index": 30,
+            "royal_treasury_or_federal_power": -5
+          }
+        }
+      }
+    },
+
+    "D_MEDICAID_ADMIN": {
+      "id": "D_MEDICAID_ADMIN",
+      "topic": "Medicaid Federal vs. State Administration (1965)",
+      "characters_involved": ["C_LABOR_LEADER", "C_RAILROAD_CORP"],
+      "the_historical_dilemma": "Medicaid — the companion program for the poor — must be structured. Should it be federally administered with uniform national standards, or delegated to states with federal matching funds and wide latitude on eligibility and benefits? Southern Democrats, whose support is essential for passage, insist on state control.",
+      "options": {
+        "O_FEDERAL_MEDICAID": {
+          "title": "Federal administration with uniform national eligibility and benefits",
+          "represented_interest": "Civil rights advocates, poverty law organizations, Northern Democrats"
+        },
+        "O_STATE_MEDICAID": {
+          "title": "State-administered with federal matching funds and state-defined eligibility",
+          "represented_interest": "Southern Democrats, states' rights conservatives, hospital industry"
+        }
+      },
+      "historical_truth_node": {
+        "historical_choice_id": "O_STATE_MEDICAID",
+        "narrative_reveal": "Medicaid is delegated to 50 state programs with wide discretion. The result: a Mississippi Medicaid card provides starkly less coverage than a New York Medicaid card. Able-bodied adults without children are excluded in most states. The same law creates fifty different systems. The ACA Medicaid expansion in 2010 will attempt to unify them — and the Supreme Court will make it optional, recreating the same fragmentation.",
+        "structural_debt_generated": {
+          "patch_id": "P_DUAL_SYSTEM",
+          "patch_name": "Two-Tier Public/Private System Locked In (1965)",
+          "penalty_points": 15,
+          "metrics_modifiers": {
+            "social_cohesion_or_labor_protection": -15,
+            "institutional_debt_index": 15
+          }
+        }
+      }
+    }
+  }
+}

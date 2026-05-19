@@ -1,0 +1,17 @@
+[
+  { "year": 1860, "us_per_100k": 175, "germany_per_100k": 40,  "france_per_100k": 45  },
+  { "year": 1880, "us_per_100k": 170, "germany_per_100k": 42,  "france_per_100k": 47  },
+  { "year": 1900, "us_per_100k": 157, "germany_per_100k": 48,  "france_per_100k": 52  },
+  { "year": 1910, "us_per_100k": 150, "germany_per_100k": 50,  "france_per_100k": 55  },
+  { "year": 1920, "us_per_100k": 137, "germany_per_100k": 55,  "france_per_100k": 58  },
+  { "year": 1930, "us_per_100k": 125, "germany_per_100k": 65,  "france_per_100k": 70  },
+  { "year": 1940, "us_per_100k": 130, "germany_per_100k": 72,  "france_per_100k": 78  },
+  { "year": 1950, "us_per_100k": 135, "germany_per_100k": 80,  "france_per_100k": 90  },
+  { "year": 1960, "us_per_100k": 143, "germany_per_100k": 120, "france_per_100k": 115 },
+  { "year": 1970, "us_per_100k": 155, "germany_per_100k": 165, "france_per_100k": 150 },
+  { "year": 1980, "us_per_100k": 193, "germany_per_100k": 220, "france_per_100k": 200 },
+  { "year": 1990, "us_per_100k": 220, "germany_per_100k": 280, "france_per_100k": 265 },
+  { "year": 2000, "us_per_100k": 230, "germany_per_100k": 320, "france_per_100k": 300 },
+  { "year": 2010, "us_per_100k": 245, "germany_per_100k": 370, "france_per_100k": 320 },
+  { "year": 2020, "us_per_100k": 260, "germany_per_100k": 425, "france_per_100k": 330 }
+]

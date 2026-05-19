@@ -1,0 +1,177 @@
+{
+  "id": "E_NEW_DEAL",
+  "name": "The New Deal Era",
+  "years": "1929 – 1945",
+  "theme_description": "The Great Depression collapses the economy and forces a reckoning with the role of government. FDR's Social Security Act nearly includes national health insurance — then drops it to save the pension program from AMA opposition. Meanwhile, a Dallas hospital administrator invents Blue Cross to keep his beds full. WWII wage freezes accidentally transform employer health benefits into a tax-free entitlement, locking in the employment-insurance link for generations.",
+
+  "era_dashboard": {
+    "demographics": {
+      "infant_mortality_rate": "47 per 1,000 live births",
+      "life_expectancy_us": "62.9 years"
+    },
+    "historical_charts": {
+      "CHART_LIFE_EXP": {
+        "chart_title": "US Life Expectancy vs. Global Average (Years)",
+        "axis_x_label": "Year",
+        "axis_y_label": "Life Expectancy (Years)",
+        "historical_data_up_to_now": {
+          "1929": { "us_value": 57.1, "global_value": 49.0 },
+          "1935": { "us_value": 61.7, "global_value": 52.0 },
+          "1940": { "us_value": 62.9, "global_value": 53.0 },
+          "1945": { "us_value": 65.9, "global_value": 53.5 }
+        }
+      },
+      "CHART_INFANT_MORT": {
+        "chart_title": "Infant Mortality Rate (per 1,000 live births)",
+        "axis_x_label": "Year",
+        "axis_y_label": "Deaths per 1,000",
+        "historical_data_up_to_now": {
+          "1929": { "us_value": 68, "global_value": 90 },
+          "1935": { "us_value": 55, "global_value": 82 },
+          "1940": { "us_value": 47, "global_value": 80 },
+          "1945": { "us_value": 38, "global_value": 72 }
+        }
+      }
+    },
+    "geo_distribution": {
+      "state_political_geography": {
+        "NY": {
+          "state_name": "New York",
+          "political_control": "DEM",
+          "fill_color_hex": "#1d4ed8",
+          "active_local_regulations": [
+            {
+              "reg_id": "NY_WORKCOMP",
+              "title": "Workers' Compensation (1914)",
+              "impact_description": "Nation's most comprehensive workers' compensation; model for federal advocates."
+            }
+          ]
+        },
+        "TX": {
+          "state_name": "Texas",
+          "political_control": "DEM",
+          "fill_color_hex": "#1d4ed8",
+          "active_local_regulations": [
+            {
+              "reg_id": "TX_BLUECROSS",
+              "title": "Baylor Hospital Blue Cross Plan (1929)",
+              "impact_description": "Origin site of prepaid hospital insurance — 1,500 Dallas teachers pay $0.50/month."
+            }
+          ]
+        },
+        "CA": {
+          "state_name": "California",
+          "political_control": "DEM",
+          "fill_color_hex": "#1d4ed8",
+          "active_local_regulations": []
+        }
+      },
+      "map_markers": [
+        {
+          "marker_id": "MK_BAYLOR",
+          "location_name": "Dallas, TX",
+          "marker_type": "origin",
+          "title": "Blue Cross Origin (1929)",
+          "description": "Justin Ford Kimball offers 21 days of hospital care for $6/year to Dallas teachers at Baylor University Hospital."
+        },
+        {
+          "marker_id": "MK_HYDE_PARK",
+          "location_name": "Washington, DC",
+          "marker_type": "policy",
+          "title": "Social Security Act Signed (1935)",
+          "description": "FDR signs the Social Security Act. Health insurance had been in the draft; it was removed to avoid AMA opposition sinking the whole bill."
+        }
+      ]
+    }
+  },
+
+  "catalyst_events": {
+    "CE_BLUECROSS": {
+      "id": "CE_BLUECROSS",
+      "title": "Blue Cross Is Born at Baylor Hospital",
+      "year": 1929,
+      "narrative_context": "Justin Ford Kimball, facing empty hospital beds during the Depression, offers Dallas schoolteachers 21 days of hospital coverage for $6 per year. Within a decade, the model spreads nationwide as the Blue Cross system — the first large-scale health insurance in America. Crucially, it is hospital insurance (not physician insurance), setting a structural precedent that separates hospital and doctor coverage for generations. The insurance industry, not the government, will define what coverage means.",
+      "widget_unlock": {
+        "widget_id": "WIDGET_INSURANCE_COVERAGE",
+        "type": "LINE_CHART",
+        "title": "Population with Health Insurance Coverage (%)",
+        "title_he": "אחוז האוכלוסייה עם ביטוח בריאות",
+        "description": "Tracks the rise of employer-sponsored and government insurance from 1929 to present. Watch how Blue Cross, WWII wage freezes, and Medicare each create step-changes in coverage."
+      },
+      "graph_progression_update": {
+        "target_chart_id": "CHART_LIFE_EXP",
+        "new_data_points": [
+          { "year": 1929, "us_value": 57.1, "global_value": 49.0 }
+        ]
+      }
+    }
+  },
+
+  "dilemmas": {
+    "D_SOCIAL_SEC_HEALTH": {
+      "id": "D_SOCIAL_SEC_HEALTH",
+      "topic": "Social Security Act (1935)",
+      "characters_involved": ["C_PATENT_DOC", "C_LABOR_LEADER", "C_RAILROAD_CORP"],
+      "the_historical_dilemma": "Roosevelt's Committee on Economic Security has drafted a Social Security bill that includes compulsory health insurance. The AMA threatens to mobilize 100,000 physicians against the entire bill — old age pensions, unemployment insurance, and all — if health coverage is included. FDR's advisor Edwin Witte must recommend a course of action. Does health insurance stay in the bill?",
+      "options": {
+        "O_KEEP_HEALTH": {
+          "title": "Keep health insurance in the bill",
+          "represented_interest": "Labor movement, public health advocates, progressive reformers"
+        },
+        "O_DROP_HEALTH": {
+          "title": "Drop health insurance to save the pension program",
+          "represented_interest": "AMA, fiscal conservatives, political pragmatists"
+        },
+        "O_STUDY_MORE": {
+          "title": "Table health insurance for a separate future study commission",
+          "represented_interest": "Political moderates seeking delay without defeat"
+        }
+      },
+      "historical_truth_node": {
+        "historical_choice_id": "O_DROP_HEALTH",
+        "narrative_reveal": "Edwin Witte removes health insurance from the Social Security Act draft before it reaches Congress. The AMA never has to fire a shot. The bill passes in August 1935 with old-age insurance, unemployment compensation, and aid to dependent children — but no health coverage. The decision creates a 30-year gap before Medicare. Every subsequent attempt at national health insurance will be compared unfavorably to this moment of capitulation.",
+        "structural_debt_generated": {
+          "patch_id": "P_SOCIAL_SEC_NO_HEALTH",
+          "patch_name": "Health Excluded from Social Security (1935)",
+          "penalty_points": 15,
+          "metrics_modifiers": {
+            "royal_treasury_or_federal_power": -10,
+            "social_cohesion_or_labor_protection": -8,
+            "institutional_debt_index": 15
+          }
+        }
+      }
+    },
+
+    "D_EMPLOYER_TAX": {
+      "id": "D_EMPLOYER_TAX",
+      "topic": "WWII Wage Freeze & Tax Policy (1942–1943)",
+      "characters_involved": ["C_RAILROAD_CORP", "C_LABOR_LEADER"],
+      "the_historical_dilemma": "The War Labor Board has frozen wages to prevent wartime inflation. Employers want to attract workers without raising wages — they propose offering health benefits instead. The IRS must rule: are employer-provided health benefits taxable income to the employee? The ruling will set the structural template for American health coverage for decades.",
+      "options": {
+        "O_TAX_BENEFITS": {
+          "title": "Tax employer health benefits as ordinary income",
+          "represented_interest": "Treasury Department revenue hawks, proponents of universal government coverage"
+        },
+        "O_EXEMPT_BENEFITS": {
+          "title": "Exempt employer health benefits from income tax",
+          "represented_interest": "Employers, war industry, National Association of Manufacturers"
+        }
+      },
+      "historical_truth_node": {
+        "historical_choice_id": "O_EXEMPT_BENEFITS",
+        "narrative_reveal": "The IRS issues a ruling in 1943 exempting employer-provided health benefits from employee income tax. No Congressional vote. No public debate. An administrative decision made in wartime creates the most expensive tax expenditure in American history — over $300 billion annually by 2020. Workers in good jobs gain generous benefits. Workers without employer coverage gain nothing. The two-tier system deepens.",
+        "structural_debt_generated": {
+          "patch_id": "P_WAGE_FREEZE_TAX",
+          "patch_name": "WWII Tax Exclusion for Employer Benefits (1942)",
+          "penalty_points": 20,
+          "metrics_modifiers": {
+            "market_capitalization_private": 20,
+            "social_cohesion_or_labor_protection": -5,
+            "institutional_debt_index": 20
+          }
+        }
+      }
+    }
+  }
+}

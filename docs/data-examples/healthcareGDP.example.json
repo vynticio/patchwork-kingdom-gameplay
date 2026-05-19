@@ -1,0 +1,21 @@
+[
+  { "year": 1929, "us_pct_gdp": 2.5,  "uk_pct_gdp": 1.8,  "germany_pct_gdp": 2.0,  "oecd_avg_pct_gdp": 2.0  },
+  { "year": 1940, "us_pct_gdp": 3.5,  "uk_pct_gdp": 2.5,  "germany_pct_gdp": 2.8,  "oecd_avg_pct_gdp": 2.8  },
+  { "year": 1950, "us_pct_gdp": 4.4,  "uk_pct_gdp": 3.5,  "germany_pct_gdp": 3.2,  "oecd_avg_pct_gdp": 3.5  },
+  { "year": 1960, "us_pct_gdp": 5.0,  "uk_pct_gdp": 3.9,  "germany_pct_gdp": 4.8,  "oecd_avg_pct_gdp": 4.0  },
+  { "year": 1965, "us_pct_gdp": 5.7,  "uk_pct_gdp": 4.1,  "germany_pct_gdp": 5.1,  "oecd_avg_pct_gdp": 4.4  },
+  { "year": 1970, "us_pct_gdp": 6.9,  "uk_pct_gdp": 4.5,  "germany_pct_gdp": 5.9,  "oecd_avg_pct_gdp": 5.1  },
+  { "year": 1975, "us_pct_gdp": 7.9,  "uk_pct_gdp": 5.5,  "germany_pct_gdp": 7.8,  "oecd_avg_pct_gdp": 6.2  },
+  { "year": 1980, "us_pct_gdp": 8.9,  "uk_pct_gdp": 5.6,  "germany_pct_gdp": 8.8,  "oecd_avg_pct_gdp": 7.0  },
+  { "year": 1985, "us_pct_gdp": 10.2, "uk_pct_gdp": 5.9,  "germany_pct_gdp": 9.0,  "oecd_avg_pct_gdp": 7.4  },
+  { "year": 1990, "us_pct_gdp": 12.1, "uk_pct_gdp": 6.0,  "germany_pct_gdp": 8.5,  "oecd_avg_pct_gdp": 7.7  },
+  { "year": 1995, "us_pct_gdp": 13.4, "uk_pct_gdp": 6.8,  "germany_pct_gdp": 10.1, "oecd_avg_pct_gdp": 8.0  },
+  { "year": 2000, "us_pct_gdp": 13.3, "uk_pct_gdp": 7.0,  "germany_pct_gdp": 10.4, "oecd_avg_pct_gdp": 8.4  },
+  { "year": 2005, "us_pct_gdp": 15.2, "uk_pct_gdp": 8.2,  "germany_pct_gdp": 10.8, "oecd_avg_pct_gdp": 8.8  },
+  { "year": 2010, "us_pct_gdp": 17.4, "uk_pct_gdp": 9.4,  "germany_pct_gdp": 11.6, "oecd_avg_pct_gdp": 9.6  },
+  { "year": 2015, "us_pct_gdp": 17.0, "uk_pct_gdp": 9.9,  "germany_pct_gdp": 11.2, "oecd_avg_pct_gdp": 9.0  },
+  { "year": 2019, "us_pct_gdp": 16.8, "uk_pct_gdp": 10.2, "germany_pct_gdp": 11.7, "oecd_avg_pct_gdp": 8.8  },
+  { "year": 2020, "us_pct_gdp": 19.7, "uk_pct_gdp": 12.8, "germany_pct_gdp": 12.8, "oecd_avg_pct_gdp": 10.9 },
+  { "year": 2021, "us_pct_gdp": 18.3, "uk_pct_gdp": 12.0, "germany_pct_gdp": 12.8, "oecd_avg_pct_gdp": 9.6  },
+  { "year": 2022, "us_pct_gdp": 17.3, "uk_pct_gdp": 11.1, "germany_pct_gdp": 12.7, "oecd_avg_pct_gdp": 9.1  }
+]

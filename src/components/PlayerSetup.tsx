@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useGame } from '../store/GameContext';
-import { PLAYER_COLORS } from '../data/gameData';
+import { playerColors } from '../data/playerConfig';
 
 export function PlayerSetup() {
   const { state, dispatch, t } = useGame();
@@ -70,7 +70,7 @@ export function PlayerSetup() {
               <div key={i} className="flex items-center gap-3">
                 <div
                   className="w-3 h-3 flex-shrink-0"
-                  style={{ backgroundColor: PLAYER_COLORS[i] }}
+                  style={{ backgroundColor: playerColors[i] }}
                 />
                 <input
                   type="text"

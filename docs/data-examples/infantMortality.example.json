@@ -1,0 +1,21 @@
+[
+  { "year": 1850, "us_per_1000": 216, "global_per_1000": null, "us_black_per_1000": null, "us_white_per_1000": null },
+  { "year": 1860, "us_per_1000": 200, "global_per_1000": null, "us_black_per_1000": null, "us_white_per_1000": null },
+  { "year": 1870, "us_per_1000": 185, "global_per_1000": null, "us_black_per_1000": null, "us_white_per_1000": null },
+  { "year": 1880, "us_per_1000": 165, "global_per_1000": 210, "us_black_per_1000": null, "us_white_per_1000": null },
+  { "year": 1900, "us_per_1000": 120, "global_per_1000": 170, "us_black_per_1000": null, "us_white_per_1000": null },
+  { "year": 1910, "us_per_1000": 95,  "global_per_1000": 140, "us_black_per_1000": 180, "us_white_per_1000": 90 },
+  { "year": 1920, "us_per_1000": 76,  "global_per_1000": 120, "us_black_per_1000": 130, "us_white_per_1000": 70 },
+  { "year": 1930, "us_per_1000": 60,  "global_per_1000": 95,  "us_black_per_1000": 100, "us_white_per_1000": 55 },
+  { "year": 1940, "us_per_1000": 47,  "global_per_1000": 80,  "us_black_per_1000": 72,  "us_white_per_1000": 43 },
+  { "year": 1950, "us_per_1000": 29,  "global_per_1000": 60,  "us_black_per_1000": 44,  "us_white_per_1000": 26 },
+  { "year": 1960, "us_per_1000": 26,  "global_per_1000": 45,  "us_black_per_1000": 43,  "us_white_per_1000": 22 },
+  { "year": 1965, "us_per_1000": 24,  "global_per_1000": 38,  "us_black_per_1000": 40,  "us_white_per_1000": 21 },
+  { "year": 1970, "us_per_1000": 20,  "global_per_1000": 30,  "us_black_per_1000": 32,  "us_white_per_1000": 17 },
+  { "year": 1980, "us_per_1000": 12.6,"global_per_1000": 15,  "us_black_per_1000": 21,  "us_white_per_1000": 11 },
+  { "year": 1990, "us_per_1000": 9.2, "global_per_1000": 10,  "us_black_per_1000": 16,  "us_white_per_1000": 7.6 },
+  { "year": 2000, "us_per_1000": 6.9, "global_per_1000": 6.5, "us_black_per_1000": 13,  "us_white_per_1000": 5.7 },
+  { "year": 2010, "us_per_1000": 6.1, "global_per_1000": 4.5, "us_black_per_1000": 11,  "us_white_per_1000": 5.1 },
+  { "year": 2020, "us_per_1000": 5.4, "global_per_1000": 3.1, "us_black_per_1000": 10.4,"us_white_per_1000": 4.4 },
+  { "year": 2022, "us_per_1000": 5.6, "global_per_1000": 3.0, "us_black_per_1000": 10.9,"us_white_per_1000": 4.5 }
+]

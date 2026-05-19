@@ -1,0 +1,223 @@
+{
+  "id": "E_ACA_ERA",
+  "name": "The ACA Era",
+  "years": "2009 – 2020",
+  "theme_description": "Barack Obama passes the Affordable Care Act — the largest healthcare expansion since Medicare. It is built on a Heritage Foundation/Republican framework: individual mandate, insurance exchanges, Medicaid expansion. Obama chose this approach precisely because it had bipartisan origins. Every Republican votes against it anyway and calls it socialism. The mandate is gutted by the 2017 tax bill. The Supreme Court makes the Medicaid expansion optional in 2012, creating a coverage gap that traps 2 million Americans. COVID-19 arrives in 2020 and stress-tests every structural weakness the patchwork system has accumulated since 1875.",
+
+  "era_dashboard": {
+    "demographics": {
+      "infant_mortality_rate": "5.4 per 1,000 live births",
+      "life_expectancy_us": "78.8 years (pre-COVID peak)"
+    },
+    "historical_charts": {
+      "CHART_LIFE_EXP": {
+        "chart_title": "US Life Expectancy vs. Global Average (Years)",
+        "axis_x_label": "Year",
+        "axis_y_label": "Life Expectancy (Years)",
+        "historical_data_up_to_now": {
+          "2009": { "us_value": 78.5, "global_value": 70.0 },
+          "2010": { "us_value": 78.7, "global_value": 70.5 },
+          "2014": { "us_value": 78.8, "global_value": 71.5 },
+          "2016": { "us_value": 78.7, "global_value": 72.0 },
+          "2019": { "us_value": 78.8, "global_value": 72.6 },
+          "2020": { "us_value": 77.0, "global_value": 72.3 }
+        }
+      },
+      "CHART_INFANT_MORT": {
+        "chart_title": "Infant Mortality Rate (per 1,000 live births)",
+        "axis_x_label": "Year",
+        "axis_y_label": "Deaths per 1,000",
+        "historical_data_up_to_now": {
+          "2009": { "us_value": 6.4, "global_value": 3.8 },
+          "2010": { "us_value": 6.1, "global_value": 3.5 },
+          "2014": { "us_value": 5.8, "global_value": 3.2 },
+          "2016": { "us_value": 5.9, "global_value": 3.1 },
+          "2019": { "us_value": 5.6, "global_value": 3.0 },
+          "2020": { "us_value": 5.4, "global_value": 2.9 }
+        }
+      }
+    },
+    "geo_distribution": {
+      "state_political_geography": {
+        "TX": {
+          "state_name": "Texas",
+          "political_control": "REP",
+          "fill_color_hex": "#b91c1c",
+          "active_local_regulations": [
+            {
+              "reg_id": "TX_NO_MEDICAID",
+              "title": "Refuses ACA Medicaid Expansion",
+              "impact_description": "Texas refuses Medicaid expansion, leaving 1.5 million Texans in the coverage gap — earning too much for Medicaid, too little for ACA subsidies."
+            }
+          ]
+        },
+        "CA": {
+          "state_name": "California",
+          "political_control": "DEM",
+          "fill_color_hex": "#1d4ed8",
+          "active_local_regulations": [
+            {
+              "reg_id": "CA_COVERED",
+              "title": "Covered California Exchange + Medicaid Expansion",
+              "impact_description": "California fully implements ACA: uninsured rate drops from 17% (2013) to 6.8% (2016)."
+            }
+          ]
+        },
+        "MA": {
+          "state_name": "Massachusetts",
+          "political_control": "DEM",
+          "fill_color_hex": "#1d4ed8",
+          "active_local_regulations": [
+            {
+              "reg_id": "MA_ROMNEYCARE",
+              "title": "Romneycare (2006) — ACA Template",
+              "impact_description": "Massachusetts' 2006 individual mandate law, signed by Republican Gov. Romney, was the direct template for the ACA. Romney later called the national version socialism."
+            }
+          ]
+        }
+      },
+      "map_markers": [
+        {
+          "marker_id": "MK_ACA_SIGNING",
+          "location_name": "Washington, DC",
+          "marker_type": "policy",
+          "title": "ACA Signed (March 23, 2010)",
+          "description": "Obama signs the Affordable Care Act with Vice President Biden, who whispers 'This is a big f***ing deal.' 20 million Americans will gain coverage. The word 'Obamacare,' used as an insult by opponents, is embraced by supporters."
+        },
+        {
+          "marker_id": "MK_SCOTUS_NFIB",
+          "location_name": "Washington, DC",
+          "marker_type": "policy",
+          "title": "NFIB v. Sebelius (June 28, 2012)",
+          "description": "Supreme Court upholds ACA 5-4 but makes Medicaid expansion optional for states. Chief Justice Roberts upholds the individual mandate as a tax. 26 states initially refuse expansion, trapping 4.3 million in the coverage gap."
+        }
+      ]
+    }
+  },
+
+  "catalyst_events": {
+    "CE_ACA_SIGNED": {
+      "id": "CE_ACA_SIGNED",
+      "title": "The Affordable Care Act Is Signed Into Law",
+      "year": 2010,
+      "narrative_context": "On March 23, 2010, President Obama signs the Affordable Care Act — the product of fourteen months of negotiation, a Scott Brown special election in Massachusetts, and a parliamentary maneuver (reconciliation) that bypassed a Republican filibuster. The law has three pillars: Medicaid expansion for the poorest, insurance exchanges with subsidies for the middle class, and insurance market reforms (no pre-existing condition exclusions, no lifetime limits, children to 26 on parents' plans). It covers 20 million Americans. It leaves 30 million uninsured. Every Republican calls it socialism. It was designed by the Heritage Foundation in 1989.",
+      "widget_unlock": {
+        "widget_id": "WIDGET_COST_PER_CAPITA",
+        "type": "LINE_CHART",
+        "title": "Out-of-Pocket Healthcare Costs Per Capita (2022 USD)",
+        "title_he": "עלות בריאות מכיס פרטי לנפש",
+        "description": "Despite expanding coverage, the ACA does not control costs. Out-of-pocket costs continue rising. Americans now pay more out-of-pocket than citizens of any comparable nation — even those with universal coverage."
+      },
+      "graph_progression_update": {
+        "target_chart_id": "CHART_LIFE_EXP",
+        "new_data_points": [
+          { "year": 2010, "us_value": 78.7, "global_value": 70.5 }
+        ]
+      }
+    }
+  },
+
+  "dilemmas": {
+    "D_PUBLIC_OPTION": {
+      "id": "D_PUBLIC_OPTION",
+      "topic": "Public Option in the ACA (2009–2010)",
+      "characters_involved": ["C_PATENT_DOC", "C_LABOR_LEADER", "C_RAILROAD_CORP"],
+      "the_historical_dilemma": "During ACA negotiations, progressive Democrats insist on a 'public option' — a government-run insurance plan competing on the exchanges alongside private insurers. The insurance industry warns it would 'crowd out' private coverage. Senator Joe Lieberman (I-CT) says he will filibuster any bill containing it. Obama needs 60 Senate votes to break the filibuster. The public option must be decided.",
+      "options": {
+        "O_PUBLIC_OPTION_IN": {
+          "title": "Keep the public option — force Lieberman to filibuster or cave",
+          "represented_interest": "Progressive Democrats, labor unions, single-payer advocates"
+        },
+        "O_PUBLIC_OPTION_OUT": {
+          "title": "Drop the public option to secure Lieberman's vote and pass the bill",
+          "represented_interest": "Obama White House, moderate Democrats, insurance industry"
+        },
+        "O_MEDICARE_BUYOUT": {
+          "title": "Replace public option with Medicare buy-in for 55–64 year olds",
+          "represented_interest": "Senate compromise faction (also killed by Lieberman)"
+        }
+      },
+      "historical_truth_node": {
+        "historical_choice_id": "O_PUBLIC_OPTION_OUT",
+        "narrative_reveal": "The public option is stripped from the ACA to secure the 60th vote. The bill passes on Christmas Eve 2009 without it. Proponents argue the ACA's subsidies will drive competition; critics argue private insurers without a public competitor have no reason to control premiums. Premium growth continues. By 2019, the average employer-sponsored family plan costs $20,576/year — more than the federal minimum wage earns annually.",
+        "structural_debt_generated": {
+          "patch_id": "P_ACA_PASSED",
+          "patch_name": "ACA Without Public Option (2010)",
+          "penalty_points": 10,
+          "metrics_modifiers": {
+            "social_cohesion_or_labor_protection": 15,
+            "market_capitalization_private": -5,
+            "royal_treasury_or_federal_power": 20,
+            "institutional_debt_index": 15
+          }
+        }
+      }
+    },
+
+    "D_MANDATE_FIGHT": {
+      "id": "D_MANDATE_FIGHT",
+      "topic": "Individual Mandate (2017 Tax Cuts and Jobs Act)",
+      "characters_involved": ["C_RAILROAD_CORP", "C_PATENT_DOC"],
+      "the_historical_dilemma": "The Republican Tax Cuts and Jobs Act of 2017 includes a provision zeroing out the individual mandate penalty — the financial incentive that encouraged healthy people to buy insurance and keep the risk pool stable. Actuaries warn that without the mandate, healthy people will drop coverage, premiums will spike for those who remain, and the exchanges will enter a 'death spiral.' The provision saves $338 billion over 10 years. Should Congress include it in the tax bill?",
+      "options": {
+        "O_KEEP_MANDATE": {
+          "title": "Protect the individual mandate — remove it from the tax bill",
+          "represented_interest": "Insurance actuaries, ACA defenders, healthcare economists"
+        },
+        "O_ZERO_MANDATE": {
+          "title": "Zero out the mandate penalty — individual freedom of choice",
+          "represented_interest": "Republican majority, libertarian think tanks, Americans for Tax Reform"
+        }
+      },
+      "historical_truth_node": {
+        "historical_choice_id": "O_ZERO_MANDATE",
+        "narrative_reveal": "The mandate penalty is zeroed effective 2019. 2.5 million Americans drop coverage by 2020. Exchange premiums rise 15–30% in many markets. Texas Attorney General Ken Paxton immediately files suit arguing that without the mandate, the entire ACA is unconstitutional. The case reaches the Supreme Court twice. The ACA survives — but the mandate the law was designed around is gone, and 2 million Americans who would have been covered are not.",
+        "structural_debt_generated": {
+          "patch_id": "P_MANDATE_GUTTED",
+          "patch_name": "Individual Mandate Zeroed Out (2017)",
+          "penalty_points": 15,
+          "metrics_modifiers": {
+            "social_cohesion_or_labor_protection": -10,
+            "market_capitalization_private": 10,
+            "institutional_debt_index": 10
+          }
+        }
+      }
+    },
+
+    "D_COVID_RESPONSE": {
+      "id": "D_COVID_RESPONSE",
+      "topic": "COVID-19 and the Uninsured (2020)",
+      "characters_involved": ["C_LABOR_LEADER", "C_PATENT_DOC", "C_RAILROAD_CORP"],
+      "the_historical_dilemma": "COVID-19 arrives in March 2020. Thirty million Americans are unemployed within two months — and with their jobs, their employer-sponsored health insurance. The employment-insurance patch, created by the WWII wage freeze, now leaves 30 million newly uninsured in the middle of a pandemic. Congress must decide: extend Medicaid to cover COVID-related care for the uninsured, or let the market handle it?",
+      "options": {
+        "O_MEDICAID_EMERGENCY": {
+          "title": "Emergency Medicaid expansion to cover COVID care for the uninsured",
+          "represented_interest": "Public health officials, hospital systems facing uncompensated care, labor"
+        },
+        "O_COBRA_SUBSIDIES": {
+          "title": "Subsidize COBRA continuation coverage — keep people in their old plans",
+          "represented_interest": "Insurance industry, moderate Republicans"
+        },
+        "O_MARKET_ONLY": {
+          "title": "No federal intervention — rely on emergency room coverage and charity care",
+          "represented_interest": "Fiscal conservatives, small-government advocates"
+        }
+      },
+      "historical_truth_node": {
+        "historical_choice_id": "O_COBRA_SUBSIDIES",
+        "narrative_reveal": "The CARES Act passes with $100B for hospital relief but no universal COVID coverage expansion. COBRA subsidies come in the American Rescue Plan in 2021, after the worst wave. In the interim, 30 million uninsured Americans navigate COVID care through emergency rooms, charity care, and county hospital programs. Uncompensated care costs spike. The WWII wage-freeze patch — which tied coverage to employment — has now demonstrably failed at exactly the moment the system was most stressed. The structural debt becomes visible.",
+        "structural_debt_generated": {
+          "patch_id": "P_COVID_EXPOSED",
+          "patch_name": "COVID-19 Exposes Structural Fragility (2020)",
+          "penalty_points": 25,
+          "metrics_modifiers": {
+            "social_cohesion_or_labor_protection": -15,
+            "royal_treasury_or_federal_power": -5,
+            "institutional_debt_index": 25
+          }
+        }
+      }
+    }
+  }
+}

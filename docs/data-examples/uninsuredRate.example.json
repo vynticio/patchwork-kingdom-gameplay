@@ -1,0 +1,22 @@
+[
+  { "year": 1940, "pct_uninsured_total": 85.0, "pct_uninsured_white": null, "pct_uninsured_black": null, "pct_uninsured_hispanic": null },
+  { "year": 1950, "pct_uninsured_total": 50.0, "pct_uninsured_white": null, "pct_uninsured_black": null, "pct_uninsured_hispanic": null },
+  { "year": 1955, "pct_uninsured_total": 35.0, "pct_uninsured_white": null, "pct_uninsured_black": null, "pct_uninsured_hispanic": null },
+  { "year": 1960, "pct_uninsured_total": 25.0, "pct_uninsured_white": null, "pct_uninsured_black": null, "pct_uninsured_hispanic": null },
+  { "year": 1965, "pct_uninsured_total": 22.0, "pct_uninsured_white": 19.0, "pct_uninsured_black": 35.0, "pct_uninsured_hispanic": null },
+  { "year": 1970, "pct_uninsured_total": 16.0, "pct_uninsured_white": 13.5, "pct_uninsured_black": 26.0, "pct_uninsured_hispanic": null },
+  { "year": 1975, "pct_uninsured_total": 14.0, "pct_uninsured_white": 11.5, "pct_uninsured_black": 23.0, "pct_uninsured_hispanic": 25.0 },
+  { "year": 1980, "pct_uninsured_total": 14.5, "pct_uninsured_white": 12.0, "pct_uninsured_black": 24.0, "pct_uninsured_hispanic": 28.0 },
+  { "year": 1985, "pct_uninsured_total": 15.0, "pct_uninsured_white": 12.5, "pct_uninsured_black": 24.5, "pct_uninsured_hispanic": 30.0 },
+  { "year": 1990, "pct_uninsured_total": 15.0, "pct_uninsured_white": 12.9, "pct_uninsured_black": 22.3, "pct_uninsured_hispanic": 32.0 },
+  { "year": 1995, "pct_uninsured_total": 15.4, "pct_uninsured_white": 13.0, "pct_uninsured_black": 22.9, "pct_uninsured_hispanic": 33.4 },
+  { "year": 2000, "pct_uninsured_total": 16.0, "pct_uninsured_white": 13.1, "pct_uninsured_black": 22.2, "pct_uninsured_hispanic": 33.5 },
+  { "year": 2005, "pct_uninsured_total": 15.9, "pct_uninsured_white": 13.1, "pct_uninsured_black": 21.2, "pct_uninsured_hispanic": 33.0 },
+  { "year": 2010, "pct_uninsured_total": 16.3, "pct_uninsured_white": 12.2, "pct_uninsured_black": 21.2, "pct_uninsured_hispanic": 32.2 },
+  { "year": 2014, "pct_uninsured_total": 13.3, "pct_uninsured_white": 10.3, "pct_uninsured_black": 16.1, "pct_uninsured_hispanic": 26.5 },
+  { "year": 2016, "pct_uninsured_total": 8.8,  "pct_uninsured_white": 7.0,  "pct_uninsured_black": 11.7, "pct_uninsured_hispanic": 19.0 },
+  { "year": 2018, "pct_uninsured_total": 9.0,  "pct_uninsured_white": 7.3,  "pct_uninsured_black": 11.5, "pct_uninsured_hispanic": 20.6 },
+  { "year": 2019, "pct_uninsured_total": 9.2,  "pct_uninsured_white": 7.5,  "pct_uninsured_black": 11.8, "pct_uninsured_hispanic": 21.3 },
+  { "year": 2020, "pct_uninsured_total": 8.6,  "pct_uninsured_white": 7.0,  "pct_uninsured_black": 11.3, "pct_uninsured_hispanic": 18.3 },
+  { "year": 2022, "pct_uninsured_total": 8.0,  "pct_uninsured_white": 6.6,  "pct_uninsured_black": 10.9, "pct_uninsured_hispanic": 17.7 }
+]

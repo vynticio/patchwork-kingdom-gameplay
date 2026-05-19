@@ -1,24 +1,93 @@
 import React, { createContext, useContext, useReducer } from 'react';
 import type { GameState } from '../types';
-import { gameReducer, INITIAL_STATE } from './gameReducer';
+import type { Era, Dilemma, Player, CatalystEvent } from '../types';
+import { gameReducer, initialState } from './gameReducer';
 import type { GameAction } from './gameReducer';
 import { useT } from '../i18n';
 import type { TranslationKey } from '../i18n';
+import {
+  selectCurrentEra,
+  selectCurrentDilemma,
+  selectCurrentCatalyst,
+  selectCurrentVoter,
+  selectNextVoter,
+  selectSortedPlayers,
+  selectActivePatchDetails,
+  selectCharactersForCurrentEra,
+  selectIsLastDilemma,
+  selectIsLastEra,
+  type PatchDetail,
+  type CharacterWithEvolution,
+} from '../engine/selectors';
 
 interface GameContextValue {
+  // Core
   state: GameState;
   dispatch: React.Dispatch<GameAction>;
   t: (key: TranslationKey, vars?: Record<string, string | number>) => string;
+
+  // Derived — never recompute in components
+  currentEra: Era;
+  currentDilemma: Dilemma | null;
+  currentCatalyst: CatalystEvent | null;
+  currentVoter: Player | null;
+  nextVoter: Player | null;
+  sortedPlayers: Player[];
+  activePatchDetails: PatchDetail[];
+  charactersForEra: CharacterWithEvolution[];
+  isLastDilemma: boolean;
+  isLastEra: boolean;
+
+  // Action helpers — call these instead of raw dispatch
+  actions: {
+    submitVote: (playerId: string, choiceId: string) => void;
+    submitDeduction: (characterId: string, optionId: string) => void;
+    dismissCatalyst: () => void;
+    advanceFromReveal: () => void;
+  };
 }
 
 const GameContext = createContext<GameContextValue | null>(null);
 
 export function GameProvider({ children }: { children: React.ReactNode }) {
-  const [state, dispatch] = useReducer(gameReducer, INITIAL_STATE);
+  const [state, dispatch] = useReducer(gameReducer, initialState);
   const t = useT(state.language);
 
+  const actions = {
+    submitVote(playerId: string, choiceId: string) {
+      dispatch({ type: 'CAST_VOTE', playerId, choiceId });
+      dispatch({ type: 'CONFIRM_VOTE' });
+    },
+    submitDeduction(characterId: string, optionId: string) {
+      dispatch({ type: 'SUBMIT_CHARACTER_ANSWER', characterId, optionId });
+    },
+    dismissCatalyst() {
+      dispatch({ type: 'DISMISS_CATALYST' });
+    },
+    advanceFromReveal() {
+      dispatch({ type: 'APPLY_DILEMMA_OUTCOME' });
+    },
+  };
+
+  const value: GameContextValue = {
+    state,
+    dispatch,
+    t,
+    currentEra: selectCurrentEra(state),
+    currentDilemma: selectCurrentDilemma(state),
+    currentCatalyst: selectCurrentCatalyst(state),
+    currentVoter: selectCurrentVoter(state),
+    nextVoter: selectNextVoter(state),
+    sortedPlayers: selectSortedPlayers(state),
+    activePatchDetails: selectActivePatchDetails(state),
+    charactersForEra: selectCharactersForCurrentEra(state),
+    isLastDilemma: selectIsLastDilemma(state),
+    isLastEra: selectIsLastEra(state),
+    actions,
+  };
+
   return (
-    <GameContext.Provider value={{ state, dispatch, t }}>
+    <GameContext.Provider value={value}>
       {children}
     </GameContext.Provider>
   );
