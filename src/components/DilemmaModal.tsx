@@ -150,7 +150,7 @@ function RevealScreen() {
             Player Judgments
           </div>
           <div className="space-y-2">
-            {state.players.slice(0, state.currentDilemmaPlayerCount).map(player => {
+            {state.players.slice(0, state.defaultPlayerCount).map(player => {
               const vote    = state.currentVotes.find(v => v.playerId === player.id)
               const correct = vote?.choiceId === truth.historical_choice_id
               return (

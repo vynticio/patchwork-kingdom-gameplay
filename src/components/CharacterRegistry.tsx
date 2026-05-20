@@ -37,7 +37,7 @@ export function CharacterRegistry() {
 
   const handleNextPlayer = () => {
     const nextIndex = currentPlayerIndex + 1
-    if (nextIndex >= state.currentDilemmaPlayerCount) {
+    if (nextIndex >= state.defaultPlayerCount) {
       // All players done — go to DILEMMA_VOTE
       dispatch({ type: 'START_DILEMMA' })
     } else {
@@ -90,12 +90,12 @@ export function CharacterRegistry() {
           <p className="font-mono text-sm text-ink-400">{t('character_subtitle')}</p>
 
           {/* Current player indicator */}
-          {state.currentDilemmaPlayerCount > 1 && currentPlayer && (
+          {state.defaultPlayerCount > 1 && currentPlayer && (
             <div className="mt-3 flex items-center gap-2">
               <div className="w-2 h-2 rounded-full" style={{ backgroundColor: currentPlayer.color }} />
               <span className="font-mono text-xs text-ink-300 font-bold">{currentPlayer.name}</span>
               <span className="font-mono text-xs text-ink-500">
-                ({currentPlayerIndex + 1}/{state.currentDilemmaPlayerCount})
+                ({currentPlayerIndex + 1}/{state.defaultPlayerCount})
               </span>
             </div>
           )}
@@ -182,7 +182,7 @@ export function CharacterRegistry() {
         </div>
 
         <div className="mt-8 pt-6 border-t border-ink-700">
-          {state.currentDilemmaPlayerCount > 1 && currentPlayerIndex + 1 < state.currentDilemmaPlayerCount ? (
+          {state.defaultPlayerCount > 1 && currentPlayerIndex + 1 < state.defaultPlayerCount ? (
             <button
               onClick={handleNextPlayer}
               disabled={!allAnswered}

@@ -102,7 +102,7 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
       dispatch({ type: 'CLOSE_GLOSSARY', playerId: awardToPlayerId, correct: wasCorrect });
       if (wasCorrect && termId) {
         const phase = stateRef.current.phase;
-        const playerCount = stateRef.current.currentDilemmaPlayerCount;
+        const playerCount = stateRef.current.defaultPlayerCount;
         if (phase === 'CHARACTER_DETECTIVE') {
           const idx = stateRef.current.deductionPlayerIndex;
           const playerId = stateRef.current.players[idx]?.id;

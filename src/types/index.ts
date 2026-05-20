@@ -325,7 +325,6 @@ export interface GameState {
   currentDilemmaKeys: string[];  // keys of dilemmas in current era
   currentDilemmaIndex: number;
   defaultPlayerCount: number;    // set at game start; used as default for each dilemma
-  currentDilemmaPlayerCount: number; // 1–3 players voting this dilemma
   deductionPlayerIndex: number;  // which player is currently answering deductions
   activePatchIds: string[];
   dashboardWidgets: DashboardWidget[];

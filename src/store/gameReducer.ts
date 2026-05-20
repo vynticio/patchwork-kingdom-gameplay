@@ -56,7 +56,6 @@ export const initialState: GameState = {
   currentDilemmaKeys: Object.keys(firstEra.dilemmas),
   currentDilemmaIndex: 0,
   defaultPlayerCount: 2,
-  currentDilemmaPlayerCount: 2,
   deductionPlayerIndex: 0,
   activePatchIds: [],
   dashboardWidgets: [
@@ -196,7 +195,6 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
 
       return {
         ...state,
-        currentDilemmaPlayerCount: state.defaultPlayerCount,
         dashboardWidgets: [...state.dashboardWidgets, ...chartWidgets, ...characterWidgets],
         phase: hasCatalysts ? 'CATALYST_GATE' : 'DASHBOARD',
       };
@@ -252,7 +250,6 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     case 'OPEN_CHARACTER_DETECTIVE':
       return {
         ...state,
-        currentDilemmaPlayerCount: state.defaultPlayerCount,
         characterAnswers: {},
         deductionPlayerIndex: 0,
         phase: 'CHARACTER_DETECTIVE',
@@ -272,7 +269,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       // Award to the active players for this dilemma (first N by index)
       let players = state.players;
       if (isCorrect) {
-        const activePlayers = state.players.slice(0, state.currentDilemmaPlayerCount);
+        const activePlayers = state.players.slice(0, state.defaultPlayerCount);
         for (const p of activePlayers) {
           players = addPoints(players, p.id, challenge.points_value);
         }
@@ -307,7 +304,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     case 'CONFIRM_VOTE': {
       const nextVoterIndex = state.votingPlayerIndex + 1;
       // Use per-dilemma player count, not total players
-      const allVoted = nextVoterIndex >= state.currentDilemmaPlayerCount;
+      const allVoted = nextVoterIndex >= state.defaultPlayerCount;
       if (allVoted) {
         return { ...state, showPassScreen: false, phase: 'DILEMMA_REVEAL' };
       }
@@ -374,7 +371,6 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         players,
         dashboardWidgets,
         currentDilemmaIndex: nextDilemmaIndex,
-        currentDilemmaPlayerCount: state.defaultPlayerCount,
         currentVotes: [],
         votingPlayerIndex: 0,
         showPassScreen: false,
@@ -399,7 +395,6 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         currentCatalystIndex: 0,
         currentDilemmaKeys: Object.keys(nextEra.dilemmas),
         currentDilemmaIndex: 0,
-        currentDilemmaPlayerCount: state.defaultPlayerCount,
         deductionPlayerIndex: 0,
         chartData: { ...state.chartData, ...initChartData(nextEraId) },
         currentVotes: [],
@@ -411,7 +406,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
 
     case 'ADVANCE_DEDUCTION_PLAYER': {
       const next = state.deductionPlayerIndex + 1;
-      if (next >= state.currentDilemmaPlayerCount) {
+      if (next >= state.defaultPlayerCount) {
         return { ...state, deductionPlayerIndex: 0, phase: 'DILEMMA_VOTE' };
       }
       return { ...state, deductionPlayerIndex: next };
