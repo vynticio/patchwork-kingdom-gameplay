@@ -210,6 +210,7 @@ export const E_PROGRESSIVE: Era = {
   dilemmas: {
     D_E1_NHI: {
       id: 'D_E1_NHI',
+      year: 1915,
       topic: { en: 'National Compulsory Health Insurance', he: 'ביטוח בריאות לאומי חובה' },
       characters_involved: ['C_PATENT_DOC', 'C_LABOR_LEADER', 'C_RAILROAD_CORP'],
       the_historical_dilemma: {
@@ -296,6 +297,7 @@ export const E_PROGRESSIVE: Era = {
 
     D_E1_FLEXNER_MONOPOLY: {
       id: 'D_E1_FLEXNER_MONOPOLY',
+      year: 1915,
       topic: { en: 'Who Controls Medical Licensing?', he: 'מי שולט ברישוי הרפואי?' },
       characters_involved: ['C_PATENT_DOC', 'C_RAILROAD_CORP'],
       the_historical_dilemma: {

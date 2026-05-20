@@ -207,6 +207,7 @@ export const E_GILDED: Era = {
   dilemmas: {
     D_E0_VAX: {
       id: 'D_E0_VAX',
+      year: 1882,
       topic: { en: 'Mandatory Smallpox Vaccination', he: 'חיסון אבעבועות שחורות חובה' },
       characters_involved: ['C_PATENT_DOC', 'C_LABOR_LEADER'],
       the_historical_dilemma: {
@@ -292,6 +293,7 @@ export const E_GILDED: Era = {
 
     D_E0_RAILROAD: {
       id: 'D_E0_RAILROAD',
+      year: 1887,
       topic: { en: 'Railroad Worker Compensation', he: 'פיצוי לפועלי רכבות' },
       characters_involved: ['C_RAILROAD_CORP', 'C_LABOR_LEADER'],
       the_historical_dilemma: {
@@ -377,6 +379,7 @@ export const E_GILDED: Era = {
 
     D_E0_PATENT_MED: {
       id: 'D_E0_PATENT_MED',
+      year: 1891,
       topic: { en: 'Regulation of Patent Medicines', he: 'רגולציה על תרופות פטנט' },
       characters_involved: ['C_PATENT_DOC'],
       the_historical_dilemma: {

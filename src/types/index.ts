@@ -118,6 +118,7 @@ export interface HistoricalTruthNode {
 
 export interface Dilemma {
   id: string;
+  year: number;
   topic: LS;
   characters_involved: string[];
   the_historical_dilemma: LS;

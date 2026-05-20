@@ -224,6 +224,7 @@ export const E_NEW_DEAL: Era = {
   dilemmas: {
     D_E2_SS_HEALTH: {
       id: 'D_E2_SS_HEALTH',
+      year: 1935,
       topic: { en: 'Health Insurance in the Social Security Act', he: 'ביטוח בריאות בחוק הביטוח הסוציאלי' },
       characters_involved: ['C_PATENT_DOC', 'C_LABOR_LEADER', 'C_RAILROAD_CORP'],
       the_historical_dilemma: {
@@ -305,6 +306,7 @@ export const E_NEW_DEAL: Era = {
 
     D_E2_TAX_EXEMPT: {
       id: 'D_E2_TAX_EXEMPT',
+      year: 1942,
       topic: { en: 'Should Employer Health Benefits Be Tax-Exempt?', he: 'האם הטבות בריאות של מעסיק צריכות להיות פטורות ממס?' },
       characters_involved: ['C_RAILROAD_CORP', 'C_LABOR_LEADER'],
       the_historical_dilemma: {

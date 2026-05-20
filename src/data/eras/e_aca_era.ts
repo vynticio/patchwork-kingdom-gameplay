@@ -231,6 +231,7 @@ export const E_ACA_ERA: Era = {
   dilemmas: {
     D_E5_PUBLIC_OPTION: {
       id: 'D_E5_PUBLIC_OPTION',
+      year: 2009,
       topic: { en: 'Should the ACA Include a Public Option?', he: 'האם חוק הטיפול הסביר צריך לכלול אפשרות ציבורית?' },
       characters_involved: ['C_PATENT_DOC', 'C_LABOR_LEADER'],
       the_historical_dilemma: {
@@ -295,6 +296,7 @@ export const E_ACA_ERA: Era = {
 
     D_E5_MEDICAID_OPTIONAL: {
       id: 'D_E5_MEDICAID_OPTIONAL',
+      year: 2012,
       topic: { en: 'Should Medicaid Expansion Be Mandatory or Optional?', he: 'האם הרחבת מדיקייד צריכה להיות חובה או אופציונלית?' },
       characters_involved: ['C_RAILROAD_CORP', 'C_LABOR_LEADER'],
       the_historical_dilemma: {
@@ -332,6 +334,7 @@ export const E_ACA_ERA: Era = {
 
     D_E5_MANDATE: {
       id: 'D_E5_MANDATE',
+      year: 2017,
       topic: { en: 'Should the Individual Mandate Have Real Teeth?', he: 'האם למנדט היחיד צריכות להיות שיניים אמיתיות?' },
       characters_involved: ['C_PATENT_DOC', 'C_RAILROAD_CORP'],
       the_historical_dilemma: {
