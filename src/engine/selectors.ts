@@ -132,6 +132,19 @@ export function selectViewingEra(state: GameState): Era {
   return gameData.timeline.eras[state.eraOrder[idx]];
 }
 
+export interface EraListItem {
+  id: string;
+  name: LS;
+  years: string;
+}
+
+export function selectEraList(state: GameState): EraListItem[] {
+  return state.eraOrder.map(id => {
+    const era = gameData.timeline.eras[id];
+    return { id, name: era.name, years: era.years };
+  });
+}
+
 export interface CatalystRef {
   id: string;
   year: number;
@@ -279,4 +292,269 @@ export function selectEntityGraph(state: GameState): { nodes: EntityNode[]; edge
   }
 
   return { nodes, edges }
+}
+
+// ─── Timeline Events ──────────────────────────────────────────────────────────
+
+export interface TimelineEvent {
+  id: string
+  year: number
+  title: LS
+  type: 'catalyst' | 'dilemma'
+  eraId: string
+}
+
+/**
+ * Returns every catalyst and resolved dilemma that has been revealed
+ * during this play session (derived from dashboardWidgets).
+ * Used by TimelineFooter to draw event dots.
+ */
+export function selectRevealedTimelineEvents(state: GameState): TimelineEvent[] {
+  const events: TimelineEvent[] = []
+
+  for (const widget of state.dashboardWidgets) {
+    if (widget.type === 'catalyst_card' && widget.catalystData) {
+      const eraId = state.eraOrder[widget.unlockedAtEraIndex] ?? ''
+      events.push({
+        id: widget.sourceId,
+        year: widget.catalystData.year,
+        title: widget.title,
+        type: 'catalyst',
+        eraId,
+      })
+    }
+
+    if (widget.type === 'patch_card' && widget.patchData) {
+      const patchId = widget.patchData.patch_id
+      outer: for (const [eraId, era] of Object.entries(gameData.timeline.eras)) {
+        for (const dilemma of Object.values(era.dilemmas)) {
+          if (dilemma.historical_truth_node.structural_debt_generated.patch_id === patchId) {
+            events.push({
+              id: widget.sourceId,
+              year: dilemma.year,
+              title: widget.title,
+              type: 'dilemma',
+              eraId,
+            })
+            break outer
+          }
+        }
+      }
+    }
+  }
+
+  return events.sort((a, b) => a.year - b.year)
+}
+
+// ─── Timeline Chart Series ─────────────────────────────────────────────────────
+
+export interface TimelineChartSeries {
+  chartId: string
+  label: LS
+  /** Normalised data points (value already scaled 0–100). */
+  points: Array<{ year: number; value: number }>
+  color: string
+  /** 'us' | 'global' — which column of the underlying DataPoint is used */
+  column: 'us_value' | 'global_value'
+}
+
+/**
+ * Returns every chart series currently in state.chartData, normalised to
+ * a shared 0–100 Y scale so they all render on one axis in the timeline.
+ *
+ * Infant mortality is INVERTED before normalisation so that the
+ * "healthier = higher" visual convention holds for every series.
+ *
+ * Only series that have ≥ 2 data points are included.
+ */
+export function selectTimelineChartSeries(state: GameState): TimelineChartSeries[] {
+  const SERIES_CONFIG: Array<{
+    chartId: string
+    column: 'us_value' | 'global_value'
+    color: string
+    labelSuffix: string
+    invert?: boolean
+  }> = [
+    { chartId: 'CHART_LIFE_EXP',    column: 'us_value',     color: '#f59e0b', labelSuffix: ' (US)' },
+    { chartId: 'CHART_LIFE_EXP',    column: 'global_value', color: '#6b7280', labelSuffix: ' (Global)' },
+    { chartId: 'CHART_INFANT_MORT', column: 'us_value',     color: '#f43f5e', labelSuffix: ' (US)', invert: true },
+  ]
+
+  const results: TimelineChartSeries[] = []
+
+  for (const cfg of SERIES_CONFIG) {
+    const raw = state.chartData[cfg.chartId]
+    if (!raw || raw.length < 2) continue
+
+    const values = raw.map(p => p[cfg.column])
+    const min = Math.min(...values)
+    const max = Math.max(...values)
+    const range = max - min || 1
+
+    const points = raw.map(p => {
+      const raw_val = p[cfg.column]
+      const norm = ((raw_val - min) / range) * 80 + 10   // 10–90 band
+      return { year: p.year, value: cfg.invert ? 100 - norm : norm }
+    }).sort((a, b) => a.year - b.year)
+
+    let label: LS = { en: cfg.chartId + cfg.labelSuffix, he: cfg.chartId + cfg.labelSuffix }
+    for (const era of Object.values(gameData.timeline.eras)) {
+      const chart = era.era_dashboard.historical_charts[cfg.chartId]
+      if (chart) {
+        label = {
+          en: chart.axis_y_label.en + cfg.labelSuffix,
+          he: chart.axis_y_label.he + cfg.labelSuffix,
+        }
+        break
+      }
+    }
+
+    results.push({ chartId: cfg.chartId, label, points, color: cfg.color, column: cfg.column })
+  }
+
+  // Additional unlocked charts (anything in chartData not in the SERIES_CONFIG defaults)
+  const defaultChartIds = new Set(SERIES_CONFIG.map(c => c.chartId))
+  const extraColors = ['#8b5cf6', '#06b6d4', '#10b981', '#a3e635']
+  let colorIdx = 0
+
+  for (const [chartId, rawPoints] of Object.entries(state.chartData)) {
+    if (defaultChartIds.has(chartId) || !rawPoints || rawPoints.length < 2) continue
+
+    const values = rawPoints.map(p => p.us_value)
+    const min = Math.min(...values)
+    const max = Math.max(...values)
+    const range = max - min || 1
+
+    const points = rawPoints.map(p => ({
+      year: p.year,
+      value: ((p.us_value - min) / range) * 80 + 10,
+    })).sort((a, b) => a.year - b.year)
+
+    let label: LS = { en: chartId, he: chartId }
+    for (const era of Object.values(gameData.timeline.eras)) {
+      const chart = era.era_dashboard.historical_charts[chartId]
+      if (chart) { label = chart.chart_title; break }
+    }
+
+    results.push({
+      chartId,
+      label,
+      points,
+      color: extraColors[colorIdx++ % extraColors.length],
+      column: 'us_value',
+    })
+  }
+
+  return results
+}
+
+// ─── Org-Only Entity Graph ─────────────────────────────────────────────────────
+
+/**
+ * Like selectEntityGraph but restricted to organisation-type nodes only
+ * (entity_type === 'organization' | 'political_party').
+ *
+ * Edges connect organisations that co-appear in the same revealed dilemma
+ * using the 'character_involved_in_dilemma' edge type.
+ *
+ * Patches, individual actors, catalysts, and era nodes are excluded.
+ */
+export function selectOrgEntityGraph(state: GameState): { nodes: EntityNode[]; edges: EntityEdge[] } {
+  const nodes: EntityNode[] = []
+  const edges: EntityEdge[] = []
+  const nodeSet = new Set<string>()
+
+  const addNode = (node: EntityNode) => {
+    if (!nodeSet.has(node.id)) {
+      nodes.push(node)
+      nodeSet.add(node.id)
+    }
+  }
+
+  // Collect org nodes from character_card widgets
+  for (const widget of state.dashboardWidgets) {
+    if (widget.type !== 'character_card' || !widget.characterData) continue
+    const { characterId, eraId: _eraId, entity_type, avatar_emoji } = widget.characterData
+    if (entity_type !== 'organization' && entity_type !== 'political_party') continue
+
+    addNode({
+      id: `char_${characterId}`,
+      type: 'organization',
+      label: widget.title,
+      emoji: avatar_emoji,
+      color: '#3b82f6',
+      eraIndex: widget.unlockedAtEraIndex,
+    })
+  }
+
+  // Edges: connect orgs that co-appear in the same dilemma (revealed eras only)
+  for (let i = 0; i <= state.currentEraIndex; i++) {
+    const eraId = state.eraOrder[i]
+    const era = gameData.timeline.eras[eraId]
+    if (!era) continue
+
+    for (const dilemma of Object.values(era.dilemmas)) {
+      const orgIds = dilemma.characters_involved.filter(charId => {
+        const char = gameData.registry.characters[charId]
+        return (
+          char?.entity_type === 'organization' ||
+          char?.entity_type === 'political_party'
+        )
+      }).filter(charId => nodeSet.has(`char_${charId}`))
+
+      for (let a = 0; a < orgIds.length; a++) {
+        for (let b = a + 1; b < orgIds.length; b++) {
+          const edgeId = `edge_codilemma_${orgIds[a]}_${orgIds[b]}`
+          if (!edges.some(e => e.id === edgeId)) {
+            edges.push({
+              id: edgeId,
+              source: `char_${orgIds[a]}`,
+              target: `char_${orgIds[b]}`,
+              type: 'character_involved_in_dilemma',
+              weight: 1,
+            })
+          }
+        }
+      }
+    }
+  }
+
+  return { nodes, edges }
+}
+
+// ─── Revealed Individual Characters ───────────────────────────────────────────
+
+export interface RevealedCharacter {
+  characterId: string
+  displayedName: LS
+  avatarEmoji: string
+  metaVibe: LS
+  eraId: string
+}
+
+/**
+ * Individual (non-org) characters that have been unlocked via dashboardWidgets.
+ * Used by CharacterLegend to render the character pill row in the Dashboard.
+ */
+export function selectRevealedIndividualCharacters(state: GameState): RevealedCharacter[] {
+  const seen = new Set<string>()
+  const result: RevealedCharacter[] = []
+
+  for (const widget of state.dashboardWidgets) {
+    if (widget.type !== 'character_card' || !widget.characterData) continue
+    const { characterId, eraId, entity_type, avatar_emoji } = widget.characterData
+    if (entity_type !== 'individual') continue
+    if (seen.has(characterId)) continue
+    seen.add(characterId)
+
+    result.push({
+      characterId,
+      displayedName: widget.title,
+      avatarEmoji: avatar_emoji,
+      metaVibe: widget.description,
+      eraId,
+    })
+  }
+
+  return result
 }
