@@ -1,131 +1,23 @@
-import type { GameState, GamePhase, Player, PlayerVote, MacroMetrics, MetricModifiers, DashboardWidget, PartyId, EraEventRef } from '../types';
-import { gameData, eraOrder as defaultEraOrder } from '../data/gameData';
+import type { GameState, GamePhase, PlayerVote, DashboardWidget, PartyId } from '../types';
+import { gameData } from '../data/gameData';
 import { playerColors } from '../data/playerConfig';
 import { scoreVote, scorePartyVote, scoreDeduction } from '../engine/scoring';
 import { registerMetric } from '../data/metrics';
+import { applyMetrics, addPoints } from './reducerHelpers';
+import { initialState, buildEraEvents } from './initialState';
 
-// ─── Helpers (must be above initialState) ────────────────────────────────────
-function applyMetrics(current: MacroMetrics, mods: MetricModifiers): MacroMetrics {
-  const clamp = (v: number) => Math.max(0, Math.min(100, v));
-  const out: MacroMetrics = { ...current };
-  for (const [key, delta] of Object.entries(mods)) {
-    if (delta === undefined) continue;
-    out[key] = clamp((out[key] ?? 0) + delta);
-  }
-  return out;
-}
-
-function addPoints(players: Player[], playerId: string, delta: number): Player[] {
-  return players.map(p =>
-    p.id === playerId ? { ...p, score: Math.max(0, p.score + delta) } : p
-  );
-}
-
-function initFullChartData(): Record<string, Array<{ year: number; us_value: number; global_value: number }>> {
-  const result: Record<string, Array<{ year: number; us_value: number; global_value: number }>> = {};
-  for (const eraId of defaultEraOrder) {
-    const era = gameData.timeline.eras[eraId];
-    for (const [chartId, chart] of Object.entries(era.era_dashboard.historical_charts)) {
-      const incoming = Object.entries(chart.historical_data_up_to_now).map(([yr, vals]) => ({
-        year: Number(yr),
-        us_value: vals.us_value,
-        global_value: vals.global_value,
-      }));
-      const existing = result[chartId] ?? [];
-      const byYear = new Map<number, { year: number; us_value: number; global_value: number }>();
-      [...existing, ...incoming].forEach(p => byYear.set(p.year, p));
-      result[chartId] = Array.from(byYear.values()).sort((a, b) => a.year - b.year);
-    }
-  }
-  return result;
-}
-
-function buildEraEvents(eraId: string): EraEventRef[] {
-  const era = gameData.timeline.eras[eraId];
-  const catalysts: EraEventRef[] = Object.entries(era.catalyst_events).map(
-    ([key, c]) => ({ kind: 'catalyst', key, year: c.year })
-  );
-  const dilemmas: EraEventRef[] = Object.entries(era.dilemmas).map(
-    ([key, d]) => ({ kind: 'dilemma', key, year: d.year })
-  );
-  return [...catalysts, ...dilemmas].sort((a, b) => a.year - b.year);
-}
-
-// ─── Initial State — auto-starts at ERA_INTRO, no setup screen ───────────────
-const firstEraId = defaultEraOrder[0];
-
-export const initialState: GameState = {
-  phase: 'SETUP',
-  language: 'en',
-  players: [
-    { id: 'P1', name: 'Player 1', score: 0, color: playerColors[0], collectedTermIds: [] },
-    { id: 'P2', name: 'Player 2', score: 0, color: playerColors[1], collectedTermIds: [] },
-    { id: 'P3', name: 'Player 3', score: 0, color: playerColors[2], collectedTermIds: [] },
-  ],
-  eraOrder: [...defaultEraOrder],
-  currentEraIndex: 0,
-  currentEraEvents: buildEraEvents(firstEraId),
-  currentEraEventIndex: 0,
-  viewingEraIndex: null,
-  walkthroughTargetMetricId: null,
-  defaultPlayerCount: 2,
-
-  activePatchIds: [],
-  dashboardWidgets: [
-    // The metric panel is always pinned from game start
-    {
-      id: 'widget_metric_panel',
-      type: 'metric_panel' as const,
-      title: { en: 'National Health System Metrics', he: 'מדדי מערכת הבריאות הלאומית' },
-      description: { en: 'Live macro-level indicators tracking the structural state of the system.', he: 'מדדי מאקרו חיים שעוקבים אחר המצב המבני של המערכת.' },
-      sourceId: 'system',
-      sourceType: 'system' as const,
-      unlockedAtEraIndex: 0,
-      size: 'medium' as const,
-    },
-    // Entity graph — always present, populates as entities emerge
-    {
-      id: 'widget_entity_graph',
-      type: 'entity_graph' as const,
-      title: { en: 'Causal Entity Graph', he: 'גרף ישויות סיבתי' },
-      description: { en: 'Every entity emerging from the game — actors, patches, events — and their causal relationships.', he: 'כל ישות שצמחה מהמשחק — שחקנים, טלאים, אירועים — והקשרים הסיבתיים ביניהם.' },
-      sourceId: 'system',
-      sourceType: 'system' as const,
-      unlockedAtEraIndex: 0,
-      size: 'large' as const,
-    },
-  ],
-  macroMetrics: {
-    royal_treasury_or_federal_power: 50,
-    social_cohesion_or_labor_protection: 50,
-    market_capitalization_private: 50,
-    institutional_debt_index: 0,
-  },
-  chartData: initFullChartData(),
-  currentVotes: [],
-  votingPlayerIndex: 0,
-  showPassScreen: false,
-  characterAnswers: {},
-  selectedStateCode: null,
-  activeGlossaryTerm: null,
-  glossaryPanelOpen: false,
-  miniDashboardOpen: false,
-  entityGraph: { nodes: [], edges: [] },
-  dilemmaPartyChoices: {},
-  replayHistory: [],
-  replayingPlayerId: null,
-};
+export { initialState };
 
 // ─── Action Types ──────────────────────────────────────────────────────────────
 export type GameAction =
   | { type: 'SET_LANGUAGE'; lang: 'en' | 'he' }
-  | { type: 'CONFIRM_SETUP'; playerNames: string[]; playerCount: number } // SETUP → ERA_INTRO
-  | { type: 'ADVANCE_FROM_ERA_INTRO' }        // → PARTY_SELECT (first era) or CATALYST_GATE or DASHBOARD
+  | { type: 'CONFIRM_SETUP'; playerNames: string[]; playerCount: number }
+  | { type: 'ADVANCE_FROM_ERA_INTRO' }
   | { type: 'DISMISS_CATALYST' }
   | { type: 'OPEN_DASHBOARD' }
   | { type: 'PASS_CONFIRMED' }
   | { type: 'APPLY_DILEMMA_OUTCOME' }
-  | { type: 'NEXT_DILEMMA' }                  // alias for APPLY_DILEMMA_OUTCOME
+  | { type: 'NEXT_DILEMMA' }
   | { type: 'NEXT_ERA' }
   | { type: 'SELECT_STATE'; code: string | null }
   | { type: 'OPEN_GLOSSARY'; termId: string }
@@ -169,7 +61,6 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       const era = gameData.timeline.eras[eraId];
       const firstEvent = state.currentEraEvents[0];
 
-      // Spawn ONE chart widget per chartId across the whole game (era-agnostic)
       const chartWidgets: DashboardWidget[] = Object.entries(era.era_dashboard.historical_charts)
         .map(([chartId, chart]) => ({
           id: `widget_chart_${chartId}`,
@@ -184,7 +75,6 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         }))
         .filter(w => !state.dashboardWidgets.some(existing => existing.id === w.id))
 
-      // Spawn character widgets for all characters involved in this era's dilemmas
       const characterIds = [...new Set(
         Object.values(era.dilemmas).flatMap(d => d.characters_involved)
       )]
@@ -237,7 +127,6 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         newChartData = { ...newChartData, [target_chart_id]: [...existing, ...new_data_points] };
       }
 
-      // Spawn a catalyst_card widget from the dismissed catalyst
       let newDashboardWidgets = state.dashboardWidgets;
       if (catalyst) {
         const catalystWidget: DashboardWidget = {
@@ -322,13 +211,11 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         for (const vote of state.currentVotes) {
           const partyId = state.dilemmaPartyChoices[vote.playerId];
           const partyPos = partyId ? dilemma.party_positions?.[partyId] : undefined;
-          // Party-vote flow: score against party position; fallback to legacy truth-vote
           const delta = partyPos != null
             ? scorePartyVote(vote, partyPos, debt)
             : scoreVote(vote, truth);
           players = addPoints(players, vote.playerId, delta);
         }
-        // Spawn a patch_card widget for this resolved dilemma
         const patchWidget: DashboardWidget = {
           id: `widget_patch_${debt.patch_id}`,
           type: 'patch_card',
@@ -366,7 +253,6 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         currentVotes: [],
         votingPlayerIndex: 0,
         showPassScreen: false,
-      
         characterAnswers: {},
         dilemmaPartyChoices: {},
         replayingPlayerId: null,
@@ -386,15 +272,12 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         currentEraIndex: nextEraIndex,
         currentEraEvents: buildEraEvents(nextEraId),
         currentEraEventIndex: 0,
-      
         currentVotes: [],
         votingPlayerIndex: 0,
         characterAnswers: {},
         phase: 'ERA_INTRO',
       };
     }
-
-
 
     case 'SELECT_STATE':
       return { ...state, selectedStateCode: action.code };
@@ -426,7 +309,6 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     }
 
     case 'DISMISS_WALKTHROUGH': {
-      // From dilemma priming: resume PARTY_DEDUCTION for the current player
       const evt = state.currentEraEvents[state.currentEraEventIndex];
       const fromDilemma = evt?.kind === 'dilemma' && Object.keys(state.dilemmaPartyChoices).length > 0;
       if (fromDilemma) {
@@ -550,9 +432,10 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     }
 
     case 'JUMP_TO_ERA_REVIEW': {
-      if (action.eraIndex > state.currentEraIndex) return state; // future eras locked
+      if (action.eraIndex > state.currentEraIndex) return state;
       return { ...state, viewingEraIndex: action.eraIndex, phase: 'DASHBOARD' };
     }
+
     case 'EXIT_ERA_REVIEW':
       return { ...state, viewingEraIndex: null };
 

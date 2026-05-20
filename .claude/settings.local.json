@@ -14,7 +14,13 @@
       "Skill(superpowers:executing-plans:*)",
       "Bash(git cherry-pick *)",
       "Bash(bun add *)",
-      "Bash(bun install *)"
+      "Bash(bun install *)",
+      "Skill(superpowers:using-superpowers)",
+      "Skill(superpowers:using-superpowers:*)",
+      "Skill(refactor)",
+      "Skill(refactor:*)",
+      "Bash(git commit *)",
+      "Bash(mkdir -p \"/Users/amitrahav/Documents/Claude/Projects/American Health Insurance archicture/patchwork-kingdom/.claude/skills/narrative-director\" \\\\ *)"
     ]
   }
 }

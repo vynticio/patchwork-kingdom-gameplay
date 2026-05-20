@@ -24,14 +24,20 @@ bun run preview      # preview production build
 ```
 src/
   types/index.ts          # All TypeScript types — single source of truth for data shape
-  data/gameData.ts         # All game content (eras, dilemmas, characters, glossary)
+  data/gameData.ts         # Thin aggregator: imports eras, characters, glossary → exports gameData + eraOrder
+  data/characters.ts       # Character registry (3 characters × 6 eras each)
+  data/glossary.ts         # Glossary terms (12 clickable terms with quiz options)
+  data/eras/               # One file per era (e_gilded, e_progressive, e_new_deal, etc.)
   data/eraMeta.ts          # UI metadata per era (icon, accentColor)
   data/map.ts              # SVG tilegram grid layout for InteractiveMap
   data/metrics.ts          # MetricConfig[] for MetricsPanel display
+  data/patches.ts          # Static patch dependency graph (drives PatchChain visualization)
   data/playerConfig.ts     # playerColors, maxPlayers
-  engine/scoring.ts        # Pure functions: scoreVote(), scoreDeduction()
-  engine/selectors.ts      # Pure state derivations: selectCurrentEra(), selectCurrentDilemma(), etc.
-  store/gameReducer.ts     # useReducer state machine + initialState
+  engine/scoring.ts        # Pure functions: scoreVote(), scorePartyVote(), scoreDeduction()
+  engine/selectors.ts      # Pure state derivations: selectCurrentEra(), selectCurrentDilemma(), selectEraList(), etc.
+  store/gameReducer.ts     # useReducer action types + switch (action type + phase logic only)
+  store/initialState.ts    # initialState constant + buildEraEvents() helper
+  store/reducerHelpers.ts  # Pure helpers: applyMetrics(), addPoints()
   store/GameContext.tsx     # Context provider + useGame() hook
   i18n/index.ts            # EN/HE translation strings + useT() hook
   utils/glossary.tsx       # <GlossaryText> component (parses text, wraps terms as clickable)
@@ -46,6 +52,7 @@ src/
 - `currentEra`, `currentDilemma`, `currentCatalyst`, `currentVoter`, `nextVoter` — pre-derived by context
 - `charactersForEra` — characters for the **current dilemma** only (scoped by `currentDilemma.characters_involved`)
 - `activePatchDetails`, `sortedPlayers`, `isLastDilemma`, `isLastEra`
+- `eraList` — `{ id, name, years }[]` for all eras in order (use instead of iterating `state.eraOrder` + `gameData` lookup)
 - `actions` — helper methods that wrap dispatch calls
 
 If you need a new derived value in a component, add it to `selectors.ts` first, then expose it through `GameContext.tsx`.
@@ -175,7 +182,7 @@ Dilemma = {
 | `GlossaryQuiz` | overlay (any phase) | `activeGlossaryTermData` |
 | `GlossaryPanel` | overlay (any phase) | `state.glossaryPanelOpen` |
 | `MiniDashboard` | overlay (any phase) | `state.miniDashboardOpen`, `state.macroMetrics` |
-| `TimelineFooter` | persistent (hidden on ERA_INTRO/PARTY_VOTE) | `state.eraOrder`, `state.viewingEraIndex` |
+| `TimelineFooter` | persistent (hidden on ERA_INTRO/PARTY_VOTE) | `eraList`, `state.currentEraIndex`, `state.viewingEraIndex` |
 
 `Layout` wraps Dashboard, DilemmaModal, PartyPick, PartyDeduction, PartyVote, ScoreBoard, GameOver — provides header with era name, player scores + party badges, language toggle.
 
@@ -216,13 +223,11 @@ font-mono           used for ALL text in this project (no sans-serif)
 
 1. **Eras 1–5 gated** — `E_PROGRESSIVE`, `E_NEW_DEAL`, `E_GREAT_SOCIETY`, `E_MANAGED_CARE`, `E_ACA_ERA` dilemmas have no `party_positions` and show a "coming soon" card. Players can Skip through them. Full migration is in `docs/todo.md`.
 
-2. **`CharacterEvolution.deduction_challenge`** — this field is now unused; deductions moved to `Dilemma.party_deductions`. Safe to remove from the type when migrating remaining eras.
+2. **`CharacterEvolution.deduction_challenge`** — this field is still referenced in `selectors.ts` (entity graph edges + `selectCharactersForCurrentEra`). Once all eras migrate to `party_deductions`, this field and the selector references can be removed.
 
 3. **Glossary quiz has no score feedback** — `CLOSE_GLOSSARY` awards points silently. A brief "+10 pts" toast would close the loop.
 
 4. **Party SVGs not yet created** — `public/assets/parties/` directory is seeded but empty. `PartyPick` falls back to emoji icons. SVG generation is in `docs/todo.md`.
-
-5. **TimelineFooter imports `gameData` directly** — violates the GL-8 rule. Fix: add `eraOrder` and era name data to the GameContext selectors.
 
 ---
 
