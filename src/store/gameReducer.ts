@@ -1,7 +1,8 @@
-import type { GameState, Player, PlayerVote, MacroMetrics, MetricModifiers, DashboardWidget, PartyId, EraEventRef } from '../types';
+import type { GameState, GamePhase, Player, PlayerVote, MacroMetrics, MetricModifiers, DashboardWidget, PartyId, EraEventRef } from '../types';
 import { gameData, eraOrder as defaultEraOrder } from '../data/gameData';
 import { playerColors } from '../data/playerConfig';
 import { scoreVote, scoreDeduction } from '../engine/scoring';
+import { registerMetric } from '../data/metrics';
 
 // ─── Helpers (must be above initialState) ────────────────────────────────────
 function applyMetrics(current: MacroMetrics, mods: MetricModifiers): MacroMetrics {
@@ -66,6 +67,7 @@ export const initialState: GameState = {
   currentEraEvents: buildEraEvents(firstEraId),
   currentEraEventIndex: 0,
   viewingEraIndex: null,
+  walkthroughTargetMetricId: null,
   defaultPlayerCount: 2,
   deductionPlayerIndex: 0,
   activePatchIds: [],
@@ -137,6 +139,7 @@ export type GameAction =
   | { type: 'TOGGLE_MINI_DASHBOARD' }
   | { type: 'JUMP_TO_ERA_REVIEW'; eraIndex: number }
   | { type: 'EXIT_ERA_REVIEW' }
+  | { type: 'DISMISS_WALKTHROUGH' }
   | { type: 'RESTART_GAME' };
 
 // ─── Reducer ───────────────────────────────────────────────────────────────────
@@ -250,19 +253,40 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         }
       }
 
+      let newMacroMetrics = state.macroMetrics;
+      let walkthroughTargetMetricId: string | null = null;
+
+      if (catalyst?.metric_introduced) {
+        const { metric_id, baseline_value, label, explanation, color } = catalyst.metric_introduced;
+        if (!(metric_id in newMacroMetrics)) {
+          newMacroMetrics = { ...newMacroMetrics, [metric_id]: baseline_value };
+          registerMetric({ id: metric_id, label, description: explanation, color: color ?? '#fbbf24' });
+          walkthroughTargetMetricId = metric_id;
+        }
+      }
+
       const nextEventIndex = state.currentEraEventIndex + 1;
       const nextEvent = state.currentEraEvents[nextEventIndex];
-      const phase =
-        !nextEvent ? 'ERA_SCORE_BOARD'
-        : nextEvent.kind === 'catalyst' ? 'CATALYST_GATE'
-        : 'DASHBOARD';
+
+      let nextPhase: GamePhase;
+      if (walkthroughTargetMetricId) {
+        nextPhase = 'DASHBOARD_WALKTHROUGH';
+      } else if (!nextEvent) {
+        nextPhase = 'ERA_SCORE_BOARD';
+      } else if (nextEvent.kind === 'catalyst') {
+        nextPhase = 'CATALYST_GATE';
+      } else {
+        nextPhase = 'DASHBOARD';
+      }
 
       return {
         ...state,
         chartData: newChartData,
         dashboardWidgets: newDashboardWidgets,
+        macroMetrics: newMacroMetrics,
+        walkthroughTargetMetricId,
         currentEraEventIndex: nextEventIndex,
-        phase,
+        phase: nextPhase,
       };
     }
 
@@ -462,6 +486,15 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
           : p
       );
       return { ...state, players };
+    }
+
+    case 'DISMISS_WALKTHROUGH': {
+      const nextEvt = state.currentEraEvents[state.currentEraEventIndex];
+      const walkthroughNextPhase: GamePhase =
+        !nextEvt ? 'ERA_SCORE_BOARD'
+        : nextEvt.kind === 'catalyst' ? 'CATALYST_GATE'
+        : 'DASHBOARD';
+      return { ...state, walkthroughTargetMetricId: null, phase: walkthroughNextPhase };
     }
 
     case 'JUMP_TO_ERA_REVIEW': {

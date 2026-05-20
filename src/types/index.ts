@@ -226,6 +226,14 @@ export interface CatalystEvent {
     target_chart_id: string;
     new_data_points: DataPoint[];
   };
+  metric_introduced?: {
+    metric_id: string;
+    label: LS;
+    explanation: LS;
+    baseline_value: number;
+    tension_with?: string;
+    color?: string;
+  };
 }
 
 // ─── Dashboard ────────────────────────────────────────────────────────────────
@@ -303,6 +311,7 @@ export type GamePhase =
   | 'ERA_INTRO'
   | 'CATALYST_GATE'
   | 'DASHBOARD'
+  | 'DASHBOARD_WALKTHROUGH'
   | 'CHARACTER_DETECTIVE'
   | 'DILEMMA_VOTE'
   | 'DILEMMA_REVEAL'
@@ -325,6 +334,7 @@ export interface GameState {
   currentEraEvents: EraEventRef[];
   currentEraEventIndex: number;
   viewingEraIndex: number | null;   // null = view current era; number = read-only review of past era
+  walkthroughTargetMetricId: string | null;
   defaultPlayerCount: number;    // set at game start; used as default for each dilemma
   deductionPlayerIndex: number;  // which player is currently answering deductions
   activePatchIds: string[];
