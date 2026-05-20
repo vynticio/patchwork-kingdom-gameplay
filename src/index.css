@@ -4,3 +4,22 @@
 
 * { box-sizing: border-box; }
 body { background-color: #08182d; margin: 0; }
+
+:root {
+  --era-accent: #f59e0b;
+  --era-accent-dim: #78350f;
+  --era-gradient-from: #1c1008;
+  --era-gradient-to: #0c0a09;
+}
+
+.era-themed-bg {
+  background: linear-gradient(135deg, var(--era-gradient-from), var(--era-gradient-to));
+}
+
+@keyframes pkFadeIn {
+  0%   { opacity: 0; transform: translateY(12px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.pk-animate-fade-in {
+  animation: pkFadeIn 1.2s ease-out forwards;
+}
