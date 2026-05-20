@@ -54,45 +54,55 @@ If you need a new derived value in a component, add it to `selectors.ts` first, 
 
 ## State Machine
 
-Game phases in order:
+Catalysts and dilemmas interleave chronologically within each era via `currentEraEvents: EraEventRef[]`.
 
 ```
+SETUP  (player name entry)
+  ↓ CONFIRM_SETUP
 ERA_INTRO
   ↓ ADVANCE_FROM_ERA_INTRO
-CATALYST_GATE  (skipped if era has no catalyst_events)
-  ↓ DISMISS_CATALYST (repeats for each catalyst in era)
-DASHBOARD
-  ↓ GO_TO_DILEMMA_SETUP
-DILEMMA_PLAYER_SELECT        ← player picks 1–3 participants for this dilemma
-  ↓ SET_DILEMMA_PLAYER_COUNT
-CHARACTER_DETECTIVE           ← shows characters from currentDilemma.characters_involved only
-  ↓ START_DILEMMA
-DILEMMA_VOTE                  ← hot-seat, one player at a time
-  ↓ CAST_VOTE + CONFIRM_VOTE (repeats per player; shows PassScreen between players)
-DILEMMA_REVEAL
-  ↓ APPLY_DILEMMA_OUTCOME
-    → DILEMMA_PLAYER_SELECT   (if more dilemmas remain in era)
-    → ERA_SCORE_BOARD         (if last dilemma)
+[per EraEventRef, sorted by year:]
+  CATALYST_GATE
+    ↓ DISMISS_CATALYST  (if catalyst introduces metric → DASHBOARD_WALKTHROUGH first)
+  DASHBOARD_WALKTHROUGH   ← overlay on Dashboard showing new metric
+    ↓ DISMISS_WALKTHROUGH
+  DASHBOARD
+    ↓ START_PARTY_PICK   (if dilemma.party_positions defined)
+    ↓ SKIP_GATED_DILEMMA (if dilemma.party_positions absent — "coming soon")
+  [per player, hot-seat:]
+    PARTY_PICK           ← player selects their institutional party
+      ↓ SELECT_PARTY_FOR_DILEMMA  (if priming_metric new → DASHBOARD_WALKTHROUGH)
+    PARTY_DEDUCTION      ← party-specific deduction challenge
+      ↓ SUBMIT_PARTY_DEDUCTION
+    PARTY_VOTE           ← "what did your party advocate?"
+      ↓ CAST_PARTY_VOTE + ADVANCE_TO_NEXT_PARTY_VOTER (repeats; pass screen between players)
+  DILEMMA_REVEAL         ← all party positions shown, per-player scoring, replay CTA
+    ↓ APPLY_DILEMMA_OUTCOME
+      → DASHBOARD        (if more events remain in era)
+      → ERA_SCORE_BOARD  (if last event)
 ERA_SCORE_BOARD
   ↓ NEXT_ERA
-    → ERA_INTRO               (if more eras remain)
-    → GAME_OVER               (if last era)
+    → ERA_INTRO          (if more eras remain)
+    → GAME_OVER          (if last era)
 GAME_OVER
   ↓ RESTART_GAME → ERA_INTRO
 ```
 
-**No setup screen.** `initialState` auto-starts at `ERA_INTRO` with 3 generic players (Player 1/2/3).
+**Event cursor:** `state.currentEraEvents` is an `EraEventRef[]` built at era start, sorted by `year`. `state.currentEraEventIndex` advances after each `DISMISS_CATALYST` or `APPLY_DILEMMA_OUTCOME`.
+
+**Replay:** from `DILEMMA_REVEAL`, any player can re-enter `PARTY_DEDUCTION → PARTY_VOTE` as a different party (unscored — no `currentVotes` write, result goes to `replayHistory`).
 
 ---
 
 ## Scoring
 
-- **Correct vote** (player predicted the historical choice): `+20 pts`
-- **Wrong vote**: `-debt.penalty_points` (varies per dilemma, usually 10–15)
+- **Correct party vote** (player predicted their party's historical position): `+20 pts`
+- **Wrong party vote**: `-debt.penalty_points` (varies per dilemma, usually 10–15)
+- **Skip vote** (`__SKIP__`): `0 pts` (available when `defaultPlayerCount >= 2`)
 - **Correct deduction**: `+challenge.points_value` (usually 20 pts)
-- Wrong deduction: no penalty
+- **Replay** (unscored): no score change; result written to `state.replayHistory`
 
-Scoring is in `src/engine/scoring.ts`. The reducer applies vote scores during `APPLY_DILEMMA_OUTCOME` and deduction scores during `SUBMIT_CHARACTER_ANSWER`. Only `state.players.slice(0, state.currentDilemmaPlayerCount)` participate in each dilemma — non-selected players are invisible on that dilemma's screens.
+Scoring is in `src/engine/scoring.ts`. `scorePartyVote()` compares `vote.choiceId` against `party_positions[partyId].advocated_option_id`. Historical truth is **never** asked of players — it is only revealed in `DILEMMA_REVEAL`. Only `state.players.slice(0, state.defaultPlayerCount)` participate; all players play every dilemma (no per-dilemma player-count UI).
 
 ---
 
@@ -151,17 +161,23 @@ Dilemma = {
 
 | Component | Phase(s) | Key values used |
 |-----------|----------|-----------------|
+| `PlayerSetup` | `SETUP` | `dispatch CONFIRM_SETUP` |
 | `EraIntro` | `ERA_INTRO` | `currentEra`, `eraMeta[currentEra.id]` |
 | `CatalystGate` | `CATALYST_GATE` | `currentCatalyst`, `actions.dismissCatalyst()` |
-| `Dashboard` | `DASHBOARD` | `currentEra`, `state.chartData`, `state.unlockedWidgets` |
-| `DilemmaPlayerSelect` | `DILEMMA_PLAYER_SELECT` | `currentDilemma`, `actions.selectPlayerCount()` |
-| `CharacterRegistry` | `CHARACTER_DETECTIVE` | `charactersForEra`, `state.currentDilemmaPlayerCount` |
-| `DilemmaModal` | `DILEMMA_VOTE` + `DILEMMA_REVEAL` | `currentVoter`, `actions.submitVote()`, `actions.advanceFromReveal()` |
+| `DashboardWalkthrough` | `DASHBOARD_WALKTHROUGH` | `state.walkthroughTargetMetricId`, `dispatch DISMISS_WALKTHROUGH` |
+| `Dashboard` | `DASHBOARD` | `viewingEra`, `state.chartData`, `state.dashboardWidgets` |
+| `PartyPick` | `PARTY_PICK` | `currentVoter`, `dispatch SELECT_PARTY_FOR_DILEMMA` |
+| `PartyDeduction` | `PARTY_DEDUCTION` | `currentDilemma.party_deductions`, `state.dilemmaPartyChoices` |
+| `PartyVote` | `PARTY_VOTE` | `currentDilemma`, `currentVoter`, `dispatch CAST_PARTY_VOTE` |
+| `DilemmaModal` | `DILEMMA_REVEAL` | `currentDilemma.party_positions`, `state.currentVotes`, `actions.advanceFromReveal()` |
 | `ScoreBoard` | `ERA_SCORE_BOARD` | `sortedPlayers`, `activePatchDetails` |
 | `GameOver` | `GAME_OVER` | `sortedPlayers`, `activePatchDetails` |
 | `GlossaryQuiz` | overlay (any phase) | `activeGlossaryTermData` |
+| `GlossaryPanel` | overlay (any phase) | `state.glossaryPanelOpen` |
+| `MiniDashboard` | overlay (any phase) | `state.miniDashboardOpen`, `state.macroMetrics` |
+| `TimelineFooter` | persistent (hidden on ERA_INTRO/PARTY_VOTE) | `state.eraOrder`, `state.viewingEraIndex` |
 
-`Layout` is a shared wrapper (top bar: era name, player scores, language toggle). Used by Dashboard, CharacterRegistry, DilemmaModal, ScoreBoard, GameOver.
+`Layout` wraps Dashboard, DilemmaModal, PartyPick, PartyDeduction, PartyVote, ScoreBoard, GameOver — provides header with era name, player scores + party badges, language toggle.
 
 ---
 
@@ -198,11 +214,15 @@ font-mono           used for ALL text in this project (no sans-serif)
 
 ## Known Issues
 
-1. **Era 0 deductions always show "Incorrect"** — correct options for Era 0 characters have `is_correct_if_patch_present` set, but no patches exist at game start. Fix: set `is_correct_if_patch_present: undefined` on the correct options in `gameData.ts` for all characters in `E_GILDED`.
+1. **Eras 1–5 gated** — `E_PROGRESSIVE`, `E_NEW_DEAL`, `E_GREAT_SOCIETY`, `E_MANAGED_CARE`, `E_ACA_ERA` dilemmas have no `party_positions` and show a "coming soon" card. Players can Skip through them. Full migration is in `docs/todo.md`.
 
-2. **Player names are fixed** — `initialState` hardcodes "Player 1/2/3". A lightweight name-entry step before `ERA_INTRO` would improve the experience.
+2. **`CharacterEvolution.deduction_challenge`** — this field is now unused; deductions moved to `Dilemma.party_deductions`. Safe to remove from the type when migrating remaining eras.
 
 3. **Glossary quiz has no score feedback** — `CLOSE_GLOSSARY` awards points silently. A brief "+10 pts" toast would close the loop.
+
+4. **Party SVGs not yet created** — `public/assets/parties/` directory is seeded but empty. `PartyPick` falls back to emoji icons. SVG generation is in `docs/todo.md`.
+
+5. **TimelineFooter imports `gameData` directly** — violates the GL-8 rule. Fix: add `eraOrder` and era name data to the GameContext selectors.
 
 ---
 
