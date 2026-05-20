@@ -111,6 +111,9 @@ export const initialState: GameState = {
   glossaryPanelOpen: false,
   miniDashboardOpen: false,
   entityGraph: { nodes: [], edges: [] },
+  dilemmaPartyChoices: {},
+  replayHistory: [],
+  replayingPlayerId: null,
 };
 
 // ─── Action Types ──────────────────────────────────────────────────────────────

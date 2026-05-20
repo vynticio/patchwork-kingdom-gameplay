@@ -116,6 +116,11 @@ export interface HistoricalTruthNode {
   world_comparison?: WorldComparison;    // optional international comparison panel
 }
 
+export interface PartyPosition {
+  advocated_option_id: string;
+  rationale: LS;
+}
+
 export interface Dilemma {
   id: string;
   year: number;
@@ -124,6 +129,16 @@ export interface Dilemma {
   the_historical_dilemma: LS;
   options: Record<string, DilemmaOption>;
   historical_truth_node: HistoricalTruthNode;
+
+  // Optional — only present for fully-authored eras; gating UI checks presence
+  party_positions?: Record<PartyId, PartyPosition>;
+  party_deductions?: Record<PartyId, DeductionChallenge>;
+  priming_metric?: {
+    metric_id: string;
+    label: LS;
+    value: number;
+    explanation: LS;
+  };
 }
 
 // ─── Dashboard Widget System ──────────────────────────────────────────────────
@@ -313,6 +328,9 @@ export type GamePhase =
   | 'DASHBOARD'
   | 'DASHBOARD_WALKTHROUGH'
   | 'CHARACTER_DETECTIVE'
+  | 'PARTY_PICK'
+  | 'PARTY_DEDUCTION'
+  | 'PARTY_VOTE'
   | 'DILEMMA_VOTE'
   | 'DILEMMA_REVEAL'
   | 'ERA_SCORE_BOARD'
@@ -350,4 +368,14 @@ export interface GameState {
   glossaryPanelOpen: boolean;
   miniDashboardOpen: boolean;
   entityGraph: { nodes: EntityNode[]; edges: EntityEdge[] };
+  /** Per-dilemma: which party each player chose. Cleared on APPLY_DILEMMA_OUTCOME. */
+  dilemmaPartyChoices: Record<string, PartyId>;
+  replayHistory: Array<{
+    dilemmaId: string;
+    playerId: string;
+    partyId: PartyId;
+    voteCorrect: boolean;
+    deductionCorrect: boolean;
+  }>;
+  replayingPlayerId: string | null;
 }
