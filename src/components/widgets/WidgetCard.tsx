@@ -5,6 +5,7 @@ import { PatchCardWidget } from './PatchCardWidget'
 import { CharacterCardWidget } from './CharacterCardWidget'
 import { CatalystCardWidget } from './CatalystCardWidget'
 import { StatChartWidget } from './StatChartWidget'
+import { EntityGraphWidget } from './EntityGraphWidget'
 
 const sizeClasses: Record<string, string> = {
   small: 'col-span-1 row-span-1',
@@ -50,7 +51,8 @@ export function WidgetCard({ widget }: { widget: DashboardWidget }) {
         {widget.type === 'character_card' && <CharacterCardWidget widget={widget} />}
         {widget.type === 'catalyst_card' && <CatalystCardWidget widget={widget} />}
         {widget.type === 'stat_chart' && <StatChartWidget widget={widget} />}
-        {(widget.type === 'entity_graph' || widget.type === 'world_compare') && (
+        {widget.type === 'entity_graph' && <EntityGraphWidget widget={widget} />}
+        {widget.type === 'world_compare' && (
           <div className="font-mono text-xs text-ink-600 flex items-center justify-center h-full">
             Coming soon
           </div>
