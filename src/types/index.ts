@@ -19,7 +19,6 @@ export interface Player {
   name: string;
   score: number;
   color: string;
-  partyId: PartyId | null;
   collectedTermIds: string[];   // glossary term IDs collected during this player's turns
 }
 

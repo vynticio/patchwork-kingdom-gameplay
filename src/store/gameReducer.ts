@@ -58,9 +58,9 @@ export const initialState: GameState = {
   phase: 'SETUP',
   language: 'en',
   players: [
-    { id: 'P1', name: 'Player 1', score: 0, color: playerColors[0], partyId: null, collectedTermIds: [] },
-    { id: 'P2', name: 'Player 2', score: 0, color: playerColors[1], partyId: null, collectedTermIds: [] },
-    { id: 'P3', name: 'Player 3', score: 0, color: playerColors[2], partyId: null, collectedTermIds: [] },
+    { id: 'P1', name: 'Player 1', score: 0, color: playerColors[0], collectedTermIds: [] },
+    { id: 'P2', name: 'Player 2', score: 0, color: playerColors[1], collectedTermIds: [] },
+    { id: 'P3', name: 'Player 3', score: 0, color: playerColors[2], collectedTermIds: [] },
   ],
   eraOrder: [...defaultEraOrder],
   currentEraIndex: 0,
@@ -166,7 +166,6 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         name: name.trim() || `Player ${i + 1}`,
         score: 0,
         color: playerColors[i],
-        partyId: null as PartyId | null,
         collectedTermIds: [] as string[],
       }));
       return { ...state, players, defaultPlayerCount: action.playerCount, phase: 'ERA_INTRO' };

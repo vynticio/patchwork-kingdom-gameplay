@@ -1,9 +1,14 @@
 import { useGame } from '../store/GameContext'
 import { parties } from '../data/playerConfig'
 
+const PARTY_BADGE_PHASES = new Set([
+  'PARTY_PICK', 'PARTY_DEDUCTION', 'PARTY_VOTE', 'DILEMMA_REVEAL',
+])
+
 export function Layout({ children }: { children: React.ReactNode }) {
   const { state, dispatch, t, loc, currentEra } = useGame()
   const dir = state.language === 'he' ? 'rtl' : 'ltr'
+  const showPartyBadge = PARTY_BADGE_PHASES.has(state.phase)
 
   return (
     <div dir={dir} className="min-h-screen bg-ink-950 flex flex-col">
@@ -19,16 +24,14 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
         <div className="flex items-center gap-3 flex-shrink-0">
           {state.players.map(p => {
-            const party = p.partyId ? parties.find(party => party.id === p.partyId) : null
+            const choiceId = state.dilemmaPartyChoices[p.id]
+            const party = showPartyBadge && choiceId ? parties.find(party => party.id === choiceId) : null
             return (
               <div key={p.id} className="flex items-center gap-1.5">
                 <div className="w-2 h-2 rounded-full flex-shrink-0" style={{ backgroundColor: p.color }} />
                 <span className="font-mono text-xs text-ink-400 hidden md:block">{p.name}</span>
                 {party && (
-                  <span
-                    className="font-mono text-xs"
-                    title={loc(party.name)}
-                  >
+                  <span className="font-mono text-xs" title={loc(party.name)}>
                     {party.icon}
                   </span>
                 )}
