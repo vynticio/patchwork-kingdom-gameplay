@@ -6,16 +6,12 @@ import { scoreVote, scoreDeduction } from '../engine/scoring';
 // ─── Helpers (must be above initialState) ────────────────────────────────────
 function applyMetrics(current: MacroMetrics, mods: MetricModifiers): MacroMetrics {
   const clamp = (v: number) => Math.max(0, Math.min(100, v));
-  return {
-    royal_treasury_or_federal_power:
-      clamp(current.royal_treasury_or_federal_power + (mods.royal_treasury_or_federal_power ?? 0)),
-    social_cohesion_or_labor_protection:
-      clamp(current.social_cohesion_or_labor_protection + (mods.social_cohesion_or_labor_protection ?? 0)),
-    market_capitalization_private:
-      clamp(current.market_capitalization_private + (mods.market_capitalization_private ?? 0)),
-    institutional_debt_index:
-      clamp(current.institutional_debt_index + (mods.institutional_debt_index ?? 0)),
-  };
+  const out: MacroMetrics = { ...current };
+  for (const [key, delta] of Object.entries(mods)) {
+    if (delta === undefined) continue;
+    out[key] = clamp((out[key] ?? 0) + delta);
+  }
+  return out;
 }
 
 function addPoints(players: Player[], playerId: string, delta: number): Player[] {

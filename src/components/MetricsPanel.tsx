@@ -1,5 +1,5 @@
 import { useGame } from '../store/GameContext'
-import { metricConfig } from '../data/metrics'
+import { listMetrics } from '../data/metrics'
 
 interface MetricsPanelProps {
   compact?: boolean
@@ -18,14 +18,14 @@ export function MetricsPanel({ compact = false }: MetricsPanelProps) {
       )}
 
       <div className={`${compact ? 'space-y-2' : 'space-y-3'} mb-${compact ? '2' : '4'}`}>
-        {metricConfig.map(({ key, labelKey, color, goodHigh }) => {
-          const value = macroMetrics[key]
+        {listMetrics().map(({ id, label, color, goodHigh }) => {
+          const value = macroMetrics[id] ?? 0
           const isBad = goodHigh ? value < 30 : value > 70
           return (
-            <div key={key}>
+            <div key={id}>
               <div className="flex justify-between items-center mb-1">
                 <span className={`font-mono text-ink-300 ${compact ? 'text-[10px]' : 'text-xs'}`}>
-                  {t(labelKey)}
+                  {loc(label)}
                 </span>
                 <span
                   className={`font-mono font-bold ${compact ? 'text-[10px]' : 'text-xs'}`}

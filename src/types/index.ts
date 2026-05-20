@@ -23,19 +23,16 @@ export interface Player {
 }
 
 // ─── Metrics ──────────────────────────────────────────────────────────────────
-export interface MetricModifiers {
-  royal_treasury_or_federal_power?: number;
-  social_cohesion_or_labor_protection?: number;
-  market_capitalization_private?: number;
-  institutional_debt_index?: number;
-}
+/** Dynamic metric map. Values clamped 0–100. New metrics may be introduced by catalysts/dilemmas. */
+export type MacroMetrics = Record<string, number>;
+export type MetricModifiers = Partial<Record<string, number>>;
 
-export interface MacroMetrics {
-  royal_treasury_or_federal_power: number;
-  social_cohesion_or_labor_protection: number;
-  market_capitalization_private: number;
-  institutional_debt_index: number;
-}
+/** String-literal union of the four metrics that exist at game start. */
+export type FounderMetricId =
+  | 'royal_treasury_or_federal_power'
+  | 'social_cohesion_or_labor_protection'
+  | 'market_capitalization_private'
+  | 'institutional_debt_index';
 
 // ─── Patches ──────────────────────────────────────────────────────────────────
 export interface StructuralDebt {

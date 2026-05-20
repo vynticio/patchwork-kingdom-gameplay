@@ -1,21 +1,21 @@
 import { useGame } from '../../store/GameContext'
-import { metricConfig } from '../../data/metrics'
+import { listMetrics } from '../../data/metrics'
 import type { DashboardWidget } from '../../types'
 
 export function MetricPanelWidget({ widget: _widget }: { widget: DashboardWidget }) {
-  const { state, t } = useGame()
+  const { state, loc } = useGame()
   const { macroMetrics } = state
 
   return (
     <div className="h-full flex flex-col">
       <div className="space-y-3">
-        {metricConfig.map(({ key, labelKey, color, goodHigh }) => {
-          const value = macroMetrics[key]
+        {listMetrics().map(({ id, label, color, goodHigh }) => {
+          const value = macroMetrics[id] ?? 0
           const isBad = goodHigh ? value < 30 : value > 70
           return (
-            <div key={key}>
+            <div key={id}>
               <div className="flex justify-between items-center mb-1">
-                <span className="font-mono text-xs text-ink-300">{t(labelKey)}</span>
+                <span className="font-mono text-xs text-ink-300">{loc(label)}</span>
                 <span className="font-mono text-xs font-bold" style={{ color: isBad ? '#f43f5e' : color }}>
                   {value}
                 </span>
