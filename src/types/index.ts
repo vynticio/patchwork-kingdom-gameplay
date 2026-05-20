@@ -19,6 +19,7 @@ export interface Player {
   score: number;
   color: string;
   partyId: PartyId | null;
+  collectedTermIds: string[];   // glossary term IDs collected during this player's turns
 }
 
 // ─── Metrics ──────────────────────────────────────────────────────────────────
@@ -305,4 +306,5 @@ export interface GameState {
   characterAnswers: Record<string, string>; // characterId -> optionId
   selectedStateCode: string | null;
   activeGlossaryTerm: string | null;
+  glossaryPanelOpen: boolean;
 }

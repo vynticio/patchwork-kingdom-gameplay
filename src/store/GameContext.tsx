@@ -50,6 +50,9 @@ interface GameContextValue {
     selectPlayerCount: (count: number) => void;
     setDefaultPlayerCount: (count: number) => void;
     proceedToDilemma: () => void;
+    toggleGlossaryPanel: () => void;
+    collectGlossaryTerm: (playerId: string, termId: string) => void;
+    closeGlossaryWithCollection: (termId: string | null, wasCorrect: boolean, awardToPlayerId?: string) => void;
   };
 }
 
@@ -57,6 +60,8 @@ const GameContext = createContext<GameContextValue | null>(null);
 
 export function GameProvider({ children }: { children: React.ReactNode }) {
   const [state, dispatch] = useReducer(gameReducer, initialState);
+  const stateRef = React.useRef(state);
+  React.useEffect(() => { stateRef.current = state; }, [state]);
   const t = useT(state.language);
   const loc = (s: LS | string): string =>
     typeof s === 'string' ? s : s[state.language];
@@ -84,6 +89,30 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
     },
     proceedToDilemma() {
       dispatch({ type: 'GO_TO_DILEMMA_SETUP' });
+    },
+    toggleGlossaryPanel() {
+      dispatch({ type: 'TOGGLE_GLOSSARY_PANEL' });
+    },
+    collectGlossaryTerm(playerId: string, termId: string) {
+      dispatch({ type: 'COLLECT_GLOSSARY_TERM', playerId, termId });
+    },
+    closeGlossaryWithCollection(termId: string | null, wasCorrect: boolean, awardToPlayerId?: string) {
+      // Dispatch CLOSE_GLOSSARY with points info for the selected player
+      dispatch({ type: 'CLOSE_GLOSSARY', playerId: awardToPlayerId, correct: wasCorrect });
+      if (wasCorrect && termId) {
+        const phase = stateRef.current.phase;
+        const playerCount = stateRef.current.currentDilemmaPlayerCount;
+        if (phase === 'CHARACTER_DETECTIVE') {
+          const idx = stateRef.current.deductionPlayerIndex;
+          const playerId = stateRef.current.players[idx]?.id;
+          if (playerId) dispatch({ type: 'COLLECT_GLOSSARY_TERM', playerId, termId });
+        } else {
+          // Award collection to all participating players
+          stateRef.current.players.slice(0, playerCount).forEach(p => {
+            dispatch({ type: 'COLLECT_GLOSSARY_TERM', playerId: p.id, termId });
+          });
+        }
+      }
     },
   };
 

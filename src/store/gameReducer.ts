@@ -45,9 +45,9 @@ export const initialState: GameState = {
   phase: 'SETUP',
   language: 'en',
   players: [
-    { id: 'P1', name: 'Player 1', score: 0, color: playerColors[0], partyId: null },
-    { id: 'P2', name: 'Player 2', score: 0, color: playerColors[1], partyId: null },
-    { id: 'P3', name: 'Player 3', score: 0, color: playerColors[2], partyId: null },
+    { id: 'P1', name: 'Player 1', score: 0, color: playerColors[0], partyId: null, collectedTermIds: [] },
+    { id: 'P2', name: 'Player 2', score: 0, color: playerColors[1], partyId: null, collectedTermIds: [] },
+    { id: 'P3', name: 'Player 3', score: 0, color: playerColors[2], partyId: null, collectedTermIds: [] },
   ],
   eraOrder: [...defaultEraOrder],
   currentEraIndex: 0,
@@ -85,6 +85,7 @@ export const initialState: GameState = {
   characterAnswers: {},
   selectedStateCode: null,
   activeGlossaryTerm: null,
+  glossaryPanelOpen: false,
 };
 
 // ─── Action Types ──────────────────────────────────────────────────────────────
@@ -113,6 +114,8 @@ export type GameAction =
   | { type: 'SELECT_STATE'; code: string | null }
   | { type: 'OPEN_GLOSSARY'; termId: string }
   | { type: 'CLOSE_GLOSSARY'; playerId?: string; correct?: boolean }
+  | { type: 'TOGGLE_GLOSSARY_PANEL' }
+  | { type: 'COLLECT_GLOSSARY_TERM'; playerId: string; termId: string }
   | { type: 'RESTART_GAME' };
 
 // ─── Reducer ───────────────────────────────────────────────────────────────────
@@ -129,6 +132,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         score: 0,
         color: playerColors[i],
         partyId: null as PartyId | null,
+        collectedTermIds: [] as string[],
       }));
       return { ...state, players, phase: 'ERA_INTRO' };
     }
@@ -453,6 +457,18 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         players = addPoints(players, action.playerId, 10);
       }
       return { ...state, activeGlossaryTerm: null, players };
+    }
+
+    case 'TOGGLE_GLOSSARY_PANEL':
+      return { ...state, glossaryPanelOpen: !state.glossaryPanelOpen };
+
+    case 'COLLECT_GLOSSARY_TERM': {
+      const players = state.players.map(p =>
+        p.id === action.playerId && !p.collectedTermIds.includes(action.termId)
+          ? { ...p, collectedTermIds: [...p.collectedTermIds, action.termId] }
+          : p
+      );
+      return { ...state, players };
     }
 
     case 'RESTART_GAME':
