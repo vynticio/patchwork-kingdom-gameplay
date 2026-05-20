@@ -7,7 +7,7 @@ export function TimelineFooter() {
 
   const hidden =
     state.phase === 'ERA_INTRO' ||
-    state.phase === 'DILEMMA_VOTE'
+    state.phase === 'PARTY_VOTE'
   if (hidden) return null
 
   const viewingIdx = state.viewingEraIndex ?? state.currentEraIndex
