@@ -11,11 +11,28 @@ import { DilemmaModal }          from './components/DilemmaModal'
 import { ScoreBoard }            from './components/ScoreBoard'
 import { GameOver }              from './components/GameOver'
 import { GlossaryQuiz }          from './components/GlossaryQuiz'
+import { GlossaryPanel }         from './components/GlossaryPanel'
 import { WalkthroughModal }      from './components/WalkthroughModal'
 import type { GamePhase }        from './types'
 
+function GlossaryToggleButton() {
+  const { state, actions, t } = useGame()
+  // Suppress during vote to protect secrecy
+  if (state.phase === 'DILEMMA_VOTE') return null
+
+  return (
+    <button
+      onClick={() => actions.toggleGlossaryPanel()}
+      className="fixed bottom-4 end-4 z-30 bg-ink-800 border border-ink-700 hover:border-amber-500 hover:text-amber-400 text-ink-400 font-mono text-xs px-3 py-2 transition-colors flex items-center gap-1.5"
+    >
+      <span>📖</span>
+      <span className="hidden sm:inline">{t('glossary_panel_toggle')}</span>
+    </button>
+  )
+}
+
 function GameRouter() {
-  const { state } = useGame()
+  const { state, actions } = useGame()
   const [visible, setVisible]           = useState(true)
   const [renderedPhase, setRenderedPhase] = useState<GamePhase>(state.phase)
   const [showWalkthrough, setShowWalkthrough] = useState(() => {
@@ -56,6 +73,15 @@ function GameRouter() {
         {phase === 'ERA_SCORE_BOARD'     && <ScoreBoard />}
         {phase === 'GAME_OVER'           && <GameOver />}
       </div>
+      {/* Glossary overlay — click-outside-to-close backdrop */}
+      {state.glossaryPanelOpen && (
+        <div
+          className="fixed inset-0 z-30 bg-ink-950/50"
+          onClick={() => actions.toggleGlossaryPanel()}
+        />
+      )}
+      <GlossaryPanel />
+      <GlossaryToggleButton />
     </>
   )
 }

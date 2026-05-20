@@ -184,6 +184,14 @@ const translations = {
     deduction_pass_device: 'Pass the device to the next player for deductions.',
     deduction_player_turn: "{name}'s Turn — Deduction Phase",
     deduction_ready: "I'm Ready →",
+
+    // Glossary Panel (PG-2)
+    glossary_panel_title: 'Glossary',
+    glossary_collecting_for: 'Collecting for:',
+    glossary_terms_collected: 'terms',
+    glossary_search_placeholder: 'Search terms…',
+    glossary_no_results: 'No terms match your search.',
+    glossary_panel_toggle: 'Glossary',
   },
   he: {
     // App
@@ -368,6 +376,14 @@ const translations = {
     deduction_pass_device: 'העבר את המכשיר לשחקן הבא לניכויים.',
     deduction_player_turn: 'תורו של {name} — שלב הניכוי',
     deduction_ready: 'אני מוכן →',
+
+    // Glossary Panel (PG-2)
+    glossary_panel_title: 'מילון מונחים',
+    glossary_collecting_for: 'אוסף עבור:',
+    glossary_terms_collected: 'מונחים',
+    glossary_search_placeholder: 'חפש מונחים…',
+    glossary_no_results: 'לא נמצאו מונחים תואמים.',
+    glossary_panel_toggle: 'מילון',
   },
 } as const;
 
