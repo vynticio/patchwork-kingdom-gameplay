@@ -1,0 +1,211 @@
+[
+  {
+    "id": "era_hero_E_GILDED",
+    "category": "era_hero",
+    "label": "Era Hero: The Gilded Age (1875 – 1891)",
+    "expectedPath": "images/eras/e_gilded_hero.jpg",
+    "prompt": "steel engraving, cross-hatching, monochrome with amber highlights — an industrial factory floor with workers, steam machinery, and patent medicine advertisements on the walls. gritty, smoky, industrial optimism shadowed by exploitation. Color palette: #f59e0b as dominant accent, dark #1c1008 background. Highly detailed, historically accurate, cinematic composition, no text, no watermarks. Aspect ratio 16:9.",
+    "negativePrompt": "text, watermark, modern elements, cartoonish, anime",
+    "aspectRatio": "16:9",
+    "eraId": "E_GILDED",
+    "sourceId": "E_GILDED"
+  },
+  {
+    "id": "era_hero_E_PROGRESSIVE",
+    "category": "era_hero",
+    "label": "Era Hero: The Progressive Era (1910 – 1920)",
+    "expectedPath": "images/eras/e_progressive_hero.jpg",
+    "prompt": "halftone newspaper illustration, sepia-toned, documentary realism — a reformers' meeting hall with charts, graphs, and newspaper headlines about public health. earnest, institutional, urgent but hopeful. Color palette: #3b82f6 as dominant accent, dark #0a0f1e background. Highly detailed, historically accurate, cinematic composition, no text, no watermarks. Aspect ratio 16:9.",
+    "negativePrompt": "text, watermark, modern elements, cartoonish, anime",
+    "aspectRatio": "16:9",
+    "eraId": "E_PROGRESSIVE",
+    "sourceId": "E_PROGRESSIVE"
+  },
+  {
+    "id": "char_portrait_C_PATENT_DOC_E_GILDED",
+    "category": "character_portrait",
+    "label": "Portrait: Dr. Elias Ward, Patent Medicine Magnate in The Gilded Age",
+    "expectedPath": "images/characters/C_PATENT_DOC_e_gilded.jpg",
+    "prompt": "steel engraving, cross-hatching, monochrome with amber highlights portrait of individual occupying the role of Dr. Elias Ward, Patent Medicine Magnate in 1875 – 1891 America. Entrepreneurial Huckster. formal Victorian portrait, gaslight shadows, heavy wool and silk. No background clutter. Square composition.",
+    "negativePrompt": "modern clothing, anachronistic elements, text, watermark, full body (bust only)",
+    "aspectRatio": "1:1",
+    "eraId": "E_GILDED",
+    "sourceId": "C_PATENT_DOC"
+  },
+  {
+    "id": "char_portrait_C_PATENT_DOC_E_PROGRESSIVE",
+    "category": "character_portrait",
+    "label": "Portrait: Dr. E. Ward, AMA Standards Committee Member in The Progressive Era",
+    "expectedPath": "images/characters/C_PATENT_DOC_e_progressive.jpg",
+    "prompt": "halftone newspaper illustration, sepia-toned, documentary realism portrait of individual occupying the role of Dr. E. Ward, AMA Standards Committee Member in 1910 – 1920 America. Regulatory Gatekeeper. Edwardian formal, high collar, wire-rim glasses, civic gravitas. No background clutter. Square composition.",
+    "negativePrompt": "modern clothing, anachronistic elements, text, watermark, full body (bust only)",
+    "aspectRatio": "1:1",
+    "eraId": "E_PROGRESSIVE",
+    "sourceId": "C_PATENT_DOC"
+  },
+  {
+    "id": "char_portrait_C_LABOR_LEADER_E_GILDED",
+    "category": "character_portrait",
+    "label": "Portrait: Samuel Greaves, Knights of Labor Organizer in The Gilded Age",
+    "expectedPath": "images/characters/C_LABOR_LEADER_e_gilded.jpg",
+    "prompt": "steel engraving, cross-hatching, monochrome with amber highlights portrait of individual occupying the role of Samuel Greaves, Knights of Labor Organizer in 1875 – 1891 America. Radical Reformer. formal Victorian portrait, gaslight shadows, heavy wool and silk. No background clutter. Square composition.",
+    "negativePrompt": "modern clothing, anachronistic elements, text, watermark, full body (bust only)",
+    "aspectRatio": "1:1",
+    "eraId": "E_GILDED",
+    "sourceId": "C_LABOR_LEADER"
+  },
+  {
+    "id": "char_portrait_C_LABOR_LEADER_E_PROGRESSIVE",
+    "category": "character_portrait",
+    "label": "Portrait: Samuel Greaves Jr., AALL Health Insurance Advocate in The Progressive Era",
+    "expectedPath": "images/characters/C_LABOR_LEADER_e_progressive.jpg",
+    "prompt": "halftone newspaper illustration, sepia-toned, documentary realism portrait of individual occupying the role of Samuel Greaves Jr., AALL Health Insurance Advocate in 1910 – 1920 America. Progressive Pragmatist. Edwardian formal, high collar, wire-rim glasses, civic gravitas. No background clutter. Square composition.",
+    "negativePrompt": "modern clothing, anachronistic elements, text, watermark, full body (bust only)",
+    "aspectRatio": "1:1",
+    "eraId": "E_PROGRESSIVE",
+    "sourceId": "C_LABOR_LEADER"
+  },
+  {
+    "id": "char_portrait_C_RAILROAD_CORP_E_GILDED",
+    "category": "character_portrait",
+    "label": "Portrait: Transcontinental Rail Syndicate in The Gilded Age",
+    "expectedPath": "images/characters/C_RAILROAD_CORP_e_gilded.jpg",
+    "prompt": "steel engraving, cross-hatching, monochrome with amber highlights portrait of institutional representative of Transcontinental Rail Syndicate in 1875 – 1891 America. Industrial Titan. formal Victorian portrait, gaslight shadows, heavy wool and silk. No background clutter. Square composition.",
+    "negativePrompt": "modern clothing, anachronistic elements, text, watermark, full body (bust only)",
+    "aspectRatio": "1:1",
+    "eraId": "E_GILDED",
+    "sourceId": "C_RAILROAD_CORP"
+  },
+  {
+    "id": "char_portrait_C_RAILROAD_CORP_E_PROGRESSIVE",
+    "category": "character_portrait",
+    "label": "Portrait: National Manufacturers Association in The Progressive Era",
+    "expectedPath": "images/characters/C_RAILROAD_CORP_e_progressive.jpg",
+    "prompt": "halftone newspaper illustration, sepia-toned, documentary realism portrait of institutional representative of National Manufacturers Association in 1910 – 1920 America. Anti-Regulation Lobby. Edwardian formal, high collar, wire-rim glasses, civic gravitas. No background clutter. Square composition.",
+    "negativePrompt": "modern clothing, anachronistic elements, text, watermark, full body (bust only)",
+    "aspectRatio": "1:1",
+    "eraId": "E_PROGRESSIVE",
+    "sourceId": "C_RAILROAD_CORP"
+  },
+  {
+    "id": "org_logo_C_RAILROAD_CORP",
+    "category": "org_logo",
+    "label": "Org Logo: The Railroad Barons",
+    "expectedPath": "images/orgs/c_railroad_corp_logo.png",
+    "prompt": "Institutional emblem or seal for Transcontinental Rail Syndicate, a organization in 1875 – 1891 America. steel engraving, cross-hatching, monochrome with amber highlights. Simple, bold, period-accurate. Transparent background. No literal depictions of people.",
+    "negativePrompt": "photographs, realistic faces, modern design, watermark, text other than stylized monogram",
+    "aspectRatio": "1:1",
+    "eraId": "E_GILDED",
+    "sourceId": "C_RAILROAD_CORP"
+  },
+  {
+    "id": "patch_icon_P_VAX_MANDATE",
+    "category": "patch_icon",
+    "label": "Patch Icon: Compulsory Vaccination Precedent (1882)",
+    "expectedPath": "images/patches/p_vax_mandate.png",
+    "prompt": "steel engraving, cross-hatching, monochrome with amber highlights symbolic icon representing \"Compulsory Vaccination Precedent (1882)\" in American healthcare policy, 1875 – 1891. Abstract to semi-representational. Monochromatic with #f59e0b highlight. Square format.",
+    "negativePrompt": "realistic, photographic, text, watermark, faces",
+    "aspectRatio": "1:1",
+    "eraId": "E_GILDED",
+    "sourceId": "P_VAX_MANDATE"
+  },
+  {
+    "id": "patch_icon_P_EMPLOYER_TIE",
+    "category": "patch_icon",
+    "label": "Patch Icon: Employment-Tied Healthcare Template (1887)",
+    "expectedPath": "images/patches/p_employer_tie.png",
+    "prompt": "steel engraving, cross-hatching, monochrome with amber highlights symbolic icon representing \"Employment-Tied Healthcare Template (1887)\" in American healthcare policy, 1875 – 1891. Abstract to semi-representational. Monochromatic with #f59e0b highlight. Square format.",
+    "negativePrompt": "realistic, photographic, text, watermark, faces",
+    "aspectRatio": "1:1",
+    "eraId": "E_GILDED",
+    "sourceId": "P_EMPLOYER_TIE"
+  },
+  {
+    "id": "patch_icon_P_PATENT_MED_VOID",
+    "category": "patch_icon",
+    "label": "Patch Icon: Patent Medicine Regulatory Void (1891)",
+    "expectedPath": "images/patches/p_patent_med_void.png",
+    "prompt": "steel engraving, cross-hatching, monochrome with amber highlights symbolic icon representing \"Patent Medicine Regulatory Void (1891)\" in American healthcare policy, 1875 – 1891. Abstract to semi-representational. Monochromatic with #f59e0b highlight. Square format.",
+    "negativePrompt": "realistic, photographic, text, watermark, faces",
+    "aspectRatio": "1:1",
+    "eraId": "E_GILDED",
+    "sourceId": "P_PATENT_MED_VOID"
+  },
+  {
+    "id": "patch_icon_P_NHI_DEFEAT",
+    "category": "patch_icon",
+    "label": "Patch Icon: National Health Insurance Defeat (1917)",
+    "expectedPath": "images/patches/p_nhi_defeat.png",
+    "prompt": "halftone newspaper illustration, sepia-toned, documentary realism symbolic icon representing \"National Health Insurance Defeat (1917)\" in American healthcare policy, 1910 – 1920. Abstract to semi-representational. Monochromatic with #3b82f6 highlight. Square format.",
+    "negativePrompt": "realistic, photographic, text, watermark, faces",
+    "aspectRatio": "1:1",
+    "eraId": "E_PROGRESSIVE",
+    "sourceId": "P_NHI_DEFEAT"
+  },
+  {
+    "id": "patch_icon_P_FLEXNER_MONOPOLY",
+    "category": "patch_icon",
+    "label": "Patch Icon: AMA Licensing Monopoly (1912)",
+    "expectedPath": "images/patches/p_flexner_monopoly.png",
+    "prompt": "halftone newspaper illustration, sepia-toned, documentary realism symbolic icon representing \"AMA Licensing Monopoly (1912)\" in American healthcare policy, 1910 – 1920. Abstract to semi-representational. Monochromatic with #3b82f6 highlight. Square format.",
+    "negativePrompt": "realistic, photographic, text, watermark, faces",
+    "aspectRatio": "1:1",
+    "eraId": "E_PROGRESSIVE",
+    "sourceId": "P_FLEXNER_MONOPOLY"
+  },
+  {
+    "id": "dilemma_scene_D_E0_VAX",
+    "category": "dilemma_scene",
+    "label": "Dilemma Scene: Mandatory Smallpox Vaccination",
+    "expectedPath": "images/dilemmas/d_e0_vax.jpg",
+    "prompt": "steel engraving, cross-hatching, monochrome with amber highlights — historical scene depicting the debate over \"Mandatory Smallpox Vaccination\", 1875 – 1891 America. gritty, smoky, industrial optimism shadowed by exploitation. Two or more figures representing opposing institutional interests. No text overlays.",
+    "negativePrompt": "text, watermark, anachronistic elements, cartoonish",
+    "aspectRatio": "16:9",
+    "eraId": "E_GILDED",
+    "sourceId": "D_E0_VAX"
+  },
+  {
+    "id": "dilemma_scene_D_E0_RAILROAD",
+    "category": "dilemma_scene",
+    "label": "Dilemma Scene: Railroad Worker Compensation",
+    "expectedPath": "images/dilemmas/d_e0_railroad.jpg",
+    "prompt": "steel engraving, cross-hatching, monochrome with amber highlights — historical scene depicting the debate over \"Railroad Worker Compensation\", 1875 – 1891 America. gritty, smoky, industrial optimism shadowed by exploitation. Two or more figures representing opposing institutional interests. No text overlays.",
+    "negativePrompt": "text, watermark, anachronistic elements, cartoonish",
+    "aspectRatio": "16:9",
+    "eraId": "E_GILDED",
+    "sourceId": "D_E0_RAILROAD"
+  },
+  {
+    "id": "dilemma_scene_D_E0_PATENT_MED",
+    "category": "dilemma_scene",
+    "label": "Dilemma Scene: Regulation of Patent Medicines",
+    "expectedPath": "images/dilemmas/d_e0_patent_med.jpg",
+    "prompt": "steel engraving, cross-hatching, monochrome with amber highlights — historical scene depicting the debate over \"Regulation of Patent Medicines\", 1875 – 1891 America. gritty, smoky, industrial optimism shadowed by exploitation. Two or more figures representing opposing institutional interests. No text overlays.",
+    "negativePrompt": "text, watermark, anachronistic elements, cartoonish",
+    "aspectRatio": "16:9",
+    "eraId": "E_GILDED",
+    "sourceId": "D_E0_PATENT_MED"
+  },
+  {
+    "id": "dilemma_scene_D_E1_NHI",
+    "category": "dilemma_scene",
+    "label": "Dilemma Scene: National Compulsory Health Insurance",
+    "expectedPath": "images/dilemmas/d_e1_nhi.jpg",
+    "prompt": "halftone newspaper illustration, sepia-toned, documentary realism — historical scene depicting the debate over \"National Compulsory Health Insurance\", 1910 – 1920 America. earnest, institutional, urgent but hopeful. Two or more figures representing opposing institutional interests. No text overlays.",
+    "negativePrompt": "text, watermark, anachronistic elements, cartoonish",
+    "aspectRatio": "16:9",
+    "eraId": "E_PROGRESSIVE",
+    "sourceId": "D_E1_NHI"
+  },
+  {
+    "id": "dilemma_scene_D_E1_FLEXNER_MONOPOLY",
+    "category": "dilemma_scene",
+    "label": "Dilemma Scene: Who Controls Medical Licensing?",
+    "expectedPath": "images/dilemmas/d_e1_flexner_monopoly.jpg",
+    "prompt": "halftone newspaper illustration, sepia-toned, documentary realism — historical scene depicting the debate over \"Who Controls Medical Licensing?\", 1910 – 1920 America. earnest, institutional, urgent but hopeful. Two or more figures representing opposing institutional interests. No text overlays.",
+    "negativePrompt": "text, watermark, anachronistic elements, cartoonish",
+    "aspectRatio": "16:9",
+    "eraId": "E_PROGRESSIVE",
+    "sourceId": "D_E1_FLEXNER_MONOPOLY"
+  }
+]
