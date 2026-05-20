@@ -28,7 +28,7 @@ export function PlayerSetup() {
     const playerNames = activePlayers.map(
       (name, i) => name.trim() || defaultNames[i] || `Player ${i + 1}`
     )
-    dispatch({ type: 'CONFIRM_SETUP', playerNames })
+    dispatch({ type: 'CONFIRM_SETUP', playerNames, playerCount: count })
   }
 
   return (

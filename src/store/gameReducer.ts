@@ -104,7 +104,7 @@ export const initialState: GameState = {
 // ─── Action Types ──────────────────────────────────────────────────────────────
 export type GameAction =
   | { type: 'SET_LANGUAGE'; lang: 'en' | 'he' }
-  | { type: 'CONFIRM_SETUP'; playerNames: string[] } // SETUP → ERA_INTRO
+  | { type: 'CONFIRM_SETUP'; playerNames: string[]; playerCount: number } // SETUP → ERA_INTRO
   | { type: 'ADVANCE_FROM_ERA_INTRO' }        // → PARTY_SELECT (first era) or CATALYST_GATE or DASHBOARD
   | { type: 'SET_DEFAULT_PLAYER_COUNT'; count: number }
   | { type: 'SELECT_PARTY'; playerId: string; partyId: PartyId }
@@ -148,7 +148,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         partyId: null as PartyId | null,
         collectedTermIds: [] as string[],
       }));
-      return { ...state, players, phase: 'ERA_INTRO' };
+      return { ...state, players, defaultPlayerCount: action.playerCount, phase: 'ERA_INTRO' };
     }
 
     case 'ADVANCE_FROM_ERA_INTRO': {
