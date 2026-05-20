@@ -1,15 +1,28 @@
 import { useGame } from '../../store/GameContext'
 import type { DashboardWidget } from '../../types'
-import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts'
+import {
+  LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer,
+  ReferenceArea, ReferenceDot,
+} from 'recharts'
 import { gameData } from '../../data/gameData'
+import { eraMeta } from '../../data/eraMeta'
+import { parseEraYears } from '../../utils/eraYears'
+import { selectAllCatalystRefs } from '../../engine/selectors'
 
 export function StatChartWidget({ widget }: { widget: DashboardWidget }) {
-  const { state, t } = useGame()
+  const { state, t, loc } = useGame()
   const { chartData } = widget
   if (!chartData) return null
 
-  const eraCharts = gameData.timeline.eras[chartData.eraId]?.era_dashboard.historical_charts
-  const chartMeta = eraCharts?.[chartData.chartId]
+  // Find chart meta — search all eras since widget is now era-agnostic
+  let chartMeta = null
+  for (const era of Object.values(gameData.timeline.eras)) {
+    if (era.era_dashboard.historical_charts[chartData.chartId]) {
+      chartMeta = era.era_dashboard.historical_charts[chartData.chartId]
+      break
+    }
+  }
+
   const points = state.chartData[chartData.chartId] ?? []
 
   if (!chartMeta || points.length === 0) return (
@@ -19,6 +32,16 @@ export function StatChartWidget({ widget }: { widget: DashboardWidget }) {
   )
 
   const sorted = [...points].sort((a, b) => a.year - b.year)
+  const chartMax = Math.max(...sorted.map(p => Math.max(p.us_value, p.global_value)), 0)
+
+  // Current era band
+  const viewingEraId = state.eraOrder[state.viewingEraIndex ?? state.currentEraIndex]
+  const viewingEra = gameData.timeline.eras[viewingEraId]
+  const { start: eraStart, end: eraEnd } = parseEraYears(viewingEra?.years ?? '')
+  const accentColor = eraMeta[viewingEraId]?.accentColor ?? '#fbbf24'
+
+  // Catalyst dots (all eras)
+  const catalystRefs = selectAllCatalystRefs()
 
   return (
     <div className="h-full flex flex-col gap-1">
@@ -29,8 +52,37 @@ export function StatChartWidget({ widget }: { widget: DashboardWidget }) {
           <Tooltip
             contentStyle={{ background: '#0c0a09', border: '1px solid #374151', fontFamily: 'monospace', fontSize: 11 }}
           />
+          {/* Current-era band */}
+          {eraStart && eraEnd && (
+            <ReferenceArea
+              x1={eraStart}
+              x2={eraEnd}
+              fill={accentColor}
+              fillOpacity={0.08}
+              ifOverflow="visible"
+            />
+          )}
           <Line type="monotone" dataKey="us_value" stroke="#f59e0b" dot={false} strokeWidth={1.5} name={t('us_data')} />
           <Line type="monotone" dataKey="global_value" stroke="#6b7280" dot={false} strokeWidth={1} name={t('global_avg')} />
+          {/* Catalyst dots */}
+          {catalystRefs.map(c => {
+            const dotColor = eraMeta[c.eraId]?.accentColor ?? '#fbbf24'
+            return (
+              <ReferenceDot
+                key={c.id}
+                x={c.year}
+                y={chartMax}
+                r={4}
+                fill={dotColor}
+                stroke="#fff"
+                strokeWidth={1}
+                ifOverflow="visible"
+                isFront
+              >
+                <title>{loc(c.title)}</title>
+              </ReferenceDot>
+            )
+          })}
         </LineChart>
       </ResponsiveContainer>
       <div className="flex gap-3 justify-end">

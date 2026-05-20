@@ -132,6 +132,24 @@ export function selectViewingEra(state: GameState): Era {
   return gameData.timeline.eras[state.eraOrder[idx]];
 }
 
+export interface CatalystRef {
+  id: string;
+  year: number;
+  title: LS;
+  eraId: string;
+}
+
+export function selectAllCatalystRefs(): CatalystRef[] {
+  return Object.entries(gameData.timeline.eras).flatMap(([eraId, era]) =>
+    Object.values(era.catalyst_events).map(c => ({
+      id: c.id,
+      year: c.year,
+      title: c.title,
+      eraId,
+    }))
+  );
+}
+
 // ─── Entity Graph ─────────────────────────────────────────────────────────────
 const nodeColors: Record<string, string> = {
   era:          '#374151',
