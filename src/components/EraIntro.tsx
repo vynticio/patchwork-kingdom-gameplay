@@ -1,55 +1,92 @@
 import { useState } from 'react';
+import { Player } from '@remotion/player';
 import { useGame } from '../store/GameContext';
 import { eraMeta } from '../data/eraMeta';
+import { EraComposition } from '../remotion/EraComposition';
+import { SCENE_CONFIGS } from '../remotion/sceneConfig';
 
 export function EraIntro() {
   const { state, dispatch, t, loc, currentEra, actions } = useGame();
   const dir = state.language === 'he' ? 'rtl' : 'ltr';
   const meta = eraMeta[currentEra.id] ?? eraMeta['E_GILDED'];
+  const sceneCfg = SCENE_CONFIGS[currentEra.id] ?? SCENE_CONFIGS['E_GILDED'];
 
   const [cinematicDone, setCinematicDone] = useState(false);
 
-  // ── Cinematic splash ──────────────────────────────────────────────────────
+  // ── Cinematic splash with Remotion parallax ───────────────────────────────
   if (!cinematicDone) {
     return (
       <div
         dir={dir}
-        className="era-themed-bg min-h-screen flex flex-col items-center justify-center px-6 cursor-pointer select-none"
+        className="relative min-h-screen overflow-hidden cursor-pointer select-none"
         onClick={() => setCinematicDone(true)}
+        style={{ backgroundColor: sceneCfg.skyColor }}
       >
-        <div className="pk-animate-fade-in flex flex-col items-center gap-8 max-w-2xl w-full text-center">
-          <div className="text-7xl">{meta.icon}</div>
+        {/* Remotion parallax background — no controls, autoPlay, loop */}
+        <div className="absolute inset-0" style={{ pointerEvents: 'none' }}>
+          <Player
+            component={EraComposition}
+            inputProps={{ eraId: currentEra.id }}
+            durationInFrames={sceneCfg.totalFrames}
+            fps={30}
+            compositionWidth={typeof window !== 'undefined' ? window.innerWidth : 1280}
+            compositionHeight={typeof window !== 'undefined' ? window.innerHeight : 720}
+            style={{ width: '100%', height: '100vh' }}
+            autoPlayback
+            loop
+            controls={false}
+            showVolumeControls={false}
+            clickToPlay={false}
+            spaceKeyToPlayOrPause={false}
+            doubleClickToFullscreen={false}
+          />
+        </div>
 
-          <div
-            className="font-mono text-xs tracking-[0.25em] uppercase opacity-60"
-            style={{ color: 'var(--era-accent)' }}
-          >
-            {t('era_label')} {state.currentEraIndex + 1} · {currentEra.years}
-          </div>
+        {/* Dark vignette overlay to ensure text legibility */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background: 'radial-gradient(ellipse at center, transparent 30%, rgba(0,0,0,0.65) 100%)',
+            pointerEvents: 'none',
+          }}
+        />
 
-          <h1
-            className="font-mono text-4xl sm:text-5xl font-bold leading-tight"
-            style={{ color: 'var(--era-accent)' }}
-          >
-            {loc(currentEra.name)}
-          </h1>
+        {/* Text overlay */}
+        <div className="relative z-10 min-h-screen flex flex-col items-center justify-center px-6">
+          <div className="pk-animate-fade-in flex flex-col items-center gap-8 max-w-2xl w-full text-center">
+            <div className="text-7xl drop-shadow-lg">{meta.icon}</div>
 
-          <p className="font-mono text-lg sm:text-xl text-white/80 leading-relaxed italic">
-            "{loc(meta.cinematicTagline)}"
-          </p>
+            <div
+              className="font-mono text-xs tracking-[0.25em] uppercase opacity-70"
+              style={{ color: sceneCfg.accentColor }}
+            >
+              {t('era_label')} {state.currentEraIndex + 1} · {currentEra.years}
+            </div>
 
-          <div
-            className="font-mono text-xs tracking-widest opacity-40 mt-4"
-            style={{ color: 'var(--era-accent)' }}
-          >
-            {t('cinematic_tap_to_continue')}
+            <h1
+              className="font-mono text-4xl sm:text-5xl font-bold leading-tight drop-shadow-lg"
+              style={{ color: sceneCfg.accentColor }}
+            >
+              {loc(currentEra.name)}
+            </h1>
+
+            <p className="font-mono text-lg sm:text-xl text-white/85 leading-relaxed italic drop-shadow-md">
+              "{loc(meta.cinematicTagline)}"
+            </p>
+
+            <div
+              className="font-mono text-xs tracking-widest opacity-40 mt-4"
+              style={{ color: sceneCfg.accentColor }}
+            >
+              {t('cinematic_tap_to_continue')}
+            </div>
           </div>
         </div>
       </div>
     );
   }
 
-  // ── Info card (existing) ──────────────────────────────────────────────────
+  // ── Info card ─────────────────────────────────────────────────────────────
   return (
     <div dir={dir} className="min-h-screen bg-ink-950 flex items-center justify-center px-4">
       <button

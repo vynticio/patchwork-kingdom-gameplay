@@ -16,12 +16,12 @@ import { join } from 'path'
 
 interface AssetPrompt {
   id: string
-  category: 'era_hero' | 'character_portrait' | 'org_logo' | 'patch_icon' | 'dilemma_scene'
+  category: 'era_hero' | 'character_portrait' | 'org_logo' | 'patch_icon' | 'dilemma_scene' | 'parallax_layer'
   label: string
   expectedPath: string   // relative to /public
   prompt: string
   negativePrompt: string
-  aspectRatio: '16:9' | '1:1' | '4:3'
+  aspectRatio: '16:9' | '1:1' | '4:3' | '32:9'
   eraId: string
   sourceId: string
 }
@@ -145,6 +145,63 @@ for (const [eraId, era] of Object.entries(gameData.timeline.eras)) {
   }
 }
 
+// ── Parallax Layer Assets ──────────────────────────────────────────────────────
+// One prompt per era per depth layer — these replace the SVG placeholders with real art.
+const PARALLAX_LAYER_DESCS: Record<string, Record<string, string>> = {
+  E_GILDED: {
+    sky:        'Overcast industrial sky, orange-grey smog and coal smoke drifting, amber-tinged darkness, 1882 America',
+    farBg:      'Distant silhouette of brick factory skyline, multiple smokestacks, dark amber tones, 1880s industrial America',
+    midGround:  'Row of 4-storey brick tenement factory facades, arched windows with glow, workers visible in windows, 1882',
+    foreground: 'Cobblestone street foreground with horse-drawn cart and wooden crates, factory gate arch, gaslit, Gilded Age',
+  },
+  E_PROGRESSIVE: {
+    sky:        'Pre-dawn steel-grey sky with mist and steam clouds diffusing upward, train station exterior, 1912',
+    farBg:      'Grand iron-and-glass arched train station roof silhouette, Chicago or New York 1912, rivet detail',
+    midGround:  'Train platform crowd of men in top hats and women in long coats, steamer trunks, steam wisps, 1915',
+    foreground: 'Railroad track foreground with platform edge, steam at ground level, station signage, 1912',
+  },
+  E_NEW_DEAL: {
+    sky:        'Heavy WPA-style dramatic storm clouds breaking with a shaft of light, dark greens and browns, 1935',
+    farBg:      'Unfinished government building facade with classical columns and raw stone, scaffolded, 1935',
+    midGround:  'Steel scaffolding with workers in hard hats carrying beams, New Deal construction site silhouette, 1938',
+    foreground: 'Dirt and gravel construction site floor with wooden planks, wheelbarrows and tools, WPA era 1938',
+  },
+  E_GREAT_SOCIETY: {
+    sky:        'Deep federal-blue sky with American flag at top of frame above government plaza, 1965',
+    farBg:      'US Capitol dome and flanking white marble wings silhouette against blue sky, 1965',
+    midGround:  'Row of classical Corinthian columns with crowd gathering, civil rights march aesthetic, 1965',
+    foreground: 'Wide white marble steps with podium and microphone stand, scattered placards, 1965 civic rally',
+  },
+  E_MANAGED_CARE: {
+    sky:        'Black night sky reflected in glass corporate tower facades, finance district 1985 at night',
+    farBg:      'Glass-and-steel skyscraper silhouettes reflecting each other, 1980s American city after dark',
+    midGround:  'Corporate lobby visible through glass walls — reception desk, potted ferns, fluorescent lighting 1985',
+    foreground: 'Polished granite lobby floor in perspective, HMO brochure rack, suited figures, chrome fixtures 1985',
+  },
+  E_ACA_ERA: {
+    sky:        'Flat overcast sky outside medical office exterior, institutional suburban setting, contemporary 2014',
+    farBg:      'Modern medical office building exterior, parking lot, digital signage, 2012 aesthetic',
+    midGround:  'Healthcare clinic corridor with fluorescent ceiling tiles, blue chairs, posters on walls, 2014',
+    foreground: 'Clinic intake counter foreground, healthcare.gov poster visible, computer monitor, linoleum floor 2014',
+  },
+}
+
+for (const [eraId, layers] of Object.entries(PARALLAX_LAYER_DESCS)) {
+  for (const [layerName, desc] of Object.entries(layers)) {
+    prompts.push({
+      id:           `parallax_${eraId}_${layerName}`,
+      category:     'parallax_layer',
+      label:        `Parallax: ${eraId} — ${layerName}`,
+      expectedPath: `images/parallax/${eraId.toLowerCase()}_${layerName}.png`,
+      prompt:       `${desc}. Ultra-wide panoramic banner (2560×720px), seamlessly tileable horizontally. Dark silhouette-friendly tones with mid-dark colour palette — must allow bright text overlay to be legible. Style: flat vector illustration with painterly depth, no photorealism. No text or logos embedded in image.`,
+      negativePrompt: 'text, watermarks, logos, photorealistic, bright background, white sky, light-coloured ground',
+      aspectRatio:  '32:9',
+      eraId,
+      sourceId:     `parallax_${eraId}_${layerName}`,
+    })
+  }
+}
+
 // ── Output ─────────────────────────────────────────────────────────────────────
 mkdirSync('docs/assets', { recursive: true })
 
@@ -153,13 +210,14 @@ writeFileSync('docs/assets/prompts.json', JSON.stringify(prompts, null, 2))
 console.log(`✓ Written docs/assets/prompts.json — ${prompts.length} prompts`)
 
 // Markdown manifest
-const categoryOrder = ['era_hero', 'character_portrait', 'org_logo', 'patch_icon', 'dilemma_scene'] as const
+const categoryOrder = ['era_hero', 'character_portrait', 'org_logo', 'patch_icon', 'dilemma_scene', 'parallax_layer'] as const
 const categoryLabels: Record<string, string> = {
   era_hero: 'Era Hero Images',
   character_portrait: 'Character Portraits',
   org_logo: 'Organization Logos',
   patch_icon: 'Patch Icons',
   dilemma_scene: 'Dilemma Scene Images',
+  parallax_layer: 'Parallax Layer Art (replaces SVG placeholders)',
 }
 
 let md = `# Asset Prompt Manifest\n\nGenerated: ${new Date().toISOString()}\nTotal assets: ${prompts.length}\n\n`

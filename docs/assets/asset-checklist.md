@@ -1,27 +1,87 @@
 # Asset Checklist
 
-Generated: 2026-05-20T06:41:28.960Z
+Generated: 2026-05-20T09:58:26.411Z
 
-**0/19 assets present**
+**0/79 assets present**
 
-## Missing (19)
+## Missing (79)
 
 - [ ] `public/images/eras/e_gilded_hero.jpg` — Era Hero: The Gilded Age (1875 – 1891)
 - [ ] `public/images/eras/e_progressive_hero.jpg` — Era Hero: The Progressive Era (1910 – 1920)
+- [ ] `public/images/eras/e_new_deal_hero.jpg` — Era Hero: The New Deal Era (1929 – 1945)
+- [ ] `public/images/eras/e_great_society_hero.jpg` — Era Hero: The Great Society (1960 – 1968)
+- [ ] `public/images/eras/e_managed_care_hero.jpg` — Era Hero: The Managed Care Era (1973 – 1993)
+- [ ] `public/images/eras/e_aca_era_hero.jpg` — Era Hero: The ACA Era (2009 – 2020)
 - [ ] `public/images/characters/C_PATENT_DOC_e_gilded.jpg` — Portrait: Dr. Elias Ward, Patent Medicine Magnate in The Gilded Age
 - [ ] `public/images/characters/C_PATENT_DOC_e_progressive.jpg` — Portrait: Dr. E. Ward, AMA Standards Committee Member in The Progressive Era
+- [ ] `public/images/characters/C_PATENT_DOC_e_new_deal.jpg` — Portrait: Dr. Morris Fishbein, AMA Journal Editor in The New Deal Era
+- [ ] `public/images/characters/C_PATENT_DOC_e_great_society.jpg` — Portrait: Dr. Donovan Ward, AMA President — Operation Coffee Cup in The Great Society
+- [ ] `public/images/characters/C_PATENT_DOC_e_managed_care.jpg` — Portrait: Gerald Mossinghoff, PhRMA President in The Managed Care Era
+- [ ] `public/images/characters/C_PATENT_DOC_e_aca_era.jpg` — Portrait: Angela Braly, WellPoint / Anthem CEO in The ACA Era
 - [ ] `public/images/characters/C_LABOR_LEADER_e_gilded.jpg` — Portrait: Samuel Greaves, Knights of Labor Organizer in The Gilded Age
 - [ ] `public/images/characters/C_LABOR_LEADER_e_progressive.jpg` — Portrait: Samuel Greaves Jr., AALL Health Insurance Advocate in The Progressive Era
+- [ ] `public/images/characters/C_LABOR_LEADER_e_new_deal.jpg` — Portrait: Walter Reuther, UAW / CIO Organizer in The New Deal Era
+- [ ] `public/images/characters/C_LABOR_LEADER_e_great_society.jpg` — Portrait: Andrew Biemiller, AFL-CIO Legislative Director in The Great Society
+- [ ] `public/images/characters/C_LABOR_LEADER_e_managed_care.jpg` — Portrait: Lane Kirkland, AFL-CIO President in The Managed Care Era
+- [ ] `public/images/characters/C_LABOR_LEADER_e_aca_era.jpg` — Portrait: Jacob Hacker, Yale Political Scientist in The ACA Era
 - [ ] `public/images/characters/C_RAILROAD_CORP_e_gilded.jpg` — Portrait: Transcontinental Rail Syndicate in The Gilded Age
 - [ ] `public/images/characters/C_RAILROAD_CORP_e_progressive.jpg` — Portrait: National Manufacturers Association in The Progressive Era
+- [ ] `public/images/characters/C_RAILROAD_CORP_e_new_deal.jpg` — Portrait: Eric Johnston, US Chamber of Commerce in The New Deal Era
+- [ ] `public/images/characters/C_RAILROAD_CORP_e_great_society.jpg` — Portrait: Dr. Thomas Frist Sr., HCA Co-Founder in The Great Society
+- [ ] `public/images/characters/C_RAILROAD_CORP_e_managed_care.jpg` — Portrait: Rick Scott, Columbia / HCA CEO in The Managed Care Era
+- [ ] `public/images/characters/C_RAILROAD_CORP_e_aca_era.jpg` — Portrait: KKR & Blackstone — Healthcare Divisions in The ACA Era
 - [ ] `public/images/orgs/c_railroad_corp_logo.png` — Org Logo: The Railroad Barons
 - [ ] `public/images/patches/p_vax_mandate.png` — Patch Icon: Compulsory Vaccination Precedent (1882)
 - [ ] `public/images/patches/p_employer_tie.png` — Patch Icon: Employment-Tied Healthcare Template (1887)
 - [ ] `public/images/patches/p_patent_med_void.png` — Patch Icon: Patent Medicine Regulatory Void (1891)
 - [ ] `public/images/patches/p_nhi_defeat.png` — Patch Icon: National Health Insurance Defeat (1917)
 - [ ] `public/images/patches/p_flexner_monopoly.png` — Patch Icon: AMA Licensing Monopoly (1912)
+- [ ] `public/images/patches/p_social_sec_no_health.png` — Patch Icon: Social Security Health Void (1935)
+- [ ] `public/images/patches/p_wage_freeze_tax.png` — Patch Icon: Employer Benefits Tax Exclusion (1943 / codified 1954)
+- [ ] `public/images/patches/p_fee_for_service.png` — Patch Icon: Medicare Fee-for-Service Reimbursement (1965)
+- [ ] `public/images/patches/p_dual_system.png` — Patch Icon: 50-System Medicaid Patchwork (1965)
+- [ ] `public/images/patches/p_hmo_act.png` — Patch Icon: For-Profit HMO Market (HMO Act 1973)
+- [ ] `public/images/patches/p_erisa_preemption.png` — Patch Icon: ERISA Self-Insured Plan Preemption (1974)
+- [ ] `public/images/patches/p_clintoncare_fail.png` — Patch Icon: Clintoncare Defeat — Reform Paralysis (1994)
+- [ ] `public/images/patches/p_aca_passed.png` — Patch Icon: ACA Private Market Mandate (2010)
+- [ ] `public/images/patches/p_medicaid_gap.png` — Patch Icon: Medicaid Coverage Gap — Optional Expansion (2012)
+- [ ] `public/images/patches/p_mandate_gutted.png` — Patch Icon: Individual Mandate Zeroed — ACA Structural Fragility (2017)
 - [ ] `public/images/dilemmas/d_e0_vax.jpg` — Dilemma Scene: Mandatory Smallpox Vaccination
 - [ ] `public/images/dilemmas/d_e0_railroad.jpg` — Dilemma Scene: Railroad Worker Compensation
 - [ ] `public/images/dilemmas/d_e0_patent_med.jpg` — Dilemma Scene: Regulation of Patent Medicines
 - [ ] `public/images/dilemmas/d_e1_nhi.jpg` — Dilemma Scene: National Compulsory Health Insurance
 - [ ] `public/images/dilemmas/d_e1_flexner_monopoly.jpg` — Dilemma Scene: Who Controls Medical Licensing?
+- [ ] `public/images/dilemmas/d_e2_ss_health.jpg` — Dilemma Scene: Health Insurance in the Social Security Act
+- [ ] `public/images/dilemmas/d_e2_tax_exempt.jpg` — Dilemma Scene: Should Employer Health Benefits Be Tax-Exempt?
+- [ ] `public/images/dilemmas/d_e3_price_controls.jpg` — Dilemma Scene: Should Medicare Control Physician Fees?
+- [ ] `public/images/dilemmas/d_e3_medicaid_federal.jpg` — Dilemma Scene: Federal or State Control of Medicaid?
+- [ ] `public/images/dilemmas/d_e4_hmo_forprofit.jpg` — Dilemma Scene: Should the HMO Act Allow For-Profit HMOs?
+- [ ] `public/images/dilemmas/d_e4_erisa.jpg` — Dilemma Scene: Should ERISA Preempt State Regulation of Self-Insured Plans?
+- [ ] `public/images/dilemmas/d_e4_clintoncare.jpg` — Dilemma Scene: Should the Health Security Act Pass?
+- [ ] `public/images/dilemmas/d_e5_public_option.jpg` — Dilemma Scene: Should the ACA Include a Public Option?
+- [ ] `public/images/dilemmas/d_e5_medicaid_optional.jpg` — Dilemma Scene: Should Medicaid Expansion Be Mandatory or Optional?
+- [ ] `public/images/dilemmas/d_e5_mandate.jpg` — Dilemma Scene: Should the Individual Mandate Have Real Teeth?
+- [ ] `public/images/parallax/e_gilded_sky.png` — Parallax: E_GILDED — sky
+- [ ] `public/images/parallax/e_gilded_farBg.png` — Parallax: E_GILDED — farBg
+- [ ] `public/images/parallax/e_gilded_midGround.png` — Parallax: E_GILDED — midGround
+- [ ] `public/images/parallax/e_gilded_foreground.png` — Parallax: E_GILDED — foreground
+- [ ] `public/images/parallax/e_progressive_sky.png` — Parallax: E_PROGRESSIVE — sky
+- [ ] `public/images/parallax/e_progressive_farBg.png` — Parallax: E_PROGRESSIVE — farBg
+- [ ] `public/images/parallax/e_progressive_midGround.png` — Parallax: E_PROGRESSIVE — midGround
+- [ ] `public/images/parallax/e_progressive_foreground.png` — Parallax: E_PROGRESSIVE — foreground
+- [ ] `public/images/parallax/e_new_deal_sky.png` — Parallax: E_NEW_DEAL — sky
+- [ ] `public/images/parallax/e_new_deal_farBg.png` — Parallax: E_NEW_DEAL — farBg
+- [ ] `public/images/parallax/e_new_deal_midGround.png` — Parallax: E_NEW_DEAL — midGround
+- [ ] `public/images/parallax/e_new_deal_foreground.png` — Parallax: E_NEW_DEAL — foreground
+- [ ] `public/images/parallax/e_great_society_sky.png` — Parallax: E_GREAT_SOCIETY — sky
+- [ ] `public/images/parallax/e_great_society_farBg.png` — Parallax: E_GREAT_SOCIETY — farBg
+- [ ] `public/images/parallax/e_great_society_midGround.png` — Parallax: E_GREAT_SOCIETY — midGround
+- [ ] `public/images/parallax/e_great_society_foreground.png` — Parallax: E_GREAT_SOCIETY — foreground
+- [ ] `public/images/parallax/e_managed_care_sky.png` — Parallax: E_MANAGED_CARE — sky
+- [ ] `public/images/parallax/e_managed_care_farBg.png` — Parallax: E_MANAGED_CARE — farBg
+- [ ] `public/images/parallax/e_managed_care_midGround.png` — Parallax: E_MANAGED_CARE — midGround
+- [ ] `public/images/parallax/e_managed_care_foreground.png` — Parallax: E_MANAGED_CARE — foreground
+- [ ] `public/images/parallax/e_aca_era_sky.png` — Parallax: E_ACA_ERA — sky
+- [ ] `public/images/parallax/e_aca_era_farBg.png` — Parallax: E_ACA_ERA — farBg
+- [ ] `public/images/parallax/e_aca_era_midGround.png` — Parallax: E_ACA_ERA — midGround
+- [ ] `public/images/parallax/e_aca_era_foreground.png` — Parallax: E_ACA_ERA — foreground

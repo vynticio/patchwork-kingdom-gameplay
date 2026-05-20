@@ -10,12 +10,14 @@
     "generate-prompts": "bun scripts/generate-asset-prompts.ts"
   },
   "dependencies": {
+    "@remotion/player": "^4.0.463",
     "d3-drag": "^3.0.0",
     "d3-force": "^3.0.0",
     "lucide-react": "^0.383.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
-    "recharts": "^2.10.0"
+    "recharts": "^2.10.0",
+    "remotion": "^4.0.463"
   },
   "devDependencies": {
     "@types/d3-drag": "^3.0.7",
