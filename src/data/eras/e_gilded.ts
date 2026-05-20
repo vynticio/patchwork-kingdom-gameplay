@@ -210,6 +210,162 @@ export const E_GILDED: Era = {
       year: 1882,
       topic: { en: 'Mandatory Smallpox Vaccination', he: 'חיסון אבעבועות שחורות חובה' },
       characters_involved: ['C_PATENT_DOC', 'C_LABOR_LEADER'],
+      party_positions: {
+        labor_consumer: {
+          advocated_option_id: 'O_MANDATE',
+          rationale: {
+            en: 'Factory workers lived in dense tenements where smallpox spread rapidly. Unions argued that mandatory vaccination was a collective protection — refusing it exposed fellow workers to lethal risk. The mandate also blocked employers from sending infected workers back to the floor.',
+            he: 'פועלי מפעלים חיו בדירות צפופות בהן אבעבועות שחורות התפשטו במהירות. האיגודים טענו שחיסון חובה הוא הגנה קולקטיבית. המנדט גם חסם מעסיקים מלשלוח עובדים מודבקים בחזרה לרצפת הייצור.',
+          },
+        },
+        medical_profession: {
+          advocated_option_id: 'O_MANDATE',
+          rationale: {
+            en: 'Physicians backed compulsory vaccination on scientific grounds — Jenner\'s method was proven effective. Crucially, a mandate also distinguished licensed physicians from patent medicine sellers who profited from bogus "smallpox cures," helping establish medical expertise as the legitimate authority.',
+            he: 'רופאים תמכו בחיסון חובה על בסיס מדעי — שיטת ג\'נר הוכחה כיעילה. בנוסף, מנדט הבחין בין רופאים מורשים ומוכרי תרופות פטנט שהרוויחו מ"תרופות לאבעבועות" בוגוסות, מה שעזר לביסוס הסמכות הרפואית.',
+          },
+        },
+        private_industry: {
+          advocated_option_id: 'O_VOLUNTARY',
+          rationale: {
+            en: 'Patent medicine manufacturers opposed any mandate that would eliminate demand for their "smallpox cure" products — a multi-million dollar market. Factory owners invoked individual liberty to avoid liability for mandating injections on their workforce. Newspapers dependent on patent medicine advertising also suppressed pro-vaccine coverage.',
+            he: 'יצרני תרופות פטנט התנגדו לכל מנדט שיבטל את הביקוש למוצרי "תרופת האבעבועות" שלהם. בעלי מפעלים הפעילו חירות אישית כדי להימנע מאחריות על מנדט זריקות לעובדיהם.',
+          },
+        },
+        public_health: {
+          advocated_option_id: 'O_MANDATE',
+          rationale: {
+            en: 'Public health boards were the primary drivers of compulsory vaccination. Epidemic disease crosses property lines and state borders — no individual refusal could contain an outbreak. State-level mandates were the only enforceable tool available in the absence of federal authority.',
+            he: 'לשכות בריאות הציבור היו המניעים העיקריים של חיסון חובה. מחלה מגפתית חוצה קווי רכוש וגבולות מדינה — שום סירוב אינדיבידואלי אינו יכול להכיל התפרצות.',
+          },
+        },
+      },
+      party_deductions: {
+        labor_consumer: {
+          question: {
+            en: 'Why did labor unions favor mandatory vaccination over a voluntary approach in 1882?',
+            he: 'מדוע העדיפו איגודי עבודה חיסון חובה על פני גישה וולונטרית ב-1882?',
+          },
+          options: [
+            {
+              thesis_id: 'lc_vax_a',
+              text: {
+                en: 'Factory epidemics cost workers their jobs and lives — with no compensation system existing, a preventable death was a catastrophe with no recourse.',
+                he: 'מגפות מפעלים עלו לעובדים בעבודתם ובחייהם — ללא מערכת פיצויים, מוות שניתן היה למנוע היה אסון ללא תקנה.',
+              },
+              is_correct_if_patch_present: undefined,
+            },
+            {
+              thesis_id: 'lc_vax_b',
+              text: {
+                en: 'Labor unions wanted government control over all aspects of worker health, including decisions normally left to individuals.',
+                he: 'איגודי עבודה רצו שליטה ממשלתית על כל היבטי בריאות העובד, כולל החלטות שהושארו בדרך כלל לאנשים פרטיים.',
+              },
+            },
+            {
+              thesis_id: 'lc_vax_c',
+              text: {
+                en: 'Union leaders had personal ties to the medical establishment and promoted mandatory vaccination as a gesture of solidarity.',
+                he: 'מנהיגי איגודים היו בעלי קשרים אישיים עם ההסתדרות הרפואית וקידמו חיסון חובה כמחווה של סולידריות.',
+              },
+            },
+          ],
+          points_value: 20,
+        },
+        medical_profession: {
+          question: {
+            en: 'Beyond saving lives, what structural advantage did compulsory vaccination offer to the medical profession in 1882?',
+            he: 'מעבר להצלת חיים, איזו יתרון מבנית הציעה חיסון חובה למקצוע הרפואה ב-1882?',
+          },
+          options: [
+            {
+              thesis_id: 'mp_vax_a',
+              text: {
+                en: 'It established scientific medicine\'s authority over patent medicine sellers — a mandate required a licensed physician to administer, not a drugstore clerk.',
+                he: 'הוא ביסס את סמכות הרפואה המדעית מעל מוכרי תרופות פטנט — מנדט דרש רופא מורשה לתת את החיסון, לא פקיד בית מרקחת.',
+              },
+              is_correct_if_patch_present: undefined,
+            },
+            {
+              thesis_id: 'mp_vax_b',
+              text: {
+                en: 'Physicians negotiated high government per-vaccination fees, making mandatory vaccination a lucrative income stream.',
+                he: 'רופאים ניהלו משא ומתן על עמלות ממשלתיות גבוהות לחיסון, מה שהפך חיסון חובה לזרם הכנסה משתלם.',
+              },
+            },
+            {
+              thesis_id: 'mp_vax_c',
+              text: {
+                en: 'Medical associations feared legal liability for smallpox outbreaks if they had not advocated for prevention.',
+                he: 'אגודות רפואיות חששו מאחריות משפטית להתפרצויות אבעבועות שחורות אם לא דגלו במניעה.',
+              },
+            },
+          ],
+          points_value: 20,
+        },
+        private_industry: {
+          question: {
+            en: 'What specific commercial threat made the patent medicine industry mobilize against vaccination mandates in 1882?',
+            he: 'איזה איום מסחרי ספציפי גרם לתעשיית תרופות הפטנט לגייס כוחות נגד מנדטי חיסון ב-1882?',
+          },
+          options: [
+            {
+              thesis_id: 'pi_vax_a',
+              text: {
+                en: 'Compulsory state vaccination would eliminate demand for their "smallpox cure" products — a multi-million dollar market built on the fear of the disease.',
+                he: 'חיסון חובה ממלכתי יבטל את הביקוש למוצרי "תרופת האבעבועות" שלהם — שוק של מיליוני דולרים שנבנה על הפחד מהמחלה.',
+              },
+              is_correct_if_patch_present: undefined,
+            },
+            {
+              thesis_id: 'pi_vax_b',
+              text: {
+                en: 'Factory owners feared that mandatory vaccination would give the government precedent to inspect their facilities for other health hazards.',
+                he: 'בעלי מפעלים חששו שחיסון חובה ייתן לממשלה תקדים לפקח על מתקניהם לגבי סכנות בריאות אחרות.',
+              },
+            },
+            {
+              thesis_id: 'pi_vax_c',
+              text: {
+                en: 'Industry opposed vaccination mandates because they wanted to develop and sell their own proprietary vaccines without competition from state programs.',
+                he: 'התעשייה התנגדה למנדטי חיסון כי רצתה לפתח ולמכור חיסונים קנייניים משלה ללא תחרות מתוכניות ממלכתיות.',
+              },
+            },
+          ],
+          points_value: 20,
+        },
+        public_health: {
+          question: {
+            en: 'What legal principle did public health reformers invoke to justify state authority to override individual refusal of vaccination?',
+            he: 'איזה עיקרון משפטי הפעילו מתקני בריאות הציבור להצדקת סמכות המדינה לעקוף את סירוב הפרט לחיסון?',
+          },
+          options: [
+            {
+              thesis_id: 'ph_vax_a',
+              text: {
+                en: 'Epidemic disease is inherently communal — an unvaccinated person is not only a private risk but a vector that transmits harm to others who have no recourse.',
+                he: 'מחלה מגפתית היא מטבעה קהילתית — אדם לא מחוסן אינו רק סיכון פרטי אלא וקטור המעביר נזק לאחרים שאין להם תרופה.',
+              },
+              is_correct_if_patch_present: undefined,
+            },
+            {
+              thesis_id: 'ph_vax_b',
+              text: {
+                en: 'The government has an absolute duty of care for citizens\' physical welfare that supersedes any right to refuse medical treatment.',
+                he: 'לממשלה יש חובת טיפול מוחלטת לרווחה הגופנית של האזרחים שעולה על כל זכות לסרב לטיפול רפואי.',
+              },
+            },
+            {
+              thesis_id: 'ph_vax_c',
+              text: {
+                en: 'Public health boards argued that children, as future citizens, had no right to refuse vaccination regardless of parental wishes.',
+                he: 'לשכות בריאות הציבור טענו שלילדים, כאזרחי העתיד, אין זכות לסרב לחיסון ללא קשר לרצון ההורים.',
+              },
+            },
+          ],
+          points_value: 20,
+        },
+      },
       the_historical_dilemma: {
         en: "Year: 1882. Smallpox kills thousands annually. Massachusetts proposes the nation's first statewide COMPULSORY vaccination law. Anti-vaccination leagues — some led by patent medicine sellers who profit from \"smallpox cures\" — lobby fiercely against it. The state legislature must vote. What happened in real history?",
         he: 'שנה: 1882. אבעבועות שחורות הורגות אלפים מדי שנה. מסצ\'וסטס מציעה את חוק חיסון החובה הראשון ברחבי המדינה. ליגות נגד חיסון — חלקן בהנהגת מוכרי תרופות פטנט המרוויחים מ"תרופות לאבעבועות שחורות" — מלובות בנחרצות נגדו. בית המחוקקים הממלכתי צריך להצביע. מה קרה בהיסטוריה האמיתית?',
@@ -296,6 +452,171 @@ export const E_GILDED: Era = {
       year: 1887,
       topic: { en: 'Railroad Worker Compensation', he: 'פיצוי לפועלי רכבות' },
       characters_involved: ['C_RAILROAD_CORP', 'C_LABOR_LEADER'],
+      priming_metric: {
+        metric_id: 'railroad_fatality_rate',
+        label: { en: 'Railroad worker fatality rate (per 1,000)', he: 'שיעור תמותה של פועלי רכבות (ל-1,000)' },
+        value: 5.6,
+        explanation: {
+          en: 'In 1887, US railroads employed ~700,000 workers and killed 2,070 of them — roughly 1 in every 337 workers dead per year, and 1 in 35 seriously injured. No compensation system existed.',
+          he: 'ב-1887, רכבות ארה"ב העסיקו כ-700,000 עובדים והרגו 2,070 מהם — כ-1 מכל 337 עובדים מת בשנה, ו-1 מכל 35 נפצע קשה. לא קיימת מערכת פיצויים.',
+        },
+      },
+      party_positions: {
+        labor_consumer: {
+          advocated_option_id: 'O_FEDERAL_COMP',
+          rationale: {
+            en: 'The Brotherhood of Locomotive Engineers and other railroad unions demanded federal mandatory compensation — state-by-state variation meant workers in weaker states had zero protection. Only federal law could override the railroad industry\'s political control of state legislatures.',
+            he: 'אחוות הנהגים ואיגודי הרכבות האחרים דרשו פיצוי פדרלי חובה — שינויים ממדינה למדינה אומרים שלעובדים בתחומי שיפוט חלשים יותר אין הגנה. רק חוק פדרלי יכול לעקוף את השליטה הפוליטית של תעשיית הרכבות בבתי המחוקק של המדינות.',
+          },
+        },
+        medical_profession: {
+          advocated_option_id: 'O_COMPANY_PLANS',
+          rationale: {
+            en: 'Company physicians were embedded in railroad corporate structures — Pennsylvania Railroad\'s hospital fund employed dozens of doctors on retainer. Company plans kept physician employment stable and insulated from political uncertainty. Federal compensation threatened to bring government oversight to medical decisions about workers\' fitness to return.',
+            he: 'רופאי החברה היו משולבים במבני תאגידי הרכבות. תוכניות החברה שמרו על יציבות העסקת הרופאים. פיצוי פדרלי איים להביא פיקוח ממשלתי על החלטות רפואיות לגבי כשירות העובדים לחזור.',
+          },
+        },
+        private_industry: {
+          advocated_option_id: 'O_COMPANY_PLANS',
+          rationale: {
+            en: 'Railroad corporations including Pennsylvania Railroad and Union Pacific lobbied for voluntary company sickness funds — which they controlled. The employer-run model meant the company doctor decided who was injured enough to claim, and workers who quit or were fired lost all coverage.',
+            he: 'תאגידי הרכבות כולל פנסילבניה ויוניון פסיפיק לובתו לטובת קרנות מחלה וולונטריות של חברות שהם שלטו בהן. מודל בבעלות המעסיק אומר שרופא החברה מחליט מי נפצע מספיק לתבוע.',
+          },
+        },
+        public_health: {
+          advocated_option_id: 'O_FEDERAL_COMP',
+          rationale: {
+            en: 'Public health reformers saw industrial injury as a structural health crisis requiring federal intervention. At 2,070 deaths per year — more than many epidemic outbreaks — railroad accidents were a preventable public health emergency that the industry had no incentive to address voluntarily.',
+            he: 'מתקני בריאות הציבור ראו בפציעה תעשייתית משבר בריאות מבני הדורש התערבות פדרלית. ב-2,070 הרוגים בשנה — יותר מהתפרצויות מגפה רבות — תאונות הרכבת היו מצב חירום בריאותי שניתן היה למנוע.',
+          },
+        },
+      },
+      party_deductions: {
+        labor_consumer: {
+          question: {
+            en: 'Why did railroad unions specifically demand federal (not state) mandatory compensation in 1887?',
+            he: 'מדוע דרשו איגודי הרכבות ספציפית פיצוי פדרלי (ולא ממלכתי) חובה ב-1887?',
+          },
+          options: [
+            {
+              thesis_id: 'lc_rr_a',
+              text: {
+                en: 'Railroad corporations controlled most state legislatures through campaign donations and lobbying — only federal law operated above that influence.',
+                he: 'תאגידי הרכבות שלטו ברוב בתי המחוקק הממלכתיים באמצעות תרומות ולובי — רק חוק פדרלי פועל מעל ההשפעה הזו.',
+              },
+              is_correct_if_patch_present: undefined,
+            },
+            {
+              thesis_id: 'lc_rr_b',
+              text: {
+                en: 'Union members preferred federal administration because it would allow them to elect the compensation board members directly.',
+                he: 'חברי האיגוד העדיפו ניהול פדרלי כי זה יאפשר להם לבחור את חברי לשכת הפיצויים ישירות.',
+              },
+            },
+            {
+              thesis_id: 'lc_rr_c',
+              text: {
+                en: 'Federal compensation was more generous than state plans based on the experience of workers in the few states that had already passed legislation.',
+                he: 'הפיצוי הפדרלי היה נדיב יותר מתוכניות ממלכתיות על סמך ניסיון העובדים במדינות הבודדות שכבר העבירו חקיקה.',
+              },
+            },
+          ],
+          points_value: 20,
+        },
+        medical_profession: {
+          question: {
+            en: 'Why did company physicians embedded in railroad sickness funds favor voluntary plans over federal mandatory compensation?',
+            he: 'מדוע העדיפו רופאי החברה המשולבים בקרנות מחלה של רכבות תוכניות וולונטריות על פיצוי פדרלי חובה?',
+          },
+          options: [
+            {
+              thesis_id: 'mp_rr_a',
+              text: {
+                en: 'Federal compensation would bring government oversight to medical decisions about workers\' fitness — threatening the physician\'s authority to determine who qualified for benefits.',
+                he: 'פיצוי פדרלי יביא פיקוח ממשלתי על החלטות רפואיות לגבי כשירות העובדים — איום על סמכות הרופא לקבוע מי זכאי לגמלאות.',
+              },
+              is_correct_if_patch_present: undefined,
+            },
+            {
+              thesis_id: 'mp_rr_b',
+              text: {
+                en: 'Federal plans paid lower per-visit fees than private company arrangements, reducing physician income.',
+                he: 'תוכניות פדרליות שילמו עמלות נמוכות יותר לביקור מהסדרי חברות פרטיות, מה שהפחית את הכנסת הרופא.',
+              },
+            },
+            {
+              thesis_id: 'mp_rr_c',
+              text: {
+                en: 'Physicians with railroad company positions believed federal intervention would force them to join a national medical union against their professional interests.',
+                he: 'רופאים בעמדות חברת הרכבות האמינו שהתערבות פדרלית תאלץ אותם להצטרף לאיגוד רפואי לאומי נגד האינטרסים המקצועיים שלהם.',
+              },
+            },
+          ],
+          points_value: 20,
+        },
+        private_industry: {
+          question: {
+            en: 'What structural advantage did employer-controlled sickness funds give railroad corporations over a federal compensation system?',
+            he: 'איזה יתרון מבני נתנו קרנות המחלה בשליטת המעסיק לתאגידי הרכבות על פני מערכת פיצויים פדרלית?',
+          },
+          options: [
+            {
+              thesis_id: 'pi_rr_a',
+              text: {
+                en: 'The company doctor — paid by the railroad — decided who qualified for benefits. Workers fired or who quit lost all coverage. The corporation retained full control over the claims process.',
+                he: 'רופא החברה — ששולם על ידי הרכבת — קבע מי זכאי לגמלאות. עובדים שפוטרו או התפטרו איבדו את כל הכיסוי. התאגיד שמר על שליטה מלאה בתהליך התביעות.',
+              },
+              is_correct_if_patch_present: undefined,
+            },
+            {
+              thesis_id: 'pi_rr_b',
+              text: {
+                en: 'Company plans were more profitable than federal alternatives because railroads invested the fund reserves in their own stock.',
+                he: 'תוכניות החברה היו רווחיות יותר מחלופות פדרליות כי הרכבות השקיעו את רזרבות הקרן במניות שלהן.',
+              },
+            },
+            {
+              thesis_id: 'pi_rr_c',
+              text: {
+                en: 'Voluntary plans were exempt from federal antitrust scrutiny, allowing railroad corporations to coordinate their healthcare benefit levels without legal risk.',
+                he: 'תוכניות וולונטריות היו פטורות מבדיקה פדרלית אנטיטראסט, ומאפשרות לתאגידי הרכבות לתאם את רמות הטבות הבריאות שלהם ללא סיכון משפטי.',
+              },
+            },
+          ],
+          points_value: 20,
+        },
+        public_health: {
+          question: {
+            en: 'Public health reformers framed railroad worker injuries as a public health crisis rather than a labor dispute. What made this framing strategically important?',
+            he: 'מתקני בריאות הציבור מסגרו את פציעות פועלי הרכבות כמשבר בריאות הציבור ולא כסכסוך עבודה. מה עשה מסגור זה חשוב אסטרטגית?',
+          },
+          options: [
+            {
+              thesis_id: 'ph_rr_a',
+              text: {
+                en: 'A public health frame bypassed the legal doctrine that workers "assumed the risk" when taking dangerous employment — epidemic disease has no such assumption.',
+                he: 'מסגור בריאות הציבור עקף את הדוקטרינה המשפטית שעובדים "הניחו את הסיכון" בקחתם עבודה מסוכנת — למחלה מגפתית אין הנחה כזו.',
+              },
+              is_correct_if_patch_present: undefined,
+            },
+            {
+              thesis_id: 'ph_rr_b',
+              text: {
+                en: 'Public health framing allowed reformers to access federal funds earmarked for epidemic control, bypassing the need for new congressional appropriations.',
+                he: 'מסגור בריאות הציבור אפשר למתקנים לגשת לכספים פדרליים המיועדים לבקרת מגפות, תוך עקיפת הצורך בהקצאות חדשות של הקונגרס.',
+              },
+            },
+            {
+              thesis_id: 'ph_rr_c',
+              text: {
+                en: 'Framing injuries as a health issue gave physicians professional standing to testify before Congress, lending scientific credibility to the labor movement\'s demands.',
+                he: 'מסגור פציעות כבעיית בריאות נתן לרופאים מעמד מקצועי להעיד בפני הקונגרס, ומקנה אמינות מדעית לדרישות תנועת העבודה.',
+              },
+            },
+          ],
+          points_value: 20,
+        },
+      },
       the_historical_dilemma: {
         en: "Year: 1887. Railroad accidents kill 2,000 workers and injure 20,000 more per year. The Interstate Commerce Act is debated in Congress. Labor unions demand mandatory workers' compensation for injured railroad employees. The Railroad Syndicate counters that voluntary company plans are sufficient. What did Congress actually do?",
         he: 'שנה: 1887. תאונות רכבת הורגות 2,000 עובדים ומחייבות 20,000 נוספים מדי שנה. חוק המסחר הבין-מדינתי נדון בקונגרס. איגודי עובדים דורשים פיצוי חובה לעובדי רכבות שנפצעו. איגוד הרכבות טוען שתוכניות חברה וולונטריות מספיקות. מה הקונגרס עשה בפועל?',
@@ -382,6 +703,162 @@ export const E_GILDED: Era = {
       year: 1891,
       topic: { en: 'Regulation of Patent Medicines', he: 'רגולציה על תרופות פטנט' },
       characters_involved: ['C_PATENT_DOC'],
+      party_positions: {
+        labor_consumer: {
+          advocated_option_id: 'O_LABEL_LAW',
+          rationale: {
+            en: 'Working-class families were the primary market for patent medicines — unable to afford physicians, they relied on these products for everything from infant teething to chronic pain. Morphine-laced "soothing syrups" created addiction in both mothers and babies. Ingredient disclosure would allow at least minimal consumer protection.',
+            he: 'משפחות מהמעמד הפועל היו השוק העיקרי לתרופות פטנט — לא מסוגלים להרשות רופאים, הם הסתמכו על מוצרים אלה לכל דבר. גילוי רכיבים יאפשר לפחות הגנת צרכן מינימלית.',
+          },
+        },
+        medical_profession: {
+          advocated_option_id: 'O_LABEL_LAW',
+          rationale: {
+            en: 'Physicians were in direct competition with patent medicine sellers for patient fees. A labeling law would establish that medical treatment required professional diagnosis — not a drugstore shelf. The AMA had begun campaigns against "quack remedies" as part of its professional legitimation strategy.',
+            he: 'רופאים היו בתחרות ישירה עם מוכרי תרופות פטנט על שכר טרחת המטופל. חוק תיוג יקבע שטיפול רפואי דורש אבחון מקצועי — לא מדף בית מרקחת. AMA החלה קמפיינים נגד "תרופות רמאות".',
+          },
+        },
+        private_industry: {
+          advocated_option_id: 'O_NO_REGULATION',
+          rationale: {
+            en: 'Patent medicine manufacturers had built a $75 million/year industry on undisclosed ingredients. Newspapers depending on their advertising revenue killed investigative coverage. Industry invoked "freedom of commerce" — any federal labeling requirement was the first step toward prohibition of their most profitable products.',
+            he: 'יצרני תרופות פטנט בנו תעשייה של 75 מיליון דולר בשנה על רכיבים שלא נחשפו. התעשייה הפעילה "חופש מסחר" — כל דרישת תיוג פדרלית הייתה הצעד הראשון לעבר איסור מוצריהם הרווחיים ביותר.',
+          },
+        },
+        public_health: {
+          advocated_option_id: 'O_LABEL_LAW',
+          rationale: {
+            en: 'Public health reformers documented the morphine addiction epidemic created by patent medicines — particularly among women and infants. Without disclosure requirements, there was no mechanism to track or limit the spread of dependency. Labeling was seen as the minimal intervention that a captured Congress might accept.',
+            he: 'מתקני בריאות הציבור תיעדו את מגפת ההתמכרות למורפין שנוצרה על ידי תרופות פטנט — במיוחד בקרב נשים ותינוקות. ללא דרישות גילוי, לא הייתה מנגנון למעקב או הגבלת התפשטות התלות.',
+          },
+        },
+      },
+      party_deductions: {
+        labor_consumer: {
+          question: {
+            en: 'Why were working-class consumers the most harmed by unregulated patent medicines in the 1880s?',
+            he: 'מדוע היו הצרכנים מהמעמד הפועל הנפגעים ביותר מתרופות פטנט בלתי מוסדרות בשנות ה-1880?',
+          },
+          options: [
+            {
+              thesis_id: 'lc_pm_a',
+              text: {
+                en: 'Unable to afford licensed physicians, they depended on patent medicines as primary care — meaning they received morphine for infant colic, alcohol for "female complaints," and cocaine for toothaches with no medical oversight.',
+                he: 'לא מסוגלים להרשות רופאים מורשים, הם הסתמכו על תרופות פטנט כטיפול ראשוני — כלומר קיבלו מורפין לקוליק של תינוקות, אלכוהול ל"תלונות נשיות" וקוקאין לכאבי שיניים ללא פיקוח רפואי.',
+              },
+              is_correct_if_patch_present: undefined,
+            },
+            {
+              thesis_id: 'lc_pm_b',
+              text: {
+                en: 'Working-class neighborhoods were specifically targeted by patent medicine companies with misleading door-to-door sales tactics not used in wealthier areas.',
+                he: 'שכונות מהמעמד הפועל היו ממוקדות ספציפית על ידי חברות תרופות פטנט עם טקטיקות מכירה מפתיחת דלת לדלת מטעות שלא שימשו באזורים עשירים יותר.',
+              },
+            },
+            {
+              thesis_id: 'lc_pm_c',
+              text: {
+                en: 'Patent medicines were imported and only available in working-class ethnic neighborhoods, creating geographic segregation in access to these products.',
+                he: 'תרופות פטנט יובאו והיו זמינות רק בשכונות אתניות של המעמד הפועל, ויצרו הפרדה גיאוגרפית בגישה למוצרים אלה.',
+              },
+            },
+          ],
+          points_value: 20,
+        },
+        medical_profession: {
+          question: {
+            en: 'What professional strategy was behind the medical profession\'s support for patent medicine labeling laws in 1891?',
+            he: 'מהי האסטרטגיה המקצועית מאחורי תמיכת המקצוע הרפואי בחוקי תיוג תרופות פטנט ב-1891?',
+          },
+          options: [
+            {
+              thesis_id: 'mp_pm_a',
+              text: {
+                en: 'Exposing patent medicines as containing addictive drugs would establish that real treatment required a licensed physician\'s diagnosis — not a drugstore shelf product, creating a professional monopoly on medical care.',
+                he: 'חשיפת תרופות פטנט כמכילות סמים ממכרים תקבע שטיפול אמיתי דורש אבחון רופא מורשה — לא מוצר מדף בית מרקחת, ויצור מונופול מקצועי על טיפול רפואי.',
+              },
+              is_correct_if_patch_present: undefined,
+            },
+            {
+              thesis_id: 'mp_pm_b',
+              text: {
+                en: 'Physicians supported labeling because they had personal financial investments in the companies that would benefit from displacing patent medicines.',
+                he: 'רופאים תמכו בתיוג כי היו להם השקעות פיננסיות אישיות בחברות שירוויחו מעקירת תרופות פטנט.',
+              },
+            },
+            {
+              thesis_id: 'mp_pm_c',
+              text: {
+                en: 'The AMA lobbied for labeling laws primarily to protect its members from malpractice suits when patients were harmed by the interactions of medications and physician prescriptions.',
+                he: 'AMA לובתה לחוקי תיוג בעיקר כדי להגן על חבריה מתביעות רשלנות רפואית כאשר מטופלים נפגעו מאינטראקציות של תרופות ומרשמי רופאים.',
+              },
+            },
+          ],
+          points_value: 20,
+        },
+        private_industry: {
+          question: {
+            en: 'How did the patent medicine industry weaponize newspaper dependency to block federal regulation in 1891?',
+            he: 'כיצד תעשיית תרופות הפטנט הפעילה את התלות בעיתונות כנשק נגד הרגולציה הפדרלית ב-1891?',
+          },
+          options: [
+            {
+              thesis_id: 'pi_pm_a',
+              text: {
+                en: 'Patent medicine companies wrote "red clause" contracts with newspapers: if any government regulation of patent medicines passed, the advertising contract was void — making editors financially dependent on blocking coverage of reform campaigns.',
+                he: 'חברות תרופות פטנט כתבו חוזי "סעיף אדום" עם עיתונים: אם תעבור כל רגולציה ממשלתית על תרופות פטנט, חוזה הפרסום יהיה בטל — מה שהפך עורכים לתלויים כלכלית בחסימת סיקור קמפיינים לרפורמה.',
+              },
+              is_correct_if_patch_present: undefined,
+            },
+            {
+              thesis_id: 'pi_pm_b',
+              text: {
+                en: 'Patent medicine companies paid journalists directly to write favorable articles, and threatened libel lawsuits against any publication that criticized their products.',
+                he: 'חברות תרופות פטנט שילמו לעיתונאים ישירות לכתוב מאמרים חיוביים, ואיימו בתביעות לשון הרע נגד כל פרסום שביקר את מוצריהן.',
+              },
+            },
+            {
+              thesis_id: 'pi_pm_c',
+              text: {
+                en: 'Industry founders sat on the boards of major newspapers and used their ownership positions to kill reform stories before they could reach editors.',
+                he: 'מייסדי התעשייה ישבו בדירקטוריונים של עיתונים מרכזיים והשתמשו בעמדות הבעלות שלהם כדי להרוג סיפורי רפורמה לפני שהגיעו לעורכים.',
+              },
+            },
+          ],
+          points_value: 20,
+        },
+        public_health: {
+          question: {
+            en: 'Why did public health reformers focus on ingredient labeling rather than outright prohibition of addictive patent medicines in 1891?',
+            he: 'מדוע התמקדו מתקני בריאות הציבור בתיוג רכיבים ולא באיסור מוחלט על תרופות פטנט ממכרות ב-1891?',
+          },
+          options: [
+            {
+              thesis_id: 'ph_pm_a',
+              text: {
+                en: 'Prohibition was politically impossible in 1891 — the industry\'s newspaper allies and laissez-faire Congress made it a non-starter. Labeling was the minimum reform that might survive the legislative process and at least enable consumers to make informed choices.',
+                he: 'האיסור היה בלתי אפשרי פוליטית ב-1891 — בעלי ברית העיתונות של התעשייה והקונגרס הלאיסה-פייר הפכו אותו לבלתי מעשי. תיוג היה הרפורמה המינימלית שעשויה לשרוד את התהליך החקיקתי.',
+              },
+              is_correct_if_patch_present: undefined,
+            },
+            {
+              thesis_id: 'ph_pm_b',
+              text: {
+                en: 'Reformers genuinely believed that consumer information alone would destroy the market for addictive patent medicines, making prohibition unnecessary.',
+                he: 'המתקנים האמינו כנה שמידע צרכני בלבד יהרוס את השוק לתרופות פטנט ממכרות, מה שיהפוך את האיסור לבלתי נחוץ.',
+              },
+            },
+            {
+              thesis_id: 'ph_pm_c',
+              text: {
+                en: 'Public health reformers had no legal authority to propose prohibition in 1891, so they focused on labeling as the only type of legislation within their professional jurisdiction.',
+                he: 'למתקני בריאות הציבור לא הייתה סמכות משפטית להציע איסור ב-1891, ולכן התמקדו בתיוג כסוג החקיקה היחיד בתחום שיפוטם המקצועי.',
+              },
+            },
+          ],
+          points_value: 20,
+        },
+      },
       the_historical_dilemma: {
         en: 'Year: 1891. Patent medicines containing cocaine, morphine, and alcohol — marketed as cures for everything from "female weakness" to infant teething pain — generate $75 million per year. A coalition of physicians and journalists demands federal labeling requirements. What happened?',
         he: 'שנה: 1891. תרופות פטנט המכילות קוקאין, מורפין ואלכוהול — המשווקות כתרופות לכל דבר, מ"חולשת נשים" ועד כאבי שיניים של תינוקות — מייצרות 75 מיליון דולר בשנה. קואליציה של רופאים ועיתונאים דורשת דרישות תיוג פדרלי. מה קרה?',
