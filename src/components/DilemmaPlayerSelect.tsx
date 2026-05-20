@@ -1,19 +1,12 @@
-import { useState } from 'react'
 import { useGame } from '../store/GameContext'
 import { Layout } from './Layout'
 
-const PLAYER_OPTIONS = [
-  { count: 1, labelKey: 'player_count_solo' as const, description: 'Just you, making history alone.' },
-  { count: 2, labelKey: 'player_count_two' as const,  description: 'Two perspectives on the same moment.' },
-  { count: 3, labelKey: 'player_count_three' as const, description: 'Three voices, one verdict.' },
-]
-
 export function DilemmaPlayerSelect() {
-  const { actions, t, currentDilemma, state } = useGame()
-  const [selected, setSelected] = useState<number | null>(null)
+  const { actions, dispatch, t, loc, currentDilemma, state } = useGame()
 
   const dilemmaNumber = state.currentDilemmaIndex + 1
   const totalDilemmas = state.currentDilemmaKeys.length
+  const count = state.currentDilemmaPlayerCount
 
   return (
     <Layout>
@@ -21,7 +14,7 @@ export function DilemmaPlayerSelect() {
         <div className="font-mono text-xs text-ink-500 uppercase tracking-widest mb-1">
           Dilemma {dilemmaNumber} / {totalDilemmas}
           {currentDilemma && (
-            <span className="text-amber-600 ml-2">— {currentDilemma.topic}</span>
+            <span className="text-amber-600 ml-2">— {loc(currentDilemma.topic)}</span>
           )}
         </div>
 
@@ -32,32 +25,33 @@ export function DilemmaPlayerSelect() {
           {t('dilemma_player_select_subtitle')}
         </p>
 
-        <div className="space-y-3 mb-8">
-          {PLAYER_OPTIONS.map(opt => (
-            <button
-              key={opt.count}
-              onClick={() => setSelected(opt.count)}
-              className={`w-full flex items-center gap-5 p-5 border text-left transition-colors ${
-                selected === opt.count
-                  ? 'border-amber-500 bg-amber-950'
-                  : 'border-ink-700 bg-ink-900 hover:border-ink-500'
-              }`}
-            >
-              <span className="font-mono text-3xl font-bold text-amber-500 w-8 text-center flex-shrink-0">
-                {opt.count}
-              </span>
-              <div>
-                <div className="font-mono text-sm font-bold text-white">{t(opt.labelKey)}</div>
-                <div className="font-mono text-xs text-ink-400 mt-0.5">{opt.description}</div>
-              </div>
-            </button>
-          ))}
+        <div className="flex items-center gap-6 my-8 justify-center">
+          <button
+            onClick={() => count > 1 && dispatch({ type: 'SET_DILEMMA_PLAYER_COUNT', count: count - 1 })}
+            disabled={count <= 1}
+            className="font-mono text-2xl font-bold text-amber-500 w-12 h-12 border border-ink-700 flex items-center justify-center hover:border-amber-500 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+          >
+            −
+          </button>
+          <span className="font-mono text-6xl font-bold text-white w-16 text-center">{count}</span>
+          <button
+            onClick={() => count < 3 && dispatch({ type: 'SET_DILEMMA_PLAYER_COUNT', count: count + 1 })}
+            disabled={count >= 3}
+            className="font-mono text-2xl font-bold text-amber-500 w-12 h-12 border border-ink-700 flex items-center justify-center hover:border-amber-500 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+          >
+            +
+          </button>
         </div>
 
+        {state.defaultPlayerCount !== count && (
+          <p className="font-mono text-xs text-amber-600 text-center mb-4">
+            {t('adjusted_from_default', { default: state.defaultPlayerCount })}
+          </p>
+        )}
+
         <button
-          onClick={() => selected !== null && actions.selectPlayerCount(selected)}
-          disabled={selected === null}
-          className="w-full bg-amber-500 hover:bg-amber-400 disabled:opacity-40 disabled:cursor-not-allowed text-ink-950 font-mono font-bold py-3 tracking-wider uppercase transition-colors"
+          onClick={() => actions.selectPlayerCount(state.currentDilemmaPlayerCount)}
+          className="w-full bg-amber-500 hover:bg-amber-400 text-ink-950 font-mono font-bold py-3 tracking-wider uppercase transition-colors"
         >
           {t('proceed_to_characters')} →
         </button>

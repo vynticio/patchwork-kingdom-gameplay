@@ -2,7 +2,7 @@ import { useGame } from '../store/GameContext';
 import { eraMeta } from '../data/eraMeta';
 
 export function EraIntro() {
-  const { state, dispatch, t, currentEra } = useGame();
+  const { state, dispatch, t, loc, currentEra, actions } = useGame();
   const dir = state.language === 'he' ? 'rtl' : 'ltr';
 
   return (
@@ -27,11 +27,11 @@ export function EraIntro() {
           <div className="font-mono text-amber-500 text-xs tracking-widest uppercase mb-2">
             {t('years_label')}: {currentEra.years}
           </div>
-          <h1 className="font-mono text-3xl font-bold text-white mb-4">{currentEra.name}</h1>
+          <h1 className="font-mono text-3xl font-bold text-white mb-4">{loc(currentEra.name)}</h1>
           <div className="font-mono text-xs text-ink-500 uppercase tracking-widest mb-2">
             {t('theme_label')}
           </div>
-          <p className="text-ink-300 leading-relaxed">{currentEra.theme_description}</p>
+          <p className="text-ink-300 leading-relaxed">{loc(currentEra.theme_description)}</p>
         </div>
 
         <div className="border border-ink-700 bg-ink-900 px-6 py-3 flex flex-wrap gap-6 mb-4">
@@ -45,6 +45,30 @@ export function EraIntro() {
             </div>
           ))}
         </div>
+
+        {state.currentEraIndex === 0 && (
+          <div className="mb-6">
+            <div className="font-mono text-xs text-ink-400 uppercase tracking-widest mb-2">
+              {t('default_player_count_label')}
+            </div>
+            <div className="flex gap-2">
+              {[1, 2, 3].map(n => (
+                <button
+                  key={n}
+                  onClick={() => actions.setDefaultPlayerCount(n)}
+                  className={`font-mono text-sm font-bold px-4 py-2 border transition-colors ${
+                    state.defaultPlayerCount === n
+                      ? 'border-amber-500 bg-amber-950 text-amber-400'
+                      : 'border-ink-700 bg-ink-900 text-ink-400 hover:border-ink-500'
+                  }`}
+                >
+                  {n}
+                </button>
+              ))}
+            </div>
+            <p className="font-mono text-xs text-ink-600 mt-1">{t('default_player_count_hint')}</p>
+          </div>
+        )}
 
         <button
           onClick={() => dispatch({ type: 'ADVANCE_FROM_ERA_INTRO' })}

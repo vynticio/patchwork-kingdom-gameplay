@@ -1,7 +1,8 @@
 import { useGame } from '../store/GameContext'
+import { parties } from '../data/playerConfig'
 
 export function Layout({ children }: { children: React.ReactNode }) {
-  const { state, dispatch, t, currentEra } = useGame()
+  const { state, dispatch, t, loc, currentEra } = useGame()
   const dir = state.language === 'he' ? 'rtl' : 'ltr'
 
   return (
@@ -12,20 +13,31 @@ export function Layout({ children }: { children: React.ReactNode }) {
             ◈ PATCHWORK KINGDOM
           </span>
           <span className="font-mono text-ink-500 text-xs hidden sm:block">|</span>
-          <span className="font-mono text-ink-300 text-xs truncate">{currentEra.name}</span>
+          <span className="font-mono text-ink-300 text-xs truncate">{loc(currentEra.name)}</span>
           <span className="font-mono text-ink-600 text-xs">{currentEra.years}</span>
         </div>
 
         <div className="flex items-center gap-3 flex-shrink-0">
-          {state.players.map(p => (
-            <div key={p.id} className="flex items-center gap-1.5">
-              <div className="w-2 h-2 rounded-full flex-shrink-0" style={{ backgroundColor: p.color }} />
-              <span className="font-mono text-xs text-ink-400 hidden md:block">{p.name}</span>
-              <span className="font-mono text-xs font-bold" style={{ color: p.color }}>
-                {p.score}
-              </span>
-            </div>
-          ))}
+          {state.players.map(p => {
+            const party = p.partyId ? parties.find(party => party.id === p.partyId) : null
+            return (
+              <div key={p.id} className="flex items-center gap-1.5">
+                <div className="w-2 h-2 rounded-full flex-shrink-0" style={{ backgroundColor: p.color }} />
+                <span className="font-mono text-xs text-ink-400 hidden md:block">{p.name}</span>
+                {party && (
+                  <span
+                    className="font-mono text-xs"
+                    title={loc(party.name)}
+                  >
+                    {party.icon}
+                  </span>
+                )}
+                <span className="font-mono text-xs font-bold" style={{ color: p.color }}>
+                  {p.score}
+                </span>
+              </div>
+            )
+          })}
         </div>
 
         <button

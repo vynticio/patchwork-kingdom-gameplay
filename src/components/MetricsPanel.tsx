@@ -2,7 +2,7 @@ import { useGame } from '../store/GameContext'
 import { metricConfig } from '../data/metrics'
 
 export function MetricsPanel() {
-  const { state, t, activePatchDetails } = useGame()
+  const { state, t, loc, activePatchDetails } = useGame()
   const { macroMetrics } = state
 
   return (
@@ -47,7 +47,7 @@ export function MetricsPanel() {
               <span
                 key={patch.id}
                 className="font-mono text-xs bg-rose-950 border border-rose-800 text-rose-400 px-2 py-0.5"
-                title={patch.name}
+                title={loc(patch.name)}
               >
                 {patch.id}
               </span>

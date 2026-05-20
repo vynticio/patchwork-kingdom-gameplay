@@ -5,7 +5,7 @@ import { MetricsPanel } from './MetricsPanel'
 const MEDALS = ['🥇', '🥈', '🥉', '']
 
 export function GameOver() {
-  const { dispatch, t, sortedPlayers, activePatchDetails } = useGame()
+  const { dispatch, t, loc, sortedPlayers, activePatchDetails } = useGame()
   const winner = sortedPlayers[0]
 
   return (
@@ -62,7 +62,7 @@ export function GameOver() {
               {activePatchDetails.map(p => (
                 <div key={p.id} className="border-l-2 border-rose-800 pl-3">
                   <div className="font-mono text-xs font-bold text-rose-400">{p.id}</div>
-                  <div className="font-mono text-xs text-ink-300">{p.name}</div>
+                  <div className="font-mono text-xs text-ink-300">{loc(p.name)}</div>
                   <div className="font-mono text-xs text-ink-600">
                     {Object.entries(p.modifiers).map(([k, v]) =>
                       `${k.replace(/_/g, ' ')}: ${v > 0 ? '+' : ''}${v}`

@@ -2,7 +2,7 @@ import { useGame } from '../store/GameContext'
 import { stateGrid, mapCellSize, mapGap } from '../data/map'
 
 export function InteractiveMap() {
-  const { state, dispatch, t, currentEra } = useGame()
+  const { state, dispatch, t, loc, currentEra } = useGame()
   const geoData = currentEra.era_dashboard.geo_distribution
   const stateGeo = geoData.state_political_geography
 
@@ -61,7 +61,7 @@ export function InteractiveMap() {
             <div className="font-mono text-xs text-ink-400 uppercase tracking-widest mb-1">
               {t('state_info_title')}
             </div>
-            <h3 className="font-mono text-white font-bold text-lg mb-1">{selectedInfo.state_name}</h3>
+            <h3 className="font-mono text-white font-bold text-lg mb-1">{loc(selectedInfo.state_name)}</h3>
             <div className="font-mono text-xs text-ink-400 mb-3">
               {t('political_control')}: <span className="text-amber-400">{selectedInfo.political_control}</span>
             </div>
@@ -73,8 +73,8 @@ export function InteractiveMap() {
                 <div className="space-y-2">
                   {selectedInfo.active_local_regulations.map(reg => (
                     <div key={reg.reg_id} className="border-l-2 border-amber-600 pl-2">
-                      <div className="font-mono text-xs text-amber-400">{reg.title}</div>
-                      <div className="font-mono text-xs text-ink-400 mt-0.5">{reg.impact_description}</div>
+                      <div className="font-mono text-xs text-amber-400">{loc(reg.title)}</div>
+                      <div className="font-mono text-xs text-ink-400 mt-0.5">{loc(reg.impact_description)}</div>
                     </div>
                   ))}
                 </div>
@@ -95,8 +95,8 @@ export function InteractiveMap() {
             <div className="space-y-2">
               {geoData.map_markers.map(m => (
                 <div key={m.marker_id}>
-                  <div className="font-mono text-xs text-amber-400">{m.title}</div>
-                  <div className="font-mono text-xs text-ink-500">{m.location_name}</div>
+                  <div className="font-mono text-xs text-amber-400">{loc(m.title)}</div>
+                  <div className="font-mono text-xs text-ink-500">{loc(m.location_name)}</div>
                 </div>
               ))}
             </div>

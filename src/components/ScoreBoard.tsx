@@ -5,7 +5,7 @@ import { MetricsPanel } from './MetricsPanel'
 const RANK_LABELS = ['1st', '2nd', '3rd', '4th']
 
 export function ScoreBoard() {
-  const { dispatch, t, currentEra, sortedPlayers, isLastEra } = useGame()
+  const { dispatch, t, loc, currentEra, sortedPlayers, isLastEra } = useGame()
 
   const maxScore = sortedPlayers[0]?.score ?? 1
 
@@ -16,7 +16,7 @@ export function ScoreBoard() {
           <div className="font-mono text-xs text-ink-400 uppercase tracking-widest mb-2">
             {t('era_complete')}
           </div>
-          <h1 className="font-mono text-3xl font-bold text-white">{currentEra.name}</h1>
+          <h1 className="font-mono text-3xl font-bold text-white">{loc(currentEra.name)}</h1>
           <div className="font-mono text-amber-600 text-sm mt-1">{currentEra.years}</div>
         </div>
 

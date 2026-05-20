@@ -2,7 +2,7 @@ import { useGame } from '../store/GameContext'
 import { GlossaryText } from '../utils/glossary'
 
 export function CatalystGate() {
-  const { state, actions, t, currentCatalyst } = useGame()
+  const { state, actions, t, loc, currentCatalyst } = useGame()
   const dir = state.language === 'he' ? 'rtl' : 'ltr'
 
   if (!currentCatalyst) return null
@@ -23,11 +23,11 @@ export function CatalystGate() {
         </div>
 
         <h1 className="font-mono text-3xl font-bold text-white mb-6 leading-tight">
-          {currentCatalyst.title}
+          {loc(currentCatalyst.title)}
         </h1>
 
         <p className="text-ink-300 leading-relaxed mb-6 font-mono text-sm">
-          <GlossaryText text={currentCatalyst.narrative_context} />
+          <GlossaryText text={loc(currentCatalyst.narrative_context)} />
         </p>
 
         <div className="bg-emerald-950 border border-emerald-700 p-4 mb-8">
@@ -35,10 +35,10 @@ export function CatalystGate() {
             🔓 {t('new_widget_unlocked')}
           </div>
           <div className="font-mono text-sm font-bold text-emerald-300 mb-1">
-            {currentCatalyst.widget_unlock.title}
+            {loc(currentCatalyst.widget_unlock.title)}
           </div>
           <div className="font-mono text-xs text-emerald-600">
-            {currentCatalyst.widget_unlock.description}
+            {loc(currentCatalyst.widget_unlock.description)}
           </div>
         </div>
 

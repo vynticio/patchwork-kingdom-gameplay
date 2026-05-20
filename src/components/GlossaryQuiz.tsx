@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useGame } from '../store/GameContext'
 
 export function GlossaryQuiz() {
-  const { state, dispatch, t, activeGlossaryTermData } = useGame()
+  const { state, dispatch, t, loc, activeGlossaryTermData } = useGame()
   const [selectedOption, setSelectedOption] = useState<number | null>(null)
   const [selectedPlayerId, setSelectedPlayerId] = useState<string>(state.players[0]?.id ?? '')
   const [result, setResult] = useState<'correct' | 'wrong' | null>(null)
@@ -31,9 +31,9 @@ export function GlossaryQuiz() {
         <div className="h-px bg-ink-700 mb-4" />
 
         <div className="font-mono text-white font-bold text-lg mb-1">
-          &ldquo;{term.term}&rdquo;
+          &ldquo;{loc(term.term)}&rdquo;
         </div>
-        <p className="font-mono text-sm text-ink-300 mb-5">{term.quiz.question}</p>
+        <p className="font-mono text-sm text-ink-300 mb-5">{loc(term.quiz.question)}</p>
 
         <div className="space-y-2 mb-5">
           {term.quiz.options.map((opt, i) => (
@@ -52,7 +52,7 @@ export function GlossaryQuiz() {
                 onChange={() => setSelectedOption(i)}
                 className="mt-0.5 flex-shrink-0 accent-amber-500"
               />
-              <span className="font-mono text-sm text-ink-200">{opt.text}</span>
+              <span className="font-mono text-sm text-ink-200">{loc(opt.text)}</span>
             </label>
           ))}
         </div>

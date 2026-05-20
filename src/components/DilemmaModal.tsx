@@ -2,21 +2,22 @@ import { useState } from 'react'
 import { useGame } from '../store/GameContext'
 import { GlossaryText } from '../utils/glossary'
 import { Layout } from './Layout'
+import { WorldComparison } from './WorldComparison'
 
 function PassScreen() {
-  const { state, dispatch, t, currentVoter } = useGame()
+  const { dispatch, t, currentVoter } = useGame()
   return (
-    <div className="min-h-screen bg-ink-950 flex items-center justify-center px-4">
+    <div className="fixed inset-0 z-40 bg-ink-950 flex flex-col items-center justify-center px-4">
       <div className="w-full max-w-md bg-ink-900 border border-emerald-700 p-8 text-center">
-        <div className="text-4xl mb-4">✅</div>
-        <div className="font-mono text-emerald-400 text-sm mb-6">{t('your_vote_cast')}</div>
-        <div className="font-mono text-ink-400 text-xs uppercase tracking-widest mb-3">
-          {t('pass_device')}
-        </div>
+        <div className="font-mono text-4xl mb-4">🙈</div>
+        <div className="font-mono text-emerald-400 text-sm mb-4">{t('your_vote_cast')}</div>
+        <div className="font-mono text-xl font-bold text-white mb-2">{t('pass_device')}</div>
         {currentVoter && (
           <div className="flex items-center justify-center gap-2 mb-8">
             <div className="w-3 h-3 rounded-full" style={{ backgroundColor: currentVoter.color }} />
-            <span className="font-mono text-white font-bold text-lg">{currentVoter.name}</span>
+            <span className="font-mono text-amber-400 font-bold text-lg">
+              {t('player_voting', { name: currentVoter.name })}
+            </span>
           </div>
         )}
         <button
@@ -31,7 +32,7 @@ function PassScreen() {
 }
 
 function VoteScreen() {
-  const { actions, t, currentDilemma, currentVoter } = useGame()
+  const { actions, t, loc, currentDilemma, currentVoter } = useGame()
   const [selectedChoice, setSelectedChoice] = useState<string | null>(null)
 
   if (!currentDilemma || !currentVoter) return null
@@ -49,12 +50,12 @@ function VoteScreen() {
           {t('dilemma_title')}
         </div>
         <div className="font-mono text-xs text-amber-600 mb-6">
-          {t('dilemma_topic')}: {currentDilemma.topic}
+          {t('dilemma_topic')}: {loc(currentDilemma.topic)}
         </div>
 
         <div className="bg-ink-900 border border-ink-700 p-6 mb-6">
           <p className="font-mono text-sm text-ink-200 leading-relaxed">
-            <GlossaryText text={currentDilemma.the_historical_dilemma} />
+            <GlossaryText text={loc(currentDilemma.the_historical_dilemma)} />
           </p>
         </div>
 
@@ -85,8 +86,8 @@ function VoteScreen() {
                   className="mt-0.5 flex-shrink-0 accent-amber-500"
                 />
                 <div>
-                  <div className="font-mono text-sm font-bold text-white">{opt.title}</div>
-                  <div className="font-mono text-xs text-ink-400 mt-0.5">{opt.represented_interest}</div>
+                  <div className="font-mono text-sm font-bold text-white">{loc(opt.title)}</div>
+                  <div className="font-mono text-xs text-ink-400 mt-0.5">{loc(opt.represented_interest)}</div>
                 </div>
               </label>
             ))}
@@ -106,7 +107,7 @@ function VoteScreen() {
 }
 
 function RevealScreen() {
-  const { state, actions, t, currentDilemma, isLastDilemma } = useGame()
+  const { state, actions, t, loc, currentDilemma, isLastDilemma } = useGame()
 
   if (!currentDilemma) return null
   const truth = currentDilemma.historical_truth_node
@@ -124,7 +125,7 @@ function RevealScreen() {
             ✦ {t('what_happened')}
           </div>
           <p className="font-mono text-sm text-ink-200 leading-relaxed">
-            <GlossaryText text={truth.narrative_reveal} />
+            <GlossaryText text={loc(truth.narrative_reveal)} />
           </p>
         </div>
 
@@ -133,7 +134,7 @@ function RevealScreen() {
             ⚠ {t('structural_debt_label')}
           </div>
           <div className="font-mono text-sm font-bold text-rose-300 mb-1">
-            {t('patch_applied')}: {debt.patch_name}
+            {t('patch_applied')}: {loc(debt.patch_name)}
           </div>
           <div className="font-mono text-xs text-rose-500 space-y-0.5">
             {Object.entries(debt.metrics_modifiers).map(([k, v]) => (
@@ -173,6 +174,10 @@ function RevealScreen() {
             })}
           </div>
         </div>
+
+        {truth.world_comparison && (
+          <WorldComparison comparison={truth.world_comparison} />
+        )}
 
         <button
           onClick={actions.advanceFromReveal}
