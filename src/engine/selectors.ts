@@ -326,7 +326,10 @@ export function selectRevealedTimelineEvents(state: GameState): TimelineEvent[] 
 
     if (widget.type === 'patch_card' && widget.patchData) {
       const patchId = widget.patchData.patch_id
-      outer: for (const [eraId, era] of Object.entries(gameData.timeline.eras)) {
+      outer: for (let i = 0; i <= state.currentEraIndex; i++) {
+        const eraId = state.eraOrder[i]
+        const era = gameData.timeline.eras[eraId]
+        if (!era) continue
         for (const dilemma of Object.values(era.dilemmas)) {
           if (dilemma.historical_truth_node.structural_debt_generated.patch_id === patchId) {
             events.push({
@@ -368,6 +371,7 @@ export interface TimelineChartSeries {
  * Only series that have ≥ 2 data points are included.
  */
 export function selectTimelineChartSeries(state: GameState): TimelineChartSeries[] {
+  // Chart IDs must match keys in era_dashboard.historical_charts across era data files.
   const SERIES_CONFIG: Array<{
     chartId: string
     column: 'us_value' | 'global_value'
@@ -392,8 +396,8 @@ export function selectTimelineChartSeries(state: GameState): TimelineChartSeries
     const range = max - min || 1
 
     const points = raw.map(p => {
-      const raw_val = p[cfg.column]
-      const norm = ((raw_val - min) / range) * 80 + 10   // 10–90 band
+      const rawVal = p[cfg.column]
+      const norm = ((rawVal - min) / range) * 80 + 10   // 10–90 band
       return { year: p.year, value: cfg.invert ? 100 - norm : norm }
     }).sort((a, b) => a.year - b.year)
 
@@ -463,6 +467,7 @@ export function selectOrgEntityGraph(state: GameState): { nodes: EntityNode[]; e
   const nodes: EntityNode[] = []
   const edges: EntityEdge[] = []
   const nodeSet = new Set<string>()
+  const edgeSet = new Set<string>()
 
   const addNode = (node: EntityNode) => {
     if (!nodeSet.has(node.id)) {
@@ -474,7 +479,7 @@ export function selectOrgEntityGraph(state: GameState): { nodes: EntityNode[]; e
   // Collect org nodes from character_card widgets
   for (const widget of state.dashboardWidgets) {
     if (widget.type !== 'character_card' || !widget.characterData) continue
-    const { characterId, eraId: _eraId, entity_type, avatar_emoji } = widget.characterData
+    const { characterId, entity_type, avatar_emoji } = widget.characterData
     if (entity_type !== 'organization' && entity_type !== 'political_party') continue
 
     addNode({
@@ -505,7 +510,8 @@ export function selectOrgEntityGraph(state: GameState): { nodes: EntityNode[]; e
       for (let a = 0; a < orgIds.length; a++) {
         for (let b = a + 1; b < orgIds.length; b++) {
           const edgeId = `edge_codilemma_${orgIds[a]}_${orgIds[b]}`
-          if (!edges.some(e => e.id === edgeId)) {
+          if (!edgeSet.has(edgeId)) {
+            edgeSet.add(edgeId)
             edges.push({
               id: edgeId,
               source: `char_${orgIds[a]}`,
