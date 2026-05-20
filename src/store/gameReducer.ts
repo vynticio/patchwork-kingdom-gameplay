@@ -60,6 +60,7 @@ export const initialState: GameState = {
   currentEraIndex: 0,
   currentEraEvents: buildEraEvents(firstEraId),
   currentEraEventIndex: 0,
+  viewingEraIndex: null,
   defaultPlayerCount: 2,
   deductionPlayerIndex: 0,
   activePatchIds: [],
@@ -129,6 +130,8 @@ export type GameAction =
   | { type: 'TOGGLE_GLOSSARY_PANEL' }
   | { type: 'COLLECT_GLOSSARY_TERM'; playerId: string; termId: string }
   | { type: 'TOGGLE_MINI_DASHBOARD' }
+  | { type: 'JUMP_TO_ERA_REVIEW'; eraIndex: number }
+  | { type: 'EXIT_ERA_REVIEW' }
   | { type: 'RESTART_GAME' };
 
 // ─── Reducer ───────────────────────────────────────────────────────────────────
@@ -456,6 +459,13 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       );
       return { ...state, players };
     }
+
+    case 'JUMP_TO_ERA_REVIEW': {
+      if (action.eraIndex > state.currentEraIndex) return state; // future eras locked
+      return { ...state, viewingEraIndex: action.eraIndex, phase: 'DASHBOARD' };
+    }
+    case 'EXIT_ERA_REVIEW':
+      return { ...state, viewingEraIndex: null };
 
     case 'RESTART_GAME':
       return { ...initialState, language: state.language };

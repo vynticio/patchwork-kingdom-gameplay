@@ -18,6 +18,7 @@ import {
   selectIsLastDilemma,
   selectIsLastEra,
   selectEntityGraph,
+  selectViewingEra,
   type PatchDetail,
   type CharacterWithEvolution,
 } from '../engine/selectors';
@@ -31,6 +32,7 @@ interface GameContextValue {
 
   // Derived — never recompute in components
   currentEra: Era;
+  viewingEra: Era;
   currentDilemma: Dilemma | null;
   currentCatalyst: CatalystEvent | null;
   currentVoter: Player | null;
@@ -123,6 +125,7 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
     t,
     loc,
     currentEra: selectCurrentEra(state),
+    viewingEra: selectViewingEra(state),
     currentDilemma: selectCurrentDilemma(state),
     currentCatalyst: selectCurrentCatalyst(state),
     currentVoter: selectCurrentVoter(state),

@@ -127,6 +127,11 @@ export function selectIsLastEra(state: GameState): boolean {
   return state.currentEraIndex + 1 >= state.eraOrder.length;
 }
 
+export function selectViewingEra(state: GameState): Era {
+  const idx = state.viewingEraIndex ?? state.currentEraIndex;
+  return gameData.timeline.eras[state.eraOrder[idx]];
+}
+
 // ─── Entity Graph ─────────────────────────────────────────────────────────────
 const nodeColors: Record<string, string> = {
   era:          '#374151',

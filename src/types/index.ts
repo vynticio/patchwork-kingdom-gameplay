@@ -324,6 +324,7 @@ export interface GameState {
   currentEraIndex: number;
   currentEraEvents: EraEventRef[];
   currentEraEventIndex: number;
+  viewingEraIndex: number | null;   // null = view current era; number = read-only review of past era
   defaultPlayerCount: number;    // set at game start; used as default for each dilemma
   deductionPlayerIndex: number;  // which player is currently answering deductions
   activePatchIds: string[];
