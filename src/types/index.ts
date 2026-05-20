@@ -170,6 +170,39 @@ export interface DashboardWidget {
   }
 }
 
+// ─── Entity Graph ─────────────────────────────────────────────────────────────
+export type EntityNodeType = 'character' | 'organization' | 'patch' | 'catalyst' | 'era'
+
+export interface EntityNode {
+  id: string
+  type: EntityNodeType
+  label: LS
+  sublabel?: LS
+  emoji?: string
+  color: string
+  eraIndex: number        // which era this entity first appeared in
+  x?: number
+  y?: number
+  vx?: number
+  vy?: number
+  fx?: number | null      // fixed position (null = not fixed)
+  fy?: number | null
+}
+
+export type EntityEdgeType =
+  | 'character_in_era'
+  | 'patch_enables_patch'
+  | 'catalyst_in_era'
+  | 'character_involved_in_dilemma'
+
+export interface EntityEdge {
+  id: string
+  source: string          // EntityNode.id
+  target: string          // EntityNode.id
+  type: EntityEdgeType
+  weight: number          // visual thickness 1–3
+}
+
 // ─── Catalyst Events ──────────────────────────────────────────────────────────
 export interface WidgetUnlock {
   widget_id: string;
@@ -308,4 +341,5 @@ export interface GameState {
   activeGlossaryTerm: string | null;
   glossaryPanelOpen: boolean;
   miniDashboardOpen: boolean;
+  entityGraph: { nodes: EntityNode[]; edges: EntityEdge[] };
 }

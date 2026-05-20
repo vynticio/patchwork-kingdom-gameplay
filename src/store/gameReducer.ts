@@ -70,7 +70,18 @@ export const initialState: GameState = {
       sourceType: 'system' as const,
       unlockedAtEraIndex: 0,
       size: 'medium' as const,
-    }
+    },
+    // Entity graph — always present, populates as entities emerge
+    {
+      id: 'widget_entity_graph',
+      type: 'entity_graph' as const,
+      title: { en: 'Causal Entity Graph', he: 'גרף ישויות סיבתי' },
+      description: { en: 'Every entity emerging from the game — actors, patches, events — and their causal relationships.', he: 'כל ישות שצמחה מהמשחק — שחקנים, טלאים, אירועים — והקשרים הסיבתיים ביניהם.' },
+      sourceId: 'system',
+      sourceType: 'system' as const,
+      unlockedAtEraIndex: 0,
+      size: 'large' as const,
+    },
   ],
   macroMetrics: {
     royal_treasury_or_federal_power: 50,
@@ -87,6 +98,7 @@ export const initialState: GameState = {
   activeGlossaryTerm: null,
   glossaryPanelOpen: false,
   miniDashboardOpen: false,
+  entityGraph: { nodes: [], edges: [] },
 };
 
 // ─── Action Types ──────────────────────────────────────────────────────────────
