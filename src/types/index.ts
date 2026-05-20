@@ -294,6 +294,10 @@ export interface GameData {
 }
 
 // ─── Game Engine State ────────────────────────────────────────────────────────
+export type EraEventRef =
+  | { kind: 'catalyst'; key: string; year: number }
+  | { kind: 'dilemma';  key: string; year: number };
+
 export type GamePhase =
   | 'SETUP'
   | 'ERA_INTRO'
@@ -318,6 +322,8 @@ export interface GameState {
   players: Player[];
   eraOrder: string[];          // ordered era IDs
   currentEraIndex: number;
+  currentEraEvents: EraEventRef[];
+  currentEraEventIndex: number;
   currentCatalystKeys: string[]; // keys of catalysts in current era
   currentCatalystIndex: number;
   currentDilemmaKeys: string[];  // keys of dilemmas in current era

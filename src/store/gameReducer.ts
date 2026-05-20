@@ -1,4 +1,4 @@
-import type { GameState, Player, PlayerVote, MacroMetrics, MetricModifiers, DashboardWidget, PartyId } from '../types';
+import type { GameState, Player, PlayerVote, MacroMetrics, MetricModifiers, DashboardWidget, PartyId, EraEventRef } from '../types';
 import { gameData, eraOrder as defaultEraOrder } from '../data/gameData';
 import { playerColors } from '../data/playerConfig';
 import { scoreVote, scoreDeduction } from '../engine/scoring';
@@ -33,6 +33,17 @@ function initChartData(eraId: string): Record<string, Array<{ year: number; us_v
   return result;
 }
 
+function buildEraEvents(eraId: string): EraEventRef[] {
+  const era = gameData.timeline.eras[eraId];
+  const catalysts: EraEventRef[] = Object.entries(era.catalyst_events).map(
+    ([key, c]) => ({ kind: 'catalyst', key, year: c.year })
+  );
+  const dilemmas: EraEventRef[] = Object.entries(era.dilemmas).map(
+    ([key, d]) => ({ kind: 'dilemma', key, year: d.year })
+  );
+  return [...catalysts, ...dilemmas].sort((a, b) => a.year - b.year);
+}
+
 // ─── Initial State — auto-starts at ERA_INTRO, no setup screen ───────────────
 const firstEraId = defaultEraOrder[0];
 const firstEra = gameData.timeline.eras[firstEraId];
@@ -47,6 +58,8 @@ export const initialState: GameState = {
   ],
   eraOrder: [...defaultEraOrder],
   currentEraIndex: 0,
+  currentEraEvents: buildEraEvents(firstEraId),
+  currentEraEventIndex: 0,
   currentCatalystKeys: Object.keys(firstEra.catalyst_events),
   currentCatalystIndex: 0,
   currentDilemmaKeys: Object.keys(firstEra.dilemmas),
