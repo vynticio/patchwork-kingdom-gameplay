@@ -6,19 +6,15 @@ import type { DashboardWidget, EntityNode } from '../../types'
 const NODE_RADIUS = 18
 
 const LEGEND_ITEMS = [
-  { type: 'era',          color: '#374151', label: 'Era' },
-  { type: 'patch',        color: '#f43f5e', label: 'Patch' },
-  { type: 'character',    color: '#f59e0b', label: 'Actor' },
-  { type: 'organization', color: '#3b82f6', label: 'Org' },
-  { type: 'catalyst',     color: '#8b5cf6', label: 'Event' },
+  { type: 'organization', color: '#3b82f6', label: 'Institution / Org' },
 ]
 
 const W = 500
 const H = 320
 
 export function EntityGraphWidget({ widget: _widget }: { widget: DashboardWidget }) {
-  const { entityGraph, loc } = useGame()
-  const { nodes, edges } = entityGraph
+  const { orgEntityGraph, loc } = useGame()
+  const { nodes, edges } = orgEntityGraph
   const [selectedNode, setSelectedNode] = useState<EntityNode | null>(null)
 
   const simNodes = useForceSimulation(nodes, edges, W, H)
@@ -28,7 +24,7 @@ export function EntityGraphWidget({ widget: _widget }: { widget: DashboardWidget
     return (
       <div className="flex items-center justify-center h-full">
         <span className="font-mono text-xs text-ink-600">
-          No entities yet — complete a dilemma to populate the graph.
+          No institutions yet — complete a dilemma to populate the graph.
         </span>
       </div>
     )
