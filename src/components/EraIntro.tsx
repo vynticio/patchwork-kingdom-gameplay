@@ -1,10 +1,55 @@
+import { useState } from 'react';
 import { useGame } from '../store/GameContext';
 import { eraMeta } from '../data/eraMeta';
 
 export function EraIntro() {
   const { state, dispatch, t, loc, currentEra, actions } = useGame();
   const dir = state.language === 'he' ? 'rtl' : 'ltr';
+  const meta = eraMeta[currentEra.id] ?? eraMeta['E_GILDED'];
 
+  const [cinematicDone, setCinematicDone] = useState(false);
+
+  // ── Cinematic splash ──────────────────────────────────────────────────────
+  if (!cinematicDone) {
+    return (
+      <div
+        dir={dir}
+        className="era-themed-bg min-h-screen flex flex-col items-center justify-center px-6 cursor-pointer select-none"
+        onClick={() => setCinematicDone(true)}
+      >
+        <div className="pk-animate-fade-in flex flex-col items-center gap-8 max-w-2xl w-full text-center">
+          <div className="text-7xl">{meta.icon}</div>
+
+          <div
+            className="font-mono text-xs tracking-[0.25em] uppercase opacity-60"
+            style={{ color: 'var(--era-accent)' }}
+          >
+            {t('era_label')} {state.currentEraIndex + 1} · {currentEra.years}
+          </div>
+
+          <h1
+            className="font-mono text-4xl sm:text-5xl font-bold leading-tight"
+            style={{ color: 'var(--era-accent)' }}
+          >
+            {loc(currentEra.name)}
+          </h1>
+
+          <p className="font-mono text-lg sm:text-xl text-white/80 leading-relaxed italic">
+            "{loc(meta.cinematicTagline)}"
+          </p>
+
+          <div
+            className="font-mono text-xs tracking-widest opacity-40 mt-4"
+            style={{ color: 'var(--era-accent)' }}
+          >
+            {t('cinematic_tap_to_continue')}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // ── Info card (existing) ──────────────────────────────────────────────────
   return (
     <div dir={dir} className="min-h-screen bg-ink-950 flex items-center justify-center px-4">
       <button
@@ -22,9 +67,12 @@ export function EraIntro() {
           <div className="h-px flex-1 bg-ink-700" />
         </div>
 
-        <div className="border border-amber-600 bg-ink-900 p-8 mb-4">
-          <div className="text-5xl mb-4">{eraMeta[currentEra.id]?.icon ?? '🏛️'}</div>
-          <div className="font-mono text-amber-500 text-xs tracking-widest uppercase mb-2">
+        <div className="border bg-ink-900 p-8 mb-4" style={{ borderColor: 'var(--era-accent)' }}>
+          <div className="text-5xl mb-4">{meta.icon}</div>
+          <div
+            className="font-mono text-xs tracking-widest uppercase mb-2"
+            style={{ color: 'var(--era-accent)' }}
+          >
             {t('years_label')}: {currentEra.years}
           </div>
           <h1 className="font-mono text-3xl font-bold text-white mb-4">{loc(currentEra.name)}</h1>
@@ -72,7 +120,10 @@ export function EraIntro() {
 
         <button
           onClick={() => dispatch({ type: 'ADVANCE_FROM_ERA_INTRO' })}
-          className="w-full border border-amber-600 bg-amber-600 hover:bg-amber-500 text-ink-950 font-mono font-bold py-3 tracking-wider uppercase transition-colors"
+          className="w-full border font-mono font-bold py-3 tracking-wider uppercase transition-colors text-ink-950"
+          style={{ borderColor: 'var(--era-accent)', backgroundColor: 'var(--era-accent)' }}
+          onMouseEnter={e => (e.currentTarget.style.opacity = '0.85')}
+          onMouseLeave={e => (e.currentTarget.style.opacity = '1')}
         >
           {t('begin_investigation')}
         </button>

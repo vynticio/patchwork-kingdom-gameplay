@@ -110,6 +110,10 @@ const translations = {
     play_again: 'Start New Game',
     final_metrics: 'Final System State',
 
+    // Era cinematic
+    cinematic_tap_to_continue: '— tap anywhere to continue —',
+    mini_dashboard_toggle: 'Metrics',
+
     // Walkthrough
     walkthrough_skip: 'Skip Tutorial',
     walkthrough_next: 'Next →',
@@ -301,6 +305,10 @@ const translations = {
     winner_label: 'אלוף היסטורי',
     play_again: 'התחל משחק חדש',
     final_metrics: 'מצב מערכת סופי',
+
+    // Era cinematic
+    cinematic_tap_to_continue: '— הקש כדי להמשיך —',
+    mini_dashboard_toggle: 'מדדים',
 
     // Walkthrough
     walkthrough_skip: 'דלג על מדריך',

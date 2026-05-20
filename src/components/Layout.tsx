@@ -13,7 +13,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             ◈ PATCHWORK KINGDOM
           </span>
           <span className="font-mono text-ink-500 text-xs hidden sm:block">|</span>
-          <span className="font-mono text-ink-300 text-xs truncate">{loc(currentEra.name)}</span>
+          <span className="font-mono text-xs truncate" style={{ color: 'var(--era-accent)' }}>{loc(currentEra.name)}</span>
           <span className="font-mono text-ink-600 text-xs">{currentEra.years}</span>
         </div>
 

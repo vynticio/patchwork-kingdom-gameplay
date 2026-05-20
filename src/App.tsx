@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import { GameProvider, useGame } from './store/GameContext'
+import { eraMeta } from './data/eraMeta'
+import { useEraTheme } from './hooks/useEraTheme'
 import { PlayerSetup }           from './components/PlayerSetup'
 import { EraIntro }              from './components/EraIntro'
 import { PartySelect }           from './components/PartySelect'
@@ -12,27 +14,47 @@ import { ScoreBoard }            from './components/ScoreBoard'
 import { GameOver }              from './components/GameOver'
 import { GlossaryQuiz }          from './components/GlossaryQuiz'
 import { GlossaryPanel }         from './components/GlossaryPanel'
+import { MiniDashboard }         from './components/MiniDashboard'
 import { WalkthroughModal }      from './components/WalkthroughModal'
 import type { GamePhase }        from './types'
 
-function GlossaryToggleButton() {
+function BottomToolbar() {
   const { state, actions, t } = useGame()
   // Suppress during vote to protect secrecy
   if (state.phase === 'DILEMMA_VOTE') return null
 
   return (
-    <button
-      onClick={() => actions.toggleGlossaryPanel()}
-      className="fixed bottom-4 end-4 z-30 bg-ink-800 border border-ink-700 hover:border-amber-500 hover:text-amber-400 text-ink-400 font-mono text-xs px-3 py-2 transition-colors flex items-center gap-1.5"
-    >
-      <span>📖</span>
-      <span className="hidden sm:inline">{t('glossary_panel_toggle')}</span>
-    </button>
+    <div className="fixed bottom-4 end-4 z-30 flex items-center gap-2">
+      <button
+        onClick={() => actions.toggleMiniDashboard()}
+        className={`bg-ink-800 border font-mono text-xs px-3 py-2 transition-colors flex items-center gap-1.5 ${
+          state.miniDashboardOpen
+            ? 'border-amber-500 text-amber-400'
+            : 'border-ink-700 hover:border-amber-500 hover:text-amber-400 text-ink-400'
+        }`}
+      >
+        <span>📊</span>
+        <span className="hidden sm:inline">{t('mini_dashboard_toggle')}</span>
+      </button>
+      <button
+        onClick={() => actions.toggleGlossaryPanel()}
+        className={`bg-ink-800 border font-mono text-xs px-3 py-2 transition-colors flex items-center gap-1.5 ${
+          state.glossaryPanelOpen
+            ? 'border-amber-500 text-amber-400'
+            : 'border-ink-700 hover:border-amber-500 hover:text-amber-400 text-ink-400'
+        }`}
+      >
+        <span>📖</span>
+        <span className="hidden sm:inline">{t('glossary_panel_toggle')}</span>
+      </button>
+    </div>
   )
 }
 
 function GameRouter() {
-  const { state, actions } = useGame()
+  const { state, actions, currentEra } = useGame()
+  const eraMeta_ = eraMeta[currentEra.id] ?? eraMeta['E_GILDED']
+  useEraTheme(eraMeta_.visualIdentity)
   const [visible, setVisible]           = useState(true)
   const [renderedPhase, setRenderedPhase] = useState<GamePhase>(state.phase)
   const [showWalkthrough, setShowWalkthrough] = useState(() => {
@@ -81,7 +103,8 @@ function GameRouter() {
         />
       )}
       <GlossaryPanel />
-      <GlossaryToggleButton />
+      <MiniDashboard />
+      <BottomToolbar />
     </>
   )
 }
