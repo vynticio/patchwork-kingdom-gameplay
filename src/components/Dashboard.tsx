@@ -4,23 +4,35 @@ import { PatchChain } from './PatchChain'
 import { Layout } from './Layout'
 
 export function Dashboard() {
-  const { state, actions, dispatch, t } = useGame()
+  const { state, dispatch, t, loc, viewingEra } = useGame()
   const { dashboardWidgets } = state
+  const isReviewing = state.viewingEraIndex !== null
 
   return (
     <Layout>
-      <div className="px-4 py-4">
+      <div className="px-4 py-4 pb-20">
         {/* Era context bar */}
         <div className="flex items-center justify-between mb-4">
           <div className="font-mono text-xs text-ink-500 uppercase tracking-widest">
-            {t('dashboard_title')} — {dashboardWidgets.length} {t('widgets_active')}
+            {isReviewing ? (
+              <span className="text-amber-400">
+                {t('dashboard_title')} — {loc(viewingEra.name)} · {viewingEra.years}
+                <span className="ml-3 border border-amber-700 text-amber-500 px-2 py-0.5">
+                  review only
+                </span>
+              </span>
+            ) : (
+              <>{t('dashboard_title')} — {dashboardWidgets.length} {t('widgets_active')}</>
+            )}
           </div>
-          <button
-            onClick={() => dispatch({ type: 'OPEN_CHARACTER_DETECTIVE' })}
-            className="bg-amber-500 hover:bg-amber-400 text-ink-950 font-mono font-bold px-4 py-2 text-xs tracking-wider uppercase transition-colors"
-          >
-            {t('proceed_to_characters')} →
-          </button>
+          {!isReviewing && (
+            <button
+              onClick={() => dispatch({ type: 'OPEN_CHARACTER_DETECTIVE' })}
+              className="bg-amber-500 hover:bg-amber-400 text-ink-950 font-mono font-bold px-4 py-2 text-xs tracking-wider uppercase transition-colors"
+            >
+              {t('proceed_to_characters')} →
+            </button>
+          )}
         </div>
 
         {/* Widget grid */}
