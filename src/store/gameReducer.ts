@@ -1,7 +1,7 @@
 import type { GameState, GamePhase, Player, PlayerVote, MacroMetrics, MetricModifiers, DashboardWidget, PartyId, EraEventRef } from '../types';
 import { gameData, eraOrder as defaultEraOrder } from '../data/gameData';
 import { playerColors } from '../data/playerConfig';
-import { scoreVote, scoreDeduction } from '../engine/scoring';
+import { scoreVote, scorePartyVote, scoreDeduction } from '../engine/scoring';
 import { registerMetric } from '../data/metrics';
 
 // ─── Helpers (must be above initialState) ────────────────────────────────────
@@ -143,6 +143,14 @@ export type GameAction =
   | { type: 'JUMP_TO_ERA_REVIEW'; eraIndex: number }
   | { type: 'EXIT_ERA_REVIEW' }
   | { type: 'DISMISS_WALKTHROUGH' }
+  | { type: 'START_PARTY_PICK' }
+  | { type: 'SELECT_PARTY_FOR_DILEMMA'; playerId: string; partyId: PartyId }
+  | { type: 'SUBMIT_PARTY_DEDUCTION'; playerId: string; partyId: PartyId; optionId: string }
+  | { type: 'CAST_PARTY_VOTE'; playerId: string; choiceId: string }
+  | { type: 'SKIP_PARTY_VOTE'; playerId: string }
+  | { type: 'ADVANCE_TO_NEXT_PARTY_VOTER' }
+  | { type: 'REPLAY_DILEMMA_AS_PARTY'; playerId: string; partyId: PartyId }
+  | { type: 'SKIP_GATED_DILEMMA' }
   | { type: 'RESTART_GAME' };
 
 // ─── Reducer ───────────────────────────────────────────────────────────────────
@@ -387,7 +395,12 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
           activePatchIds = [...activePatchIds, debt.patch_id];
         }
         for (const vote of state.currentVotes) {
-          const delta = scoreVote(vote, truth);
+          const partyId = state.dilemmaPartyChoices[vote.playerId];
+          const partyPos = partyId ? dilemma.party_positions?.[partyId] : undefined;
+          // Party-vote flow: score against party position; fallback to legacy truth-vote
+          const delta = partyPos != null
+            ? scorePartyVote(vote, partyPos, debt)
+            : scoreVote(vote, truth);
           players = addPoints(players, vote.playerId, delta);
         }
         // Spawn a patch_card widget for this resolved dilemma
@@ -430,6 +443,8 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         showPassScreen: false,
         deductionPlayerIndex: 0,
         characterAnswers: {},
+        dilemmaPartyChoices: {},
+        replayingPlayerId: null,
         phase: nextPhase,
       };
     }
@@ -492,12 +507,98 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     }
 
     case 'DISMISS_WALKTHROUGH': {
-      const nextEvt = state.currentEraEvents[state.currentEraEventIndex];
-      const walkthroughNextPhase: GamePhase =
-        !nextEvt ? 'ERA_SCORE_BOARD'
-        : nextEvt.kind === 'catalyst' ? 'CATALYST_GATE'
+      // From dilemma priming: resume PARTY_DEDUCTION for the current player
+      const evt = state.currentEraEvents[state.currentEraEventIndex];
+      const fromDilemma = evt?.kind === 'dilemma' && Object.keys(state.dilemmaPartyChoices).length > 0;
+      if (fromDilemma) {
+        return { ...state, walkthroughTargetMetricId: null, phase: 'PARTY_DEDUCTION' };
+      }
+      const nextPhase: GamePhase = !evt ? 'ERA_SCORE_BOARD' : evt.kind === 'catalyst' ? 'CATALYST_GATE' : 'DASHBOARD';
+      return { ...state, walkthroughTargetMetricId: null, phase: nextPhase };
+    }
+
+    case 'START_PARTY_PICK':
+      return { ...state, phase: 'PARTY_PICK', votingPlayerIndex: 0, dilemmaPartyChoices: {}, showPassScreen: false };
+
+    case 'SELECT_PARTY_FOR_DILEMMA': {
+      const selEvt = state.currentEraEvents[state.currentEraEventIndex];
+      if (!selEvt || selEvt.kind !== 'dilemma') return state;
+      const selEraId = state.eraOrder[state.currentEraIndex];
+      const selDilemma = gameData.timeline.eras[selEraId].dilemmas[selEvt.key];
+      let selMetrics = state.macroMetrics;
+      let selWalkthrough: string | null = state.walkthroughTargetMetricId;
+      if (selDilemma?.priming_metric && !(selDilemma.priming_metric.metric_id in selMetrics)) {
+        selMetrics = { ...selMetrics, [selDilemma.priming_metric.metric_id]: selDilemma.priming_metric.value };
+        registerMetric({
+          id: selDilemma.priming_metric.metric_id,
+          label: selDilemma.priming_metric.label,
+          description: selDilemma.priming_metric.explanation,
+          color: '#a78bfa',
+        });
+        selWalkthrough = selDilemma.priming_metric.metric_id;
+      }
+      return {
+        ...state,
+        macroMetrics: selMetrics,
+        walkthroughTargetMetricId: selWalkthrough,
+        dilemmaPartyChoices: { ...state.dilemmaPartyChoices, [action.playerId]: action.partyId },
+        phase: selWalkthrough ? 'DASHBOARD_WALKTHROUGH' : 'PARTY_DEDUCTION',
+      };
+    }
+
+    case 'SUBMIT_PARTY_DEDUCTION': {
+      const subEraId = state.eraOrder[state.currentEraIndex];
+      const subEvt = state.currentEraEvents[state.currentEraEventIndex];
+      if (!subEvt || subEvt.kind !== 'dilemma') return state;
+      const subDilemma = gameData.timeline.eras[subEraId].dilemmas[subEvt.key];
+      const challenge = subDilemma?.party_deductions?.[action.partyId];
+      if (!challenge) return { ...state, phase: 'PARTY_VOTE' };
+      const selected = challenge.options.find(o => o.thesis_id === action.optionId);
+      const isCorrect = scoreDeduction(selected, state.activePatchIds);
+      let players = state.players;
+      if (isCorrect && state.replayingPlayerId == null) {
+        players = addPoints(players, action.playerId, challenge.points_value);
+      }
+      return { ...state, players, characterAnswers: { ...state.characterAnswers, [action.playerId]: action.optionId }, phase: 'PARTY_VOTE' };
+    }
+
+    case 'CAST_PARTY_VOTE': {
+      const partyVote: PlayerVote = { playerId: action.playerId, choiceId: action.choiceId };
+      return { ...state, currentVotes: [...state.currentVotes.filter(v => v.playerId !== action.playerId), partyVote] };
+    }
+
+    case 'SKIP_PARTY_VOTE': {
+      if (state.defaultPlayerCount < 2) return state;
+      const skipVote: PlayerVote = { playerId: action.playerId, choiceId: '__SKIP__' };
+      return { ...state, currentVotes: [...state.currentVotes.filter(v => v.playerId !== action.playerId), skipVote] };
+    }
+
+    case 'ADVANCE_TO_NEXT_PARTY_VOTER': {
+      const nextVoterIndex = state.votingPlayerIndex + 1;
+      const allVoted = nextVoterIndex >= state.defaultPlayerCount;
+      if (allVoted) return { ...state, phase: 'DILEMMA_REVEAL', showPassScreen: false };
+      const showPass = state.defaultPlayerCount > 1;
+      return { ...state, votingPlayerIndex: nextVoterIndex, showPassScreen: showPass, phase: 'PARTY_PICK' };
+    }
+
+    case 'REPLAY_DILEMMA_AS_PARTY': {
+      return {
+        ...state,
+        dilemmaPartyChoices: { ...state.dilemmaPartyChoices, [action.playerId]: action.partyId },
+        votingPlayerIndex: state.players.findIndex(p => p.id === action.playerId),
+        replayingPlayerId: action.playerId,
+        phase: 'PARTY_DEDUCTION',
+      };
+    }
+
+    case 'SKIP_GATED_DILEMMA': {
+      const skipNextIdx = state.currentEraEventIndex + 1;
+      const skipNext = state.currentEraEvents[skipNextIdx];
+      const skipPhase: GamePhase =
+        !skipNext ? 'ERA_SCORE_BOARD'
+        : skipNext.kind === 'catalyst' ? 'CATALYST_GATE'
         : 'DASHBOARD';
-      return { ...state, walkthroughTargetMetricId: null, phase: walkthroughNextPhase };
+      return { ...state, currentEraEventIndex: skipNextIdx, phase: skipPhase };
     }
 
     case 'JUMP_TO_ERA_REVIEW': {
