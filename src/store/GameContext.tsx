@@ -47,12 +47,8 @@ interface GameContextValue {
 
   // Action helpers — call these instead of raw dispatch
   actions: {
-    submitVote: (playerId: string, choiceId: string) => void;
-    submitDeduction: (characterId: string, optionId: string) => void;
     dismissCatalyst: () => void;
     advanceFromReveal: () => void;
-    selectPlayerCount: (count: number) => void;
-    proceedToDilemma: () => void;
     toggleGlossaryPanel: () => void;
     collectGlossaryTerm: (playerId: string, termId: string) => void;
     closeGlossaryWithCollection: (termId: string | null, wasCorrect: boolean, awardToPlayerId?: string) => void;
@@ -71,24 +67,11 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
     typeof s === 'string' ? s : s[state.language];
 
   const actions = {
-    submitVote(playerId: string, choiceId: string) {
-      dispatch({ type: 'CAST_VOTE', playerId, choiceId });
-      dispatch({ type: 'CONFIRM_VOTE' });
-    },
-    submitDeduction(characterId: string, optionId: string) {
-      dispatch({ type: 'SUBMIT_CHARACTER_ANSWER', characterId, optionId });
-    },
     dismissCatalyst() {
       dispatch({ type: 'DISMISS_CATALYST' });
     },
     advanceFromReveal() {
       dispatch({ type: 'APPLY_DILEMMA_OUTCOME' });
-    },
-    selectPlayerCount(_count: number) {
-      // No-op: player count now comes from setup (CONFIRM_SETUP)
-    },
-    proceedToDilemma() {
-      dispatch({ type: 'OPEN_CHARACTER_DETECTIVE' });
     },
     toggleGlossaryPanel() {
       dispatch({ type: 'TOGGLE_GLOSSARY_PANEL' });
@@ -100,21 +83,12 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
       dispatch({ type: 'COLLECT_GLOSSARY_TERM', playerId, termId });
     },
     closeGlossaryWithCollection(termId: string | null, wasCorrect: boolean, awardToPlayerId?: string) {
-      // Dispatch CLOSE_GLOSSARY with points info for the selected player
       dispatch({ type: 'CLOSE_GLOSSARY', playerId: awardToPlayerId, correct: wasCorrect });
       if (wasCorrect && termId) {
-        const phase = stateRef.current.phase;
         const playerCount = stateRef.current.defaultPlayerCount;
-        if (phase === 'CHARACTER_DETECTIVE') {
-          const idx = stateRef.current.deductionPlayerIndex;
-          const playerId = stateRef.current.players[idx]?.id;
-          if (playerId) dispatch({ type: 'COLLECT_GLOSSARY_TERM', playerId, termId });
-        } else {
-          // Award collection to all participating players
-          stateRef.current.players.slice(0, playerCount).forEach(p => {
-            dispatch({ type: 'COLLECT_GLOSSARY_TERM', playerId: p.id, termId });
-          });
-        }
+        stateRef.current.players.slice(0, playerCount).forEach(p => {
+          dispatch({ type: 'COLLECT_GLOSSARY_TERM', playerId: p.id, termId });
+        });
       }
     },
   };

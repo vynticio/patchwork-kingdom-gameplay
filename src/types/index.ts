@@ -327,11 +327,9 @@ export type GamePhase =
   | 'CATALYST_GATE'
   | 'DASHBOARD'
   | 'DASHBOARD_WALKTHROUGH'
-  | 'CHARACTER_DETECTIVE'
   | 'PARTY_PICK'
   | 'PARTY_DEDUCTION'
   | 'PARTY_VOTE'
-  | 'DILEMMA_VOTE'
   | 'DILEMMA_REVEAL'
   | 'ERA_SCORE_BOARD'
   | 'GAME_OVER';
@@ -354,7 +352,6 @@ export interface GameState {
   viewingEraIndex: number | null;   // null = view current era; number = read-only review of past era
   walkthroughTargetMetricId: string | null;
   defaultPlayerCount: number;    // set at game start; used as default for each dilemma
-  deductionPlayerIndex: number;  // which player is currently answering deductions
   activePatchIds: string[];
   dashboardWidgets: DashboardWidget[];
   macroMetrics: MacroMetrics;

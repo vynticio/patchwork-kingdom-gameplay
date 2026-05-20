@@ -6,7 +6,7 @@ import { PlayerSetup }           from './components/PlayerSetup'
 import { EraIntro }              from './components/EraIntro'
 import { CatalystGate }          from './components/CatalystGate'
 import { Dashboard }             from './components/Dashboard'
-import { CharacterRegistry }     from './components/CharacterRegistry'
+
 import { DilemmaModal }          from './components/DilemmaModal'
 import { ScoreBoard }            from './components/ScoreBoard'
 import { GameOver }              from './components/GameOver'
@@ -24,7 +24,7 @@ import type { GamePhase }        from './types'
 function BottomToolbar() {
   const { state, actions, t } = useGame()
   // Suppress during vote to protect secrecy
-  if (state.phase === 'DILEMMA_VOTE') return null
+  if (state.phase === 'PARTY_VOTE') return null
 
   return (
     <div className="fixed bottom-16 end-4 z-30 flex items-center gap-2">
@@ -95,8 +95,7 @@ function GameRouter() {
         {phase === 'PARTY_PICK'             && <PartyPick />}
         {phase === 'PARTY_DEDUCTION'        && <PartyDeduction />}
         {phase === 'PARTY_VOTE'             && <PartyVote />}
-        {phase === 'CHARACTER_DETECTIVE'    && <CharacterRegistry />}
-        {(phase === 'DILEMMA_VOTE' || phase === 'DILEMMA_REVEAL') && <DilemmaModal />}
+        {phase === 'DILEMMA_REVEAL'         && <DilemmaModal />}
         {phase === 'ERA_SCORE_BOARD'     && <ScoreBoard />}
         {phase === 'GAME_OVER'           && <GameOver />}
       </div>
