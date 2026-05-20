@@ -930,6 +930,146 @@ export const gameData: GameData = {
           ],
         },
       },
+      TERM_BLUE_CROSS: {
+        term: { en: 'Blue Cross', he: 'בלו קרוס' },
+        quiz: {
+          question: { en: 'Why did hospitals create Blue Cross prepayment plans in the early 1930s?', he: 'מדוע בתי חולים הקימו תוכניות תשלום מוקדם של בלו קרוס בתחילת שנות ה-30?' },
+          options: [
+            {
+              text: { en: 'To give low-income patients charity care funded by wealthy donors', he: 'כדי לתת לחולים ממעמד נמוך טיפול צדקה הממומן על ידי תורמים עשירים' },
+              is_correct: false,
+            },
+            {
+              text: { en: 'Because the Depression left hospitals with empty beds and unpaid bills — monthly subscriber fees guaranteed steady revenue regardless of illness', he: 'כי השפל הכלכלי הותיר בתי חולים עם מיטות ריקות וחשבונות לא משולמים — דמי מנוי חודשיים הבטיחו הכנסות יציבות ללא קשר למחלה' },
+              is_correct: true,
+            },
+            {
+              text: { en: 'To comply with New Deal regulations requiring hospitals to offer insurance', he: 'כדי לציית לתקנות הניו דיל שדרשו מבתי חולים להציע ביטוח' },
+              is_correct: false,
+            },
+          ],
+        },
+      },
+      TERM_FEE_FOR_SERVICE: {
+        term: { en: 'fee-for-service', he: 'תשלום עבור שירות' },
+        quiz: {
+          question: { en: 'What structural incentive does fee-for-service payment create for physicians?', he: 'איזו תמריץ מבני יוצרת שיטת התשלום עבור שירות עבור רופאים?' },
+          options: [
+            {
+              text: { en: 'To minimize patient visits in order to reduce overhead costs', he: 'למזער ביקורי מטופלים כדי להפחית עלויות תקורה' },
+              is_correct: false,
+            },
+            {
+              text: { en: 'To deliver more procedures, tests, and visits regardless of whether they improve outcomes — because each unit of service generates revenue', he: 'לספק יותר פרוצדורות, בדיקות וביקורים ללא קשר לשיפור התוצאות — כי כל יחידת שירות מייצרת הכנסה' },
+              is_correct: true,
+            },
+            {
+              text: { en: 'To coordinate with other physicians to reduce duplicated tests', he: 'לתאם עם רופאים אחרים כדי להפחית בדיקות כפולות' },
+              is_correct: false,
+            },
+          ],
+        },
+      },
+      TERM_MEDICARE: {
+        term: { en: 'Medicare', he: 'מדיקר' },
+        quiz: {
+          question: { en: 'Why was Medicare structured as an insurance program rather than a direct government health service?', he: 'מדוע מדיקר עוצב כתוכנית ביטוח ולא כשירות בריאות ממשלתי ישיר?' },
+          options: [
+            {
+              text: { en: 'Because insurance administration was cheaper than running government hospitals', he: 'כי ניהול ביטוח היה זול יותר מהפעלת בתי חולים ממשלתיים' },
+              is_correct: false,
+            },
+            {
+              text: { en: 'The AMA demanded fee-for-service reimbursement and physician autonomy as conditions for not blocking the bill — so the program was designed around the existing private-practice structure', he: 'ה-AMA דרשה החזר תשלום עבור שירות ואוטונומיה רפואית כתנאים לאי-חסימת החוק — לכן התוכנית עוצבה סביב מבנה הפרקטיקה הפרטית הקיים' },
+              is_correct: true,
+            },
+            {
+              text: { en: 'Congress believed private insurance companies were more efficient than government at managing healthcare claims', he: 'הקונגרס האמין שחברות ביטוח פרטיות יעילות יותר מהממשלה בניהול תביעות בריאות' },
+              is_correct: false,
+            },
+          ],
+        },
+      },
+      TERM_HMO: {
+        term: { en: 'Health Maintenance Organization (HMO)', he: 'ארגון תחזוקת בריאות (HMO)' },
+        quiz: {
+          question: { en: 'What was the core theory behind the HMO Act of 1973?', he: 'מה הייתה התיאוריה המרכזית מאחורי חוק ה-HMO משנת 1973?' },
+          options: [
+            {
+              text: { en: 'That government price controls on hospitals would reduce insurance premiums', he: 'שפיקוח ממשלתי על מחירים בבתי חולים יפחית את פרמיות הביטוח' },
+              is_correct: false,
+            },
+            {
+              text: { en: 'That prepaid group practice would align physician incentives with keeping patients healthy rather than maximizing procedures', he: 'שפרקטיקה קבוצתית בתשלום מוקדם תיישר את תמריצי הרופאים עם שמירה על בריאות המטופלים במקום מיקסום פרוצדורות' },
+              is_correct: true,
+            },
+            {
+              text: { en: 'That large employer groups could negotiate lower rates than individuals — creating market-based cost competition', he: 'שקבוצות מעסיקים גדולות יכולות לנהל משא ומתן על תעריפים נמוכים יותר מאנשים פרטיים — ויצרו תחרות עלויות מבוססת שוק' },
+              is_correct: false,
+            },
+          ],
+        },
+      },
+      TERM_ERISA: {
+        term: { en: 'ERISA preemption', he: 'עקיפת מדינות על ידי ERISA' },
+        quiz: {
+          question: { en: 'How did ERISA (1974) accidentally reshape the health insurance landscape?', he: 'כיצד ERISA (1974) עיצב מחדש במקרה את נוף ביטוח הבריאות?' },
+          options: [
+            {
+              text: { en: 'By creating a federal mandate that all employers with more than 50 workers offer health coverage', he: 'על ידי יצירת מנדט פדרלי שכל המעסיקים עם יותר מ-50 עובדים יציעו כיסוי בריאות' },
+              is_correct: false,
+            },
+            {
+              text: { en: 'Its preemption clause shielded self-insured employer plans from state insurance regulation — letting large employers design benefits without state mandates, consumer protections, or premium taxes', he: 'סעיף העקיפה שלו הגן על תוכניות מעסיקים שמבטחים עצמם מרגולציית ביטוח מדינתית — אפשר למעסיקים גדולים לעצב הטבות ללא מנדטים מדינתיים, הגנות צרכנים, או מסי פרמיה' },
+              is_correct: true,
+            },
+            {
+              text: { en: 'By establishing the first federal reinsurance program for catastrophic health claims', he: 'על ידי הקמת תוכנית ביטוח-משנה פדרלית ראשונה לתביעות בריאות קטסטרופליות' },
+              is_correct: false,
+            },
+          ],
+        },
+      },
+      TERM_INDIVIDUAL_MANDATE: {
+        term: { en: 'individual mandate', he: 'מנדט אישי' },
+        quiz: {
+          question: { en: 'Why did the ACA include an individual mandate to purchase insurance?', he: 'מדוע ה-ACA כלל מנדט אישי לרכישת ביטוח?' },
+          options: [
+            {
+              text: { en: 'To raise revenue for the federal government through penalty payments', he: 'כדי לגייס הכנסות לממשל הפדרלי דרך תשלומי קנסות' },
+              is_correct: false,
+            },
+            {
+              text: { en: 'Because banning pre-existing condition denials without a mandate would let healthy people wait until sick to buy insurance — causing a premium death spiral', he: 'כי איסור על דחיית תנאים קודמים ללא מנדט יאפשר לאנשים בריאים לחכות עד שיחלו כדי לקנות ביטוח — וגרימת ספירלת מוות של פרמיות' },
+              is_correct: true,
+            },
+            {
+              text: { en: 'To guarantee minimum enrollment levels that insurers needed to enter state exchanges', he: 'כדי להבטיח רמות הרשמה מינימליות שהמבטחים היו צריכים כדי להיכנס לבורסות המדינה' },
+              is_correct: false,
+            },
+          ],
+        },
+      },
+      TERM_MEDICAID_GAP: {
+        term: { en: 'Medicaid coverage gap', he: 'פער כיסוי מדיקייד' },
+        quiz: {
+          question: { en: 'What created the Medicaid coverage gap after the ACA passed?', he: 'מה יצר את פער כיסוי המדיקייד לאחר מעבר ה-ACA?' },
+          options: [
+            {
+              text: { en: 'Congress excluded childless adults from Medicaid eligibility in the original ACA text', he: 'הקונגרס אסר על זכאות מדיקייד למבוגרים ללא ילדים בטקסט המקורי של ה-ACA' },
+              is_correct: false,
+            },
+            {
+              text: { en: 'NFIB v. Sebelius (2012) made Medicaid expansion optional — states that refused left residents earning below the subsidy threshold with neither Medicaid nor exchange subsidies', he: 'NFIB נ\' סבליוס (2012) הפך את הרחבת מדיקייד לאופציונלית — מדינות שסירבו השאירו תושבים שהרוויחו מתחת לסף הסובסידיה ללא מדיקייד ולא סובסידיות בורסה' },
+              is_correct: true,
+            },
+            {
+              text: { en: 'Budget sequestration in 2013 cut federal Medicaid matching funds below the level needed for expansion', he: 'הסדר ה-sequestration בתקציב 2013 קיצץ את כספי ההתאמה הפדרליים של מדיקייד מתחת לרמה הנדרשת להרחבה' },
+              is_correct: false,
+            },
+          ],
+        },
+      },
     },
   },
 };

@@ -157,7 +157,52 @@ export const E_GILDED: Era = {
     },
   },
 
-  catalyst_events: {},  // No catalysts in Era 0
+  catalyst_events: {
+    CE_RAILROAD_ACCIDENT: {
+      id: 'CE_RAILROAD_ACCIDENT',
+      title: { en: 'BULLETIN: Railroad Workers Die — No Compensation Exists', he: 'עדכון: פועלי רכבות מתים — אין פיצויים' },
+      year: 1887,
+      narrative_context: {
+        en: 'In 1887 alone, US railroads killed 2,070 workers and injured 20,028 more — one in every 357 employees killed, one in 35 injured. There is no federal compensation system. Injured workers sue under common law where three doctrines make recovery nearly impossible: "assumption of risk" (you knew the job was dangerous), "contributory negligence" (any fault by the worker bars all recovery), and the "fellow servant rule" (employers aren\'t liable if a coworker caused the injury). The company doctor, paid by the railroad, decides who is fit to return to work.',
+        he: 'ב-1887 בלבד, רכבות ארה"ב הרגו 2,070 עובדים ופצעו עוד 20,028 — אחד מכל 357 עובדים נהרג, אחד מכל 35 נפצע. אין מערכת פיצויים פדרלית. עובדים פצועים תובעים לפי המשפט המקובל שם שלושה דוקטרינות הופכות פיצוי כמעט בלתי אפשרי: "הנחת סיכון", "רשלנות תורמת", ו"כלל העבד הנלווה". הרופא החברה, ששולם על ידי הרכבת, מחליט מי מתאים לחזור לעבודה.',
+      },
+      widget_unlock: {
+        widget_id: 'WIDGET_RAILROAD_DEATHS',
+        type: 'BAR_CHART',
+        title: { en: 'Railroad Worker Deaths Per Year', he: 'מקרי מוות של עובדי רכבות לשנה' },
+        description: { en: 'Annual fatalities in US railroad industry 1880–1910', he: 'תמותה שנתית בתעשיית הרכבות האמריקאית 1880–1910' },
+      },
+      graph_progression_update: {
+        target_chart_id: 'CHART_LIFE_EXP',
+        new_data_points: [
+          { year: 1880, us_value: 39.4, global_value: 0, note: 'No worker compensation system' },
+          { year: 1887, us_value: 39.8, global_value: 0, note: '2,070 railroad deaths — no recourse' },
+        ],
+      },
+    },
+    CE_PATENT_MED_BOOM: {
+      id: 'CE_PATENT_MED_BOOM',
+      title: { en: 'BULLETIN: Patent Medicine Industry Reaches $75 Million/Year', he: 'עדכון: תעשיית תרופות הפטנט מגיעה ל-75 מיליון דולר לשנה' },
+      year: 1880,
+      narrative_context: {
+        en: 'By 1880 the US patent medicine industry generates $75 million annually. Soothing Syrup for teething babies contains morphine. Cocaine Toothache Drops are sold at every pharmacy. Lydia Pinkham\'s Vegetable Compound — 18% alcohol — is marketed to women for "female complaints." None require ingredient disclosure. Newspapers depend on patent medicine advertising revenue, making investigative coverage financially impossible. This market failure is what will eventually produce the FDA.',
+        he: 'עד 1880, תעשיית תרופות הפטנט האמריקאית מייצרת 75 מיליון דולר בשנה. סירופ מרגיע לתינוקות מכיל מורפיין. טיפות קוקאין לכאב שיניים נמכרות בכל בית מרקחת. תרכובת הירק של לידיה פינקהאם — 18% אלכוהול — משווקת לנשים ל"תלונות נשיות". אף אחת מהן אינה דורשת גילוי רכיבים. עיתונים תלויים בהכנסות פרסום תרופות פטנט, מה שהופך סיקור חקירתי לבלתי אפשרי. כשל שוק זה הוא מה שיפיק בסופו של דבר את ה-FDA.',
+      },
+      widget_unlock: {
+        widget_id: 'WIDGET_PATENT_MED_MARKET',
+        type: 'BAR_CHART',
+        title: { en: 'Patent Medicine Market Size', he: 'גודל שוק תרופות הפטנט' },
+        description: { en: 'Annual revenue of the US patent medicine industry 1860–1906', he: 'הכנסות שנתיות של תעשיית תרופות הפטנט האמריקאית 1860–1906' },
+      },
+      graph_progression_update: {
+        target_chart_id: 'CHART_LIFE_EXP',
+        new_data_points: [
+          { year: 1875, us_value: 39.1, global_value: 0, note: 'Patent medicine market at $50M/yr' },
+          { year: 1885, us_value: 39.5, global_value: 0, note: 'Market reaches $75M; no regulation' },
+        ],
+      },
+    },
+  },
 
   dilemmas: {
     D_E0_VAX: {

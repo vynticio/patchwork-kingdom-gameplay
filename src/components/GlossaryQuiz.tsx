@@ -27,7 +27,10 @@ export function GlossaryQuiz() {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 px-4">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 px-4"
+      dir={state.language === 'he' ? 'rtl' : 'ltr'}
+    >
       <div className="w-full max-w-md bg-ink-900 border border-amber-700 p-6">
         <div className="font-mono text-xs text-amber-500 uppercase tracking-widest mb-1">
           📖 {t('glossary_quiz_title')}

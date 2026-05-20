@@ -183,6 +183,28 @@ export const E_PROGRESSIVE: Era = {
         ],
       },
     },
+    CE_AALL_BILL: {
+      id: 'CE_AALL_BILL',
+      title: { en: 'BULLETIN: AALL Model Bill Introduced in State Legislatures', he: 'עדכון: הצעת חוק מודל של AALL מוצגת בבתי מחוקקים ממלכתיים' },
+      year: 1916,
+      narrative_context: {
+        en: 'The American Association for Labor Legislation introduces model compulsory health insurance bills in New York, Massachusetts, and California simultaneously. The bills cover all workers earning under $1,200/year, modeled on Germany\'s 1883 law and Britain\'s 1911 National Insurance Act. The AMA\'s Council on Health and Public Instruction initially endorses the proposal in 1916 — then reverses. By 1920 the AMA denounces the same bill as "socialist." The reversal is not ideological: it reflects the Flexner consolidation completing. With physician supply now controlled, doctors\' incomes have doubled. They no longer need government to organize the profession; now they need government kept away from their fees.',
+        he: 'האגודה האמריקאית לחקיקת עבודה מציגה הצעות חוק לביטוח בריאות חובה מודל בניו יורק, מסצ\'וסטס וקליפורניה בו-זמנית. הצעות החוק מכסות את כל העובדים המרוויחים פחות מ-1,200 דולר בשנה. ה-AMA תחילה תומך ב-1916 — ואז מתהפך. עד 1920 ה-AMA מגנה את אותה הצעת חוק כ"סוציאליסטית". ההיפוך אינו אידיאולוגי: הוא משקף את השלמת איחוד פלקסנר. הכנסות הרופאים הוכפלו; הם כבר לא צריכים ממשלה לארגן את המקצוע.',
+      },
+      widget_unlock: {
+        widget_id: 'WIDGET_AALL_STATES',
+        type: 'MAP',
+        title: { en: 'States Considering Compulsory Health Insurance 1916–1920', he: 'מדינות השוקלות ביטוח בריאות חובה 1916–1920' },
+        description: { en: 'Which states debated the AALL model bill and why they all failed', he: 'אילו מדינות דנו בהצעת חוק מודל AALL ומדוע כולן נכשלו' },
+      },
+      graph_progression_update: {
+        target_chart_id: 'CHART_MED_SCHOOLS',
+        new_data_points: [
+          { year: 1916, us_value: 104, global_value: 0, note: 'AALL bills in 3 states — all defeated' },
+          { year: 1920, us_value: 85, global_value: 0, note: 'AMA reversal complete; NHI dead for a decade' },
+        ],
+      },
+    },
   },
 
   dilemmas: {

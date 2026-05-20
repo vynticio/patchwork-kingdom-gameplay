@@ -19,9 +19,9 @@ export function GlossaryPanel() {
   return (
     <div
       className={`fixed top-0 end-0 h-full w-80 bg-ink-900 border-s border-ink-700 z-40 flex flex-col transition-transform duration-300 ${
-        state.glossaryPanelOpen ? 'translate-x-0' : 'translate-x-full'
+        state.glossaryPanelOpen ? 'translate-x-0' : state.language === 'he' ? '-translate-x-full' : 'translate-x-full'
       }`}
-      style={{ direction: state.language === 'he' ? 'rtl' : 'ltr' }}
+      dir={state.language === 'he' ? 'rtl' : 'ltr'}
     >
       {/* Header */}
       <div className="flex items-center justify-between px-4 py-3 border-b border-ink-700">
@@ -45,7 +45,7 @@ export function GlossaryPanel() {
           <span className="font-mono text-xs font-bold" style={{ color: activePlayer.color }}>
             {activePlayer.name}
           </span>
-          <span className="font-mono text-xs text-ink-600 ml-2">
+          <span className="font-mono text-xs text-ink-600 ms-2">
             ({activePlayer.collectedTermIds.length} {t('glossary_terms_collected')})
           </span>
         </div>
@@ -70,7 +70,7 @@ export function GlossaryPanel() {
             <button
               key={termId}
               onClick={() => dispatch({ type: 'OPEN_GLOSSARY', termId })}
-              className="w-full flex items-center justify-between px-4 py-2.5 border-b border-ink-800 hover:bg-ink-800 transition-colors text-left"
+              className="w-full flex items-center justify-between px-4 py-2.5 border-b border-ink-800 hover:bg-ink-800 transition-colors text-start"
             >
               <span className={`font-mono text-xs ${isCollected ? 'text-amber-400' : 'text-ink-300'}`}>
                 {loc(gt.term)}
