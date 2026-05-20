@@ -2,23 +2,27 @@ import { useState } from 'react'
 import { useGame } from '../store/GameContext'
 
 export function GlossaryQuiz() {
-  const { state, dispatch, t, loc, activeGlossaryTermData } = useGame()
+  const { state, t, loc, activeGlossaryTermData, actions } = useGame()
   const [selectedOption, setSelectedOption] = useState<number | null>(null)
   const [selectedPlayerId, setSelectedPlayerId] = useState<string>(state.players[0]?.id ?? '')
   const [result, setResult] = useState<'correct' | 'wrong' | null>(null)
+  const [answeredCorrectly, setAnsweredCorrectly] = useState(false)
 
   if (!state.activeGlossaryTerm || !activeGlossaryTermData) return null
   const term = activeGlossaryTermData
+  const termId = state.activeGlossaryTerm
 
   const handleSubmit = () => {
     if (selectedOption === null) return
     const option = term.quiz.options[selectedOption]
     const correct = option.is_correct
+    setAnsweredCorrectly(correct)
     setResult(correct ? 'correct' : 'wrong')
     setTimeout(() => {
-      dispatch({ type: 'CLOSE_GLOSSARY', playerId: selectedPlayerId, correct })
+      actions.closeGlossaryWithCollection(termId, correct, selectedPlayerId)
       setSelectedOption(null)
       setResult(null)
+      setAnsweredCorrectly(false)
     }, 1500)
   }
 

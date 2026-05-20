@@ -39,6 +39,9 @@ export function ScoreBoard() {
                     }}
                   />
                 </div>
+                <span className="font-mono text-xs text-amber-600">
+                  {player.collectedTermIds.length} {t('glossary_terms_collected')}
+                </span>
                 <span className="font-mono text-sm font-bold" style={{ color: player.color }}>
                   {player.score}
                 </span>
