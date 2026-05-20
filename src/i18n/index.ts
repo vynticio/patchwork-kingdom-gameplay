@@ -196,6 +196,9 @@ const translations = {
     glossary_search_placeholder: 'Search terms…',
     glossary_no_results: 'No terms match your search.',
     glossary_panel_toggle: 'Glossary',
+
+    // Timeline Footer
+    timeline_return_current: 'Return to current era',
   },
   he: {
     // App
@@ -392,6 +395,9 @@ const translations = {
     glossary_search_placeholder: 'חפש מונחים…',
     glossary_no_results: 'לא נמצאו מונחים תואמים.',
     glossary_panel_toggle: 'מילון',
+
+    // Timeline Footer
+    timeline_return_current: 'חזור לעידן הנוכחי',
   },
 } as const;
 

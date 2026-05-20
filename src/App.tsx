@@ -14,6 +14,7 @@ import { GlossaryQuiz }          from './components/GlossaryQuiz'
 import { GlossaryPanel }         from './components/GlossaryPanel'
 import { MiniDashboard }         from './components/MiniDashboard'
 import { WalkthroughModal }      from './components/WalkthroughModal'
+import { TimelineFooter }        from './components/TimelineFooter'
 import type { GamePhase }        from './types'
 
 function BottomToolbar() {
@@ -22,7 +23,7 @@ function BottomToolbar() {
   if (state.phase === 'DILEMMA_VOTE') return null
 
   return (
-    <div className="fixed bottom-4 end-4 z-30 flex items-center gap-2">
+    <div className="fixed bottom-16 end-4 z-30 flex items-center gap-2">
       <button
         onClick={() => actions.toggleMiniDashboard()}
         className={`bg-ink-800 border font-mono text-xs px-3 py-2 transition-colors flex items-center gap-1.5 ${
@@ -101,6 +102,7 @@ function GameRouter() {
       <GlossaryPanel />
       <MiniDashboard />
       <BottomToolbar />
+      <TimelineFooter />
     </>
   )
 }
