@@ -60,10 +60,6 @@ export const initialState: GameState = {
   currentEraIndex: 0,
   currentEraEvents: buildEraEvents(firstEraId),
   currentEraEventIndex: 0,
-  currentCatalystKeys: Object.keys(firstEra.catalyst_events),
-  currentCatalystIndex: 0,
-  currentDilemmaKeys: Object.keys(firstEra.dilemmas),
-  currentDilemmaIndex: 0,
   defaultPlayerCount: 2,
   deductionPlayerIndex: 0,
   activePatchIds: [],
@@ -216,7 +212,8 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     case 'DISMISS_CATALYST': {
       const eraId = state.eraOrder[state.currentEraIndex];
       const era = gameData.timeline.eras[eraId];
-      const catalystKey = state.currentCatalystKeys[state.currentCatalystIndex];
+      const currentEvt = state.currentEraEvents[state.currentEraEventIndex];
+      const catalystKey = currentEvt?.kind === 'catalyst' ? currentEvt.key : '';
       const catalyst = era.catalyst_events[catalystKey];
 
       let newChartData = { ...state.chartData };
@@ -257,7 +254,6 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         chartData: newChartData,
         dashboardWidgets: newDashboardWidgets,
         currentEraEventIndex: nextEventIndex,
-        currentCatalystIndex: state.currentCatalystIndex + 1,
         phase,
       };
     }
@@ -340,7 +336,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       const eraId = state.eraOrder[state.currentEraIndex];
       const era = gameData.timeline.eras[eraId];
       const currentEvt = state.currentEraEvents[state.currentEraEventIndex];
-      const dilemmaKey = currentEvt?.kind === 'dilemma' ? currentEvt.key : state.currentDilemmaKeys[state.currentDilemmaIndex];
+      const dilemmaKey = currentEvt?.kind === 'dilemma' ? currentEvt.key : '';
       const dilemma = era.dilemmas[dilemmaKey];
       const truth = dilemma?.historical_truth_node;
 
@@ -393,7 +389,6 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         activePatchIds,
         players,
         dashboardWidgets,
-        currentDilemmaIndex: state.currentDilemmaIndex + 1,
         currentEraEventIndex: nextEventIndex,
         currentVotes: [],
         votingPlayerIndex: 0,
@@ -410,17 +405,12 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       if (isGameOver) return { ...state, phase: 'GAME_OVER' };
 
       const nextEraId = state.eraOrder[nextEraIndex];
-      const nextEra = gameData.timeline.eras[nextEraId];
 
       return {
         ...state,
         currentEraIndex: nextEraIndex,
         currentEraEvents: buildEraEvents(nextEraId),
         currentEraEventIndex: 0,
-        currentCatalystKeys: Object.keys(nextEra.catalyst_events),
-        currentCatalystIndex: 0,
-        currentDilemmaKeys: Object.keys(nextEra.dilemmas),
-        currentDilemmaIndex: 0,
         deductionPlayerIndex: 0,
         chartData: { ...state.chartData, ...initChartData(nextEraId) },
         currentVotes: [],
