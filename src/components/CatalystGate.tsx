@@ -1,54 +1,85 @@
+import { useEffect, useState } from 'react'
 import { useGame } from '../store/GameContext'
 import { GlossaryText } from '../utils/glossary'
+
+type Stage = 'year' | 'title' | 'narrative' | 'metric' | 'ready'
 
 export function CatalystGate() {
   const { state, actions, t, loc, currentCatalyst } = useGame()
   const dir = state.language === 'he' ? 'rtl' : 'ltr'
+  const [stage, setStage] = useState<Stage>('year')
+
+  useEffect(() => {
+    setStage('year')
+    const t1 = setTimeout(() => setStage('title'), 900)
+    const t2 = setTimeout(() => setStage('narrative'), 1800)
+    const t3 = setTimeout(() => setStage(currentCatalyst?.metric_introduced ? 'metric' : 'ready'), 2700)
+    const t4 = setTimeout(() => setStage('ready'), 4200)
+    return () => { [t1, t2, t3, t4].forEach(clearTimeout) }
+  }, [currentCatalyst?.id])
 
   if (!currentCatalyst) return null
 
+  const visible = (s: Stage) => {
+    const order: Stage[] = ['year', 'title', 'narrative', 'metric', 'ready']
+    return order.indexOf(stage) >= order.indexOf(s)
+  }
+
   return (
-    <div dir={dir} className="min-h-screen bg-ink-950 flex items-center justify-center px-4">
-      <div className="w-full max-w-2xl border border-rose-800 bg-ink-900 p-8 relative overflow-hidden">
-        <div className="absolute inset-0 border-2 border-rose-700 animate-pulse pointer-events-none" />
+    <div
+      dir={dir}
+      className="fixed inset-0 z-40 flex flex-col items-center justify-center px-6 text-center bg-ink-950"
+    >
+      {/* Year */}
+      <div className="font-mono text-7xl md:text-9xl font-bold text-white tracking-tighter transition-opacity duration-700">
+        {currentCatalyst.year}
+      </div>
 
-        <div className="flex items-center gap-3 mb-6">
-          <span className="animate-pulse text-2xl">⚡</span>
-          <span className="font-mono text-xs text-rose-400 uppercase tracking-widest">
-            {t('breaking_news')}
-          </span>
-          <span className="font-mono text-xs text-rose-600 border border-rose-800 px-2 py-0.5">
-            {t('catalyst_year')}: {currentCatalyst.year}
-          </span>
+      {/* Title */}
+      <div
+        className={`mt-8 max-w-3xl transition-all duration-700 ${visible('title') ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}
+      >
+        <div className="font-mono text-xs text-rose-400 uppercase tracking-widest mb-3">
+          ⚡ {t('breaking_news')}
         </div>
-
-        <h1 className="font-mono text-3xl font-bold text-white mb-6 leading-tight">
+        <h1 className="font-mono text-3xl md:text-5xl font-bold text-white leading-tight">
           {loc(currentCatalyst.title)}
         </h1>
+      </div>
 
-        <p className="text-ink-300 leading-relaxed mb-6 font-mono text-sm">
+      {/* Narrative */}
+      <div
+        className={`mt-8 max-w-2xl transition-opacity duration-700 ${visible('narrative') ? 'opacity-100' : 'opacity-0'}`}
+      >
+        <p className="font-mono text-base text-ink-200 leading-relaxed">
           <GlossaryText text={loc(currentCatalyst.narrative_context)} />
         </p>
+      </div>
 
-        <div className="bg-emerald-950 border border-emerald-700 p-4 mb-8">
-          <div className="font-mono text-xs text-emerald-500 uppercase tracking-widest mb-2">
-            🔓 {t('new_widget_unlocked')}
+      {/* New metric box */}
+      {currentCatalyst.metric_introduced && (
+        <div
+          className={`mt-8 border border-amber-600 bg-ink-900 p-5 max-w-xl transition-opacity duration-700 ${visible('metric') ? 'opacity-100' : 'opacity-0'}`}
+        >
+          <div className="font-mono text-xs text-amber-500 uppercase tracking-widest mb-2">
+            📊 {t('new_metric_introduced')}
           </div>
-          <div className="font-mono text-sm font-bold text-emerald-300 mb-1">
-            {loc(currentCatalyst.widget_unlock.title)}
+          <div className="font-mono text-lg font-bold text-amber-300 mb-1">
+            {loc(currentCatalyst.metric_introduced.label)}
           </div>
-          <div className="font-mono text-xs text-emerald-600">
-            {loc(currentCatalyst.widget_unlock.description)}
+          <div className="font-mono text-sm text-ink-300">
+            {loc(currentCatalyst.metric_introduced.explanation)}
           </div>
         </div>
+      )}
 
-        <button
-          onClick={actions.dismissCatalyst}
-          className="w-full bg-rose-800 hover:bg-rose-700 text-white font-mono font-bold py-3 tracking-wider uppercase transition-colors"
-        >
-          {t('dismiss_catalyst')} →
-        </button>
-      </div>
+      <button
+        onClick={actions.dismissCatalyst}
+        disabled={stage !== 'ready'}
+        className="mt-12 bg-rose-800 hover:bg-rose-700 disabled:opacity-30 text-white font-mono font-bold py-3 px-12 tracking-wider uppercase transition-all"
+      >
+        {t('dismiss_catalyst')} →
+      </button>
     </div>
   )
 }

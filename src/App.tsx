@@ -14,6 +14,7 @@ import { GlossaryQuiz }          from './components/GlossaryQuiz'
 import { GlossaryPanel }         from './components/GlossaryPanel'
 import { MiniDashboard }         from './components/MiniDashboard'
 import { WalkthroughModal }      from './components/WalkthroughModal'
+import { DashboardWalkthrough }  from './components/DashboardWalkthrough'
 import { TimelineFooter }        from './components/TimelineFooter'
 import type { GamePhase }        from './types'
 
@@ -87,6 +88,7 @@ function GameRouter() {
         {phase === 'ERA_INTRO'              && <EraIntro />}
         {phase === 'CATALYST_GATE'          && <CatalystGate />}
         {phase === 'DASHBOARD'              && <Dashboard />}
+        {phase === 'DASHBOARD_WALKTHROUGH'  && <DashboardWalkthrough />}
         {phase === 'CHARACTER_DETECTIVE'    && <CharacterRegistry />}
         {(phase === 'DILEMMA_VOTE' || phase === 'DILEMMA_REVEAL') && <DilemmaModal />}
         {phase === 'ERA_SCORE_BOARD'     && <ScoreBoard />}

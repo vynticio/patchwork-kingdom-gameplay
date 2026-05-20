@@ -199,6 +199,11 @@ const translations = {
 
     // Timeline Footer
     timeline_return_current: 'Return to current era',
+
+    // Catalyst / Walkthrough
+    new_metric_introduced: 'New metric introduced',
+    walkthrough_new_metric: 'A new metric joins the dashboard',
+    walkthrough_got_it: 'Got it',
   },
   he: {
     // App
@@ -398,6 +403,11 @@ const translations = {
 
     // Timeline Footer
     timeline_return_current: 'חזור לעידן הנוכחי',
+
+    // Catalyst / Walkthrough
+    new_metric_introduced: 'מדד חדש הוצג',
+    walkthrough_new_metric: 'מדד חדש מצטרף ללוח הבקרה',
+    walkthrough_got_it: 'הבנתי',
   },
 } as const;
 
