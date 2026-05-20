@@ -86,6 +86,7 @@ export const initialState: GameState = {
   selectedStateCode: null,
   activeGlossaryTerm: null,
   glossaryPanelOpen: false,
+  miniDashboardOpen: false,
 };
 
 // ─── Action Types ──────────────────────────────────────────────────────────────
@@ -116,6 +117,7 @@ export type GameAction =
   | { type: 'CLOSE_GLOSSARY'; playerId?: string; correct?: boolean }
   | { type: 'TOGGLE_GLOSSARY_PANEL' }
   | { type: 'COLLECT_GLOSSARY_TERM'; playerId: string; termId: string }
+  | { type: 'TOGGLE_MINI_DASHBOARD' }
   | { type: 'RESTART_GAME' };
 
 // ─── Reducer ───────────────────────────────────────────────────────────────────
@@ -461,6 +463,9 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
 
     case 'TOGGLE_GLOSSARY_PANEL':
       return { ...state, glossaryPanelOpen: !state.glossaryPanelOpen };
+
+    case 'TOGGLE_MINI_DASHBOARD':
+      return { ...state, miniDashboardOpen: !state.miniDashboardOpen };
 
     case 'COLLECT_GLOSSARY_TERM': {
       const players = state.players.map(p =>

@@ -307,4 +307,5 @@ export interface GameState {
   selectedStateCode: string | null;
   activeGlossaryTerm: string | null;
   glossaryPanelOpen: boolean;
+  miniDashboardOpen: boolean;
 }

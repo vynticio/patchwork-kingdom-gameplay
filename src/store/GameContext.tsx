@@ -53,6 +53,7 @@ interface GameContextValue {
     toggleGlossaryPanel: () => void;
     collectGlossaryTerm: (playerId: string, termId: string) => void;
     closeGlossaryWithCollection: (termId: string | null, wasCorrect: boolean, awardToPlayerId?: string) => void;
+    toggleMiniDashboard: () => void;
   };
 }
 
@@ -92,6 +93,9 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
     },
     toggleGlossaryPanel() {
       dispatch({ type: 'TOGGLE_GLOSSARY_PANEL' });
+    },
+    toggleMiniDashboard() {
+      dispatch({ type: 'TOGGLE_MINI_DASHBOARD' });
     },
     collectGlossaryTerm(playerId: string, termId: string) {
       dispatch({ type: 'COLLECT_GLOSSARY_TERM', playerId, termId });
