@@ -21,38 +21,6 @@ import { PartyVote }             from './components/PartyVote'
 import { TimelineFooter }        from './components/TimelineFooter'
 import type { GamePhase }        from './types'
 
-function BottomToolbar() {
-  const { state, actions, t } = useGame()
-  // Suppress during vote to protect secrecy
-  if (state.phase === 'PARTY_VOTE') return null
-
-  return (
-    <div className="fixed bottom-16 end-4 z-30 flex items-center gap-2">
-      <button
-        onClick={() => actions.toggleMiniDashboard()}
-        className={`bg-ink-800 border font-mono text-xs px-3 py-2 transition-colors flex items-center gap-1.5 ${
-          state.miniDashboardOpen
-            ? 'border-amber-500 text-amber-400'
-            : 'border-ink-700 hover:border-amber-500 hover:text-amber-400 text-ink-400'
-        }`}
-      >
-        <span>📊</span>
-        <span className="hidden sm:inline">{t('mini_dashboard_toggle')}</span>
-      </button>
-      <button
-        onClick={() => actions.toggleGlossaryPanel()}
-        className={`bg-ink-800 border font-mono text-xs px-3 py-2 transition-colors flex items-center gap-1.5 ${
-          state.glossaryPanelOpen
-            ? 'border-amber-500 text-amber-400'
-            : 'border-ink-700 hover:border-amber-500 hover:text-amber-400 text-ink-400'
-        }`}
-      >
-        <span>📖</span>
-        <span className="hidden sm:inline">{t('glossary_panel_toggle')}</span>
-      </button>
-    </div>
-  )
-}
 
 function GameRouter() {
   const { state, actions, currentEra } = useGame()
@@ -108,7 +76,6 @@ function GameRouter() {
       )}
       <GlossaryPanel />
       <MiniDashboard />
-      <BottomToolbar />
       <TimelineFooter />
     </>
   )

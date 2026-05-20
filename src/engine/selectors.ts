@@ -371,6 +371,13 @@ export interface TimelineChartSeries {
  * Only series that have ≥ 2 data points are included.
  */
 export function selectTimelineChartSeries(state: GameState): TimelineChartSeries[] {
+  // Only include series whose chart widget has been unlocked via dashboardWidgets.
+  const unlockedChartIds = new Set(
+    state.dashboardWidgets
+      .filter(w => w.type === 'stat_chart' && w.chartData)
+      .map(w => w.chartData!.chartId)
+  )
+
   // Chart IDs must match keys in era_dashboard.historical_charts across era data files.
   const SERIES_CONFIG: Array<{
     chartId: string
@@ -387,6 +394,7 @@ export function selectTimelineChartSeries(state: GameState): TimelineChartSeries
   const results: TimelineChartSeries[] = []
 
   for (const cfg of SERIES_CONFIG) {
+    if (!unlockedChartIds.has(cfg.chartId)) continue
     const raw = state.chartData[cfg.chartId]
     if (!raw || raw.length < 2) continue
 
@@ -422,7 +430,7 @@ export function selectTimelineChartSeries(state: GameState): TimelineChartSeries
   let colorIdx = 0
 
   for (const [chartId, rawPoints] of Object.entries(state.chartData)) {
-    if (defaultChartIds.has(chartId) || !rawPoints || rawPoints.length < 2) continue
+    if (defaultChartIds.has(chartId) || !unlockedChartIds.has(chartId) || !rawPoints || rawPoints.length < 2) continue
 
     const values = rawPoints.map(p => p.us_value)
     const min = Math.min(...values)
