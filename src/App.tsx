@@ -15,6 +15,9 @@ import { GlossaryPanel }         from './components/GlossaryPanel'
 import { MiniDashboard }         from './components/MiniDashboard'
 import { WalkthroughModal }      from './components/WalkthroughModal'
 import { DashboardWalkthrough }  from './components/DashboardWalkthrough'
+import { PartyPick }             from './components/PartyPick'
+import { PartyDeduction }        from './components/PartyDeduction'
+import { PartyVote }             from './components/PartyVote'
 import { TimelineFooter }        from './components/TimelineFooter'
 import type { GamePhase }        from './types'
 
@@ -89,6 +92,9 @@ function GameRouter() {
         {phase === 'CATALYST_GATE'          && <CatalystGate />}
         {phase === 'DASHBOARD'              && <Dashboard />}
         {phase === 'DASHBOARD_WALKTHROUGH'  && <DashboardWalkthrough />}
+        {phase === 'PARTY_PICK'             && <PartyPick />}
+        {phase === 'PARTY_DEDUCTION'        && <PartyDeduction />}
+        {phase === 'PARTY_VOTE'             && <PartyVote />}
         {phase === 'CHARACTER_DETECTIVE'    && <CharacterRegistry />}
         {(phase === 'DILEMMA_VOTE' || phase === 'DILEMMA_REVEAL') && <DilemmaModal />}
         {phase === 'ERA_SCORE_BOARD'     && <ScoreBoard />}

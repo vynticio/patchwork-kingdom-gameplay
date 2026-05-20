@@ -4,9 +4,14 @@ import { PatchChain } from './PatchChain'
 import { Layout } from './Layout'
 
 export function Dashboard() {
-  const { state, dispatch, t, loc, viewingEra } = useGame()
+  const { state, currentDilemma, dispatch, t, loc, viewingEra } = useGame()
   const { dashboardWidgets } = state
   const isReviewing = state.viewingEraIndex !== null
+
+  // CTA is only shown when viewing the current era and the next event is a dilemma
+  const currentEvt = state.currentEraEvents[state.currentEraEventIndex]
+  const isDilemmaNext = currentEvt?.kind === 'dilemma'
+  const hasPartyContent = currentDilemma?.party_positions != null
 
   return (
     <Layout>
@@ -25,13 +30,28 @@ export function Dashboard() {
               <>{t('dashboard_title')} — {dashboardWidgets.length} {t('widgets_active')}</>
             )}
           </div>
-          {!isReviewing && (
-            <button
-              onClick={() => dispatch({ type: 'OPEN_CHARACTER_DETECTIVE' })}
-              className="bg-amber-500 hover:bg-amber-400 text-ink-950 font-mono font-bold px-4 py-2 text-xs tracking-wider uppercase transition-colors"
-            >
-              {t('proceed_to_characters')} →
-            </button>
+          {!isReviewing && isDilemmaNext && (
+            hasPartyContent ? (
+              <button
+                onClick={() => dispatch({ type: 'START_PARTY_PICK' })}
+                className="bg-amber-500 hover:bg-amber-400 text-ink-950 font-mono font-bold px-4 py-2 text-xs tracking-wider uppercase transition-colors"
+              >
+                {t('start_dilemma_cta')} →
+              </button>
+            ) : (
+              <div className="flex items-center gap-3">
+                <div className="border border-ink-700 bg-ink-900 px-4 py-2 text-center">
+                  <div className="font-mono text-xs text-amber-500 uppercase">{t('coming_soon')}</div>
+                  <div className="font-mono text-xs text-ink-400">{t('era_content_pending')}</div>
+                </div>
+                <button
+                  onClick={() => dispatch({ type: 'SKIP_GATED_DILEMMA' })}
+                  className="border border-ink-600 text-ink-400 font-mono text-xs px-3 py-2 uppercase hover:border-rose-700 hover:text-rose-400"
+                >
+                  Skip →
+                </button>
+              </div>
+            )
           )}
         </div>
 
