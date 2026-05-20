@@ -1,5 +1,6 @@
 import { useGame } from '../store/GameContext'
 import { WidgetCard } from './widgets/WidgetCard'
+import { PatchChain } from './PatchChain'
 import { Layout } from './Layout'
 
 export function Dashboard() {
@@ -30,6 +31,16 @@ export function Dashboard() {
           {dashboardWidgets.map(widget => (
             <WidgetCard key={widget.id} widget={widget} />
           ))}
+        </div>
+
+        {/* Structural Patch Chain DAG */}
+        <div className="mt-6">
+          <div className="font-mono text-xs text-ink-400 uppercase tracking-widest mb-3">
+            Structural Patch Chain
+          </div>
+          <div className="bg-ink-900 border border-ink-700 p-4 overflow-x-auto">
+            <PatchChain />
+          </div>
         </div>
       </div>
     </Layout>
