@@ -4,7 +4,7 @@ import { PatchChain } from './PatchChain'
 import { Layout } from './Layout'
 
 export function Dashboard() {
-  const { state, actions, t } = useGame()
+  const { state, actions, dispatch, t } = useGame()
   const { dashboardWidgets } = state
 
   return (
@@ -16,7 +16,7 @@ export function Dashboard() {
             {t('dashboard_title')} — {dashboardWidgets.length} {t('widgets_active')}
           </div>
           <button
-            onClick={() => actions.proceedToDilemma()}
+            onClick={() => dispatch({ type: 'OPEN_CHARACTER_DETECTIVE' })}
             className="bg-amber-500 hover:bg-amber-400 text-ink-950 font-mono font-bold px-4 py-2 text-xs tracking-wider uppercase transition-colors"
           >
             {t('proceed_to_characters')} →

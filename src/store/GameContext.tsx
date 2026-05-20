@@ -82,12 +82,11 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
     advanceFromReveal() {
       dispatch({ type: 'APPLY_DILEMMA_OUTCOME' });
     },
-    selectPlayerCount(count: number) {
-      dispatch({ type: 'SET_DILEMMA_PLAYER_COUNT', count });
-      dispatch({ type: 'CONFIRM_DILEMMA_PLAYER_COUNT' });
+    selectPlayerCount(_count: number) {
+      // No-op: player count now comes from setup (CONFIRM_SETUP)
     },
     proceedToDilemma() {
-      dispatch({ type: 'GO_TO_DILEMMA_SETUP' });
+      dispatch({ type: 'OPEN_CHARACTER_DETECTIVE' });
     },
     toggleGlossaryPanel() {
       dispatch({ type: 'TOGGLE_GLOSSARY_PANEL' });

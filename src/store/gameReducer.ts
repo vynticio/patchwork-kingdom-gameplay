@@ -108,9 +108,7 @@ export type GameAction =
   | { type: 'ADVANCE_FROM_ERA_INTRO' }        // → PARTY_SELECT (first era) or CATALYST_GATE or DASHBOARD
   | { type: 'DISMISS_CATALYST' }
   | { type: 'OPEN_DASHBOARD' }
-  | { type: 'GO_TO_DILEMMA_SETUP' }           // Dashboard CTA → DILEMMA_PLAYER_SELECT
-  | { type: 'SET_DILEMMA_PLAYER_COUNT'; count: number }  // updates currentDilemmaPlayerCount (no phase change)
-  | { type: 'CONFIRM_DILEMMA_PLAYER_COUNT' }             // DILEMMA_PLAYER_SELECT → CHARACTER_DETECTIVE
+  | { type: 'OPEN_CHARACTER_DETECTIVE' }
   | { type: 'SUBMIT_CHARACTER_ANSWER'; characterId: string; optionId: string }
   | { type: 'ADVANCE_DEDUCTION_PLAYER' }      // move to next player in deduction hot-seat
   | { type: 'START_DILEMMA' }                 // CHARACTER_DETECTIVE CTA → DILEMMA_VOTE
@@ -251,26 +249,11 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     case 'OPEN_DASHBOARD':
       return { ...state, phase: 'DASHBOARD' };
 
-    // Dashboard CTA → player count picker for first dilemma
-    case 'GO_TO_DILEMMA_SETUP':
+    case 'OPEN_CHARACTER_DETECTIVE':
       return {
         ...state,
         currentDilemmaPlayerCount: state.defaultPlayerCount,
         characterAnswers: {},
-        phase: 'DILEMMA_PLAYER_SELECT',
-      };
-
-    // Stepper adjusts count without navigating
-    case 'SET_DILEMMA_PLAYER_COUNT':
-      return {
-        ...state,
-        currentDilemmaPlayerCount: action.count,
-      };
-
-    // Confirm count → navigate to CHARACTER_DETECTIVE
-    case 'CONFIRM_DILEMMA_PLAYER_COUNT':
-      return {
-        ...state,
         deductionPlayerIndex: 0,
         phase: 'CHARACTER_DETECTIVE',
       };
@@ -397,8 +380,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         showPassScreen: false,
         deductionPlayerIndex: 0,
         characterAnswers: {},
-        // Each new dilemma gets its own player count selection
-        phase: hasMoreDilemmas ? 'DILEMMA_PLAYER_SELECT' : 'ERA_SCORE_BOARD',
+        phase: hasMoreDilemmas ? 'DASHBOARD' : 'ERA_SCORE_BOARD',
       };
     }
 

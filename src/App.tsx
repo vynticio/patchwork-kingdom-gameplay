@@ -6,7 +6,6 @@ import { PlayerSetup }           from './components/PlayerSetup'
 import { EraIntro }              from './components/EraIntro'
 import { CatalystGate }          from './components/CatalystGate'
 import { Dashboard }             from './components/Dashboard'
-import { DilemmaPlayerSelect }   from './components/DilemmaPlayerSelect'
 import { CharacterRegistry }     from './components/CharacterRegistry'
 import { DilemmaModal }          from './components/DilemmaModal'
 import { ScoreBoard }            from './components/ScoreBoard'
@@ -87,7 +86,6 @@ function GameRouter() {
         {phase === 'ERA_INTRO'              && <EraIntro />}
         {phase === 'CATALYST_GATE'          && <CatalystGate />}
         {phase === 'DASHBOARD'              && <Dashboard />}
-        {phase === 'DILEMMA_PLAYER_SELECT'  && <DilemmaPlayerSelect />}
         {phase === 'CHARACTER_DETECTIVE'    && <CharacterRegistry />}
         {(phase === 'DILEMMA_VOTE' || phase === 'DILEMMA_REVEAL') && <DilemmaModal />}
         {phase === 'ERA_SCORE_BOARD'     && <ScoreBoard />}
