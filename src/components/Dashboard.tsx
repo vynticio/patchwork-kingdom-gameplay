@@ -2,6 +2,7 @@ import { useGame } from '../store/GameContext'
 import { WidgetCard } from './widgets/WidgetCard'
 import { PatchChain } from './PatchChain'
 import { Layout } from './Layout'
+import { CharacterLegend } from './CharacterLegend'
 
 export function Dashboard() {
   const { state, currentDilemma, dispatch, t, loc, viewingEra } = useGame()
@@ -54,6 +55,9 @@ export function Dashboard() {
             )
           )}
         </div>
+
+        {/* Individual actor legend */}
+        <CharacterLegend />
 
         {/* Widget grid */}
         <div
