@@ -15,7 +15,7 @@ export function Dashboard() {
 
   return (
     <Layout>
-      <div className="px-4 py-4 pb-20">
+      <div className="px-4 py-4 pb-[200px]">
         {/* Era context bar */}
         <div className="flex items-center justify-between mb-4">
           <div className="font-mono text-xs text-ink-500 uppercase tracking-widest">
