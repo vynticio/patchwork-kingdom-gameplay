@@ -10,6 +10,7 @@ export interface Party {
   description: LS
   color: string
   icon: string
+  svg?: string   // path under /public, e.g. '/assets/parties/labor_consumer.svg'
 }
 
 // ─── Player ───────────────────────────────────────────────────────────────────
