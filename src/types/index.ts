@@ -1,9 +1,24 @@
+// ─── Localised String ─────────────────────────────────────────────────────────
+export type LS = { en: string; he: string };
+
+// ─── Party ────────────────────────────────────────────────────────────────────
+export type PartyId = 'labor_consumer' | 'medical_profession' | 'private_industry' | 'public_health'
+
+export interface Party {
+  id: PartyId
+  name: LS
+  description: LS
+  color: string
+  icon: string
+}
+
 // ─── Player ───────────────────────────────────────────────────────────────────
 export interface Player {
   id: string;
   name: string;
   score: number;
   color: string;
+  partyId: PartyId | null;
 }
 
 // ─── Metrics ──────────────────────────────────────────────────────────────────
@@ -24,7 +39,7 @@ export interface MacroMetrics {
 // ─── Patches ──────────────────────────────────────────────────────────────────
 export interface StructuralDebt {
   patch_id: string;
-  patch_name: string;
+  patch_name: LS;
   penalty_points: number;
   metrics_modifiers: MetricModifiers;
 }
@@ -32,20 +47,20 @@ export interface StructuralDebt {
 // ─── Characters ───────────────────────────────────────────────────────────────
 export interface DeductionOption {
   thesis_id: string;
-  text: string;
+  text: LS;
   is_correct_if_patch_present?: string;
 }
 
 export interface DeductionChallenge {
-  question: string;
+  question: LS;
   options: DeductionOption[];
   points_value: number;
 }
 
 export interface CharacterEvolution {
-  displayed_name: string;
-  meta_vibe: string;
-  symptom_hint: string;
+  displayed_name: LS;
+  meta_vibe: LS;
+  symptom_hint: LS;
   avatar_emoji: string;
   deduction_challenge: DeductionChallenge;
 }
@@ -59,46 +74,107 @@ export interface Character {
 
 // ─── Glossary ─────────────────────────────────────────────────────────────────
 export interface GlossaryQuizOption {
-  text: string;
+  text: LS;
   is_correct: boolean;
 }
 
 export interface GlossaryTerm {
-  term: string;
+  term: LS;
   quiz: {
-    question: string;
+    question: LS;
     options: GlossaryQuizOption[];
   };
 }
 
+// ─── World Comparison ─────────────────────────────────────────────────────────
+export interface WorldComparisonEntry {
+  country_name: LS;
+  country_flag: string;        // emoji flag
+  years: string;               // comparable historical moment e.g. "1911–1920"
+  structural_choice: LS;       // what they chose (parallel to the US dilemma)
+  outcome_summary: LS;         // what it produced — 1 sentence
+  key_metric?: {
+    label: LS;
+    us_value: string;          // US metric at comparable time
+    their_value: string;       // their metric at comparable time
+  };
+}
+
+export interface WorldComparison {
+  framing: LS;                           // intro sentence above the comparison cards
+  entries: WorldComparisonEntry[];       // 2–3 countries
+}
+
 // ─── Dilemmas ─────────────────────────────────────────────────────────────────
 export interface DilemmaOption {
-  title: string;
-  represented_interest: string;
+  title: LS;
+  represented_interest: LS;
 }
 
 export interface HistoricalTruthNode {
   historical_choice_id: string;
-  narrative_reveal: string;
+  narrative_reveal: LS;
   structural_debt_generated: StructuralDebt;
+  world_comparison?: WorldComparison;    // optional international comparison panel
 }
 
 export interface Dilemma {
   id: string;
-  topic: string;
+  topic: LS;
   characters_involved: string[];
-  the_historical_dilemma: string;
+  the_historical_dilemma: LS;
   options: Record<string, DilemmaOption>;
   historical_truth_node: HistoricalTruthNode;
+}
+
+// ─── Dashboard Widget System ──────────────────────────────────────────────────
+export type DashboardWidgetType =
+  | 'metric_panel'
+  | 'patch_card'
+  | 'character_card'
+  | 'catalyst_card'
+  | 'stat_chart'
+  | 'entity_graph'    // reserved for Plan 11
+  | 'world_compare'   // reserved for Plan 12
+
+export type DashboardWidgetSize = 'small' | 'medium' | 'large'
+
+export interface DashboardWidget {
+  id: string
+  type: DashboardWidgetType
+  title: LS
+  description: LS
+  sourceId: string              // patchId, characterId, catalystId, chartId
+  sourceType: 'patch' | 'character' | 'catalyst' | 'chart' | 'system'
+  unlockedAtEraIndex: number
+  size: DashboardWidgetSize
+  // Payload union — only the relevant field is set per widget type
+  patchData?: {
+    patch_id: string
+    metrics_modifiers: MetricModifiers
+    penalty_points: number
+  }
+  characterData?: {
+    characterId: string
+    eraId: string
+    entity_type: Character['entity_type']
+    avatar_emoji: string
+  }
+  catalystData?: {
+    year: number
+  }
+  chartData?: {
+    chartId: string
+    eraId: string
+  }
 }
 
 // ─── Catalyst Events ──────────────────────────────────────────────────────────
 export interface WidgetUnlock {
   widget_id: string;
   type: string;
-  title: string;
-  title_he?: string;
-  description: string;
+  title: LS;
+  description: LS;
 }
 
 export interface DataPoint {
@@ -110,9 +186,9 @@ export interface DataPoint {
 
 export interface CatalystEvent {
   id: string;
-  title: string;
+  title: LS;
   year: number;
-  narrative_context: string;
+  narrative_context: LS;
   widget_unlock: WidgetUnlock;
   graph_progression_update: {
     target_chart_id: string;
@@ -122,20 +198,20 @@ export interface CatalystEvent {
 
 // ─── Dashboard ────────────────────────────────────────────────────────────────
 export interface HistoricalChart {
-  chart_title: string;
-  axis_x_label: string;
-  axis_y_label: string;
+  chart_title: LS;
+  axis_x_label: LS;
+  axis_y_label: LS;
   historical_data_up_to_now: Record<number, { us_value: number; global_value: number }>;
 }
 
 export interface LocalRegulation {
   reg_id: string;
-  title: string;
-  impact_description: string;
+  title: LS;
+  impact_description: LS;
 }
 
 export interface StateInfo {
-  state_name: string;
+  state_name: LS;
   political_control: 'DEM' | 'REP' | 'MIX';
   fill_color_hex: string;
   active_local_regulations: LocalRegulation[];
@@ -143,16 +219,16 @@ export interface StateInfo {
 
 export interface MapMarker {
   marker_id: string;
-  location_name: string;
+  location_name: LS;
   marker_type: string;
-  title: string;
-  description: string;
+  title: LS;
+  description: LS;
 }
 
 export interface EraDashboard {
   demographics: {
-    infant_mortality_rate: string;
-    life_expectancy_us: string;
+    infant_mortality_rate: LS;
+    life_expectancy_us: LS;
   };
   historical_charts: Record<string, HistoricalChart>;
   geo_distribution: {
@@ -164,9 +240,9 @@ export interface EraDashboard {
 // ─── Era ──────────────────────────────────────────────────────────────────────
 export interface Era {
   id: string;
-  name: string;
+  name: LS;
   years: string;
-  theme_description: string;
+  theme_description: LS;
   era_dashboard: EraDashboard;
   catalyst_events: Record<string, CatalystEvent>;
   dilemmas: Record<string, Dilemma>;
@@ -189,6 +265,7 @@ export interface GameData {
 export type GamePhase =
   | 'SETUP'
   | 'ERA_INTRO'
+  | 'PARTY_SELECT'
   | 'CATALYST_GATE'
   | 'DASHBOARD'
   | 'DILEMMA_PLAYER_SELECT'
@@ -215,9 +292,11 @@ export interface GameState {
   currentCatalystIndex: number;
   currentDilemmaKeys: string[];  // keys of dilemmas in current era
   currentDilemmaIndex: number;
+  defaultPlayerCount: number;    // set at game start; used as default for each dilemma
   currentDilemmaPlayerCount: number; // 1–3 players voting this dilemma
+  deductionPlayerIndex: number;  // which player is currently answering deductions
   activePatchIds: string[];
-  unlockedWidgets: WidgetUnlock[];
+  dashboardWidgets: DashboardWidget[];
   macroMetrics: MacroMetrics;
   chartData: Record<string, DataPoint[]>;
   currentVotes: PlayerVote[];

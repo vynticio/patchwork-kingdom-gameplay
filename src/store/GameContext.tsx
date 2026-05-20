@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useReducer } from 'react';
-import type { GameState } from '../types';
+import type { GameState, LS } from '../types';
 import type { Era, Dilemma, Player, CatalystEvent, GlossaryTerm } from '../types';
 import { gameData } from '../data/gameData';
 import { gameReducer, initialState } from './gameReducer';
@@ -26,6 +26,7 @@ interface GameContextValue {
   state: GameState;
   dispatch: React.Dispatch<GameAction>;
   t: (key: TranslationKey, vars?: Record<string, string | number>) => string;
+  loc: (s: LS | string) => string;
 
   // Derived — never recompute in components
   currentEra: Era;
@@ -47,6 +48,8 @@ interface GameContextValue {
     dismissCatalyst: () => void;
     advanceFromReveal: () => void;
     selectPlayerCount: (count: number) => void;
+    setDefaultPlayerCount: (count: number) => void;
+    proceedToDilemma: () => void;
   };
 }
 
@@ -55,6 +58,8 @@ const GameContext = createContext<GameContextValue | null>(null);
 export function GameProvider({ children }: { children: React.ReactNode }) {
   const [state, dispatch] = useReducer(gameReducer, initialState);
   const t = useT(state.language);
+  const loc = (s: LS | string): string =>
+    typeof s === 'string' ? s : s[state.language];
 
   const actions = {
     submitVote(playerId: string, choiceId: string) {
@@ -72,6 +77,13 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
     },
     selectPlayerCount(count: number) {
       dispatch({ type: 'SET_DILEMMA_PLAYER_COUNT', count });
+      dispatch({ type: 'CONFIRM_DILEMMA_PLAYER_COUNT' });
+    },
+    setDefaultPlayerCount(count: number) {
+      dispatch({ type: 'SET_DEFAULT_PLAYER_COUNT', count });
+    },
+    proceedToDilemma() {
+      dispatch({ type: 'GO_TO_DILEMMA_SETUP' });
     },
   };
 
@@ -79,6 +91,7 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
     state,
     dispatch,
     t,
+    loc,
     currentEra: selectCurrentEra(state),
     currentDilemma: selectCurrentDilemma(state),
     currentCatalyst: selectCurrentCatalyst(state),
