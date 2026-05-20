@@ -4,7 +4,6 @@ import { eraMeta } from './data/eraMeta'
 import { useEraTheme } from './hooks/useEraTheme'
 import { PlayerSetup }           from './components/PlayerSetup'
 import { EraIntro }              from './components/EraIntro'
-import { PartySelect }           from './components/PartySelect'
 import { CatalystGate }          from './components/CatalystGate'
 import { Dashboard }             from './components/Dashboard'
 import { DilemmaPlayerSelect }   from './components/DilemmaPlayerSelect'
@@ -86,7 +85,6 @@ function GameRouter() {
         {state.activeGlossaryTerm && <GlossaryQuiz />}
         {phase === 'SETUP'                  && <PlayerSetup />}
         {phase === 'ERA_INTRO'              && <EraIntro />}
-        {phase === 'PARTY_SELECT'           && <PartySelect />}
         {phase === 'CATALYST_GATE'          && <CatalystGate />}
         {phase === 'DASHBOARD'              && <Dashboard />}
         {phase === 'DILEMMA_PLAYER_SELECT'  && <DilemmaPlayerSelect />}

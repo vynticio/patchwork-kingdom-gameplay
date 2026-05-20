@@ -131,30 +131,6 @@ export function EraIntro() {
           ))}
         </div>
 
-        {state.currentEraIndex === 0 && (
-          <div className="mb-6">
-            <div className="font-mono text-xs text-ink-400 uppercase tracking-widest mb-2">
-              {t('default_player_count_label')}
-            </div>
-            <div className="flex gap-2">
-              {[1, 2, 3].map(n => (
-                <button
-                  key={n}
-                  onClick={() => actions.setDefaultPlayerCount(n)}
-                  className={`font-mono text-sm font-bold px-4 py-2 border transition-colors ${
-                    state.defaultPlayerCount === n
-                      ? 'border-amber-500 bg-amber-950 text-amber-400'
-                      : 'border-ink-700 bg-ink-900 text-ink-400 hover:border-ink-500'
-                  }`}
-                >
-                  {n}
-                </button>
-              ))}
-            </div>
-            <p className="font-mono text-xs text-ink-600 mt-1">{t('default_player_count_hint')}</p>
-          </div>
-        )}
-
         <button
           onClick={() => dispatch({ type: 'ADVANCE_FROM_ERA_INTRO' })}
           className="w-full border font-mono font-bold py-3 tracking-wider uppercase transition-colors text-ink-950"

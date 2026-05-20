@@ -106,9 +106,6 @@ export type GameAction =
   | { type: 'SET_LANGUAGE'; lang: 'en' | 'he' }
   | { type: 'CONFIRM_SETUP'; playerNames: string[]; playerCount: number } // SETUP → ERA_INTRO
   | { type: 'ADVANCE_FROM_ERA_INTRO' }        // → PARTY_SELECT (first era) or CATALYST_GATE or DASHBOARD
-  | { type: 'SET_DEFAULT_PLAYER_COUNT'; count: number }
-  | { type: 'SELECT_PARTY'; playerId: string; partyId: PartyId }
-  | { type: 'CONFIRM_PARTY_SELECTIONS' }      // PARTY_SELECT → ERA_INTRO
   | { type: 'DISMISS_CATALYST' }
   | { type: 'OPEN_DASHBOARD' }
   | { type: 'GO_TO_DILEMMA_SETUP' }           // Dashboard CTA → DILEMMA_PLAYER_SELECT
@@ -199,16 +196,11 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         }]
       })
 
-      // On first era, route through PARTY_SELECT if any player hasn't chosen a party
-      const needsPartySelect =
-        state.currentEraIndex === 0 &&
-        state.players.slice(0, state.defaultPlayerCount).some(p => p.partyId === null)
-
       return {
         ...state,
         currentDilemmaPlayerCount: state.defaultPlayerCount,
         dashboardWidgets: [...state.dashboardWidgets, ...chartWidgets, ...characterWidgets],
-        phase: needsPartySelect ? 'PARTY_SELECT' : hasCatalysts ? 'CATALYST_GATE' : 'DASHBOARD',
+        phase: hasCatalysts ? 'CATALYST_GATE' : 'DASHBOARD',
       };
     }
 
@@ -433,22 +425,6 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         characterAnswers: {},
         phase: 'ERA_INTRO',
       };
-    }
-
-    case 'SET_DEFAULT_PLAYER_COUNT':
-      return { ...state, defaultPlayerCount: action.count };
-
-    case 'SELECT_PARTY':
-      return {
-        ...state,
-        players: state.players.map(p =>
-          p.id === action.playerId ? { ...p, partyId: action.partyId } : p
-        ),
-      };
-
-    case 'CONFIRM_PARTY_SELECTIONS': {
-      const hasCatalysts = state.currentCatalystKeys.length > 0;
-      return { ...state, phase: hasCatalysts ? 'CATALYST_GATE' : 'DASHBOARD' };
     }
 
     case 'ADVANCE_DEDUCTION_PLAYER': {

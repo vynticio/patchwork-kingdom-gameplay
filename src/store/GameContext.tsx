@@ -50,7 +50,6 @@ interface GameContextValue {
     dismissCatalyst: () => void;
     advanceFromReveal: () => void;
     selectPlayerCount: (count: number) => void;
-    setDefaultPlayerCount: (count: number) => void;
     proceedToDilemma: () => void;
     toggleGlossaryPanel: () => void;
     collectGlossaryTerm: (playerId: string, termId: string) => void;
@@ -86,9 +85,6 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
     selectPlayerCount(count: number) {
       dispatch({ type: 'SET_DILEMMA_PLAYER_COUNT', count });
       dispatch({ type: 'CONFIRM_DILEMMA_PLAYER_COUNT' });
-    },
-    setDefaultPlayerCount(count: number) {
-      dispatch({ type: 'SET_DEFAULT_PLAYER_COUNT', count });
     },
     proceedToDilemma() {
       dispatch({ type: 'GO_TO_DILEMMA_SETUP' });

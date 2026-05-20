@@ -299,7 +299,6 @@ export interface GameData {
 export type GamePhase =
   | 'SETUP'
   | 'ERA_INTRO'
-  | 'PARTY_SELECT'
   | 'CATALYST_GATE'
   | 'DASHBOARD'
   | 'DILEMMA_PLAYER_SELECT'
