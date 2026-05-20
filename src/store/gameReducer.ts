@@ -155,9 +155,9 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     }
 
     case 'ADVANCE_FROM_ERA_INTRO': {
-      const hasCatalysts = state.currentCatalystKeys.length > 0;
       const eraId = state.eraOrder[state.currentEraIndex];
       const era = gameData.timeline.eras[eraId];
+      const firstEvent = state.currentEraEvents[0];
 
       // Spawn chart widgets for each chart in the era's historical_charts
       const chartWidgets: DashboardWidget[] = Object.entries(era.era_dashboard.historical_charts)
@@ -202,10 +202,14 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         }]
       })
 
+      const nextPhase =
+        firstEvent?.kind === 'catalyst' ? 'CATALYST_GATE' : 'DASHBOARD';
+
       return {
         ...state,
+        currentEraEventIndex: 0,
         dashboardWidgets: [...state.dashboardWidgets, ...chartWidgets, ...characterWidgets],
-        phase: hasCatalysts ? 'CATALYST_GATE' : 'DASHBOARD',
+        phase: nextPhase,
       };
     }
 
@@ -241,15 +245,20 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         }
       }
 
-      const nextCatalystIndex = state.currentCatalystIndex + 1;
-      const hasMoreCatalysts = nextCatalystIndex < state.currentCatalystKeys.length;
+      const nextEventIndex = state.currentEraEventIndex + 1;
+      const nextEvent = state.currentEraEvents[nextEventIndex];
+      const phase =
+        !nextEvent ? 'ERA_SCORE_BOARD'
+        : nextEvent.kind === 'catalyst' ? 'CATALYST_GATE'
+        : 'DASHBOARD';
 
       return {
         ...state,
         chartData: newChartData,
         dashboardWidgets: newDashboardWidgets,
-        currentCatalystIndex: nextCatalystIndex,
-        phase: hasMoreCatalysts ? 'CATALYST_GATE' : 'DASHBOARD',
+        currentEraEventIndex: nextEventIndex,
+        currentCatalystIndex: state.currentCatalystIndex + 1,
+        phase,
       };
     }
 
@@ -330,7 +339,8 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     case 'NEXT_DILEMMA': {
       const eraId = state.eraOrder[state.currentEraIndex];
       const era = gameData.timeline.eras[eraId];
-      const dilemmaKey = state.currentDilemmaKeys[state.currentDilemmaIndex];
+      const currentEvt = state.currentEraEvents[state.currentEraEventIndex];
+      const dilemmaKey = currentEvt?.kind === 'dilemma' ? currentEvt.key : state.currentDilemmaKeys[state.currentDilemmaIndex];
       const dilemma = era.dilemmas[dilemmaKey];
       const truth = dilemma?.historical_truth_node;
 
@@ -370,8 +380,12 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         }
       }
 
-      const nextDilemmaIndex = state.currentDilemmaIndex + 1;
-      const hasMoreDilemmas = nextDilemmaIndex < state.currentDilemmaKeys.length;
+      const nextEventIndex = state.currentEraEventIndex + 1;
+      const nextEvent = state.currentEraEvents[nextEventIndex];
+      const nextPhase =
+        !nextEvent ? 'ERA_SCORE_BOARD'
+        : nextEvent.kind === 'catalyst' ? 'CATALYST_GATE'
+        : 'DASHBOARD';
 
       return {
         ...state,
@@ -379,13 +393,14 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         activePatchIds,
         players,
         dashboardWidgets,
-        currentDilemmaIndex: nextDilemmaIndex,
+        currentDilemmaIndex: state.currentDilemmaIndex + 1,
+        currentEraEventIndex: nextEventIndex,
         currentVotes: [],
         votingPlayerIndex: 0,
         showPassScreen: false,
         deductionPlayerIndex: 0,
         characterAnswers: {},
-        phase: hasMoreDilemmas ? 'DASHBOARD' : 'ERA_SCORE_BOARD',
+        phase: nextPhase,
       };
     }
 
@@ -400,6 +415,8 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       return {
         ...state,
         currentEraIndex: nextEraIndex,
+        currentEraEvents: buildEraEvents(nextEraId),
+        currentEraEventIndex: 0,
         currentCatalystKeys: Object.keys(nextEra.catalyst_events),
         currentCatalystIndex: 0,
         currentDilemmaKeys: Object.keys(nextEra.dilemmas),
