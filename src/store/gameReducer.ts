@@ -20,15 +20,21 @@ function addPoints(players: Player[], playerId: string, delta: number): Player[]
   );
 }
 
-function initChartData(eraId: string): Record<string, Array<{ year: number; us_value: number; global_value: number }>> {
-  const era = gameData.timeline.eras[eraId];
+function initFullChartData(): Record<string, Array<{ year: number; us_value: number; global_value: number }>> {
   const result: Record<string, Array<{ year: number; us_value: number; global_value: number }>> = {};
-  for (const [chartId, chart] of Object.entries(era.era_dashboard.historical_charts)) {
-    result[chartId] = Object.entries(chart.historical_data_up_to_now).map(([yr, vals]) => ({
-      year: Number(yr),
-      us_value: vals.us_value,
-      global_value: vals.global_value,
-    }));
+  for (const eraId of defaultEraOrder) {
+    const era = gameData.timeline.eras[eraId];
+    for (const [chartId, chart] of Object.entries(era.era_dashboard.historical_charts)) {
+      const incoming = Object.entries(chart.historical_data_up_to_now).map(([yr, vals]) => ({
+        year: Number(yr),
+        us_value: vals.us_value,
+        global_value: vals.global_value,
+      }));
+      const existing = result[chartId] ?? [];
+      const byYear = new Map<number, { year: number; us_value: number; global_value: number }>();
+      [...existing, ...incoming].forEach(p => byYear.set(p.year, p));
+      result[chartId] = Array.from(byYear.values()).sort((a, b) => a.year - b.year);
+    }
   }
   return result;
 }
@@ -46,7 +52,6 @@ function buildEraEvents(eraId: string): EraEventRef[] {
 
 // ─── Initial State — auto-starts at ERA_INTRO, no setup screen ───────────────
 const firstEraId = defaultEraOrder[0];
-const firstEra = gameData.timeline.eras[firstEraId];
 
 export const initialState: GameState = {
   phase: 'SETUP',
@@ -94,7 +99,7 @@ export const initialState: GameState = {
     market_capitalization_private: 50,
     institutional_debt_index: 0,
   },
-  chartData: initChartData(firstEraId),
+  chartData: initFullChartData(),
   currentVotes: [],
   votingPlayerIndex: 0,
   showPassScreen: false,
@@ -158,10 +163,10 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       const era = gameData.timeline.eras[eraId];
       const firstEvent = state.currentEraEvents[0];
 
-      // Spawn chart widgets for each chart in the era's historical_charts
+      // Spawn ONE chart widget per chartId across the whole game (era-agnostic)
       const chartWidgets: DashboardWidget[] = Object.entries(era.era_dashboard.historical_charts)
         .map(([chartId, chart]) => ({
-          id: `widget_chart_${eraId}_${chartId}`,
+          id: `widget_chart_${chartId}`,
           type: 'stat_chart' as const,
           title: chart.chart_title,
           description: chart.axis_y_label,
@@ -415,7 +420,6 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         currentEraEvents: buildEraEvents(nextEraId),
         currentEraEventIndex: 0,
         deductionPlayerIndex: 0,
-        chartData: { ...state.chartData, ...initChartData(nextEraId) },
         currentVotes: [],
         votingPlayerIndex: 0,
         characterAnswers: {},
