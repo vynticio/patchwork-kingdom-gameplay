@@ -229,6 +229,7 @@ export const E_MANAGED_CARE: Era = {
   dilemmas: {
     D_E4_HMO_FORPROFIT: {
       id: 'D_E4_HMO_FORPROFIT',
+      year: 1973,
       topic: { en: 'Should the HMO Act Allow For-Profit HMOs?', he: 'האם חוק ה-HMO צריך לאפשר HMOs למטרות-רווח?' },
       characters_involved: ['C_PATENT_DOC', 'C_RAILROAD_CORP'],
       the_historical_dilemma: {
@@ -266,6 +267,7 @@ export const E_MANAGED_CARE: Era = {
 
     D_E4_ERISA: {
       id: 'D_E4_ERISA',
+      year: 1974,
       topic: { en: 'Should ERISA Preempt State Regulation of Self-Insured Plans?', he: 'האם ERISA צריך לבטל רגולציה ממלכתית על תוכניות שמבטחות-עצמן?' },
       characters_involved: ['C_RAILROAD_CORP', 'C_LABOR_LEADER'],
       the_historical_dilemma: {
@@ -330,6 +332,7 @@ export const E_MANAGED_CARE: Era = {
 
     D_E4_CLINTONCARE: {
       id: 'D_E4_CLINTONCARE',
+      year: 1993,
       topic: { en: 'Should the Health Security Act Pass?', he: 'האם חוק ביטחון הבריאות צריך לעבור?' },
       characters_involved: ['C_PATENT_DOC', 'C_LABOR_LEADER', 'C_RAILROAD_CORP'],
       the_historical_dilemma: {

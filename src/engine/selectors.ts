@@ -1,4 +1,4 @@
-import type { GameState, LS, EntityNode, EntityEdge } from '../types';
+import type { GameState, LS, EntityNode, EntityEdge, EraEventRef } from '../types';
 import type { Era, Dilemma, Player, Character, CharacterEvolution, CatalystEvent } from '../types';
 import { gameData } from '../data/gameData';
 import { scoreDeduction } from './scoring';
@@ -12,16 +12,32 @@ export function selectCurrentEraId(state: GameState): string {
   return state.eraOrder[state.currentEraIndex];
 }
 
+export function selectCurrentEvent(state: GameState): EraEventRef | undefined {
+  return state.currentEraEvents[state.currentEraEventIndex];
+}
+
 export function selectCurrentDilemma(state: GameState): Dilemma | null {
-  const era = selectCurrentEra(state);
-  const key = state.currentDilemmaKeys[state.currentDilemmaIndex];
-  return key ? (era.dilemmas[key] ?? null) : null;
+  const evt = selectCurrentEvent(state);
+  if (!evt || evt.kind !== 'dilemma') return null;
+  const eraId = state.eraOrder[state.currentEraIndex];
+  return gameData.timeline.eras[eraId].dilemmas[evt.key] ?? null;
 }
 
 export function selectCurrentCatalyst(state: GameState): CatalystEvent | null {
-  const era = selectCurrentEra(state);
-  const key = state.currentCatalystKeys[state.currentCatalystIndex];
-  return key ? (era.catalyst_events[key] ?? null) : null;
+  const evt = selectCurrentEvent(state);
+  if (!evt || evt.kind !== 'catalyst') return null;
+  const eraId = state.eraOrder[state.currentEraIndex];
+  return gameData.timeline.eras[eraId].catalyst_events[evt.key] ?? null;
+}
+
+export function selectCurrentDilemmaOrdinal(state: GameState): { ordinal: number; total: number } {
+  const dilemmaEvents = state.currentEraEvents.filter(e => e.kind === 'dilemma');
+  const evt = selectCurrentEvent(state);
+  const currentKey = evt?.kind === 'dilemma' ? evt.key : null;
+  const ordinal = currentKey
+    ? dilemmaEvents.findIndex(e => e.key === currentKey) + 1
+    : 0;
+  return { ordinal, total: dilemmaEvents.length };
 }
 
 export function selectCurrentVoter(state: GameState): Player | null {
@@ -100,11 +116,38 @@ export function selectCharactersForCurrentEra(state: GameState): CharacterWithEv
 }
 
 export function selectIsLastDilemma(state: GameState): boolean {
-  return state.currentDilemmaIndex + 1 >= state.currentDilemmaKeys.length;
+  const dilemmaEvents = state.currentEraEvents.filter(e => e.kind === 'dilemma');
+  const evt = selectCurrentEvent(state);
+  if (!evt || evt.kind !== 'dilemma') return false;
+  const idx = dilemmaEvents.findIndex(e => e.key === evt.key);
+  return idx === dilemmaEvents.length - 1;
 }
 
 export function selectIsLastEra(state: GameState): boolean {
   return state.currentEraIndex + 1 >= state.eraOrder.length;
+}
+
+export function selectViewingEra(state: GameState): Era {
+  const idx = state.viewingEraIndex ?? state.currentEraIndex;
+  return gameData.timeline.eras[state.eraOrder[idx]];
+}
+
+export interface CatalystRef {
+  id: string;
+  year: number;
+  title: LS;
+  eraId: string;
+}
+
+export function selectAllCatalystRefs(): CatalystRef[] {
+  return Object.entries(gameData.timeline.eras).flatMap(([eraId, era]) =>
+    Object.values(era.catalyst_events).map(c => ({
+      id: c.id,
+      year: c.year,
+      title: c.title,
+      eraId,
+    }))
+  );
 }
 
 // ─── Entity Graph ─────────────────────────────────────────────────────────────

@@ -1,134 +1,73 @@
-import { useState } from 'react'
 import { useGame } from '../store/GameContext'
 import { GlossaryText } from '../utils/glossary'
 import { Layout } from './Layout'
 import { WorldComparison } from './WorldComparison'
-
-function PassScreen() {
-  const { dispatch, t, currentVoter } = useGame()
-  return (
-    <div className="fixed inset-0 z-40 bg-ink-950 flex flex-col items-center justify-center px-4">
-      <div className="w-full max-w-md bg-ink-900 border border-emerald-700 p-8 text-center">
-        <div className="font-mono text-4xl mb-4">🙈</div>
-        <div className="font-mono text-emerald-400 text-sm mb-4">{t('your_vote_cast')}</div>
-        <div className="font-mono text-xl font-bold text-white mb-2">{t('pass_device')}</div>
-        {currentVoter && (
-          <div className="flex items-center justify-center gap-2 mb-8">
-            <div className="w-3 h-3 rounded-full" style={{ backgroundColor: currentVoter.color }} />
-            <span className="font-mono text-amber-400 font-bold text-lg">
-              {t('player_voting', { name: currentVoter.name })}
-            </span>
-          </div>
-        )}
-        <button
-          onClick={() => dispatch({ type: 'PASS_CONFIRMED' })}
-          className="w-full bg-amber-500 hover:bg-amber-400 text-ink-950 font-mono font-bold py-3 tracking-wider uppercase transition-colors"
-        >
-          I'm Ready →
-        </button>
-      </div>
-    </div>
-  )
-}
-
-function VoteScreen() {
-  const { actions, t, loc, currentDilemma, currentVoter } = useGame()
-  const [selectedChoice, setSelectedChoice] = useState<string | null>(null)
-
-  if (!currentDilemma || !currentVoter) return null
-
-  const handleCast = () => {
-    if (!selectedChoice) return
-    actions.submitVote(currentVoter.id, selectedChoice)
-    setSelectedChoice(null)
-  }
-
-  return (
-    <Layout>
-      <div className="max-w-2xl mx-auto px-4 py-8">
-        <div className="font-mono text-xs text-ink-400 uppercase tracking-widest mb-1">
-          {t('dilemma_title')}
-        </div>
-        <div className="font-mono text-xs text-amber-600 mb-6">
-          {t('dilemma_topic')}: {loc(currentDilemma.topic)}
-        </div>
-
-        <div className="bg-ink-900 border border-ink-700 p-6 mb-6">
-          <p className="font-mono text-sm text-ink-200 leading-relaxed">
-            <GlossaryText text={loc(currentDilemma.the_historical_dilemma)} />
-          </p>
-        </div>
-
-        <div className="bg-ink-900 border border-amber-700 p-6">
-          <div className="flex items-center gap-2 mb-1">
-            <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: currentVoter.color }} />
-            <span className="font-mono text-amber-400 font-bold">{currentVoter.name}</span>
-          </div>
-          <div className="font-mono text-xs text-ink-400 uppercase tracking-widest mb-5">
-            {t('secret_vote_title')} — {t('secret_vote_subtitle')}
-          </div>
-
-          <div className="space-y-3 mb-6">
-            {Object.entries(currentDilemma.options).map(([optId, opt]) => (
-              <label
-                key={optId}
-                className={`flex items-start gap-3 p-4 border cursor-pointer transition-colors ${
-                  selectedChoice === optId
-                    ? 'border-amber-500 bg-amber-950'
-                    : 'border-ink-700 hover:border-ink-500'
-                }`}
-              >
-                <input
-                  type="radio"
-                  name="dilemma-choice"
-                  checked={selectedChoice === optId}
-                  onChange={() => setSelectedChoice(optId)}
-                  className="mt-0.5 flex-shrink-0 accent-amber-500"
-                />
-                <div>
-                  <div className="font-mono text-sm font-bold text-white">{loc(opt.title)}</div>
-                  <div className="font-mono text-xs text-ink-400 mt-0.5">{loc(opt.represented_interest)}</div>
-                </div>
-              </label>
-            ))}
-          </div>
-
-          <button
-            onClick={handleCast}
-            disabled={!selectedChoice}
-            className="w-full bg-amber-500 hover:bg-amber-400 disabled:opacity-40 disabled:cursor-not-allowed text-ink-950 font-mono font-bold py-3 tracking-wider uppercase transition-colors"
-          >
-            Cast My Vote →
-          </button>
-        </div>
-      </div>
-    </Layout>
-  )
-}
+import { parties } from '../data/playerConfig'
 
 function RevealScreen() {
-  const { state, actions, t, loc, currentDilemma, isLastDilemma } = useGame()
+  const { state, dispatch, actions, t, loc, currentDilemma, isLastDilemma } = useGame()
 
   if (!currentDilemma) return null
   const truth = currentDilemma.historical_truth_node
   const debt  = truth.structural_debt_generated
+  const hasPartyPositions = !!currentDilemma.party_positions
 
   return (
     <Layout>
-      <div className="max-w-2xl mx-auto px-4 py-8">
-        <div className="font-mono text-xs text-ink-400 uppercase tracking-widest mb-6">
-          {t('reveal_title')}
-        </div>
+      <div className="max-w-2xl mx-auto px-4 py-8 pb-24">
 
-        <div className="bg-ink-900 border border-ink-700 p-6 mb-4">
-          <div className="font-mono text-xs text-amber-500 uppercase tracking-widest mb-3">
-            ✦ {t('what_happened')}
+        {/* ── Party positions ─────────────────────────────────────── */}
+        {hasPartyPositions && (
+          <section className="mb-6">
+            <div className="font-mono text-xs text-ink-400 uppercase tracking-widest mb-3">
+              ◈ {t('reveal_party_positions')}
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {parties.map(party => {
+                const pos = currentDilemma.party_positions?.[party.id]
+                if (!pos) return null
+                const isWinner = pos.advocated_option_id === truth.historical_choice_id
+                const optionTitle = currentDilemma.options[pos.advocated_option_id]?.title
+                return (
+                  <div
+                    key={party.id}
+                    className={`border p-4 ${isWinner ? 'border-emerald-600 bg-emerald-950/30' : 'border-ink-700 bg-ink-900'}`}
+                  >
+                    <div className="flex items-center gap-2 mb-1">
+                      <span>{party.icon}</span>
+                      <span className="font-mono text-xs font-bold uppercase" style={{ color: party.color }}>
+                        {loc(party.name)}
+                      </span>
+                      {isWinner && <span className="font-mono text-xs text-emerald-400">✓ won</span>}
+                    </div>
+                    {optionTitle && (
+                      <div className="font-mono text-sm font-bold text-white mb-1">
+                        {loc(optionTitle)}
+                      </div>
+                    )}
+                    <div className="font-mono text-xs text-ink-300 leading-relaxed">
+                      {loc(pos.rationale)}
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+          </section>
+        )}
+
+        {/* ── What actually happened ──────────────────────────────── */}
+        <section className="mb-4">
+          <div className="font-mono text-xs text-ink-400 uppercase tracking-widest mb-2">
+            ✦ {hasPartyPositions ? t('reveal_what_won') : t('what_happened')}
           </div>
-          <p className="font-mono text-sm text-ink-200 leading-relaxed">
-            <GlossaryText text={loc(truth.narrative_reveal)} />
-          </p>
-        </div>
+          <div className="bg-ink-900 border border-amber-800 p-6">
+            <p className="font-mono text-sm text-ink-200 leading-relaxed">
+              <GlossaryText text={loc(truth.narrative_reveal)} />
+            </p>
+          </div>
+        </section>
 
+        {/* ── Structural debt ─────────────────────────────────────── */}
         <div className="bg-rose-950 border border-rose-800 p-5 mb-6">
           <div className="font-mono text-xs text-rose-400 uppercase tracking-widest mb-2">
             ⚠ {t('structural_debt_label')}
@@ -145,40 +84,88 @@ function RevealScreen() {
           </div>
         </div>
 
+        {/* ── Per-player results ──────────────────────────────────── */}
         <div className="bg-ink-900 border border-ink-700 p-5 mb-6">
           <div className="font-mono text-xs text-ink-400 uppercase tracking-widest mb-4">
-            Player Judgments
+            {hasPartyPositions ? t('reveal_player_results') : 'Player Judgments'}
           </div>
           <div className="space-y-2">
-            {state.players.slice(0, state.currentDilemmaPlayerCount).map(player => {
+            {state.players.slice(0, state.defaultPlayerCount).map(player => {
               const vote    = state.currentVotes.find(v => v.playerId === player.id)
-              const correct = vote?.choiceId === truth.historical_choice_id
+              const partyId = state.dilemmaPartyChoices[player.id]
+              const party   = partyId ? parties.find(p => p.id === partyId) : null
+              const skipped = vote?.choiceId === '__SKIP__'
+
+              let correct = false
+              if (!skipped && vote) {
+                if (hasPartyPositions && partyId) {
+                  const partyPos = currentDilemma.party_positions?.[partyId]
+                  correct = partyPos ? vote.choiceId === partyPos.advocated_option_id : false
+                } else {
+                  correct = vote.choiceId === truth.historical_choice_id
+                }
+              }
+
               return (
-                <div key={player.id} className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: player.color }} />
-                    <span className="font-mono text-sm text-ink-200">{player.name}</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className={`font-mono text-xs font-bold ${correct ? 'text-emerald-400' : 'text-rose-400'}`}>
-                      {correct ? t('correct_guess') : t('wrong_guess')}
+                <div key={player.id} className="flex items-center gap-3 border border-ink-700 p-3">
+                  <div className="w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ backgroundColor: player.color }} />
+                  <span className="font-mono text-sm text-ink-200 flex-1">{player.name}</span>
+                  {party && (
+                    <span className="font-mono text-xs" title={loc(party.name)}>{party.icon}</span>
+                  )}
+                  {skipped ? (
+                    <span className="font-mono text-xs text-ink-500 uppercase">{t('skipped')}</span>
+                  ) : correct ? (
+                    <span className="font-mono text-xs text-emerald-400 font-bold">{t('correct_plus_20')}</span>
+                  ) : (
+                    <span className="font-mono text-xs text-rose-400 font-bold">
+                      {t('wrong_minus', { pts: debt.penalty_points })}
                     </span>
-                    <span className={`font-mono text-xs ${correct ? 'text-emerald-600' : 'text-rose-600'}`}>
-                      {correct
-                        ? t('points_earned', { pts: 20 })
-                        : t('points_lost', { pts: debt.penalty_points })}
-                    </span>
-                  </div>
+                  )}
                 </div>
               )
             })}
           </div>
         </div>
 
+        {/* ── World comparison ────────────────────────────────────── */}
         {truth.world_comparison && (
           <WorldComparison comparison={truth.world_comparison} />
         )}
 
+        {/* ── Replay-as-another-party ─────────────────────────────── */}
+        {hasPartyPositions && !state.replayingPlayerId && (
+          <div className="border-t border-ink-700 pt-6 mb-6">
+            <div className="font-mono text-xs uppercase text-ink-500 tracking-widest mb-3">
+              {t('replay_label')}
+            </div>
+            {state.players.slice(0, state.defaultPlayerCount).map(player => {
+              const usedPartyId = state.dilemmaPartyChoices[player.id]
+              const otherParties = parties.filter(p => p.id !== usedPartyId)
+              return (
+                <div key={player.id} className="mb-3">
+                  <div className="font-mono text-xs text-ink-400 mb-1.5">
+                    {player.name}: {t('replay_try_other_party')}
+                  </div>
+                  <div className="flex gap-2 flex-wrap">
+                    {otherParties.map(p => (
+                      <button
+                        key={p.id}
+                        onClick={() => dispatch({ type: 'REPLAY_DILEMMA_AS_PARTY', playerId: player.id, partyId: p.id })}
+                        className="font-mono text-xs border border-ink-700 hover:border-amber-500 px-3 py-1.5 transition-colors"
+                        style={{ color: p.color }}
+                      >
+                        {p.icon} {loc(p.name)}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+        )}
+
+        {/* ── Advance CTA ─────────────────────────────────────────── */}
         <button
           onClick={actions.advanceFromReveal}
           className="w-full bg-amber-500 hover:bg-amber-400 text-ink-950 font-mono font-bold py-3 tracking-wider uppercase transition-colors"
@@ -191,9 +178,5 @@ function RevealScreen() {
 }
 
 export function DilemmaModal() {
-  const { state } = useGame()
-
-  if (state.phase === 'DILEMMA_REVEAL') return <RevealScreen />
-  if (state.showPassScreen) return <PassScreen />
-  return <VoteScreen />
+  return <RevealScreen />
 }

@@ -223,6 +223,7 @@ export const E_GREAT_SOCIETY: Era = {
   dilemmas: {
     D_E3_PRICE_CONTROLS: {
       id: 'D_E3_PRICE_CONTROLS',
+      year: 1965,
       topic: { en: 'Should Medicare Control Physician Fees?', he: 'האם מדיקר צריך לשלוט בשכר הרופאים?' },
       characters_involved: ['C_PATENT_DOC', 'C_RAILROAD_CORP'],
       the_historical_dilemma: {
@@ -286,6 +287,7 @@ export const E_GREAT_SOCIETY: Era = {
 
     D_E3_MEDICAID_FEDERAL: {
       id: 'D_E3_MEDICAID_FEDERAL',
+      year: 1965,
       topic: { en: 'Federal or State Control of Medicaid?', he: 'שליטה פדרלית או ממלכתית על מדיקייד?' },
       characters_involved: ['C_LABOR_LEADER', 'C_RAILROAD_CORP'],
       the_historical_dilemma: {

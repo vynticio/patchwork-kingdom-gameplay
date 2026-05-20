@@ -196,6 +196,44 @@ const translations = {
     glossary_search_placeholder: 'Search terms…',
     glossary_no_results: 'No terms match your search.',
     glossary_panel_toggle: 'Glossary',
+
+    // Timeline Footer
+    timeline_return_current: 'Return to current era',
+
+    // Catalyst / Walkthrough
+    new_metric_introduced: 'New metric introduced',
+    walkthrough_new_metric: 'A new metric joins the dashboard',
+    walkthrough_got_it: 'Got it',
+
+    // Party flow
+    party_pick_step: 'Choose your party',
+    party_pick_confirm: 'Confirm party',
+    party_deduction_step: 'Think like your party',
+    deduction_prompt_intro: 'A question for your party:',
+    deduction_confirm: 'Submit answer',
+    party_vote_step: 'Cast your party vote',
+    vote_party_question: 'Which option did your party historically advocate for?',
+    vote_party_subtitle: 'Predict your party — not the country.',
+    party_vote_confirm: 'Confirm vote',
+    party_vote_skip: 'Skip',
+    priming_metric_label: 'Context',
+    pass_device_to: 'Pass device to',
+    pass_ready: 'Ready',
+    coming_soon: 'Coming soon',
+    era_content_pending: 'This era is still being researched. Continue the timeline to skip.',
+    start_dilemma_cta: 'Begin dilemma',
+
+    // Reveal panel (Task 8.1)
+    reveal_party_positions: "Each party's historical position",
+    reveal_what_won: 'What actually happened',
+    reveal_player_results: 'How players did',
+    skipped: 'Skipped',
+    correct_plus_20: '+20',
+    wrong_minus: '−{pts}',
+
+    // Replay (Task 8.2)
+    replay_label: 'Explore',
+    replay_try_other_party: 'Replay as another party (unscored)',
   },
   he: {
     // App
@@ -392,6 +430,44 @@ const translations = {
     glossary_search_placeholder: 'חפש מונחים…',
     glossary_no_results: 'לא נמצאו מונחים תואמים.',
     glossary_panel_toggle: 'מילון',
+
+    // Timeline Footer
+    timeline_return_current: 'חזור לעידן הנוכחי',
+
+    // Catalyst / Walkthrough
+    new_metric_introduced: 'מדד חדש הוצג',
+    walkthrough_new_metric: 'מדד חדש מצטרף ללוח הבקרה',
+    walkthrough_got_it: 'הבנתי',
+
+    // Party flow
+    party_pick_step: 'בחר את המפלגה שלך',
+    party_pick_confirm: 'אשר מפלגה',
+    party_deduction_step: 'חשוב כמו המפלגה שלך',
+    deduction_prompt_intro: 'שאלה למפלגה שלך:',
+    deduction_confirm: 'שלח תשובה',
+    party_vote_step: 'הצבע עבור המפלגה שלך',
+    vote_party_question: 'על איזו אפשרות המפלגה שלך דגלה היסטורית?',
+    vote_party_subtitle: 'נבא את המפלגה שלך — לא את המדינה.',
+    party_vote_confirm: 'אשר הצבעה',
+    party_vote_skip: 'דלג',
+    priming_metric_label: 'הקשר',
+    pass_device_to: 'העבר מכשיר ל',
+    pass_ready: 'מוכן',
+    coming_soon: 'בקרוב',
+    era_content_pending: 'עידן זה עדיין נחקר. המשך את ציר הזמן כדי לדלג.',
+    start_dilemma_cta: 'התחל דילמה',
+
+    // Reveal panel (Task 8.1)
+    reveal_party_positions: 'עמדת כל מפלגה היסטורית',
+    reveal_what_won: 'מה שקרה בפועל',
+    reveal_player_results: 'איך השחקנים הסתדרו',
+    skipped: 'דלג',
+    correct_plus_20: '+20',
+    wrong_minus: '−{pts}',
+
+    // Replay (Task 8.2)
+    replay_label: 'חקור',
+    replay_try_other_party: 'שחק מחדש כמפלגה אחרת (ללא ניקוד)',
   },
 } as const;
 

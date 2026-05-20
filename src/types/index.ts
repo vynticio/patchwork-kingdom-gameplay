@@ -10,6 +10,7 @@ export interface Party {
   description: LS
   color: string
   icon: string
+  svg?: string   // path under /public, e.g. '/assets/parties/labor_consumer.svg'
 }
 
 // ─── Player ───────────────────────────────────────────────────────────────────
@@ -18,24 +19,20 @@ export interface Player {
   name: string;
   score: number;
   color: string;
-  partyId: PartyId | null;
   collectedTermIds: string[];   // glossary term IDs collected during this player's turns
 }
 
 // ─── Metrics ──────────────────────────────────────────────────────────────────
-export interface MetricModifiers {
-  royal_treasury_or_federal_power?: number;
-  social_cohesion_or_labor_protection?: number;
-  market_capitalization_private?: number;
-  institutional_debt_index?: number;
-}
+/** Dynamic metric map. Values clamped 0–100. New metrics may be introduced by catalysts/dilemmas. */
+export type MacroMetrics = Record<string, number>;
+export type MetricModifiers = Partial<Record<string, number>>;
 
-export interface MacroMetrics {
-  royal_treasury_or_federal_power: number;
-  social_cohesion_or_labor_protection: number;
-  market_capitalization_private: number;
-  institutional_debt_index: number;
-}
+/** String-literal union of the four metrics that exist at game start. */
+export type FounderMetricId =
+  | 'royal_treasury_or_federal_power'
+  | 'social_cohesion_or_labor_protection'
+  | 'market_capitalization_private'
+  | 'institutional_debt_index';
 
 // ─── Patches ──────────────────────────────────────────────────────────────────
 export interface StructuralDebt {
@@ -119,13 +116,29 @@ export interface HistoricalTruthNode {
   world_comparison?: WorldComparison;    // optional international comparison panel
 }
 
+export interface PartyPosition {
+  advocated_option_id: string;
+  rationale: LS;
+}
+
 export interface Dilemma {
   id: string;
+  year: number;
   topic: LS;
   characters_involved: string[];
   the_historical_dilemma: LS;
   options: Record<string, DilemmaOption>;
   historical_truth_node: HistoricalTruthNode;
+
+  // Optional — only present for fully-authored eras; gating UI checks presence
+  party_positions?: Record<PartyId, PartyPosition>;
+  party_deductions?: Record<PartyId, DeductionChallenge>;
+  priming_metric?: {
+    metric_id: string;
+    label: LS;
+    value: number;
+    explanation: LS;
+  };
 }
 
 // ─── Dashboard Widget System ──────────────────────────────────────────────────
@@ -228,6 +241,14 @@ export interface CatalystEvent {
     target_chart_id: string;
     new_data_points: DataPoint[];
   };
+  metric_introduced?: {
+    metric_id: string;
+    label: LS;
+    explanation: LS;
+    baseline_value: number;
+    tension_with?: string;
+    color?: string;
+  };
 }
 
 // ─── Dashboard ────────────────────────────────────────────────────────────────
@@ -296,15 +317,19 @@ export interface GameData {
 }
 
 // ─── Game Engine State ────────────────────────────────────────────────────────
+export type EraEventRef =
+  | { kind: 'catalyst'; key: string; year: number }
+  | { kind: 'dilemma';  key: string; year: number };
+
 export type GamePhase =
   | 'SETUP'
   | 'ERA_INTRO'
-  | 'PARTY_SELECT'
   | 'CATALYST_GATE'
   | 'DASHBOARD'
-  | 'DILEMMA_PLAYER_SELECT'
-  | 'CHARACTER_DETECTIVE'
-  | 'DILEMMA_VOTE'
+  | 'DASHBOARD_WALKTHROUGH'
+  | 'PARTY_PICK'
+  | 'PARTY_DEDUCTION'
+  | 'PARTY_VOTE'
   | 'DILEMMA_REVEAL'
   | 'ERA_SCORE_BOARD'
   | 'GAME_OVER';
@@ -322,13 +347,11 @@ export interface GameState {
   players: Player[];
   eraOrder: string[];          // ordered era IDs
   currentEraIndex: number;
-  currentCatalystKeys: string[]; // keys of catalysts in current era
-  currentCatalystIndex: number;
-  currentDilemmaKeys: string[];  // keys of dilemmas in current era
-  currentDilemmaIndex: number;
+  currentEraEvents: EraEventRef[];
+  currentEraEventIndex: number;
+  viewingEraIndex: number | null;   // null = view current era; number = read-only review of past era
+  walkthroughTargetMetricId: string | null;
   defaultPlayerCount: number;    // set at game start; used as default for each dilemma
-  currentDilemmaPlayerCount: number; // 1–3 players voting this dilemma
-  deductionPlayerIndex: number;  // which player is currently answering deductions
   activePatchIds: string[];
   dashboardWidgets: DashboardWidget[];
   macroMetrics: MacroMetrics;
@@ -342,4 +365,14 @@ export interface GameState {
   glossaryPanelOpen: boolean;
   miniDashboardOpen: boolean;
   entityGraph: { nodes: EntityNode[]; edges: EntityEdge[] };
+  /** Per-dilemma: which party each player chose. Cleared on APPLY_DILEMMA_OUTCOME. */
+  dilemmaPartyChoices: Record<string, PartyId>;
+  replayHistory: Array<{
+    dilemmaId: string;
+    playerId: string;
+    partyId: PartyId;
+    voteCorrect: boolean;
+    deductionCorrect: boolean;
+  }>;
+  replayingPlayerId: string | null;
 }

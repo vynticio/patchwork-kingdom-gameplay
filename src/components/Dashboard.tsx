@@ -4,23 +4,55 @@ import { PatchChain } from './PatchChain'
 import { Layout } from './Layout'
 
 export function Dashboard() {
-  const { state, actions, t } = useGame()
+  const { state, currentDilemma, dispatch, t, loc, viewingEra } = useGame()
   const { dashboardWidgets } = state
+  const isReviewing = state.viewingEraIndex !== null
+
+  // CTA is only shown when viewing the current era and the next event is a dilemma
+  const currentEvt = state.currentEraEvents[state.currentEraEventIndex]
+  const isDilemmaNext = currentEvt?.kind === 'dilemma'
+  const hasPartyContent = currentDilemma?.party_positions != null
 
   return (
     <Layout>
-      <div className="px-4 py-4">
+      <div className="px-4 py-4 pb-20">
         {/* Era context bar */}
         <div className="flex items-center justify-between mb-4">
           <div className="font-mono text-xs text-ink-500 uppercase tracking-widest">
-            {t('dashboard_title')} — {dashboardWidgets.length} {t('widgets_active')}
+            {isReviewing ? (
+              <span className="text-amber-400">
+                {t('dashboard_title')} — {loc(viewingEra.name)} · {viewingEra.years}
+                <span className="ml-3 border border-amber-700 text-amber-500 px-2 py-0.5">
+                  review only
+                </span>
+              </span>
+            ) : (
+              <>{t('dashboard_title')} — {dashboardWidgets.length} {t('widgets_active')}</>
+            )}
           </div>
-          <button
-            onClick={() => actions.proceedToDilemma()}
-            className="bg-amber-500 hover:bg-amber-400 text-ink-950 font-mono font-bold px-4 py-2 text-xs tracking-wider uppercase transition-colors"
-          >
-            {t('proceed_to_characters')} →
-          </button>
+          {!isReviewing && isDilemmaNext && (
+            hasPartyContent ? (
+              <button
+                onClick={() => dispatch({ type: 'START_PARTY_PICK' })}
+                className="bg-amber-500 hover:bg-amber-400 text-ink-950 font-mono font-bold px-4 py-2 text-xs tracking-wider uppercase transition-colors"
+              >
+                {t('start_dilemma_cta')} →
+              </button>
+            ) : (
+              <div className="flex items-center gap-3">
+                <div className="border border-ink-700 bg-ink-900 px-4 py-2 text-center">
+                  <div className="font-mono text-xs text-amber-500 uppercase">{t('coming_soon')}</div>
+                  <div className="font-mono text-xs text-ink-400">{t('era_content_pending')}</div>
+                </div>
+                <button
+                  onClick={() => dispatch({ type: 'SKIP_GATED_DILEMMA' })}
+                  className="border border-ink-600 text-ink-400 font-mono text-xs px-3 py-2 uppercase hover:border-rose-700 hover:text-rose-400"
+                >
+                  Skip →
+                </button>
+              </div>
+            )
+          )}
         </div>
 
         {/* Widget grid */}

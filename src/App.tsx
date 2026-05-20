@@ -4,11 +4,9 @@ import { eraMeta } from './data/eraMeta'
 import { useEraTheme } from './hooks/useEraTheme'
 import { PlayerSetup }           from './components/PlayerSetup'
 import { EraIntro }              from './components/EraIntro'
-import { PartySelect }           from './components/PartySelect'
 import { CatalystGate }          from './components/CatalystGate'
 import { Dashboard }             from './components/Dashboard'
-import { DilemmaPlayerSelect }   from './components/DilemmaPlayerSelect'
-import { CharacterRegistry }     from './components/CharacterRegistry'
+
 import { DilemmaModal }          from './components/DilemmaModal'
 import { ScoreBoard }            from './components/ScoreBoard'
 import { GameOver }              from './components/GameOver'
@@ -16,15 +14,20 @@ import { GlossaryQuiz }          from './components/GlossaryQuiz'
 import { GlossaryPanel }         from './components/GlossaryPanel'
 import { MiniDashboard }         from './components/MiniDashboard'
 import { WalkthroughModal }      from './components/WalkthroughModal'
+import { DashboardWalkthrough }  from './components/DashboardWalkthrough'
+import { PartyPick }             from './components/PartyPick'
+import { PartyDeduction }        from './components/PartyDeduction'
+import { PartyVote }             from './components/PartyVote'
+import { TimelineFooter }        from './components/TimelineFooter'
 import type { GamePhase }        from './types'
 
 function BottomToolbar() {
   const { state, actions, t } = useGame()
   // Suppress during vote to protect secrecy
-  if (state.phase === 'DILEMMA_VOTE') return null
+  if (state.phase === 'PARTY_VOTE') return null
 
   return (
-    <div className="fixed bottom-4 end-4 z-30 flex items-center gap-2">
+    <div className="fixed bottom-16 end-4 z-30 flex items-center gap-2">
       <button
         onClick={() => actions.toggleMiniDashboard()}
         className={`bg-ink-800 border font-mono text-xs px-3 py-2 transition-colors flex items-center gap-1.5 ${
@@ -86,12 +89,13 @@ function GameRouter() {
         {state.activeGlossaryTerm && <GlossaryQuiz />}
         {phase === 'SETUP'                  && <PlayerSetup />}
         {phase === 'ERA_INTRO'              && <EraIntro />}
-        {phase === 'PARTY_SELECT'           && <PartySelect />}
         {phase === 'CATALYST_GATE'          && <CatalystGate />}
         {phase === 'DASHBOARD'              && <Dashboard />}
-        {phase === 'DILEMMA_PLAYER_SELECT'  && <DilemmaPlayerSelect />}
-        {phase === 'CHARACTER_DETECTIVE'    && <CharacterRegistry />}
-        {(phase === 'DILEMMA_VOTE' || phase === 'DILEMMA_REVEAL') && <DilemmaModal />}
+        {phase === 'DASHBOARD_WALKTHROUGH'  && <DashboardWalkthrough />}
+        {phase === 'PARTY_PICK'             && <PartyPick />}
+        {phase === 'PARTY_DEDUCTION'        && <PartyDeduction />}
+        {phase === 'PARTY_VOTE'             && <PartyVote />}
+        {phase === 'DILEMMA_REVEAL'         && <DilemmaModal />}
         {phase === 'ERA_SCORE_BOARD'     && <ScoreBoard />}
         {phase === 'GAME_OVER'           && <GameOver />}
       </div>
@@ -105,6 +109,7 @@ function GameRouter() {
       <GlossaryPanel />
       <MiniDashboard />
       <BottomToolbar />
+      <TimelineFooter />
     </>
   )
 }

@@ -1,6 +1,6 @@
 import { useGame } from '../../store/GameContext'
 import type { DashboardWidget } from '../../types'
-import { metricConfig } from '../../data/metrics'
+import { listMetrics } from '../../data/metrics'
 import { GlossaryText } from '../../utils/glossary'
 
 export function PatchCardWidget({ widget }: { widget: DashboardWidget }) {
@@ -15,12 +15,12 @@ export function PatchCardWidget({ widget }: { widget: DashboardWidget }) {
       </p>
       {/* Metric impact */}
       <div className="border-t border-ink-700 pt-2 space-y-1">
-        {metricConfig.map(cfg => {
-          const delta = patchData.metrics_modifiers[cfg.key]
+        {listMetrics().map(cfg => {
+          const delta = patchData.metrics_modifiers[cfg.id]
           if (!delta) return null
           return (
-            <div key={cfg.key} className="flex items-center justify-between">
-              <span className="font-mono text-xs text-ink-500">{cfg.key.replace(/_/g, ' ')}</span>
+            <div key={cfg.id} className="flex items-center justify-between">
+              <span className="font-mono text-xs text-ink-500">{loc(cfg.label)}</span>
               <span
                 className="font-mono text-xs font-bold"
                 style={{ color: delta > 0 ? '#10b981' : '#f43f5e' }}
