@@ -222,6 +222,18 @@ const translations = {
     coming_soon: 'Coming soon',
     era_content_pending: 'This era is still being researched. Continue the timeline to skip.',
     start_dilemma_cta: 'Begin dilemma',
+
+    // Reveal panel (Task 8.1)
+    reveal_party_positions: "Each party's historical position",
+    reveal_what_won: 'What actually happened',
+    reveal_player_results: 'How players did',
+    skipped: 'Skipped',
+    correct_plus_20: '+20',
+    wrong_minus: '−{pts}',
+
+    // Replay (Task 8.2)
+    replay_label: 'Explore',
+    replay_try_other_party: 'Replay as another party (unscored)',
   },
   he: {
     // App
@@ -444,6 +456,18 @@ const translations = {
     coming_soon: 'בקרוב',
     era_content_pending: 'עידן זה עדיין נחקר. המשך את ציר הזמן כדי לדלג.',
     start_dilemma_cta: 'התחל דילמה',
+
+    // Reveal panel (Task 8.1)
+    reveal_party_positions: 'עמדת כל מפלגה היסטורית',
+    reveal_what_won: 'מה שקרה בפועל',
+    reveal_player_results: 'איך השחקנים הסתדרו',
+    skipped: 'דלג',
+    correct_plus_20: '+20',
+    wrong_minus: '−{pts}',
+
+    // Replay (Task 8.2)
+    replay_label: 'חקור',
+    replay_try_other_party: 'שחק מחדש כמפלגה אחרת (ללא ניקוד)',
   },
 } as const;
 

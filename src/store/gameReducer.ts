@@ -69,7 +69,7 @@ export const initialState: GameState = {
   viewingEraIndex: null,
   walkthroughTargetMetricId: null,
   defaultPlayerCount: 2,
-  deductionPlayerIndex: 0,
+
   activePatchIds: [],
   dashboardWidgets: [
     // The metric panel is always pinned from game start
@@ -123,14 +123,7 @@ export type GameAction =
   | { type: 'ADVANCE_FROM_ERA_INTRO' }        // → PARTY_SELECT (first era) or CATALYST_GATE or DASHBOARD
   | { type: 'DISMISS_CATALYST' }
   | { type: 'OPEN_DASHBOARD' }
-  | { type: 'OPEN_CHARACTER_DETECTIVE' }
-  | { type: 'SUBMIT_CHARACTER_ANSWER'; characterId: string; optionId: string }
-  | { type: 'ADVANCE_DEDUCTION_PLAYER' }      // move to next player in deduction hot-seat
-  | { type: 'START_DILEMMA' }                 // CHARACTER_DETECTIVE CTA → DILEMMA_VOTE
-  | { type: 'CAST_VOTE'; playerId: string; choiceId: string }
-  | { type: 'CONFIRM_VOTE' }
   | { type: 'PASS_CONFIRMED' }
-  | { type: 'REVEAL_DILEMMA' }
   | { type: 'APPLY_DILEMMA_OUTCOME' }
   | { type: 'NEXT_DILEMMA' }                  // alias for APPLY_DILEMMA_OUTCOME
   | { type: 'NEXT_ERA' }
@@ -303,75 +296,8 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     case 'OPEN_DASHBOARD':
       return { ...state, phase: 'DASHBOARD' };
 
-    case 'OPEN_CHARACTER_DETECTIVE':
-      return {
-        ...state,
-        characterAnswers: {},
-        deductionPlayerIndex: 0,
-        phase: 'CHARACTER_DETECTIVE',
-      };
-
-    case 'SUBMIT_CHARACTER_ANSWER': {
-      const { characterId, optionId } = action;
-      const eraId = state.eraOrder[state.currentEraIndex];
-      const char = gameData.registry.characters[characterId];
-      const evolution = char?.evolution_history[eraId];
-      if (!evolution) return state;
-
-      const challenge = evolution.deduction_challenge;
-      const selected = challenge.options.find(o => o.thesis_id === optionId);
-      const isCorrect = scoreDeduction(selected, state.activePatchIds);
-
-      // Award to the active players for this dilemma (first N by index)
-      let players = state.players;
-      if (isCorrect) {
-        const activePlayers = state.players.slice(0, state.defaultPlayerCount);
-        for (const p of activePlayers) {
-          players = addPoints(players, p.id, challenge.points_value);
-        }
-      }
-
-      return {
-        ...state,
-        players,
-        characterAnswers: { ...state.characterAnswers, [characterId]: optionId },
-      };
-    }
-
-    // CHARACTER_DETECTIVE CTA → start the hot-seat vote
-    case 'START_DILEMMA':
-      return {
-        ...state,
-        phase: 'DILEMMA_VOTE',
-        currentVotes: [],
-        votingPlayerIndex: 0,
-        showPassScreen: false,
-        deductionPlayerIndex: 0,
-      };
-
-    case 'CAST_VOTE': {
-      const vote: PlayerVote = { playerId: action.playerId, choiceId: action.choiceId };
-      return {
-        ...state,
-        currentVotes: [...state.currentVotes.filter(v => v.playerId !== action.playerId), vote],
-      };
-    }
-
-    case 'CONFIRM_VOTE': {
-      const nextVoterIndex = state.votingPlayerIndex + 1;
-      // Use per-dilemma player count, not total players
-      const allVoted = nextVoterIndex >= state.defaultPlayerCount;
-      if (allVoted) {
-        return { ...state, showPassScreen: false, phase: 'DILEMMA_REVEAL' };
-      }
-      return { ...state, votingPlayerIndex: nextVoterIndex, showPassScreen: true };
-    }
-
     case 'PASS_CONFIRMED':
       return { ...state, showPassScreen: false };
-
-    case 'REVEAL_DILEMMA':
-      return { ...state, phase: 'DILEMMA_REVEAL' };
 
     case 'APPLY_DILEMMA_OUTCOME':
     case 'NEXT_DILEMMA': {
@@ -440,7 +366,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         currentVotes: [],
         votingPlayerIndex: 0,
         showPassScreen: false,
-        deductionPlayerIndex: 0,
+      
         characterAnswers: {},
         dilemmaPartyChoices: {},
         replayingPlayerId: null,
@@ -460,7 +386,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         currentEraIndex: nextEraIndex,
         currentEraEvents: buildEraEvents(nextEraId),
         currentEraEventIndex: 0,
-        deductionPlayerIndex: 0,
+      
         currentVotes: [],
         votingPlayerIndex: 0,
         characterAnswers: {},
@@ -468,13 +394,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       };
     }
 
-    case 'ADVANCE_DEDUCTION_PLAYER': {
-      const next = state.deductionPlayerIndex + 1;
-      if (next >= state.defaultPlayerCount) {
-        return { ...state, deductionPlayerIndex: 0, phase: 'DILEMMA_VOTE' };
-      }
-      return { ...state, deductionPlayerIndex: next };
-    }
+
 
     case 'SELECT_STATE':
       return { ...state, selectedStateCode: action.code };
@@ -573,6 +493,35 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     }
 
     case 'ADVANCE_TO_NEXT_PARTY_VOTER': {
+      if (state.replayingPlayerId) {
+        const replayEvt = state.currentEraEvents[state.currentEraEventIndex];
+        const replayEraId = state.eraOrder[state.currentEraIndex];
+        const replayDilemma = replayEvt?.kind === 'dilemma'
+          ? gameData.timeline.eras[replayEraId].dilemmas[replayEvt.key]
+          : null;
+        const replayVote = state.currentVotes.find(v => v.playerId === state.replayingPlayerId);
+        const replayPartyId = state.dilemmaPartyChoices[state.replayingPlayerId];
+        const replayPartyPos = replayDilemma?.party_positions?.[replayPartyId];
+        const replayVoteCorrect = replayVote && replayPartyPos
+          ? replayVote.choiceId === replayPartyPos.advocated_option_id
+          : false;
+        return {
+          ...state,
+          replayingPlayerId: null,
+          replayHistory: replayDilemma ? [
+            ...state.replayHistory,
+            {
+              dilemmaId: replayDilemma.id,
+              playerId: state.replayingPlayerId,
+              partyId: replayPartyId,
+              voteCorrect: replayVoteCorrect,
+              deductionCorrect: false,
+            },
+          ] : state.replayHistory,
+          phase: 'DILEMMA_REVEAL',
+          showPassScreen: false,
+        };
+      }
       const nextVoterIndex = state.votingPlayerIndex + 1;
       const allVoted = nextVoterIndex >= state.defaultPlayerCount;
       if (allVoted) return { ...state, phase: 'DILEMMA_REVEAL', showPassScreen: false };
