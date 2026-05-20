@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useReducer } from 'react';
-import type { GameState, LS } from '../types';
+import type { GameState, LS, EntityNode, EntityEdge } from '../types';
 import type { Era, Dilemma, Player, CatalystEvent, GlossaryTerm } from '../types';
 import { gameData } from '../data/gameData';
 import { gameReducer, initialState } from './gameReducer';
@@ -17,6 +17,7 @@ import {
   selectCharactersForCurrentEra,
   selectIsLastDilemma,
   selectIsLastEra,
+  selectEntityGraph,
   type PatchDetail,
   type CharacterWithEvolution,
 } from '../engine/selectors';
@@ -40,6 +41,7 @@ interface GameContextValue {
   isLastDilemma: boolean;
   isLastEra: boolean;
   activeGlossaryTermData: GlossaryTerm | null;
+  entityGraph: { nodes: EntityNode[]; edges: EntityEdge[] };
 
   // Action helpers — call these instead of raw dispatch
   actions: {
@@ -138,6 +140,7 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
     activeGlossaryTermData: state.activeGlossaryTerm
       ? (gameData.glossary.clickable_terms[state.activeGlossaryTerm] ?? null)
       : null,
+    entityGraph: selectEntityGraph(state),
     actions,
   };
 

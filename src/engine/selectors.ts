@@ -1,4 +1,4 @@
-import type { GameState, LS } from '../types';
+import type { GameState, LS, EntityNode, EntityEdge } from '../types';
 import type { Era, Dilemma, Player, Character, CharacterEvolution, CatalystEvent } from '../types';
 import { gameData } from '../data/gameData';
 import { scoreDeduction } from './scoring';
@@ -105,4 +105,135 @@ export function selectIsLastDilemma(state: GameState): boolean {
 
 export function selectIsLastEra(state: GameState): boolean {
   return state.currentEraIndex + 1 >= state.eraOrder.length;
+}
+
+// ─── Entity Graph ─────────────────────────────────────────────────────────────
+const nodeColors: Record<string, string> = {
+  era:          '#374151',
+  patch:        '#f43f5e',
+  character:    '#f59e0b',
+  organization: '#3b82f6',
+  catalyst:     '#8b5cf6',
+}
+
+export function selectEntityGraph(state: GameState): { nodes: EntityNode[]; edges: EntityEdge[] } {
+  const nodes: EntityNode[] = []
+  const edges: EntityEdge[] = []
+  const nodeSet = new Set<string>()
+
+  const addNode = (node: EntityNode) => {
+    if (!nodeSet.has(node.id)) {
+      nodes.push(node)
+      nodeSet.add(node.id)
+    }
+  }
+
+  // Era nodes — one per completed/current era
+  for (let i = 0; i <= state.currentEraIndex; i++) {
+    const eraId = state.eraOrder[i]
+    const era = gameData.timeline.eras[eraId]
+    if (!era) continue
+    addNode({
+      id: `era_${eraId}`,
+      type: 'era',
+      label: era.name,
+      color: nodeColors.era,
+      eraIndex: i,
+    })
+  }
+
+  // Widget-derived nodes (patches, characters, catalysts)
+  for (const widget of state.dashboardWidgets) {
+    const eraIndex = widget.unlockedAtEraIndex
+
+    if (widget.type === 'patch_card' && widget.patchData) {
+      addNode({
+        id: `patch_${widget.patchData.patch_id}`,
+        type: 'patch',
+        label: widget.title,
+        color: nodeColors.patch,
+        eraIndex,
+      })
+      edges.push({
+        id: `edge_patch_era_${widget.patchData.patch_id}`,
+        source: `patch_${widget.patchData.patch_id}`,
+        target: `era_${state.eraOrder[eraIndex]}`,
+        type: 'patch_enables_patch',
+        weight: 2,
+      })
+    }
+
+    if (widget.type === 'character_card' && widget.characterData) {
+      const { characterId, eraId, entity_type, avatar_emoji } = widget.characterData
+      const nodeType: EntityNode['type'] =
+        entity_type === 'organization' || entity_type === 'political_party'
+          ? 'organization'
+          : 'character'
+      addNode({
+        id: `char_${characterId}`,
+        type: nodeType,
+        label: widget.title,
+        emoji: avatar_emoji,
+        color: nodeColors[nodeType],
+        eraIndex,
+      })
+      edges.push({
+        id: `edge_char_era_${characterId}_${eraId}`,
+        source: `char_${characterId}`,
+        target: `era_${eraId}`,
+        type: 'character_in_era',
+        weight: 1,
+      })
+    }
+
+    if (widget.type === 'catalyst_card') {
+      addNode({
+        id: `catalyst_${widget.sourceId}`,
+        type: 'catalyst',
+        label: widget.title,
+        color: nodeColors.catalyst,
+        eraIndex,
+      })
+      edges.push({
+        id: `edge_catalyst_era_${widget.sourceId}`,
+        source: `catalyst_${widget.sourceId}`,
+        target: `era_${state.eraOrder[eraIndex]}`,
+        type: 'catalyst_in_era',
+        weight: 1,
+      })
+    }
+  }
+
+  // Patch-enables-patch edges from deduction challenge prerequisites
+  for (const eraData of Object.values(gameData.timeline.eras)) {
+    for (const dilemma of Object.values(eraData.dilemmas)) {
+      const debt = dilemma.historical_truth_node.structural_debt_generated
+      for (const charId of dilemma.characters_involved) {
+        const character = gameData.registry.characters[charId]
+        if (!character) continue
+        for (const evolution of Object.values(character.evolution_history)) {
+          for (const option of evolution.deduction_challenge.options) {
+            if (option.is_correct_if_patch_present) {
+              const depPatch = `patch_${option.is_correct_if_patch_present}`
+              const thisPatch = `patch_${debt.patch_id}`
+              if (nodeSet.has(depPatch) && nodeSet.has(thisPatch)) {
+                const edgeId = `edge_chain_${option.is_correct_if_patch_present}_${debt.patch_id}`
+                if (!edges.some(e => e.id === edgeId)) {
+                  edges.push({
+                    id: edgeId,
+                    source: depPatch,
+                    target: thisPatch,
+                    type: 'patch_enables_patch',
+                    weight: 3,
+                  })
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  return { nodes, edges }
 }
