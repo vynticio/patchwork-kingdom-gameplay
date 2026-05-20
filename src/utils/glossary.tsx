@@ -2,12 +2,14 @@ import { gameData } from '../data/gameData'
 import { useGame } from '../store/GameContext'
 
 export function GlossaryText({ text }: { text: string }) {
-  const { dispatch } = useGame()
+  const { state, dispatch } = useGame()
   const terms = gameData.glossary.clickable_terms
+  const lang = state.language
 
   const termMap: Record<string, string> = {}
   for (const [id, gt] of Object.entries(terms)) {
-    termMap[gt.term.toLowerCase()] = id
+    const termStr = typeof gt.term === 'object' ? gt.term[lang] : gt.term
+    termMap[termStr.toLowerCase()] = id
   }
 
   if (Object.keys(termMap).length === 0) return <>{text}</>

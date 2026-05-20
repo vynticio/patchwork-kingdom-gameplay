@@ -1,4 +1,4 @@
-import type { GameState } from '../types';
+import type { GameState, LS } from '../types';
 import type { Era, Dilemma, Player, Character, CharacterEvolution, CatalystEvent } from '../types';
 import { gameData } from '../data/gameData';
 import { scoreDeduction } from './scoring';
@@ -38,7 +38,7 @@ export function selectSortedPlayers(state: GameState): Player[] {
 
 export interface PatchDetail {
   id: string;
-  name: string;
+  name: LS;
   eraId: string;
   modifiers: Record<string, number>;
 }
