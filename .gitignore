@@ -5,6 +5,9 @@ node_modules/
 dist/
 dist-ssr/
 
+# Git worktrees
+.worktrees/
+
 # Environment
 .env
 .env.*
