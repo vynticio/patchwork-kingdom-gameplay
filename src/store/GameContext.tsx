@@ -19,8 +19,17 @@ import {
   selectIsLastEra,
   selectEntityGraph,
   selectViewingEra,
+  selectEraList,
+  selectRevealedTimelineEvents,
+  selectTimelineChartSeries,
+  selectOrgEntityGraph,
+  selectRevealedIndividualCharacters,
   type PatchDetail,
   type CharacterWithEvolution,
+  type EraListItem,
+  type TimelineEvent,
+  type TimelineChartSeries,
+  type RevealedCharacter,
 } from '../engine/selectors';
 
 interface GameContextValue {
@@ -44,6 +53,11 @@ interface GameContextValue {
   isLastEra: boolean;
   activeGlossaryTermData: GlossaryTerm | null;
   entityGraph: { nodes: EntityNode[]; edges: EntityEdge[] };
+  eraList: EraListItem[];
+  revealedTimelineEvents: TimelineEvent[];
+  timelineChartSeries: TimelineChartSeries[];
+  orgEntityGraph: { nodes: EntityNode[]; edges: EntityEdge[] };
+  revealedIndividualCharacters: RevealedCharacter[];
 
   // Action helpers — call these instead of raw dispatch
   actions: {
@@ -113,6 +127,11 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
       ? (gameData.glossary.clickable_terms[state.activeGlossaryTerm] ?? null)
       : null,
     entityGraph: selectEntityGraph(state),
+    eraList: selectEraList(state),
+    revealedTimelineEvents: selectRevealedTimelineEvents(state),
+    timelineChartSeries: selectTimelineChartSeries(state),
+    orgEntityGraph: selectOrgEntityGraph(state),
+    revealedIndividualCharacters: selectRevealedIndividualCharacters(state),
     actions,
   };
 
