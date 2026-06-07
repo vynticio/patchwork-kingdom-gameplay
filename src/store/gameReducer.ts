@@ -252,6 +252,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         votingPlayerIndex: 0,
         showPassScreen: false,
         characterAnswers: {},
+        deductionResults: {},
         dilemmaPartyChoices: {},
         replayingPlayerId: null,
         phase: nextPhase,
@@ -273,6 +274,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         currentVotes: [],
         votingPlayerIndex: 0,
         characterAnswers: {},
+        deductionResults: {},
         phase: 'ERA_INTRO',
       };
     }
@@ -368,11 +370,24 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
 
       const selected = challenge.options.find(o => o.thesis_id === action.optionId);
       const isCorrect = scoreDeduction(selected, priorEraPatchIds);
+      const correctOption = challenge.options.find(o => scoreDeduction(o, priorEraPatchIds)) ?? null;
+      const isReplay = state.replayingPlayerId != null;
       let players = state.players;
-      if (isCorrect && state.replayingPlayerId == null) {
+      if (isCorrect && !isReplay) {
         players = addPoints(players, action.playerId, challenge.points_value);
       }
-      return { ...state, players, characterAnswers: { ...state.characterAnswers, [action.playerId]: action.optionId }, phase: 'PARTY_VOTE' };
+      // Record the outcome so the reveal can decompose deduction vs vote (replays unscored/untracked).
+      const deductionResults = isReplay ? state.deductionResults : {
+        ...state.deductionResults,
+        [action.playerId]: {
+          partyId: action.partyId,
+          optionId: action.optionId,
+          correct: isCorrect,
+          correctOptionId: correctOption?.thesis_id ?? null,
+          points: isCorrect ? challenge.points_value : 0,
+        },
+      };
+      return { ...state, players, deductionResults, characterAnswers: { ...state.characterAnswers, [action.playerId]: action.optionId }, phase: 'PARTY_VOTE' };
     }
 
     case 'CAST_PARTY_VOTE': {

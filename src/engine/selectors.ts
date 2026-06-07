@@ -2,6 +2,19 @@ import type { GameState, LS, EntityNode, EntityEdge, EraEventRef } from '../type
 import type { Era, Dilemma, Player, Character, CharacterEvolution, CatalystEvent } from '../types';
 import { gameData } from '../data/gameData';
 import { scoreDeduction } from './scoring';
+import { parseEraYears } from '../utils/eraYears';
+
+/**
+ * The last year of history the player is allowed to see.
+ * Anything after the current era's end year is a spoiler — the metric
+ * trajectories ARE the answers the game asks players to predict.
+ */
+export function selectRevealHorizonYear(state: GameState): number {
+  const eraId = state.eraOrder[state.currentEraIndex];
+  const era = gameData.timeline.eras[eraId];
+  const { end } = parseEraYears(era?.years ?? '');
+  return end ?? Number.MAX_SAFE_INTEGER;
+}
 
 export function selectCurrentEra(state: GameState): Era {
   const eraId = state.eraOrder[state.currentEraIndex];
@@ -393,9 +406,11 @@ export function selectTimelineChartSeries(state: GameState): TimelineChartSeries
 
   const results: TimelineChartSeries[] = []
 
+  const horizonYear = selectRevealHorizonYear(state)
+
   for (const cfg of SERIES_CONFIG) {
     if (!unlockedChartIds.has(cfg.chartId)) continue
-    const raw = state.chartData[cfg.chartId]
+    const raw = (state.chartData[cfg.chartId] ?? []).filter(p => p.year <= horizonYear)
     if (!raw || raw.length < 2) continue
 
     const values = raw.map(p => p[cfg.column])
@@ -429,8 +444,10 @@ export function selectTimelineChartSeries(state: GameState): TimelineChartSeries
   const extraColors = ['#8b5cf6', '#06b6d4', '#10b981', '#a3e635']
   let colorIdx = 0
 
-  for (const [chartId, rawPoints] of Object.entries(state.chartData)) {
-    if (defaultChartIds.has(chartId) || !unlockedChartIds.has(chartId) || !rawPoints || rawPoints.length < 2) continue
+  for (const [chartId, allPoints] of Object.entries(state.chartData)) {
+    if (defaultChartIds.has(chartId) || !unlockedChartIds.has(chartId)) continue
+    const rawPoints = (allPoints ?? []).filter(p => p.year <= horizonYear)
+    if (rawPoints.length < 2) continue
 
     const values = rawPoints.map(p => p.us_value)
     const min = Math.min(...values)

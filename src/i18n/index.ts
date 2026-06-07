@@ -230,6 +230,9 @@ const translations = {
     skipped: 'Skipped',
     correct_plus_20: '+20',
     wrong_minus: '−{pts}',
+    reveal_deduction_label: 'Deduction',
+    reveal_vote_label: 'Vote',
+    reveal_correct_was: 'The correct reasoning was:',
 
     // Replay (Task 8.2)
     replay_label: 'Explore',
@@ -464,6 +467,9 @@ const translations = {
     skipped: 'דלג',
     correct_plus_20: '+20',
     wrong_minus: '−{pts}',
+    reveal_deduction_label: 'הסקה',
+    reveal_vote_label: 'הצבעה',
+    reveal_correct_was: 'ההנמקה הנכונה הייתה:',
 
     // Replay (Task 8.2)
     replay_label: 'חקור',

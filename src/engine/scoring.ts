@@ -24,6 +24,10 @@ export function scoreDeduction(
   activePatchIds: string[]
 ): boolean {
   if (!option) return false;
-  if (option.is_correct_if_patch_present == null) return true;
-  return activePatchIds.includes(option.is_correct_if_patch_present);
+  if (option.is_correct_if_patch_present != null) {
+    return activePatchIds.includes(option.is_correct_if_patch_present);
+  }
+  // No patch condition: only explicitly-marked options are correct.
+  // (Previously every unconditioned option scored correct — distractors included.)
+  return option.is_correct === true;
 }

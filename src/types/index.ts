@@ -46,6 +46,9 @@ export interface StructuralDebt {
 export interface DeductionOption {
   thesis_id: string;
   text: LS;
+  /** Unconditionally correct (use for era-1 deductions with no prior patches). */
+  is_correct?: boolean;
+  /** Correct only when this patch is active from a PRIOR era (CLAUDE.md sequencing rule). */
   is_correct_if_patch_present?: string;
 }
 
@@ -53,6 +56,16 @@ export interface DeductionChallenge {
   question: LS;
   options: DeductionOption[];
   points_value: number;
+}
+
+/** Outcome of one player's party-deduction answer, kept until the dilemma resolves. */
+export interface DeductionResult {
+  partyId: string;
+  optionId: string;
+  correct: boolean;
+  /** The option that was actually correct given prior-era patches (null if none). */
+  correctOptionId: string | null;
+  points: number;
 }
 
 export interface CharacterEvolution {
@@ -360,6 +373,8 @@ export interface GameState {
   votingPlayerIndex: number;     // for hot-seat sequential voting
   showPassScreen: boolean;       // "pass device to next player"
   characterAnswers: Record<string, string>; // characterId -> optionId
+  /** Per-dilemma deduction outcomes, playerId → result. Cleared with characterAnswers. */
+  deductionResults: Record<string, DeductionResult>;
   selectedStateCode: string | null;
   activeGlossaryTerm: string | null;
   glossaryPanelOpen: boolean;

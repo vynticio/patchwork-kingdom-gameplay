@@ -28,7 +28,10 @@ export function CatalystGate() {
   return (
     <div
       dir={dir}
-      className="fixed inset-0 z-40 flex flex-col items-center justify-center px-6 text-center bg-ink-950"
+      className="fixed inset-0 z-40 flex flex-col items-center justify-center px-6 text-center"
+      // Inline near-opaque scrim: guarantees the staged fade-in text never fights
+      // the parallax backdrop, regardless of crossfade state (was inconsistent).
+      style={{ backgroundColor: 'rgba(8, 24, 45, 0.94)', backdropFilter: 'blur(2px)' }}
     >
       {/* Year */}
       <div className="font-mono text-7xl md:text-9xl font-bold text-white tracking-tighter transition-opacity duration-700">

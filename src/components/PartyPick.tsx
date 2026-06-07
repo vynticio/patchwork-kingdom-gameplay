@@ -13,8 +13,17 @@ export function PartyPick() {
 
   if (state.showPassScreen) {
     return (
-      <div dir={dir} className="fixed inset-0 z-10 bg-ink-950 flex flex-col items-center justify-center">
-        <div className="font-mono text-xs text-ink-400 uppercase tracking-widest mb-4">
+      <div
+        dir={dir}
+        className="fixed inset-0 z-10 flex flex-col items-center justify-center"
+        // Near-opaque scrim over the parallax backdrop — keeps the scene as ambience
+        // while making the pass-device prompt unambiguous.
+        style={{ backgroundColor: 'rgba(8, 24, 45, 0.92)', backdropFilter: 'blur(2px)' }}
+      >
+        <div
+          className="font-mono text-xs text-ink-200 uppercase tracking-widest mb-4"
+          style={{ textShadow: '0 1px 4px rgba(0,0,0,0.8)' }}
+        >
           {t('pass_device_to')}
         </div>
         <div className="font-mono text-3xl font-bold mb-6" style={{ color: player.color }}>

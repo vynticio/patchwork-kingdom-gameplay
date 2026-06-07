@@ -7,7 +7,7 @@ import {
 import { gameData } from '../../data/gameData'
 import { eraMeta } from '../../data/eraMeta'
 import { parseEraYears } from '../../utils/eraYears'
-import { selectAllCatalystRefs } from '../../engine/selectors'
+import { selectAllCatalystRefs, selectRevealHorizonYear } from '../../engine/selectors'
 
 export function StatChartWidget({ widget }: { widget: DashboardWidget }) {
   const { state, t, loc } = useGame()
@@ -31,7 +31,9 @@ export function StatChartWidget({ widget }: { widget: DashboardWidget }) {
     </div>
   )
 
-  const sorted = [...points].sort((a, b) => a.year - b.year)
+  // Spoiler guard: never plot beyond the current era's end year.
+  const horizonYear = selectRevealHorizonYear(state)
+  const sorted = points.filter(p => p.year <= horizonYear).sort((a, b) => a.year - b.year)
   const chartMax = Math.max(...sorted.map(p => Math.max(p.us_value, p.global_value)), 0)
 
   // Current era band
@@ -40,8 +42,8 @@ export function StatChartWidget({ widget }: { widget: DashboardWidget }) {
   const { start: eraStart, end: eraEnd } = parseEraYears(viewingEra?.years ?? '')
   const accentColor = eraMeta[viewingEraId]?.accentColor ?? '#fbbf24'
 
-  // Catalyst dots (all eras)
-  const catalystRefs = selectAllCatalystRefs()
+  // Catalyst dots — only those inside the revealed horizon
+  const catalystRefs = selectAllCatalystRefs().filter(c => c.year <= horizonYear)
 
   return (
     <div className="h-full flex flex-col gap-1">
@@ -62,8 +64,10 @@ export function StatChartWidget({ widget }: { widget: DashboardWidget }) {
               ifOverflow="visible"
             />
           )}
-          <Line type="monotone" dataKey="us_value" stroke="#f59e0b" dot={false} strokeWidth={1.5} name={t('us_data')} />
-          <Line type="monotone" dataKey="global_value" stroke="#6b7280" dot={false} strokeWidth={1} name={t('global_avg')} />
+          {/* isAnimationActive=false: the draw animation only fired on interaction
+              re-renders, leaving charts blank/dot-only on mount. Render deterministically. */}
+          <Line type="monotone" dataKey="us_value" stroke="#f59e0b" dot={false} strokeWidth={1.5} name={t('us_data')} isAnimationActive={false} />
+          <Line type="monotone" dataKey="global_value" stroke="#6b7280" dot={false} strokeWidth={1} name={t('global_avg')} isAnimationActive={false} />
           {/* Catalyst dots */}
           {catalystRefs.map(c => {
             const dotColor = eraMeta[c.eraId]?.accentColor ?? '#fbbf24'

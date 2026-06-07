@@ -253,7 +253,7 @@ export const E_GILDED: Era = {
                 en: 'Factory epidemics cost workers their jobs and lives — with no compensation system existing, a preventable death was a catastrophe with no recourse.',
                 he: 'מגפות מפעלים עלו לעובדים בעבודתם ובחייהם — ללא מערכת פיצויים, מוות שניתן היה למנוע היה אסון ללא תקנה.',
               },
-              is_correct_if_patch_present: undefined,
+              is_correct: true,
             },
             {
               thesis_id: 'lc_vax_b',
@@ -284,7 +284,7 @@ export const E_GILDED: Era = {
                 en: 'It established scientific medicine\'s authority over patent medicine sellers — a mandate required a licensed physician to administer, not a drugstore clerk.',
                 he: 'הוא ביסס את סמכות הרפואה המדעית מעל מוכרי תרופות פטנט — מנדט דרש רופא מורשה לתת את החיסון, לא פקיד בית מרקחת.',
               },
-              is_correct_if_patch_present: undefined,
+              is_correct: true,
             },
             {
               thesis_id: 'mp_vax_b',
@@ -315,7 +315,7 @@ export const E_GILDED: Era = {
                 en: 'Compulsory state vaccination would eliminate demand for their "smallpox cure" products — a multi-million dollar market built on the fear of the disease.',
                 he: 'חיסון חובה ממלכתי יבטל את הביקוש למוצרי "תרופת האבעבועות" שלהם — שוק של מיליוני דולרים שנבנה על הפחד מהמחלה.',
               },
-              is_correct_if_patch_present: undefined,
+              is_correct: true,
             },
             {
               thesis_id: 'pi_vax_b',
@@ -346,7 +346,7 @@ export const E_GILDED: Era = {
                 en: 'Epidemic disease is inherently communal — an unvaccinated person is not only a private risk but a vector that transmits harm to others who have no recourse.',
                 he: 'מחלה מגפתית היא מטבעה קהילתית — אדם לא מחוסן אינו רק סיכון פרטי אלא וקטור המעביר נזק לאחרים שאין להם תרופה.',
               },
-              is_correct_if_patch_present: undefined,
+              is_correct: true,
             },
             {
               thesis_id: 'ph_vax_b',
@@ -504,7 +504,7 @@ export const E_GILDED: Era = {
                 en: 'Railroad corporations controlled most state legislatures through campaign donations and lobbying — only federal law operated above that influence.',
                 he: 'תאגידי הרכבות שלטו ברוב בתי המחוקק הממלכתיים באמצעות תרומות ולובי — רק חוק פדרלי פועל מעל ההשפעה הזו.',
               },
-              is_correct_if_patch_present: undefined,
+              is_correct: true,
             },
             {
               thesis_id: 'lc_rr_b',
@@ -535,7 +535,7 @@ export const E_GILDED: Era = {
                 en: 'Federal compensation would bring government oversight to medical decisions about workers\' fitness — threatening the physician\'s authority to determine who qualified for benefits.',
                 he: 'פיצוי פדרלי יביא פיקוח ממשלתי על החלטות רפואיות לגבי כשירות העובדים — איום על סמכות הרופא לקבוע מי זכאי לגמלאות.',
               },
-              is_correct_if_patch_present: undefined,
+              is_correct: true,
             },
             {
               thesis_id: 'mp_rr_b',
@@ -566,7 +566,7 @@ export const E_GILDED: Era = {
                 en: 'The company doctor — paid by the railroad — decided who qualified for benefits. Workers fired or who quit lost all coverage. The corporation retained full control over the claims process.',
                 he: 'רופא החברה — ששולם על ידי הרכבת — קבע מי זכאי לגמלאות. עובדים שפוטרו או התפטרו איבדו את כל הכיסוי. התאגיד שמר על שליטה מלאה בתהליך התביעות.',
               },
-              is_correct_if_patch_present: undefined,
+              is_correct: true,
             },
             {
               thesis_id: 'pi_rr_b',
@@ -597,7 +597,7 @@ export const E_GILDED: Era = {
                 en: 'A public health frame bypassed the legal doctrine that workers "assumed the risk" when taking dangerous employment — epidemic disease has no such assumption.',
                 he: 'מסגור בריאות הציבור עקף את הדוקטרינה המשפטית שעובדים "הניחו את הסיכון" בקחתם עבודה מסוכנת — למחלה מגפתית אין הנחה כזו.',
               },
-              is_correct_if_patch_present: undefined,
+              is_correct: true,
             },
             {
               thesis_id: 'ph_rr_b',
@@ -746,7 +746,7 @@ export const E_GILDED: Era = {
                 en: 'Unable to afford licensed physicians, they depended on patent medicines as primary care — meaning they received morphine for infant colic, alcohol for "female complaints," and cocaine for toothaches with no medical oversight.',
                 he: 'לא מסוגלים להרשות רופאים מורשים, הם הסתמכו על תרופות פטנט כטיפול ראשוני — כלומר קיבלו מורפין לקוליק של תינוקות, אלכוהול ל"תלונות נשיות" וקוקאין לכאבי שיניים ללא פיקוח רפואי.',
               },
-              is_correct_if_patch_present: undefined,
+              is_correct: true,
             },
             {
               thesis_id: 'lc_pm_b',
@@ -777,7 +777,7 @@ export const E_GILDED: Era = {
                 en: 'Exposing patent medicines as containing addictive drugs would establish that real treatment required a licensed physician\'s diagnosis — not a drugstore shelf product, creating a professional monopoly on medical care.',
                 he: 'חשיפת תרופות פטנט כמכילות סמים ממכרים תקבע שטיפול אמיתי דורש אבחון רופא מורשה — לא מוצר מדף בית מרקחת, ויצור מונופול מקצועי על טיפול רפואי.',
               },
-              is_correct_if_patch_present: undefined,
+              is_correct: true,
             },
             {
               thesis_id: 'mp_pm_b',
@@ -808,7 +808,7 @@ export const E_GILDED: Era = {
                 en: 'Patent medicine companies wrote "red clause" contracts with newspapers: if any government regulation of patent medicines passed, the advertising contract was void — making editors financially dependent on blocking coverage of reform campaigns.',
                 he: 'חברות תרופות פטנט כתבו חוזי "סעיף אדום" עם עיתונים: אם תעבור כל רגולציה ממשלתית על תרופות פטנט, חוזה הפרסום יהיה בטל — מה שהפך עורכים לתלויים כלכלית בחסימת סיקור קמפיינים לרפורמה.',
               },
-              is_correct_if_patch_present: undefined,
+              is_correct: true,
             },
             {
               thesis_id: 'pi_pm_b',
@@ -839,7 +839,7 @@ export const E_GILDED: Era = {
                 en: 'Prohibition was politically impossible in 1891 — the industry\'s newspaper allies and laissez-faire Congress made it a non-starter. Labeling was the minimum reform that might survive the legislative process and at least enable consumers to make informed choices.',
                 he: 'האיסור היה בלתי אפשרי פוליטית ב-1891 — בעלי ברית העיתונות של התעשייה והקונגרס הלאיסה-פייר הפכו אותו לבלתי מעשי. תיוג היה הרפורמה המינימלית שעשויה לשרוד את התהליך החקיקתי.',
               },
-              is_correct_if_patch_present: undefined,
+              is_correct: true,
             },
             {
               thesis_id: 'ph_pm_b',

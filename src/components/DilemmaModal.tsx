@@ -3,6 +3,7 @@ import { GlossaryText } from '../utils/glossary'
 import { Layout } from './Layout'
 import { WorldComparison } from './WorldComparison'
 import { parties } from '../data/playerConfig'
+import { getMetricConfig } from '../data/metrics'
 
 function RevealScreen() {
   const { state, dispatch, actions, t, loc, currentDilemma, isLastDilemma } = useGame()
@@ -75,12 +76,21 @@ function RevealScreen() {
           <div className="font-mono text-sm font-bold text-rose-300 mb-1">
             {t('patch_applied')}: {loc(debt.patch_name)}
           </div>
-          <div className="font-mono text-xs text-rose-500 space-y-0.5">
-            {Object.entries(debt.metrics_modifiers).map(([k, v]) => (
-              <div key={k}>
-                {k.replace(/_/g, ' ')}: {(v as number) > 0 ? '+' : ''}{v as number}
-              </div>
-            ))}
+          <div className="font-mono text-xs space-y-1 mt-2">
+            {Object.entries(debt.metrics_modifiers).map(([k, v]) => {
+              const cfg = getMetricConfig(k)
+              const label = cfg ? loc(cfg.label) : k.replace(/_/g, ' ')
+              const val = v as number
+              return (
+                <div key={k} className="flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full flex-shrink-0" style={{ backgroundColor: cfg?.color ?? '#f43f5e' }} />
+                  <span className="text-rose-200">{label}</span>
+                  <span className={`font-bold ${val > 0 ? 'text-amber-300' : 'text-rose-400'}`}>
+                    {val > 0 ? '▲ +' : '▼ '}{val}
+                  </span>
+                </div>
+              )
+            })}
           </div>
         </div>
 
@@ -106,21 +116,43 @@ function RevealScreen() {
                 }
               }
 
+              // Deduction outcome — recorded at submit time so the player finally
+              // learns whether their structural reasoning was right (and why).
+              const ded = state.deductionResults[player.id]
+              const challenge = partyId ? currentDilemma.party_deductions?.[partyId] : undefined
+              const correctOption = ded?.correctOptionId && challenge
+                ? challenge.options.find(o => o.thesis_id === ded.correctOptionId)
+                : undefined
+
               return (
-                <div key={player.id} className="flex items-center gap-3 border border-ink-700 p-3">
-                  <div className="w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ backgroundColor: player.color }} />
-                  <span className="font-mono text-sm text-ink-200 flex-1">{player.name}</span>
-                  {party && (
-                    <span className="font-mono text-xs" title={loc(party.name)}>{party.icon}</span>
-                  )}
-                  {skipped ? (
-                    <span className="font-mono text-xs text-ink-500 uppercase">{t('skipped')}</span>
-                  ) : correct ? (
-                    <span className="font-mono text-xs text-emerald-400 font-bold">{t('correct_plus_20')}</span>
-                  ) : (
-                    <span className="font-mono text-xs text-rose-400 font-bold">
-                      {t('wrong_minus', { pts: debt.penalty_points })}
-                    </span>
+                <div key={player.id} className="border border-ink-700 p-3">
+                  <div className="flex items-center gap-3">
+                    <div className="w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ backgroundColor: player.color }} />
+                    <span className="font-mono text-sm text-ink-200 flex-1">{player.name}</span>
+                    {party && (
+                      <span className="font-mono text-xs" title={loc(party.name)}>{party.icon}</span>
+                    )}
+                    {ded && (
+                      <span className={`font-mono text-xs font-bold ${ded.correct ? 'text-emerald-400' : 'text-rose-400'}`}>
+                        {t('reveal_deduction_label')} {ded.correct ? `✓ +${ded.points}` : '✗ +0'}
+                      </span>
+                    )}
+                    {skipped ? (
+                      <span className="font-mono text-xs text-ink-500 uppercase">{t('skipped')}</span>
+                    ) : correct ? (
+                      <span className="font-mono text-xs text-emerald-400 font-bold">
+                        {t('reveal_vote_label')} ✓ {t('correct_plus_20')}
+                      </span>
+                    ) : (
+                      <span className="font-mono text-xs text-rose-400 font-bold">
+                        {t('reveal_vote_label')} ✗ {t('wrong_minus', { pts: debt.penalty_points })}
+                      </span>
+                    )}
+                  </div>
+                  {ded && !ded.correct && correctOption && (
+                    <div className="font-mono text-xs text-ink-400 mt-2 ps-5 leading-relaxed">
+                      <span className="text-emerald-500">{t('reveal_correct_was')}</span> {loc(correctOption.text)}
+                    </div>
                   )}
                 </div>
               )

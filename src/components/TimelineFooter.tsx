@@ -189,6 +189,7 @@ export function TimelineFooter() {
                     connectNulls
                     name={loc(s.label)}
                     strokeDasharray={s.column === 'global_value' ? '3 3' : undefined}
+                    isAnimationActive={false}
                   />
                 ))}
 

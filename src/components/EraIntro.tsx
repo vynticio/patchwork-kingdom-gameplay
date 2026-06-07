@@ -25,11 +25,12 @@ export function EraIntro() {
         style={{ backgroundColor: hasScene ? 'transparent' : sceneCfg.skyColor }}
       >
 
-        {/* Dark vignette overlay to ensure text legibility */}
+        {/* Edge vignette + a dedicated scrim behind the text column.
+            The scene is busy art — text needs its own dark pocket to live in. */}
         <div
           className="absolute inset-0"
           style={{
-            background: 'radial-gradient(ellipse at center, transparent 30%, rgba(0,0,0,0.65) 100%)',
+            background: 'radial-gradient(ellipse at center, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.25) 40%, rgba(0,0,0,0.7) 100%)',
             pointerEvents: 'none',
           }}
         />
@@ -37,29 +38,37 @@ export function EraIntro() {
         {/* Text overlay */}
         <div className="relative z-10 min-h-screen flex flex-col items-center justify-center px-6">
           <div className="pk-animate-fade-in flex flex-col items-center gap-8 max-w-2xl w-full text-center">
-            <div className="text-7xl drop-shadow-lg">{meta.icon}</div>
+            <div
+              className="text-7xl"
+              style={{ filter: 'sepia(1) saturate(0.5) brightness(0.95)', opacity: 0.9 }}
+            >
+              {meta.icon}
+            </div>
 
             <div
-              className="font-mono text-xs tracking-[0.25em] uppercase opacity-70"
-              style={{ color: sceneCfg.accentColor }}
+              className="font-mono text-xs tracking-[0.25em] uppercase"
+              style={{ color: '#e8e0cf', textShadow: '0 1px 6px rgba(0,0,0,0.9)' }}
             >
               {t('era_label')} {state.currentEraIndex + 1} · {currentEra.years}
             </div>
 
             <h1
-              className="font-mono text-4xl sm:text-5xl font-bold leading-tight drop-shadow-lg"
-              style={{ color: sceneCfg.accentColor }}
+              className="font-mono text-4xl sm:text-5xl font-bold leading-tight"
+              style={{ color: '#f5efe0', textShadow: '0 2px 12px rgba(0,0,0,0.95), 0 0 40px rgba(0,0,0,0.6)' }}
             >
               {loc(currentEra.name)}
             </h1>
 
-            <p className="font-mono text-lg sm:text-xl text-white/85 leading-relaxed italic drop-shadow-md">
+            <p
+              className="font-mono text-lg sm:text-xl text-white/90 leading-relaxed italic"
+              style={{ textShadow: '0 1px 8px rgba(0,0,0,0.9)' }}
+            >
               "{loc(meta.cinematicTagline)}"
             </p>
 
             <div
-              className="font-mono text-xs tracking-widest opacity-40 mt-4"
-              style={{ color: sceneCfg.accentColor }}
+              className="font-mono text-xs tracking-widest mt-4 animate-pulse"
+              style={{ color: '#e8e0cf', opacity: 0.85, textShadow: '0 1px 6px rgba(0,0,0,0.9)' }}
             >
               {t('cinematic_tap_to_continue')}
             </div>

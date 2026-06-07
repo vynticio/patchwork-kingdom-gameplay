@@ -80,6 +80,7 @@ export const initialState: GameState = {
   votingPlayerIndex: 0,
   showPassScreen: false,
   characterAnswers: {},
+  deductionResults: {},
   selectedStateCode: null,
   activeGlossaryTerm: null,
   glossaryPanelOpen: false,
