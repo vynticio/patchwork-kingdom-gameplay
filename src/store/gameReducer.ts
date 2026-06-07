@@ -17,7 +17,6 @@ export type GameAction =
   | { type: 'OPEN_DASHBOARD' }
   | { type: 'PASS_CONFIRMED' }
   | { type: 'APPLY_DILEMMA_OUTCOME' }
-  | { type: 'NEXT_DILEMMA' }
   | { type: 'NEXT_ERA' }
   | { type: 'SELECT_STATE'; code: string | null }
   | { type: 'OPEN_GLOSSARY'; termId: string }
@@ -188,8 +187,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     case 'PASS_CONFIRMED':
       return { ...state, showPassScreen: false };
 
-    case 'APPLY_DILEMMA_OUTCOME':
-    case 'NEXT_DILEMMA': {
+    case 'APPLY_DILEMMA_OUTCOME': {
       const eraId = state.eraOrder[state.currentEraIndex];
       const era = gameData.timeline.eras[eraId];
       const currentEvt = state.currentEraEvents[state.currentEraEventIndex];
@@ -354,8 +352,22 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       const subDilemma = gameData.timeline.eras[subEraId].dilemmas[subEvt.key];
       const challenge = subDilemma?.party_deductions?.[action.partyId];
       if (!challenge) return { ...state, phase: 'PARTY_VOTE' };
+
+      // Per CLAUDE.md constraint: deductions must only be solvable with patches from
+      // prior eras — not patches introduced earlier in the current era. Compute a scoped
+      // patch set by stripping current-era patch IDs from activePatchIds.
+      const subEraData = gameData.timeline.eras[subEraId];
+      const currentEraPatchIds = new Set(
+        state.currentEraEvents
+          .slice(0, state.currentEraEventIndex)
+          .filter((e): e is { kind: 'dilemma'; key: string; year: number } => e.kind === 'dilemma')
+          .map(e => subEraData.dilemmas[e.key]?.historical_truth_node?.structural_debt_generated?.patch_id)
+          .filter((id): id is string => !!id)
+      );
+      const priorEraPatchIds = state.activePatchIds.filter(id => !currentEraPatchIds.has(id));
+
       const selected = challenge.options.find(o => o.thesis_id === action.optionId);
-      const isCorrect = scoreDeduction(selected, state.activePatchIds);
+      const isCorrect = scoreDeduction(selected, priorEraPatchIds);
       let players = state.players;
       if (isCorrect && state.replayingPlayerId == null) {
         players = addPoints(players, action.playerId, challenge.points_value);

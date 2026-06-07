@@ -37,11 +37,7 @@ const firstEraId = defaultEraOrder[0];
 export const initialState: GameState = {
   phase: 'SETUP',
   language: 'en',
-  players: [
-    { id: 'P1', name: 'Player 1', score: 0, color: playerColors[0], collectedTermIds: [] },
-    { id: 'P2', name: 'Player 2', score: 0, color: playerColors[1], collectedTermIds: [] },
-    { id: 'P3', name: 'Player 3', score: 0, color: playerColors[2], collectedTermIds: [] },
-  ],
+  players: [],  // populated by CONFIRM_SETUP; nothing should read this before setup completes
   eraOrder: [...defaultEraOrder],
   currentEraIndex: 0,
   currentEraEvents: buildEraEvents(firstEraId),

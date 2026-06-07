@@ -1,0 +1,83 @@
+import React, { useEffect, useRef, useState } from 'react'
+import { SceneElement } from './SceneElement'
+import { SCENE_DATA } from './sceneData'
+
+const FPS               = 30
+const TOTAL_FRAMES      = 1200
+const INTRO_FRAMES      = 125
+const AMBIENT_LOOP_FRAMES = 1075
+const MAX_CAMERA_PAN    = 380
+
+const BG_COLORS: Record<string, string> = {
+  E_GILDED:        '#0d0600',
+  E_PROGRESSIVE:   '#06090f',
+  E_NEW_DEAL:      '#060a06',
+  E_GREAT_SOCIETY: '#06060f',
+  E_MANAGED_CARE:  '#03030a',
+  E_ACA_ERA:       '#000508',
+}
+
+interface Props {
+  eraId: string
+  introMode?: boolean
+}
+
+export function ParallaxScene({ eraId, introMode = false }: Props) {
+  const [frame, setFrame] = useState(0)
+  const [dims, setDims] = useState({ w: 800, h: 600 })
+  const startTimeRef = useRef<number>()
+  const containerRef = useRef<HTMLDivElement>(null)
+
+  // Track actual container dimensions so pixel offsets are correct
+  useEffect(() => {
+    const obs = new ResizeObserver(entries => {
+      const r = entries[0].contentRect
+      if (r.width > 0 && r.height > 0) setDims({ w: r.width, h: r.height })
+    })
+    if (containerRef.current) obs.observe(containerRef.current)
+    return () => obs.disconnect()
+  }, [])
+
+  // Drive frame counter — setInterval works in all environments (incl. backgrounded tabs)
+  useEffect(() => {
+    const tick = () => {
+      const now = performance.now()
+      if (!startTimeRef.current) startTimeRef.current = now
+      setFrame(f => Math.floor(((now - startTimeRef.current!) / 1000) * FPS) % TOTAL_FRAMES)
+    }
+    tick()
+    const id = setInterval(tick, 1000 / FPS)
+    return () => clearInterval(id)
+  }, [])
+
+  const ambientFrame = introMode ? Math.max(0, frame - INTRO_FRAMES) : frame
+  const loopedFrame  = ambientFrame % AMBIENT_LOOP_FRAMES
+  const cameraX      = (loopedFrame / AMBIENT_LOOP_FRAMES) * MAX_CAMERA_PAN
+
+  const elements = SCENE_DATA[eraId]
+  if (!elements) return null
+
+  return (
+    <div
+      ref={containerRef}
+      style={{
+        position: 'absolute',
+        inset: 0,
+        overflow: 'hidden',
+        backgroundColor: BG_COLORS[eraId] ?? '#080808',
+      }}
+    >
+      {elements.map(el => (
+        <SceneElement
+          key={el.id}
+          config={el}
+          frame={frame}
+          cameraX={cameraX}
+          sceneWidth={dims.w}
+          sceneHeight={dims.h}
+          skipEntrance={!introMode}
+        />
+      ))}
+    </div>
+  )
+}

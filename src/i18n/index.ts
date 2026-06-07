@@ -10,8 +10,8 @@ const translations = {
     // Landing / Player Setup
     setup_tagline: 'A Causal History of American Healthcare',
     setup_pitch_1: 'Six eras. Fifteen real decisions. One system that no one designed.',
-    setup_pitch_2: 'Each turn, a genuine historical dilemma is presented — a moment where the outcome was contested. You vote on what you think actually happened. Then the historical record reveals itself, unconditionally.',
-    setup_pitch_3: 'You are scored on the quality of your prediction, not on changing history. The patches accumulate. The structural debt compounds. By the end, you will understand why the system is the way it is.',
+    setup_pitch_2: 'Each turn, a genuine historical dilemma is presented — a moment where the outcome was contested. You choose a historical party, think through their logic, then vote on what that party actually advocated. The historical record then reveals itself, unconditionally.',
+    setup_pitch_3: 'You are scored on how well you understand your party\'s structural position — not on changing history. The patches accumulate. The structural debt compounds. By the end, you will understand why the system is the way it is.',
     setup_players_label: 'WHO\'S PLAYING?',
     setup_player_placeholder: 'Player {n}',
     setup_add_player: '+ Add Player',
@@ -123,28 +123,28 @@ const translations = {
 
     // Step 1: The Game
     wt_s1_title: 'You Are a Historical Analyst',
-    wt_s1_body: 'Six eras. Fifteen real decisions. One system no one designed. Each turn, a genuine historical dilemma appears — a moment where the outcome was genuinely contested. You predict what actually happened. The historical record then reveals itself, unconditionally.',
+    wt_s1_body: 'Six eras. Fifteen real decisions. One system no one designed. Each turn, a genuine historical dilemma appears. You choose a faction — labor, doctors, private industry, or public health — and think through their structural logic. Then you vote on what that faction actually advocated. The historical record reveals itself after every vote, unconditionally.',
 
     // Step 2: The Phases
-    wt_s2_title: 'Each Round Has Five Phases',
+    wt_s2_title: 'Each Dilemma Has Five Steps',
     wt_s2_phase_1_label: '1. Investigation',
-    wt_s2_phase_1_desc: 'Study the era dashboard — demographics, charts, political geography.',
-    wt_s2_phase_2_label: '2. Character Registry',
-    wt_s2_phase_2_desc: 'Examine how historical actors evolved. Deduce why they behave as they do.',
-    wt_s2_phase_3_label: '3. The Dilemma',
-    wt_s2_phase_3_desc: 'Read the historical dilemma. Each player casts a secret vote.',
-    wt_s2_phase_4_label: '4. Reveal',
-    wt_s2_phase_4_desc: 'The historical record reveals what actually happened. No exceptions.',
-    wt_s2_phase_5_label: '5. Score Report',
-    wt_s2_phase_5_desc: 'Points awarded for correct predictions. Structural debt accumulates regardless.',
+    wt_s2_phase_1_desc: 'Study the era dashboard — charts, characters, active patches.',
+    wt_s2_phase_2_label: '2. Pick Your Party',
+    wt_s2_phase_2_desc: 'Each player chooses a historical faction to represent for this dilemma.',
+    wt_s2_phase_3_label: '3. Party Deduction',
+    wt_s2_phase_3_desc: 'Answer a question that tests whether you understand your party\'s structural interests.',
+    wt_s2_phase_4_label: '4. Party Vote',
+    wt_s2_phase_4_desc: 'Vote on the option your party historically advocated — not what you think is right.',
+    wt_s2_phase_5_label: '5. Reveal',
+    wt_s2_phase_5_desc: 'The historical record is shown. The structural patch applies unconditionally.',
 
     // Step 3: Scoring
     wt_s3_title: 'How Scoring Works',
-    wt_s3_correct: '+20 pts — Correct prediction',
-    wt_s3_wrong: '−10 to −15 pts — Wrong prediction (penalty varies by dilemma)',
-    wt_s3_deduction: '+20 pts — Correct character deduction',
+    wt_s3_correct: '+20 pts — Your vote matched your party\'s historical position',
+    wt_s3_wrong: '−10 to −15 pts — Misread your party\'s position (penalty varies)',
+    wt_s3_deduction: '+20 pts — Correct party deduction',
     wt_s3_glossary: '+10 pts — Clicking a highlighted term and answering correctly',
-    wt_s3_note: 'You cannot change history. You can only develop a better model of how it worked.',
+    wt_s3_note: 'You cannot change history. You can only develop a better model of how structural interests shaped it.',
 
     // Step 4: Structural Debt
     wt_s4_title: 'What is Structural Debt?',
@@ -244,8 +244,8 @@ const translations = {
     // Landing / Player Setup
     setup_tagline: 'היסטוריה סיבתית של בריאות אמריקה',
     setup_pitch_1: 'שישה עידנים. חמישה עשר החלטות אמיתיות. מערכת אחת שאף אחד לא תכנן.',
-    setup_pitch_2: 'בכל תור מוצגת דילמה היסטורית אמיתית — רגע שבו התוצאה הייתה שנויה במחלוקת. אתם מצביעים על מה שלדעתכם קרה בפועל. ואז הרשומה ההיסטורית מתגלה, ללא תנאי.',
-    setup_pitch_3: 'הניקוד שלכם מבוסס על איכות התחזית, לא על שינוי ההיסטוריה. הטלאים מצטברים. החוב המבני מתחזק. בסוף, תבינו למה המערכת היא כפי שהיא.',
+    setup_pitch_2: 'בכל תור מוצגת דילמה היסטורית אמיתית — רגע שבו התוצאה הייתה שנויה במחלוקת. אתם בוחרים סיעה היסטורית, חושבים דרך ההיגיון שלה, ואז מצביעים על מה שאותה סיעה דגלה בו בפועל. הרשומה ההיסטורית מתגלה לאחר כל הצבעה, ללא תנאי.',
+    setup_pitch_3: 'הניקוד שלכם מבוסס על עד כמה אתם מבינים את העמדה המבנית של הסיעה שלכם — לא על שינוי ההיסטוריה. הטלאים מצטברים. החוב המבני מתחזק. בסוף, תבינו למה המערכת היא כפי שהיא.',
     setup_players_label: 'מי משחק?',
     setup_player_placeholder: 'שחקן {n}',
     setup_add_player: '+ הוסף שחקן',
@@ -357,28 +357,28 @@ const translations = {
 
     // Step 1: The Game
     wt_s1_title: 'אתה אנליסט היסטורי',
-    wt_s1_body: 'שישה עידנים. חמישה עשר החלטות אמיתיות. מערכת אחת שאף אחד לא תכנן. בכל תור מופיעה דילמה היסטורית אמיתית — רגע שבו התוצאה הייתה שנויה במחלוקת. אתה מנבא מה שקרה בפועל. הרשומה ההיסטורית מתגלה, ללא תנאי.',
+    wt_s1_body: 'שישה עידנים. חמישה עשר החלטות אמיתיות. מערכת אחת שאף אחד לא תכנן. בכל תור מופיעה דילמה היסטורית אמיתית. אתה בוחר סיעה — עבודה, רופאים, תעשייה פרטית או בריאות הציבור — וחושב דרך ההיגיון המבני שלה. לאחר מכן אתה מצביע על מה שאותה סיעה דגלה בו בפועל. הרשומה ההיסטורית מתגלה לאחר כל הצבעה, ללא תנאי.',
 
     // Step 2: The Phases
-    wt_s2_title: 'כל סיבוב כולל חמישה שלבים',
+    wt_s2_title: 'כל דילמה כוללת חמישה שלבים',
     wt_s2_phase_1_label: '1. חקירה',
-    wt_s2_phase_1_desc: 'עיין בלוח הבקרה של העידן — דמוגרפיה, גרפים, גיאוגרפיה פוליטית.',
-    wt_s2_phase_2_label: '2. מאגר דמויות',
-    wt_s2_phase_2_desc: 'בחן כיצד שחקנים היסטוריים התפתחו. נכה מדוע הם מתנהגים כפי שהם מתנהגים.',
-    wt_s2_phase_3_label: '3. הדילמה',
-    wt_s2_phase_3_desc: 'קרא את הדילמה ההיסטורית. כל שחקן מצביע בהצבעה סודית.',
-    wt_s2_phase_4_label: '4. גילוי',
-    wt_s2_phase_4_desc: 'הרשומה ההיסטורית מגלה מה שקרה בפועל. ללא יוצאים מן הכלל.',
-    wt_s2_phase_5_label: '5. דוח ניקוד',
-    wt_s2_phase_5_desc: 'נקודות מוענקות על תחזיות נכונות. חוב מבני מצטבר ללא קשר.',
+    wt_s2_phase_1_desc: 'עיין בלוח הבקרה של העידן — גרפים, דמויות, טלאים פעילים.',
+    wt_s2_phase_2_label: '2. בחר סיעה',
+    wt_s2_phase_2_desc: 'כל שחקן בוחר סיעה היסטורית שתייצג אותו בדילמה זו.',
+    wt_s2_phase_3_label: '3. ניכוי סיעה',
+    wt_s2_phase_3_desc: 'ענה על שאלה הבוחנת האם אתה מבין את האינטרסים המבניים של הסיעה שלך.',
+    wt_s2_phase_4_label: '4. הצבעת סיעה',
+    wt_s2_phase_4_desc: 'הצבע על האפשרות שהסיעה שלך דגלה בה היסטורית — לא מה שאתה חושב שנכון.',
+    wt_s2_phase_5_label: '5. גילוי',
+    wt_s2_phase_5_desc: 'הרשומה ההיסטורית מוצגת. הטלאי המבני מוחל ללא תנאי.',
 
     // Step 3: Scoring
     wt_s3_title: 'איך הניקוד עובד',
-    wt_s3_correct: '+20 נקודות — תחזית נכונה',
-    wt_s3_wrong: '−10 עד −15 נקודות — תחזית שגויה (הקנס משתנה לפי הדילמה)',
-    wt_s3_deduction: '+20 נקודות — ניכוי דמות נכון',
+    wt_s3_correct: '+20 נקודות — ההצבעה שלך תאמה את עמדת הסיעה היסטורית',
+    wt_s3_wrong: '−10 עד −15 נקודות — פספסת את עמדת הסיעה (הקנס משתנה)',
+    wt_s3_deduction: '+20 נקודות — ניכוי סיעה נכון',
     wt_s3_glossary: '+10 נקודות — לחיצה על מונח מסומן ומענה נכון',
-    wt_s3_note: 'לא ניתן לשנות את ההיסטוריה. ניתן רק לפתח מודל טוב יותר של האופן שבו היא פעלה.',
+    wt_s3_note: 'לא ניתן לשנות את ההיסטוריה. ניתן רק לפתח מודל טוב יותר של האופן שבו אינטרסים מבניים עיצבו אותה.',
 
     // Step 4: Structural Debt
     wt_s4_title: 'מהו חוב מבני?',

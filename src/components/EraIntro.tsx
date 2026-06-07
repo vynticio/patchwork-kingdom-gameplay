@@ -1,8 +1,7 @@
 import { useState } from 'react';
-import { Player } from '@remotion/player';
 import { useGame } from '../store/GameContext';
 import { eraMeta } from '../data/eraMeta';
-import { EraComposition } from '../remotion/EraComposition';
+import { SCENE_DATA } from '../remotion/sceneData';
 import { SCENE_CONFIGS } from '../remotion/sceneConfig';
 
 export function EraIntro() {
@@ -12,35 +11,19 @@ export function EraIntro() {
   const sceneCfg = SCENE_CONFIGS[currentEra.id] ?? SCENE_CONFIGS['E_GILDED'];
 
   const [cinematicDone, setCinematicDone] = useState(false);
+  const hasScene = Boolean(SCENE_DATA[currentEra.id]);
 
-  // ── Cinematic splash with Remotion parallax ───────────────────────────────
+  // ── Cinematic splash ──────────────────────────────────────────────────────
+  // ParallaxScene is mounted in App.tsx as a fixed backdrop — this view is
+  // transparent so the backdrop shows through.
   if (!cinematicDone) {
     return (
       <div
         dir={dir}
         className="relative min-h-screen overflow-hidden cursor-pointer select-none"
         onClick={() => setCinematicDone(true)}
-        style={{ backgroundColor: sceneCfg.skyColor }}
+        style={{ backgroundColor: hasScene ? 'transparent' : sceneCfg.skyColor }}
       >
-        {/* Remotion parallax background — no controls, autoPlay, loop */}
-        <div className="absolute inset-0" style={{ pointerEvents: 'none' }}>
-          <Player
-            component={EraComposition}
-            inputProps={{ eraId: currentEra.id }}
-            durationInFrames={sceneCfg.totalFrames}
-            fps={30}
-            compositionWidth={typeof window !== 'undefined' ? window.innerWidth : 1280}
-            compositionHeight={typeof window !== 'undefined' ? window.innerHeight : 720}
-            style={{ width: '100%', height: '100vh' }}
-            autoPlayback
-            loop
-            controls={false}
-            showVolumeControls={false}
-            clickToPlay={false}
-            spaceKeyToPlayOrPause={false}
-            doubleClickToFullscreen={false}
-          />
-        </div>
 
         {/* Dark vignette overlay to ensure text legibility */}
         <div
@@ -88,7 +71,7 @@ export function EraIntro() {
 
   // ── Info card ─────────────────────────────────────────────────────────────
   return (
-    <div dir={dir} className="min-h-screen bg-ink-950 flex items-center justify-center px-4">
+    <div dir={dir} className="min-h-screen flex items-center justify-center px-4">
       <button
         onClick={() => dispatch({ type: 'SET_LANGUAGE', lang: state.language === 'en' ? 'he' : 'en' })}
         className="fixed top-4 right-4 font-mono text-xs text-ink-400 border border-ink-700 px-3 py-1 hover:border-amber-500 hover:text-amber-400 transition-colors z-10"
