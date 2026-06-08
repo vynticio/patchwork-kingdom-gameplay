@@ -20,9 +20,10 @@ export type GameAction =
   | { type: 'NEXT_ERA' }
   | { type: 'SELECT_STATE'; code: string | null }
   | { type: 'OPEN_GLOSSARY'; termId: string }
-  | { type: 'CLOSE_GLOSSARY'; playerId?: string; correct?: boolean }
+  | { type: 'CLOSE_GLOSSARY' }
   | { type: 'TOGGLE_GLOSSARY_PANEL' }
-  | { type: 'COLLECT_GLOSSARY_TERM'; playerId: string; termId: string }
+  /** Advance a term up the Lexicon ladder for one player. Forward-only; awards `points` only on a real transition. */
+  | { type: 'ADVANCE_TERM'; playerId: string; termId: string; to: 'understood' | 'mastered'; points: number }
   | { type: 'TOGGLE_MINI_DASHBOARD' }
   | { type: 'JUMP_TO_ERA_REVIEW'; eraIndex: number }
   | { type: 'EXIT_ERA_REVIEW' }
@@ -50,7 +51,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         name: name.trim() || `Player ${i + 1}`,
         score: 0,
         color: playerColors[i],
-        collectedTermIds: [] as string[],
+        termStates: {} as Record<string, 'understood' | 'mastered'>,
       }));
       return { ...state, players, defaultPlayerCount: action.playerCount, phase: 'ERA_INTRO' };
     }
@@ -287,13 +288,8 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     case 'OPEN_GLOSSARY':
       return { ...state, activeGlossaryTerm: action.termId };
 
-    case 'CLOSE_GLOSSARY': {
-      let players = state.players;
-      if (action.correct && action.playerId) {
-        players = addPoints(players, action.playerId, 10);
-      }
-      return { ...state, activeGlossaryTerm: null, players };
-    }
+    case 'CLOSE_GLOSSARY':
+      return { ...state, activeGlossaryTerm: null };
 
     case 'TOGGLE_GLOSSARY_PANEL':
       return { ...state, glossaryPanelOpen: !state.glossaryPanelOpen };
@@ -301,12 +297,19 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     case 'TOGGLE_MINI_DASHBOARD':
       return { ...state, miniDashboardOpen: !state.miniDashboardOpen };
 
-    case 'COLLECT_GLOSSARY_TERM': {
-      const players = state.players.map(p =>
-        p.id === action.playerId && !p.collectedTermIds.includes(action.termId)
-          ? { ...p, collectedTermIds: [...p.collectedTermIds, action.termId] }
-          : p
-      );
+    case 'ADVANCE_TERM': {
+      const rank = { understood: 1, mastered: 2 } as const;
+      const players = state.players.map(p => {
+        if (p.id !== action.playerId) return p;
+        const cur = p.termStates[action.termId];
+        const curRank = cur ? rank[cur] : 0;
+        if (rank[action.to] <= curRank) return p;   // forward-only; never re-award
+        return {
+          ...p,
+          score: p.score + action.points,
+          termStates: { ...p.termStates, [action.termId]: action.to },
+        };
+      });
       return { ...state, players };
     }
 

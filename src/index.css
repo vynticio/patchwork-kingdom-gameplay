@@ -23,3 +23,19 @@ body { background-color: #08182d; margin: 0; }
 .pk-animate-fade-in {
   animation: pkFadeIn 1.2s ease-out forwards;
 }
+
+/* Lexicon — a new, never-engaged term draws its underline in once to telegraph it's learnable */
+@keyframes pkTermDraw {
+  0%   { background-size: 0% 1px; }
+  100% { background-size: 100% 1px; }
+}
+.pk-term-new {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 1px;
+  animation: pkTermDraw 450ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pk-term-new { animation: none; }
+}

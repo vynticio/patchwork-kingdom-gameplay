@@ -14,12 +14,17 @@ export interface Party {
 }
 
 // ─── Player ───────────────────────────────────────────────────────────────────
+/** A term's progress on the Lexicon comprehension ladder, per player.
+ *  Absent ⇒ 'new' (rungs 1–2). 'understood' = gloss read (rung 3). 'mastered' = inference correct (rung 4). */
+export type TermState = 'understood' | 'mastered';
+
 export interface Player {
   id: string;
   name: string;
   score: number;
   color: string;
-  collectedTermIds: string[];   // glossary term IDs collected during this player's turns
+  /** Lexicon ladder state per glossary term. Forward-only; points award on transition. */
+  termStates: Record<string, TermState>;
 }
 
 // ─── Metrics ──────────────────────────────────────────────────────────────────
@@ -89,8 +94,23 @@ export interface GlossaryQuizOption {
   is_correct: boolean;
 }
 
+/** One paraphrase in the "Read the Room" guess-from-context step (rung 2). */
+export interface ContextGuessOption {
+  text: LS;
+  is_plausible_reading: boolean;   // the reading the sentence actually supports
+}
+
 export interface GlossaryTerm {
   term: LS;
+  /** Rung 3 line 1 — one-sentence plain meaning, no jargon. */
+  gloss?: LS;
+  /** Rung 3 line 2 — why it's in your Lexicon: its function in the patch chain. */
+  structural_role?: LS;
+  /** Rung 2 — guess meaning from context. Absent ⇒ term skips straight to the free gloss. */
+  context_guess?: {
+    options: ContextGuessOption[];
+  };
+  /** Rung 4 — structural-inference challenge (scored). */
   quiz: {
     question: LS;
     options: GlossaryQuizOption[];

@@ -78,6 +78,22 @@ const translations = {
     glossary_wrong: 'Not the structural cause — read the term, then reconsider.',
     glossary_close: 'Close',
     clickable_hint: '(reason about highlighted terms for bonus points)',
+    // Lexicon — comprehension ladder
+    lexicon_title: 'Lexicon',
+    lexicon_read_room: 'Read the Room',
+    lexicon_guess_prompt: 'From the sentence, what do you think this means?',
+    lexicon_reveal_meaning: 'Reveal Meaning  +2',
+    lexicon_good_read: '✓ Your reading held up.',
+    lexicon_here_is_meaning: "Here's what it actually means:",
+    lexicon_why_here: "Why it's in your Lexicon",
+    lexicon_reason_about: 'Reason About This →',
+    lexicon_mastered: 'Mastered',
+    lexicon_try_again: 'Reconsider →',
+    lexicon_who: "Who's reading?",
+    lexicon_new: 'new',
+    lexicon_understood: 'Understood',
+    lexicon_state_new: 'New',
+    lexicon_ribbon: 'understood',
 
     // Dilemma Modal
     dilemma_title: 'The Historical Dilemma',
@@ -198,7 +214,7 @@ const translations = {
     glossary_terms_collected: 'terms',
     glossary_search_placeholder: 'Search terms…',
     glossary_no_results: 'No terms match your search.',
-    glossary_panel_toggle: 'Glossary',
+    glossary_panel_toggle: 'Lexicon',
 
     // Timeline Footer
     timeline_return_current: 'Return to current era',
@@ -319,6 +335,22 @@ const translations = {
     glossary_wrong: 'לא הסיבה המבנית — קרא את המונח ושקול מחדש.',
     glossary_close: 'סגור',
     clickable_hint: '(הסק לגבי מונחים מסומנים לנקודות בונוס)',
+    // Lexicon — סולם ההבנה
+    lexicon_title: 'לקסיקון',
+    lexicon_read_room: 'קרא את ההקשר',
+    lexicon_guess_prompt: 'לפי המשפט, מה לדעתך משמעות הביטוי?',
+    lexicon_reveal_meaning: 'חשוף משמעות  +2',
+    lexicon_good_read: '✓ הקריאה שלך החזיקה.',
+    lexicon_here_is_meaning: 'הנה מה שזה באמת אומר:',
+    lexicon_why_here: 'מדוע זה בלקסיקון שלך',
+    lexicon_reason_about: 'הסק לגבי זה →',
+    lexicon_mastered: 'נשלט',
+    lexicon_try_again: 'שקול מחדש →',
+    lexicon_who: 'מי קורא?',
+    lexicon_new: 'חדש',
+    lexicon_understood: 'מובן',
+    lexicon_state_new: 'חדש',
+    lexicon_ribbon: 'מובנים',
 
     // Dilemma Modal
     dilemma_title: 'הדילמה ההיסטורית',
@@ -439,7 +471,7 @@ const translations = {
     glossary_terms_collected: 'מונחים',
     glossary_search_placeholder: 'חפש מונחים…',
     glossary_no_results: 'לא נמצאו מונחים תואמים.',
-    glossary_panel_toggle: 'מילון',
+    glossary_panel_toggle: 'לקסיקון',
 
     // Timeline Footer
     timeline_return_current: 'חזור לעידן הנוכחי',

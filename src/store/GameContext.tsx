@@ -64,8 +64,9 @@ interface GameContextValue {
     dismissCatalyst: () => void;
     advanceFromReveal: () => void;
     toggleGlossaryPanel: () => void;
-    collectGlossaryTerm: (playerId: string, termId: string) => void;
-    closeGlossaryWithCollection: (termId: string | null, wasCorrect: boolean, awardToPlayerId?: string) => void;
+    /** Advance a term up the Lexicon ladder for one player; forward-only, awards points on transition. */
+    advanceTerm: (playerId: string, termId: string, to: 'understood' | 'mastered', points: number) => void;
+    closeGlossary: () => void;
     toggleMiniDashboard: () => void;
   };
 }
@@ -93,17 +94,11 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
     toggleMiniDashboard() {
       dispatch({ type: 'TOGGLE_MINI_DASHBOARD' });
     },
-    collectGlossaryTerm(playerId: string, termId: string) {
-      dispatch({ type: 'COLLECT_GLOSSARY_TERM', playerId, termId });
+    advanceTerm(playerId: string, termId: string, to: 'understood' | 'mastered', points: number) {
+      dispatch({ type: 'ADVANCE_TERM', playerId, termId, to, points });
     },
-    closeGlossaryWithCollection(termId: string | null, wasCorrect: boolean, awardToPlayerId?: string) {
-      dispatch({ type: 'CLOSE_GLOSSARY', playerId: awardToPlayerId, correct: wasCorrect });
-      if (wasCorrect && termId) {
-        const playerCount = stateRef.current.defaultPlayerCount;
-        stateRef.current.players.slice(0, playerCount).forEach(p => {
-          dispatch({ type: 'COLLECT_GLOSSARY_TERM', playerId: p.id, termId });
-        });
-      }
+    closeGlossary() {
+      dispatch({ type: 'CLOSE_GLOSSARY' });
     },
   };
 

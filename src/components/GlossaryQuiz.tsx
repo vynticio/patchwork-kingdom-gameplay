@@ -1,100 +1,236 @@
-import { useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useGame } from '../store/GameContext'
 
+type View = 'guess' | 'gloss' | 'inference'
+
+const READ_THE_ROOM_POINTS = 2   // rung 2 — flat, for engaging in reading-inference
+const INFERENCE_POINTS = 10      // rung 4 — the dominant, structural-reasoning reward
+
+/**
+ * TermCard — the Lexicon comprehension ladder modal.
+ * Routes one term through: Read the Room (guess from context) → Understood (free gloss)
+ * → Mastered (structural inference). Comprehension is free; only reasoning is scored.
+ */
 export function GlossaryQuiz() {
   const { state, t, loc, activeGlossaryTermData, actions } = useGame()
-  const [selectedOption, setSelectedOption] = useState<number | null>(null)
-  const [selectedPlayerId, setSelectedPlayerId] = useState<string>(state.players[0]?.id ?? '')
-  const [result, setResult] = useState<'correct' | 'wrong' | null>(null)
-  const [answeredCorrectly, setAnsweredCorrectly] = useState(false)
-
-  if (!state.activeGlossaryTerm || !activeGlossaryTermData) return null
   const term = activeGlossaryTermData
   const termId = state.activeGlossaryTerm
 
-  const handleSubmit = () => {
-    if (selectedOption === null) return
-    const option = term.quiz.options[selectedOption]
-    const correct = option.is_correct
-    setAnsweredCorrectly(correct)
-    setResult(correct ? 'correct' : 'wrong')
-    setTimeout(() => {
-      actions.closeGlossaryWithCollection(termId, correct, selectedPlayerId)
-      setSelectedOption(null)
-      setResult(null)
-      setAnsweredCorrectly(false)
-    }, 1500)
+  const [playerId, setPlayerId] = useState<string>(state.players[0]?.id ?? '')
+  const player = state.players.find(p => p.id === playerId) ?? state.players[0]
+  const playerState = player ? player.termStates[termId ?? ''] : undefined
+  const hasGuess = !!term?.context_guess?.options?.length
+
+  const startView = (): View =>
+    playerState ? 'gloss' : (hasGuess ? 'guess' : 'gloss')
+
+  const [view, setView] = useState<View>(startView)
+  const [guessIdx, setGuessIdx] = useState<number | null>(null)
+  const [quizIdx, setQuizIdx] = useState<number | null>(null)
+  const [quizResult, setQuizResult] = useState<'correct' | 'wrong' | null>(null)
+
+  // Re-derive the entry view whenever the term or the answering player changes.
+  useEffect(() => {
+    setView(startView())
+    setGuessIdx(null); setQuizIdx(null); setQuizResult(null)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [termId, playerId])
+
+  // A brand-new term with no guess step is understood for free the moment it's opened.
+  useEffect(() => {
+    if (term && termId && player && !playerState && !hasGuess) {
+      actions.advanceTerm(player.id, termId, 'understood', 0)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [termId, playerId])
+
+  const plausibleGuessIdx = useMemo(
+    () => term?.context_guess?.options.findIndex(o => o.is_plausible_reading) ?? -1,
+    [term],
+  )
+
+  if (!termId || !term || !player) return null
+
+  const submitGuess = () => {
+    if (guessIdx === null) return
+    actions.advanceTerm(player.id, termId, 'understood', READ_THE_ROOM_POINTS)
+    setView('gloss')
   }
+
+  const submitInference = () => {
+    if (quizIdx === null || quizResult) return
+    const correct = term.quiz.options[quizIdx]?.is_correct === true
+    setQuizResult(correct ? 'correct' : 'wrong')
+    if (correct) actions.advanceTerm(player.id, termId, 'mastered', INFERENCE_POINTS)
+  }
+
+  const close = () => actions.closeGlossary()
+
+  // Player state may have advanced this render; recompute for the gloss footer.
+  const liveState = player.termStates[termId]
 
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 px-4"
       dir={state.language === 'he' ? 'rtl' : 'ltr'}
+      onClick={close}
     >
-      <div className="w-full max-w-md bg-ink-900 border border-amber-700 p-6">
-        <div className="font-mono text-xs text-amber-500 uppercase tracking-widest mb-1">
-          📖 {t('glossary_quiz_title')}
-        </div>
-        <div className="h-px bg-ink-700 mb-4" />
+      <div
+        className="w-full max-w-md bg-ink-900 border border-amber-700 p-6"
+        onClick={e => e.stopPropagation()}
+      >
+        {/* ── Rung 2: Read the Room — guess meaning from context ───────────── */}
+        {view === 'guess' && (
+          <>
+            <div className="font-mono text-xs text-amber-500 uppercase tracking-widest mb-1">
+              📖 {t('lexicon_read_room')}
+            </div>
+            <div className="h-px bg-ink-700 mb-4" />
+            <div className="font-mono text-white font-bold text-lg mb-1">
+              &ldquo;{loc(term.term)}&rdquo;
+            </div>
+            <p className="font-mono text-sm text-ink-300 mb-4">{t('lexicon_guess_prompt')}</p>
 
-        <div className="font-mono text-white font-bold text-lg mb-1">
-          &ldquo;{loc(term.term)}&rdquo;
-        </div>
-        <p className="font-mono text-sm text-ink-300 mb-5">{loc(term.quiz.question)}</p>
+            <div className="space-y-2 mb-5">
+              {term.context_guess!.options.map((opt, i) => (
+                <label
+                  key={i}
+                  className={`flex items-start gap-3 p-3 border cursor-pointer transition-colors ${
+                    guessIdx === i ? 'border-amber-500 bg-amber-950' : 'border-ink-700 hover:border-ink-500'
+                  }`}
+                >
+                  <input type="radio" name="lex-guess" checked={guessIdx === i}
+                    onChange={() => setGuessIdx(i)} className="mt-0.5 flex-shrink-0 accent-amber-500" />
+                  <span className="font-mono text-sm text-ink-200">{loc(opt.text)}</span>
+                </label>
+              ))}
+            </div>
 
-        <div className="space-y-2 mb-5">
-          {term.quiz.options.map((opt, i) => (
-            <label
-              key={i}
-              className={`flex items-start gap-3 p-3 border cursor-pointer transition-colors ${
-                selectedOption === i
-                  ? 'border-amber-500 bg-amber-950'
-                  : 'border-ink-700 hover:border-ink-500'
-              }`}
-            >
-              <input
-                type="radio"
-                name="glossary-option"
-                checked={selectedOption === i}
-                onChange={() => setSelectedOption(i)}
-                className="mt-0.5 flex-shrink-0 accent-amber-500"
-              />
-              <span className="font-mono text-sm text-ink-200">{loc(opt.text)}</span>
-            </label>
-          ))}
-        </div>
+            <PlayerSelect state={state} t={t} playerId={playerId} setPlayerId={setPlayerId} />
 
-        <div className="mb-4">
-          <div className="font-mono text-xs text-ink-400 uppercase tracking-widest mb-2">
-            Who's answering?
-          </div>
-          <select
-            value={selectedPlayerId}
-            onChange={e => setSelectedPlayerId(e.target.value)}
-            className="w-full bg-ink-800 border border-ink-600 px-3 py-2 font-mono text-sm text-white focus:outline-none focus:border-amber-500"
-          >
-            {state.players.map(p => (
-              <option key={p.id} value={p.id}>{p.name}</option>
-            ))}
-          </select>
-        </div>
-
-        {result && (
-          <div className={`font-mono text-sm font-bold text-center py-2 mb-3 ${
-            result === 'correct' ? 'text-emerald-400' : 'text-rose-400'
-          }`}>
-            {result === 'correct' ? t('glossary_correct') : t('glossary_wrong')}
-          </div>
+            <button onClick={submitGuess} disabled={guessIdx === null}
+              className="w-full bg-amber-500 hover:bg-amber-400 disabled:opacity-40 disabled:cursor-not-allowed text-ink-950 font-mono font-bold py-2 tracking-wider uppercase transition-colors">
+              {t('lexicon_reveal_meaning')}
+            </button>
+          </>
         )}
 
-        <button
-          onClick={handleSubmit}
-          disabled={selectedOption === null || result !== null}
-          className="w-full bg-amber-500 hover:bg-amber-400 disabled:opacity-40 disabled:cursor-not-allowed text-ink-950 font-mono font-bold py-2 tracking-wider uppercase transition-colors"
-        >
-          {t('deduction_confirm')}
-        </button>
+        {/* ── Rung 3: Understood — free gloss + structural role ────────────── */}
+        {view === 'gloss' && (
+          <>
+            <div className="font-mono text-xs text-amber-500 uppercase tracking-widest mb-1">
+              📖 {t('lexicon_title')}
+            </div>
+            <div className="h-px bg-ink-700 mb-4" />
+            <div className="font-mono text-white font-bold text-lg mb-3">
+              &ldquo;{loc(term.term)}&rdquo;
+            </div>
+
+            {/* Did the reading hold up? — teaching note after a guess, never punitive */}
+            {guessIdx !== null && (
+              <div className={`font-mono text-xs mb-3 ${guessIdx === plausibleGuessIdx ? 'text-emerald-400' : 'text-ink-400'}`}>
+                {guessIdx === plausibleGuessIdx ? t('lexicon_good_read') : t('lexicon_here_is_meaning')}
+              </div>
+            )}
+
+            <p className="font-mono text-sm text-ink-100 leading-relaxed mb-4">{loc(term.gloss ?? term.term)}</p>
+
+            {term.structural_role && (
+              <div className="border-s-2 border-amber-700 ps-3 mb-5">
+                <div className="font-mono text-[10px] text-amber-600 uppercase tracking-widest mb-1">
+                  {t('lexicon_why_here')}
+                </div>
+                <p className="font-mono text-xs text-ink-300 leading-relaxed">{loc(term.structural_role)}</p>
+              </div>
+            )}
+
+            <PlayerSelect state={state} t={t} playerId={playerId} setPlayerId={setPlayerId} />
+
+            <div className="flex gap-2">
+              {liveState === 'mastered' ? (
+                <div className="flex-1 text-center font-mono text-sm font-bold text-emerald-400 py-2">
+                  ◆ {t('lexicon_mastered')}
+                </div>
+              ) : (
+                <button onClick={() => { setView('inference'); setQuizIdx(null); setQuizResult(null) }}
+                  className="flex-1 bg-amber-500 hover:bg-amber-400 text-ink-950 font-mono font-bold py-2 tracking-wider uppercase transition-colors">
+                  {t('lexicon_reason_about')}
+                </button>
+              )}
+              <button onClick={close}
+                className="px-4 font-mono text-xs text-ink-400 border border-ink-700 hover:border-ink-500 transition-colors uppercase">
+                {t('glossary_close')}
+              </button>
+            </div>
+          </>
+        )}
+
+        {/* ── Rung 4: Mastered — structural inference (scored) ─────────────── */}
+        {view === 'inference' && (
+          <>
+            <div className="font-mono text-xs text-amber-500 uppercase tracking-widest mb-1">
+              ◆ {t('glossary_quiz_title')}
+            </div>
+            <div className="h-px bg-ink-700 mb-4" />
+            <div className="font-mono text-white font-bold text-base mb-1">
+              &ldquo;{loc(term.term)}&rdquo;
+            </div>
+            <p className="font-mono text-sm text-ink-300 mb-4">{loc(term.quiz.question)}</p>
+
+            <div className="space-y-2 mb-4">
+              {term.quiz.options.map((opt, i) => (
+                <label key={i}
+                  className={`flex items-start gap-3 p-3 border cursor-pointer transition-colors ${
+                    quizIdx === i ? 'border-amber-500 bg-amber-950' : 'border-ink-700 hover:border-ink-500'
+                  }`}>
+                  <input type="radio" name="lex-quiz" checked={quizIdx === i}
+                    onChange={() => quizResult === null && setQuizIdx(i)} className="mt-0.5 flex-shrink-0 accent-amber-500" />
+                  <span className="font-mono text-sm text-ink-200">{loc(opt.text)}</span>
+                </label>
+              ))}
+            </div>
+
+            {quizResult && (
+              <div className={`font-mono text-sm font-bold text-center py-2 mb-3 ${quizResult === 'correct' ? 'text-emerald-400' : 'text-rose-400'}`}>
+                {quizResult === 'correct' ? t('glossary_correct') : t('glossary_wrong')}
+              </div>
+            )}
+
+            {quizResult === 'correct' ? (
+              <button onClick={close}
+                className="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-mono font-bold py-2 tracking-wider uppercase transition-colors">
+                {t('glossary_close')}
+              </button>
+            ) : quizResult === 'wrong' ? (
+              <button onClick={() => { setQuizResult(null); setQuizIdx(null) }}
+                className="w-full bg-amber-500 hover:bg-amber-400 text-ink-950 font-mono font-bold py-2 tracking-wider uppercase transition-colors">
+                {t('lexicon_try_again')}
+              </button>
+            ) : (
+              <button onClick={submitInference} disabled={quizIdx === null}
+                className="w-full bg-amber-500 hover:bg-amber-400 disabled:opacity-40 disabled:cursor-not-allowed text-ink-950 font-mono font-bold py-2 tracking-wider uppercase transition-colors">
+                {t('deduction_confirm')}
+              </button>
+            )}
+          </>
+        )}
       </div>
+    </div>
+  )
+}
+
+function PlayerSelect({ state, t, playerId, setPlayerId }: {
+  state: ReturnType<typeof useGame>['state']; t: ReturnType<typeof useGame>['t']
+  playerId: string; setPlayerId: (id: string) => void
+}) {
+  if (state.players.length <= 1) return null
+  return (
+    <div className="mb-4">
+      <div className="font-mono text-xs text-ink-400 uppercase tracking-widest mb-2">{t('lexicon_who')}</div>
+      <select value={playerId} onChange={e => setPlayerId(e.target.value)}
+        className="w-full bg-ink-800 border border-ink-600 px-3 py-2 font-mono text-sm text-white focus:outline-none focus:border-amber-500">
+        {state.players.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
+      </select>
     </div>
   )
 }
