@@ -92,7 +92,7 @@ export function GlossaryQuiz() {
           disabled={selectedOption === null || result !== null}
           className="w-full bg-amber-500 hover:bg-amber-400 disabled:opacity-40 disabled:cursor-not-allowed text-ink-950 font-mono font-bold py-2 tracking-wider uppercase transition-colors"
         >
-          Submit Answer
+          {t('deduction_confirm')}
         </button>
       </div>
     </div>

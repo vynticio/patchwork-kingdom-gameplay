@@ -4,18 +4,18 @@ export const glossaryTerms: Record<string, GlossaryTerm> = {
   TERM_PATENT_MEDICINE: {
     term: { en: 'patent medicine', he: 'תרופת פטנט' },
     quiz: {
-      question: { en: 'What was a "patent medicine" in 19th-century America?', he: 'מה הייתה "תרופת פטנט" באמריקה של המאה ה-19?' },
+      question: { en: 'Given the era\'s structural conditions, why could the patent-medicine trade grow to $75 million a year unchecked?', he: 'בהינתן התנאים המבניים של התקופה, מדוע יכלה תעשיית תרופות הפטנט לצמוח ל-75 מיליון דולר בשנה ללא בקרה?' },
       options: [
         {
-          text: { en: 'A drug tested and approved by the US Patent Office for medical safety', he: 'תרופה שנבדקה ואושרה על ידי משרד הפטנטים האמריקאי לבטיחות רפואית' },
+          text: { en: 'Manufacturers were uniquely dishonest profiteers preying on a gullible public', he: 'היצרנים היו רודפי בצע חסרי יושר במיוחד שטרפו על ציבור תמים' },
           is_correct: false,
         },
         {
-          text: { en: 'A commercially sold remedy with a trademarked name but no required ingredient disclosure — often containing alcohol, opium, or cocaine', he: 'תרופה הנמכרת מסחרית עם שם מסחרי אך ללא חשיפת רכיבים חובה — לעתים קרובות מכילה אלכוהול, אופיום או קוקאין' },
+          text: { en: 'No federal authority existed to require ingredient disclosure or test safety — the absence of any regulatory patch left the market entirely self-governing', he: 'לא הייתה רשות פדרלית שתחייב גילוי רכיבים או בדיקת בטיחות — היעדר כל טלאי רגולטורי הותיר את השוק שולט בעצמו לחלוטין' },
           is_correct: true,
         },
         {
-          text: { en: 'A medicine produced by government-licensed pharmacies', he: 'תרופה המיוצרת על ידי בתי מרקחת ממשלתיים מורשים' },
+          text: { en: 'Ordinary people had no access to trained physicians, so they had no alternative', he: 'לאנשים רגילים לא הייתה גישה לרופאים מוסמכים, כך שלא הייתה להם חלופה' },
           is_correct: false,
         },
       ],
@@ -24,18 +24,18 @@ export const glossaryTerms: Record<string, GlossaryTerm> = {
   TERM_FLEXNER: {
     term: { en: 'Flexner Report', he: 'דוח פלקסנר' },
     quiz: {
-      question: { en: 'The Flexner Report of 1910 primarily argued for:', he: 'דוח פלקסנר משנת 1910 טען בעיקר בעד:' },
+      question: { en: 'Why did the Flexner Report\'s call to close most US medical schools succeed so completely?', he: 'מדוע הצליחה כל כך קריאת דוח פלקסנר לסגור את רוב בתי הספר לרפואה בארה"ב?' },
       options: [
         {
-          text: { en: 'Building more medical schools to serve rural Americans', he: 'בניית עוד בתי ספר לרפואה לשרת אמריקאים כפריים' },
+          text: { en: 'Reformers were finally brave enough to stand up to corrupt diploma mills', he: 'המתקנים היו סוף-סוף אמיצים מספיק כדי להתעמת עם מפעלי תעודות מושחתים' },
           is_correct: false,
         },
         {
-          text: { en: 'Closing the majority of US medical schools and standardizing training on a German university model funded by elite philanthropy', he: 'סגירת רוב בתי הספר לרפואה בארה"ב ותקנון ההכשרה על מודל אוניברסיטה גרמנית ממומן על ידי נדבנות עלית' },
+          text: { en: 'It aligned with the organized profession\'s structural interest in restricting physician supply — fewer doctors meant higher status and incomes — and elite philanthropic money backed it with no public body to counterbalance', he: 'הוא תאם את האינטרס המבני של המקצוע המאורגן בהגבלת היצע הרופאים — פחות רופאים פירושו מעמד והכנסה גבוהים יותר — וכסף נדבנות עילית גיבה אותו ללא גוף ציבורי מאזן', },
           is_correct: true,
         },
         {
-          text: { en: 'Nationalizing medical education under federal control', he: 'הלאמת החינוך הרפואי תחת שליטה פדרלית' },
+          text: { en: 'A new federal licensing law enforced its recommendations nationwide', he: 'חוק רישוי פדרלי חדש אכף את המלצותיו ברחבי המדינה' },
           is_correct: false,
         },
       ],
@@ -44,18 +44,18 @@ export const glossaryTerms: Record<string, GlossaryTerm> = {
   TERM_STRUCTURAL_DEBT: {
     term: { en: 'structural debt', he: 'חוב מבני' },
     quiz: {
-      question: { en: 'In the context of healthcare policy, "structural debt" refers to:', he: 'בהקשר של מדיניות בריאות, "חוב מבני" מתייחס ל:' },
+      question: { en: 'What makes an institutional arrangement count as "structural debt" rather than just an old policy?', he: 'מה הופך הסדר מוסדי ל"חוב מבני" ולא סתם מדיניות ישנה?' },
       options: [
         {
-          text: { en: 'The national debt accumulated by funding Medicare and Medicaid', he: 'החוב הלאומי שנצבר ממימון מדיקר ומדיקייד' },
+          text: { en: 'It was, in hindsight, a mistake that everyone now agrees should be undone', he: 'בדיעבד הוא היה טעות שכולם מסכימים כעת שיש לבטל' },
           is_correct: false,
         },
         {
-          text: { en: 'The way early policy decisions create locked-in institutional patterns that constrain future choices, even when circumstances change', he: 'האופן שבו החלטות מדיניות מוקדמות יוצרות תבניות מוסדיות נעולות שמגבילות בחירות עתידיות, גם כשהנסיבות משתנות' },
+          text: { en: 'It persists and constrains future choices long after the conditions that created it are gone — later actors inherit it without ever having chosen it', he: 'הוא נמשך ומגביל בחירות עתידיות זמן רב לאחר שהתנאים שיצרו אותו חלפו — שחקנים מאוחרים יורשים אותו מבלי שבחרו בו מעולם' },
           is_correct: true,
         },
         {
-          text: { en: 'Hospital bonds issued to finance construction projects', he: 'אגרות חוב של בתי חולים שהונפקו למימון פרויקטי בנייה' },
+          text: { en: 'It is the monetary cost a government still owes for past health programs', he: 'זו העלות הכספית שממשלה עדיין חייבת עבור תוכניות בריאות מהעבר' },
           is_correct: false,
         },
       ],
@@ -104,18 +104,18 @@ export const glossaryTerms: Record<string, GlossaryTerm> = {
   TERM_JACOBSON: {
     term: { en: 'Jacobson v. Massachusetts', he: "ג'ייקובסון נ' מסצ'וסטס" },
     quiz: {
-      question: { en: 'What did the Supreme Court establish in Jacobson v. Massachusetts (1905)?', he: "מה קבע בית המשפט העליון בפרשת ג'ייקובסון נ' מסצ'וסטס (1905)?" },
+      question: { en: 'Given the structural conditions of the era, which pressure best explains why the Court upheld compulsory vaccination over individual liberty?', he: 'בהינתן התנאים המבניים של התקופה, איזה לחץ מסביר בצורה הטובה ביותר מדוע בית המשפט אישר חיסון חובה על פני חירות הפרט?' },
       options: [
         {
-          text: { en: 'That individuals have an absolute constitutional right to refuse medical treatment', he: 'שלאנשים יש זכות חוקתית מוחלטת לסרב לטיפול רפואי' },
+          text: { en: 'The justices personally valued public health more than they valued individual freedom', he: 'השופטים העריכו אישית את בריאות הציבור יותר מאשר את חירות הפרט' },
           is_correct: false,
         },
         {
-          text: { en: 'That states have the police power to mandate vaccinations for the common welfare, overriding individual liberty claims', he: 'שלמדינות יש סמכות שיטור לחייב חיסונים לטובת הכלל, תוך עקיפת תביעות חירות אישיות' },
+          text: { en: 'With no federal health authority and epidemics crossing state lines, state police power was the only enforceable tool the structure left open — the Court ratified the lever that already existed', he: 'בהיעדר רשות בריאות פדרלית ומגפות החוצות גבולות בין מדינות, סמכות השיטור של המדינה הייתה הכלי האכיף היחיד שהמבנה הותיר פתוח — בית המשפט אישרר את המנוף שכבר היה קיים' },
           is_correct: true,
         },
         {
-          text: { en: 'That the federal government, not states, controls public health law', he: 'שהממשל הפדרלי, ולא המדינות, שולט בחוק בריאות הציבור' },
+          text: { en: 'Federal public-health law already required the states to comply', he: 'חוק בריאות הציבור הפדרלי כבר חייב את המדינות לציית' },
           is_correct: false,
         },
       ],
@@ -184,18 +184,18 @@ export const glossaryTerms: Record<string, GlossaryTerm> = {
   TERM_HMO: {
     term: { en: 'Health Maintenance Organization (HMO)', he: 'ארגון תחזוקת בריאות (HMO)' },
     quiz: {
-      question: { en: 'What was the core theory behind the HMO Act of 1973?', he: 'מה הייתה התיאוריה המרכזית מאחורי חוק ה-HMO משנת 1973?' },
+      question: { en: 'Which earlier structural patch was the HMO model built to counteract?', he: 'איזה טלאי מבני קודם נועד מודל ה-HMO לנטרל?' },
       options: [
         {
-          text: { en: 'That government price controls on hospitals would reduce insurance premiums', he: 'שפיקוח ממשלתי על מחירים בבתי חולים יפחית את פרמיות הביטוח' },
+          text: { en: 'Doctors had simply grown greedy and needed to be policed', he: 'הרופאים פשוט נעשו חמדנים והיה צורך לפקח עליהם' },
           is_correct: false,
         },
         {
-          text: { en: 'That prepaid group practice would align physician incentives with keeping patients healthy rather than maximizing procedures', he: 'שפרקטיקה קבוצתית בתשלום מוקדם תיישר את תמריצי הרופאים עם שמירה על בריאות המטופלים במקום מיקסום פרוצדורות' },
+          text: { en: 'The fee-for-service incentive — paying physicians per procedure drove costs up without improving outcomes, so prepaid group practice was meant to flip the incentive toward keeping patients healthy', he: 'תמריץ התשלום-עבור-שירות — תשלום לרופאים לפי פרוצדורה העלה עלויות מבלי לשפר תוצאות, ולכן פרקטיקה קבוצתית בתשלום מוקדם נועדה להפוך את התמריץ לכיוון שמירה על בריאות המטופלים' },
           is_correct: true,
         },
         {
-          text: { en: 'That large employer groups could negotiate lower rates than individuals — creating market-based cost competition', he: 'שקבוצות מעסיקים גדולות יכולות לנהל משא ומתן על תעריפים נמוכים יותר מאנשים פרטיים — ויצרו תחרות עלויות מבוססת שוק' },
+          text: { en: 'The employer-group discount, which individuals could not match', he: 'הנחת קבוצת המעסיקים, שאנשים פרטיים לא יכלו להשתוות אליה' },
           is_correct: false,
         },
       ],
@@ -244,18 +244,18 @@ export const glossaryTerms: Record<string, GlossaryTerm> = {
   TERM_MEDICAID_GAP: {
     term: { en: 'Medicaid coverage gap', he: 'פער כיסוי מדיקייד' },
     quiz: {
-      question: { en: 'What created the Medicaid coverage gap after the ACA passed?', he: 'מה יצר את פער כיסוי המדיקייד לאחר מעבר ה-ACA?' },
+      question: { en: 'Why did making Medicaid expansion "optional" produce a coverage gap rather than just slower expansion?', he: 'מדוע הפיכת הרחבת המדיקייד ל"אופציונלית" יצרה פער כיסוי ולא רק הרחבה איטית יותר?' },
       options: [
         {
-          text: { en: 'Congress excluded childless adults from Medicaid eligibility in the original ACA text', he: 'הקונגרס אסר על זכאות מדיקייד למבוגרים ללא ילדים בטקסט המקורי של ה-ACA' },
+          text: { en: 'Congress deliberately wrote the poorest adults out of the law to save money', he: 'הקונגרס בכוונה הוציא את המבוגרים העניים ביותר מהחוק כדי לחסוך כסף' },
           is_correct: false,
         },
         {
-          text: { en: 'NFIB v. Sebelius (2012) made Medicaid expansion optional — states that refused left residents earning below the subsidy threshold with neither Medicaid nor exchange subsidies', he: 'NFIB נ\' סבליוס (2012) הפך את הרחבת מדיקייד לאופציונלית — מדינות שסירבו השאירו תושבים שהרוויחו מתחת לסף הסובסידיה ללא מדיקייד ולא סובסידיות בורסה' },
+          text: { en: 'The ACA built its subsidies assuming the poorest would be covered by Medicaid — so when states refused expansion, people below the poverty line fell beneath the subsidy floor and qualified for neither', he: 'ה-ACA בנה את הסובסידיות שלו בהנחה שהעניים ביותר יכוסו על ידי מדיקייד — ולכן כשמדינות סירבו להרחבה, אנשים מתחת לקו העוני נפלו אל מתחת לרצפת הסובסידיה ולא היו זכאים לאף אחת מהן' },
           is_correct: true,
         },
         {
-          text: { en: 'Budget sequestration in 2013 cut federal Medicaid matching funds below the level needed for expansion', he: 'הסדר ה-sequestration בתקציב 2013 קיצץ את כספי ההתאמה הפדרליים של מדיקייד מתחת לרמה הנדרשת להרחבה' },
+          text: { en: 'Federal budget cuts reduced the matching funds states needed to expand', he: 'קיצוצי תקציב פדרליים הפחיתו את כספי ההתאמה שמדינות נזקקו להם כדי להתרחב' },
           is_correct: false,
         },
       ],

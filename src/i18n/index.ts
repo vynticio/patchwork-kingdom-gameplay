@@ -73,11 +73,11 @@ const translations = {
     character_evolution: 'Character Evolution',
 
     // Glossary Quiz
-    glossary_quiz_title: 'Historical Term Quiz',
-    glossary_correct: 'Correct! +10 points',
-    glossary_wrong: 'Incorrect.',
+    glossary_quiz_title: 'Structural Inference',
+    glossary_correct: "That's the structural read. +10",
+    glossary_wrong: 'Not the structural cause — read the term, then reconsider.',
     glossary_close: 'Close',
-    clickable_hint: '(click highlighted terms for bonus points)',
+    clickable_hint: '(reason about highlighted terms for bonus points)',
 
     // Dilemma Modal
     dilemma_title: 'The Historical Dilemma',
@@ -314,11 +314,11 @@ const translations = {
     character_evolution: 'התפתחות דמות',
 
     // Glossary Quiz
-    glossary_quiz_title: 'חידון מונח היסטורי',
-    glossary_correct: 'נכון! +10 נקודות',
-    glossary_wrong: 'שגוי.',
+    glossary_quiz_title: 'הסקה מבנית',
+    glossary_correct: 'זו הקריאה המבנית. +10',
+    glossary_wrong: 'לא הסיבה המבנית — קרא את המונח ושקול מחדש.',
     glossary_close: 'סגור',
-    clickable_hint: '(לחץ על מונחים מסומנים לנקודות בונוס)',
+    clickable_hint: '(הסק לגבי מונחים מסומנים לנקודות בונוס)',
 
     // Dilemma Modal
     dilemma_title: 'הדילמה ההיסטורית',
