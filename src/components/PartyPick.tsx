@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useGame } from '../store/GameContext'
+import { GlossaryText } from '../utils/glossary'
 import { parties } from '../data/playerConfig'
 import type { PartyId } from '../types'
 
@@ -46,7 +47,7 @@ export function PartyPick() {
           {t('party_pick_step')} — <span style={{ color: player.color }}>{player.name}</span>
         </div>
         <h1 className="font-mono text-2xl font-bold text-white mb-2">{loc(currentDilemma.topic)}</h1>
-        <p className="font-mono text-sm text-ink-400 mb-6">{loc(currentDilemma.the_historical_dilemma)}</p>
+        <p className="font-mono text-sm text-ink-400 mb-6"><GlossaryText text={loc(currentDilemma.the_historical_dilemma)} /></p>
 
         {currentDilemma.priming_metric && (
           <div className="border border-violet-700 bg-violet-950/30 p-4 mb-6">
