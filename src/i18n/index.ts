@@ -29,7 +29,7 @@ const translations = {
     breaking_news: 'FROM THE RECORD',
     catalyst_year: 'Year',
     new_widget_unlocked: 'New Dashboard Widget Unlocked',
-    dismiss_catalyst: 'Continue →',
+    dismiss_catalyst: 'Continue',
 
     // Dashboard
     dashboard_title: 'The Investigation Dashboard',
@@ -240,7 +240,7 @@ const translations = {
     pass_ready: 'Ready',
     coming_soon: 'Coming soon',
     era_content_pending: 'This era is still being researched. Continue the timeline to skip.',
-    start_dilemma_cta: 'Confront the Decision →',
+    start_dilemma_cta: 'Confront the Decision',
 
     // Reveal panel (Task 8.1)
     reveal_party_positions: "Each party's historical position",

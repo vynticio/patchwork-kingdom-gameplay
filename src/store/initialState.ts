@@ -79,6 +79,7 @@ export const initialState: GameState = {
   chartData: initFullChartData(),
   currentVotes: [],
   votingPlayerIndex: 0,
+  votesScored: false,
   showPassScreen: false,
   characterAnswers: {},
   deductionResults: {},

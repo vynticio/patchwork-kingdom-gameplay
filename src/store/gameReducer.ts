@@ -207,14 +207,8 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         if (!activePatchIds.includes(debt.patch_id)) {
           activePatchIds = [...activePatchIds, debt.patch_id];
         }
-        for (const vote of state.currentVotes) {
-          const partyId = state.dilemmaPartyChoices[vote.playerId];
-          const partyPos = partyId ? dilemma.party_positions?.[partyId] : undefined;
-          const delta = partyPos != null
-            ? scorePartyVote(vote, partyPos, debt)
-            : scoreVote(vote, truth);
-          players = addPoints(players, vote.playerId, delta);
-        }
+        // NOTE: vote points are scored at reveal-entry (ADVANCE_TO_NEXT_PARTY_VOTER),
+        // so the reveal header matches its own breakdown. Patch/metrics apply here, on advance.
         const patchWidget: DashboardWidget = {
           id: `widget_patch_${debt.patch_id}`,
           type: 'patch_card',
@@ -258,6 +252,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         deductionResults: {},
         dilemmaPartyChoices: {},
         replayingPlayerId: null,
+        votesScored: false,
         phase: nextPhase,
       };
     }
@@ -276,6 +271,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         currentEraEventIndex: 0,
         currentVotes: [],
         votingPlayerIndex: 0,
+        votesScored: false,
         characterAnswers: {},
         deductionResults: {},
         phase: 'ERA_INTRO',
@@ -438,7 +434,28 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       }
       const nextVoterIndex = state.votingPlayerIndex + 1;
       const allVoted = nextVoterIndex >= state.defaultPlayerCount;
-      if (allVoted) return { ...state, phase: 'DILEMMA_REVEAL', showPassScreen: false };
+      if (allVoted) {
+        // Score votes here (once) so the reveal header reflects deduction + vote together,
+        // matching the per-player breakdown shown on the same screen. Patch/metrics still
+        // apply later on APPLY_DILEMMA_OUTCOME. Guarded so replays don't re-score.
+        let players = state.players;
+        if (!state.votesScored) {
+          const eraId = state.eraOrder[state.currentEraIndex];
+          const evt = state.currentEraEvents[state.currentEraEventIndex];
+          const dilemma = evt?.kind === 'dilemma' ? gameData.timeline.eras[eraId].dilemmas[evt.key] : null;
+          const truth = dilemma?.historical_truth_node;
+          if (truth) {
+            const debt = truth.structural_debt_generated;
+            for (const vote of state.currentVotes) {
+              const partyId = state.dilemmaPartyChoices[vote.playerId];
+              const partyPos = partyId ? dilemma!.party_positions?.[partyId] : undefined;
+              const delta = partyPos != null ? scorePartyVote(vote, partyPos, debt) : scoreVote(vote, truth);
+              players = addPoints(players, vote.playerId, delta);
+            }
+          }
+        }
+        return { ...state, players, votesScored: true, phase: 'DILEMMA_REVEAL', showPassScreen: false };
+      }
       const showPass = state.defaultPlayerCount > 1;
       return { ...state, votingPlayerIndex: nextVoterIndex, showPassScreen: showPass, phase: 'PARTY_PICK' };
     }

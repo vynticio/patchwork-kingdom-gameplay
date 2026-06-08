@@ -28,11 +28,15 @@ export function CatalystGate() {
   return (
     <div
       dir={dir}
-      className="fixed inset-0 z-40 flex flex-col items-center justify-center px-6 text-center"
+      // Scroll container (NOT flex-centered itself, to avoid clipping the top of tall content).
+      // The inner wrapper centers when content is short and grows past the viewport when tall —
+      // keeping the dismiss button reachable on short screens.
+      className="fixed inset-0 z-40 overflow-y-auto"
       // Inline near-opaque scrim: guarantees the staged fade-in text never fights
       // the parallax backdrop, regardless of crossfade state (was inconsistent).
       style={{ backgroundColor: 'rgba(8, 24, 45, 0.94)', backdropFilter: 'blur(2px)' }}
     >
+     <div className="min-h-full flex flex-col items-center justify-center px-6 py-12 text-center">
       {/* Year */}
       <div className="font-mono text-7xl md:text-9xl font-bold text-white tracking-tighter transition-opacity duration-700">
         {currentCatalyst.year}
@@ -83,6 +87,7 @@ export function CatalystGate() {
       >
         {t('dismiss_catalyst')} →
       </button>
+     </div>
     </div>
   )
 }

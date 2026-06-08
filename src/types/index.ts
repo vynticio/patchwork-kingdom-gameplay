@@ -394,6 +394,8 @@ export interface GameState {
   chartData: Record<string, DataPoint[]>;
   currentVotes: PlayerVote[];
   votingPlayerIndex: number;     // for hot-seat sequential voting
+  /** Guards vote scoring to once per dilemma — votes are scored at reveal-entry, and replays must not re-score. */
+  votesScored: boolean;
   showPassScreen: boolean;       // "pass device to next player"
   characterAnswers: Record<string, string>; // characterId -> optionId
   /** Per-dilemma deduction outcomes, playerId → result. Cleared with characterAnswers. */
