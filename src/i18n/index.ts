@@ -16,24 +16,27 @@ const translations = {
     setup_player_placeholder: 'Player {n}',
     setup_add_player: '+ Add Player',
     setup_remove_player: 'Remove',
-    start_game: 'Begin the Era →',
+    start_game: 'Enter the First Era →',
 
     // Era Intro
     era_label: 'Era',
     years_label: 'Years',
     theme_label: 'Historical Context',
     proceed_to_dashboard: 'Proceed to Investigation',
-    begin_investigation: 'Begin Investigation →',
+    begin_investigation: 'Open the Dashboard →',
 
     // Catalyst Gate
-    breaking_news: '⚡ BREAKING HISTORICAL EVENT',
+    breaking_news: 'FROM THE RECORD',
     catalyst_year: 'Year',
     new_widget_unlocked: 'New Dashboard Widget Unlocked',
-    dismiss_catalyst: 'Continue to Investigation',
+    dismiss_catalyst: 'Continue →',
 
     // Dashboard
     dashboard_title: 'The Investigation Dashboard',
     widgets_active: 'widgets active',
+    dashboard_gathering: 'Gathering Evidence',
+    dashboard_patch_one: 'Structural Patch in Play',
+    dashboard_patch_many: 'Structural Patches in Play',
     infant_mortality: 'Infant Mortality Rate',
     life_expectancy: 'Life Expectancy (US)',
     proceed_to_characters: 'Begin This Dilemma',
@@ -47,7 +50,7 @@ const translations = {
     state_info_title: 'State Information',
     political_control: 'Political Control',
     local_regulations: 'Active Regulations',
-    no_state_selected: 'Click a state on the map to see details',
+    no_state_selected: 'Select a state to inspect its regulations',
     map_markers_label: 'Historical Sites',
 
     // Metric Panel
@@ -105,7 +108,7 @@ const translations = {
     patches_label: 'Active System Patches',
     next_era: 'Proceed to Next Era',
     game_over_title: 'The Final Ledger',
-    game_over_subtitle: 'You have navigated two eras of American healthcare history. The patches you allowed define the system future generations inherit.',
+    game_over_subtitle: 'You have navigated {n} eras of American healthcare history. The patches you allowed define the system future generations inherit.',
     winner_label: 'Historical Champion',
     play_again: 'Start New Game',
     final_metrics: 'Final System State',
@@ -210,18 +213,18 @@ const translations = {
     party_pick_confirm: 'Confirm party',
     party_deduction_step: 'Think like your party',
     deduction_prompt_intro: 'A question for your party:',
-    deduction_confirm: 'Submit answer',
+    deduction_confirm: 'Lock In Reasoning',
     party_vote_step: 'Cast your party vote',
     vote_party_question: 'Which option did your party historically advocate for?',
     vote_party_subtitle: 'Predict your party — not the country.',
-    party_vote_confirm: 'Confirm vote',
+    party_vote_confirm: 'Cast This Prediction',
     party_vote_skip: 'Skip',
     priming_metric_label: 'Context',
     pass_device_to: 'Pass device to',
     pass_ready: 'Ready',
     coming_soon: 'Coming soon',
     era_content_pending: 'This era is still being researched. Continue the timeline to skip.',
-    start_dilemma_cta: 'Begin dilemma',
+    start_dilemma_cta: 'Confront the Decision →',
 
     // Reveal panel (Task 8.1)
     reveal_party_positions: "Each party's historical position",
@@ -233,6 +236,7 @@ const translations = {
     reveal_deduction_label: 'Deduction',
     reveal_vote_label: 'Vote',
     reveal_correct_was: 'The correct reasoning was:',
+    deduction_locked: '✓ Reasoning locked — revealed after the vote',
 
     // Replay (Task 8.2)
     replay_label: 'Explore',
@@ -271,6 +275,9 @@ const translations = {
     // Dashboard
     dashboard_title: 'לוח הבקרה החקירה',
     widgets_active: 'ווידג\'טים פעילים',
+    dashboard_gathering: 'אוסף ראיות',
+    dashboard_patch_one: 'טלאי מבני פעיל',
+    dashboard_patch_many: 'טלאים מבניים פעילים',
     infant_mortality: 'תמותת תינוקות',
     life_expectancy: 'תוחלת חיים (ארה"ב)',
     proceed_to_characters: 'התחל דילמה זו',
@@ -342,7 +349,7 @@ const translations = {
     patches_label: 'טלאי מערכת פעילים',
     next_era: 'המשך לעידן הבא',
     game_over_title: 'הספר הסופי',
-    game_over_subtitle: 'ניווטת שני עידנים של היסטוריית הבריאות האמריקאית. הטלאים שאפשרת מגדירים את המערכת שהדורות הבאים יורשים.',
+    game_over_subtitle: 'ניווטת {n} עידנים של היסטוריית הבריאות האמריקאית. הטלאים שאפשרת מגדירים את המערכת שהדורות הבאים יורשים.',
     winner_label: 'אלוף היסטורי',
     play_again: 'התחל משחק חדש',
     final_metrics: 'מצב מערכת סופי',
@@ -470,6 +477,7 @@ const translations = {
     reveal_deduction_label: 'הסקה',
     reveal_vote_label: 'הצבעה',
     reveal_correct_was: 'ההנמקה הנכונה הייתה:',
+    deduction_locked: '✓ ההנמקה ננעלה — תיחשף אחרי ההצבעה',
 
     // Replay (Task 8.2)
     replay_label: 'חקור',

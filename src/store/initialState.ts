@@ -75,6 +75,7 @@ export const initialState: GameState = {
     market_capitalization_private: 50,
     institutional_debt_index: 0,
   },
+  macroMetricsPrev: {},
   chartData: initFullChartData(),
   currentVotes: [],
   votingPlayerIndex: 0,

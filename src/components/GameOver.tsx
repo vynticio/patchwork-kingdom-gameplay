@@ -5,8 +5,9 @@ import { MetricsPanel } from './MetricsPanel'
 const MEDALS = ['🥇', '🥈', '🥉', '']
 
 export function GameOver() {
-  const { dispatch, t, loc, sortedPlayers, activePatchDetails } = useGame()
+  const { state, dispatch, t, loc, sortedPlayers, activePatchDetails } = useGame()
   const winner = sortedPlayers[0]
+  const eraCount = state.eraOrder.length
 
   return (
     <Layout>
@@ -16,7 +17,7 @@ export function GameOver() {
             ◈ THE FINAL LEDGER ◈
           </div>
           <h1 className="font-mono text-3xl font-bold text-white mb-3">{t('game_over_title')}</h1>
-          <p className="font-mono text-sm text-ink-400 max-w-lg mx-auto">{t('game_over_subtitle')}</p>
+          <p className="font-mono text-sm text-ink-400 max-w-lg mx-auto">{t('game_over_subtitle', { n: eraCount })}</p>
         </div>
 
         {winner && (

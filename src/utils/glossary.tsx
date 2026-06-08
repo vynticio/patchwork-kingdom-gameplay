@@ -1,13 +1,17 @@
 import { gameData } from '../data/gameData'
 import { useGame } from '../store/GameContext'
+import { selectUnlockedGlossaryTermIds } from '../engine/selectors'
 
 export function GlossaryText({ text }: { text: string }) {
   const { state, dispatch } = useGame()
   const terms = gameData.glossary.clickable_terms
   const lang = state.language
 
+  // Only highlight terms whose concept is active by the current era (no spoilers).
+  const unlockedIds = selectUnlockedGlossaryTermIds(state)
   const termMap: Record<string, string> = {}
   for (const [id, gt] of Object.entries(terms)) {
+    if (!unlockedIds.has(id)) continue
     const termStr = typeof gt.term === 'object' ? gt.term[lang] : gt.term
     termMap[termStr.toLowerCase()] = id
   }

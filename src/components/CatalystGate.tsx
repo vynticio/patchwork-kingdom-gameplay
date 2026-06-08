@@ -43,7 +43,7 @@ export function CatalystGate() {
         className={`mt-8 max-w-3xl transition-all duration-700 ${visible('title') ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}
       >
         <div className="font-mono text-xs text-rose-400 uppercase tracking-widest mb-3">
-          ⚡ {t('breaking_news')}
+          ◆ {t('breaking_news')} · {currentCatalyst.year}
         </div>
         <h1 className="font-mono text-3xl md:text-5xl font-bold text-white leading-tight">
           {loc(currentCatalyst.title)}

@@ -28,7 +28,11 @@ export function Dashboard() {
                 </span>
               </span>
             ) : (
-              <>{t('dashboard_title')} — {dashboardWidgets.length} {t('widgets_active')}</>
+              <>
+                {t('dashboard_title')} — {state.activePatchIds.length === 0
+                  ? t('dashboard_gathering')
+                  : `${state.activePatchIds.length} ${t(state.activePatchIds.length === 1 ? 'dashboard_patch_one' : 'dashboard_patch_many')}`}
+              </>
             )}
           </div>
           {!isReviewing && isDilemmaNext && (

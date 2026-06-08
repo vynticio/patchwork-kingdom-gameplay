@@ -368,6 +368,9 @@ export interface GameState {
   activePatchIds: string[];
   dashboardWidgets: DashboardWidget[];
   macroMetrics: MacroMetrics;
+  /** Metric values before the most recent patch — drives the delta animation on the
+   *  dashboard so players SEE the system shift. Empty until the first patch applies. */
+  macroMetricsPrev: MacroMetrics;
   chartData: Record<string, DataPoint[]>;
   currentVotes: PlayerVote[];
   votingPlayerIndex: number;     // for hot-seat sequential voting

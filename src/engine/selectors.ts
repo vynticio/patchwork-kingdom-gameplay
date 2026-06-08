@@ -1,8 +1,25 @@
 import type { GameState, LS, EntityNode, EntityEdge, EraEventRef } from '../types';
 import type { Era, Dilemma, Player, Character, CharacterEvolution, CatalystEvent } from '../types';
 import { gameData } from '../data/gameData';
+import { glossaryTermUnlockEra } from '../data/glossary';
 import { scoreDeduction } from './scoring';
 import { parseEraYears } from '../utils/eraYears';
+
+/**
+ * Glossary term IDs whose concept is historically active by the current era.
+ * Hides future-era terms (Medicare, HMO, ERISA…) during earlier eras — same
+ * spoiler-prevention principle as the chart reveal horizon. During era review
+ * (viewingEraIndex set) the bound is the furthest era the player has reached.
+ */
+export function selectUnlockedGlossaryTermIds(state: GameState): Set<string> {
+  const maxEra = Math.max(state.currentEraIndex, state.viewingEraIndex ?? 0);
+  const unlocked = new Set<string>();
+  for (const termId of Object.keys(gameData.glossary.clickable_terms)) {
+    const unlockAt = glossaryTermUnlockEra[termId] ?? 0;
+    if (unlockAt <= maxEra) unlocked.add(termId);
+  }
+  return unlocked;
+}
 
 /**
  * The last year of history the player is allowed to see.

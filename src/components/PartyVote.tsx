@@ -29,6 +29,11 @@ export function PartyVote() {
         <div className="font-mono text-xs text-ink-500 uppercase mb-2">
           {t('party_vote_step')} — <span style={{ color: player.color }}>{player.name}</span>
         </div>
+        {state.deductionResults[player.id] && (
+          <div className="font-mono text-[11px] text-emerald-500/80 mb-2">
+            {t('deduction_locked')}
+          </div>
+        )}
         <div className="border border-ink-700 bg-ink-900 p-5 mb-4">
           <div className="font-mono text-xs uppercase mb-1" style={{ color: party.color }}>
             {loc(party.name)}

@@ -1,12 +1,16 @@
 import { useState } from 'react'
 import { useGame } from '../store/GameContext'
 import { gameData } from '../data/gameData'
+import { selectUnlockedGlossaryTermIds } from '../engine/selectors'
 
 export function GlossaryPanel() {
   const { state, dispatch, t, loc, actions, currentVoter } = useGame()
   const [search, setSearch] = useState('')
 
+  // Spoiler guard: only terms whose concept is active by the current era.
+  const unlockedIds = selectUnlockedGlossaryTermIds(state)
   const allTerms = Object.entries(gameData.glossary.clickable_terms)
+    .filter(([id]) => unlockedIds.has(id))
   const filtered = search.trim()
     ? allTerms.filter(([, gt]) =>
         loc(gt.term).toLowerCase().includes(search.toLowerCase())

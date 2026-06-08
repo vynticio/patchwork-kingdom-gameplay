@@ -20,11 +20,17 @@ export function EntityGraphWidget({ widget: _widget }: { widget: DashboardWidget
   const simNodes = useForceSimulation(nodes, edges, W, H)
   const posMap = new Map(simNodes.map(n => [n.id, { x: n.x, y: n.y }]))
 
-  if (nodes.length === 0) {
+  // A single unconnected node conveys nothing about a *causal* graph and reads as a
+  // broken empty box. Hold the empty state until there's at least one relationship.
+  if (nodes.length < 2 || edges.length === 0) {
     return (
-      <div className="flex items-center justify-center h-full">
-        <span className="font-mono text-xs text-ink-600">
-          No institutions yet — complete a dilemma to populate the graph.
+      <div className="flex flex-col items-center justify-center h-full gap-2 px-6 text-center">
+        <span className="font-mono text-2xl text-ink-700">⊶</span>
+        <span className="font-mono text-xs text-ink-500 leading-relaxed">
+          No connections mapped yet.
+        </span>
+        <span className="font-mono text-[10px] text-ink-600 leading-relaxed">
+          As institutions act on each other across dilemmas, their links will be drawn here.
         </span>
       </div>
     )

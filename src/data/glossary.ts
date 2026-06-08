@@ -262,3 +262,26 @@ export const glossaryTerms: Record<string, GlossaryTerm> = {
     },
   },
 };
+
+/**
+ * Earliest era index at which each term becomes historically active and may be
+ * shown. Prevents future-era spoilers (e.g. Medicare, HMO, ERISA in the Gilded
+ * Age). Assigned by the history of the concept, not by literal string scans
+ * (which false-hit on foreshadowing mentions). Terms absent here default to 0.
+ * Era order: 0 Gilded · 1 Progressive · 2 New Deal · 3 Great Society · 4 Managed Care · 5 ACA.
+ */
+export const glossaryTermUnlockEra: Record<string, number> = {
+  TERM_PATENT_MEDICINE: 0,
+  TERM_JACOBSON: 0,        // 1905 ruling, cited in the Gilded smallpox reveal
+  TERM_STRUCTURAL_DEBT: 0, // foundational meta-concept, taught up front
+  TERM_FLEXNER: 1,         // 1910
+  TERM_AALL: 1,            // ~1915
+  TERM_EMPLOYER_SPONSORED: 2, // WWII wage controls
+  TERM_BLUE_CROSS: 2,      // 1929–30s
+  TERM_FEE_FOR_SERVICE: 2,
+  TERM_MEDICARE: 3,        // 1965
+  TERM_HMO: 4,             // 1973
+  TERM_ERISA: 4,           // 1974
+  TERM_INDIVIDUAL_MANDATE: 5, // ACA
+  TERM_MEDICAID_GAP: 5,       // ACA
+};

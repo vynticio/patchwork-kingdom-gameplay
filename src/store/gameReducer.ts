@@ -244,6 +244,8 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       return {
         ...state,
         macroMetrics,
+        // Snapshot pre-patch values so the dashboard can animate the shift.
+        macroMetricsPrev: truth ? state.macroMetrics : state.macroMetricsPrev,
         activePatchIds,
         players,
         dashboardWidgets,
