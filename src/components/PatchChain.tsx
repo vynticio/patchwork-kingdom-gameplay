@@ -10,11 +10,23 @@ const ERA_LABELS: Record<string, string> = {
   E_ACA_ERA:      '2009–2020',
 }
 
-const COL_W = 160
-const ROW_H  = 52
-const PAD    = 24
-const BOX_W  = 142
-const BOX_H  = 38
+const COL_W = 220
+const ROW_H  = 84
+const PAD    = 28
+const BOX_W  = 196
+const BOX_H  = 64
+
+// Split a label into up to 2 lines of <= ~24 chars on word boundaries.
+function wrapLabel(label: string, max = 24): string[] {
+  const words = label.split(' ')
+  const lines: string[] = ['']
+  for (const w of words) {
+    const i = lines.length - 1
+    if ((lines[i] + ' ' + w).trim().length <= max) lines[i] = (lines[i] + ' ' + w).trim()
+    else lines.push(w)
+  }
+  return lines.slice(0, 2)
+}
 
 export function PatchChain() {
   const { state } = useGame()
@@ -58,7 +70,7 @@ export function PatchChain() {
             x={PAD + col * COL_W + BOX_W / 2}
             y={PAD + 14}
             textAnchor="middle"
-            fontSize="8"
+            fontSize="11"
             fill="#64748b"
           >
             {ERA_LABELS[eraId] ?? eraId}
@@ -117,8 +129,6 @@ export function PatchChain() {
           const pos = positions[patchId]
           if (!pos) return null
           const isActive = activePatchIds.has(patchId)
-          const truncLabel = node.label.length > 28 ? node.label.slice(0, 26) + '…' : node.label
-
           return (
             <g key={patchId} transform={`translate(${pos.x},${pos.y})`}>
               <rect
@@ -131,13 +141,12 @@ export function PatchChain() {
                 opacity={isActive ? 1 : 0.65}
               />
               {/* patch ID */}
-              <text x={5} y={13} fontSize="6" fill={isActive ? '#f43f5e80' : '#334155'}>
-                {patchId}
-              </text>
-              {/* label */}
-              <text x={5} y={26} fontSize="7" fill={isActive ? '#e2e8f0' : '#475569'}>
-                {truncLabel}
-              </text>
+              <text x={8} y={16} fontSize="9" fill={isActive ? '#f43f5e80' : '#475569'}>{patchId}</text>
+              {/* wrapped label */}
+              {wrapLabel(node.label).map((line, i) => (
+                <text key={i} x={8} y={34 + i * 15} fontSize="12" fontWeight="bold"
+                      fill={isActive ? '#e2e8f0' : '#64748b'}>{line}</text>
+              ))}
               {/* active indicator */}
               {isActive && (
                 <circle cx={BOX_W - 8} cy={8} r={3} fill="#f43f5e" />
