@@ -62,7 +62,7 @@ function landOnDashboard(
 function snapshotCheckpoint(s: GameState): Checkpoint {
   return {
     currentEraIndex: s.currentEraIndex,
-    currentEraEvents: s.currentEraEvents,
+    currentEraEvents: [...s.currentEraEvents],
     currentEraEventIndex: s.currentEraEventIndex,
     macroMetrics: { ...s.macroMetrics },
     macroMetricsPrev: { ...s.macroMetricsPrev },

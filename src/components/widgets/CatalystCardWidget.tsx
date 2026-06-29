@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useGame } from '../../store/GameContext'
 import type { DashboardWidget } from '../../types'
 import { GlossaryText } from '../../utils/glossary'
@@ -10,6 +10,10 @@ export function CatalystCardWidget({ widget }: { widget: DashboardWidget }) {
 
   const catalystId = catalystData?.catalystId
   const hasCheckpoint = !!catalystId && !!state.checkpoints[catalystId]
+
+  // Reset the destructive confirm prompt if this component instance is reused for a
+  // different catalyst (grid re-order / unmount-remount), so it never shows pre-armed.
+  useEffect(() => { setConfirming(false) }, [catalystId])
 
   function handleRewindClick() {
     setConfirming(true)
