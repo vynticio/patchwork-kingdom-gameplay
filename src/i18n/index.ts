@@ -281,6 +281,12 @@ const translations = {
     // Replay (Task 8.2)
     replay_label: 'Explore',
     replay_try_other_party: 'Replay as another party (unscored)',
+
+    // Catalyst rewind (Task 5)
+    rewind_here: 'Rewind here ↺',
+    rewind_confirm: 'Discard progress & replay from here?',
+    rewind_confirm_yes: 'Rewind',
+    rewind_cancel: 'Cancel',
   },
   he: {
     // App
@@ -562,6 +568,12 @@ const translations = {
     // Replay (Task 8.2)
     replay_label: 'חקור',
     replay_try_other_party: 'שחק מחדש כמפלגה אחרת (ללא ניקוד)',
+
+    // Catalyst rewind (Task 5)
+    rewind_here: 'חזור לכאן ↺',
+    rewind_confirm: 'לבטל התקדמות ולשחק מחדש מנקודה זו?',
+    rewind_confirm_yes: 'חזור',
+    rewind_cancel: 'ביטול',
   },
 } as const;
 

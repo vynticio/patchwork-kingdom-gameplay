@@ -235,6 +235,7 @@ export interface DashboardWidget {
   }
   catalystData?: {
     year: number
+    catalystId: string
   }
   chartData?: {
     chartId: string
@@ -383,6 +384,22 @@ export interface GameData {
   };
 }
 
+// ─── Checkpoint ───────────────────────────────────────────────────────────────
+/** A snapshot of all gameplay-mutating state taken the first time a catalyst gate
+ *  is entered. Used by REWIND_TO_CATALYST to restore the game to that exact moment. */
+export interface Checkpoint {
+  currentEraIndex: number;
+  currentEraEvents: EraEventRef[];
+  currentEraEventIndex: number;
+  macroMetrics: MacroMetrics;
+  macroMetricsPrev: MacroMetrics;
+  activePatchIds: string[];
+  dashboardWidgets: DashboardWidget[];
+  chartData: Record<string, DataPoint[]>;
+  players: Player[];                 // scores reset on rewind
+  walkthroughSeenIds: string[];
+}
+
 // ─── Game Engine State ────────────────────────────────────────────────────────
 export type EraEventRef =
   | { kind: 'catalyst'; key: string; year: number }
@@ -463,4 +480,7 @@ export interface GameState {
     deductionCorrect: boolean;
   }>;
   replayingPlayerId: string | null;
+  /** Keyed by catalyst id. Snapshot of gameplay state taken the first time each catalyst
+   *  gate is entered — so the player can rewind and replay from that point. */
+  checkpoints: Record<string, Checkpoint>;
 }

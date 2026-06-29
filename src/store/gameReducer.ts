@@ -1,4 +1,4 @@
-import type { GameState, GamePhase, PlayerVote, DashboardWidget, Dilemma, PartyId, StakeLevel } from '../types';
+import type { GameState, GamePhase, PlayerVote, DashboardWidget, Dilemma, PartyId, StakeLevel, Checkpoint } from '../types';
 import { gameData } from '../data/gameData';
 import { institutionalEntities } from '../data/orgs';
 import { playerColors } from '../data/playerConfig';
@@ -58,6 +58,32 @@ function landOnDashboard(
   };
 }
 
+// ─── Checkpoint helpers ───────────────────────────────────────────────────────
+function snapshotCheckpoint(s: GameState): Checkpoint {
+  return {
+    currentEraIndex: s.currentEraIndex,
+    currentEraEvents: s.currentEraEvents,
+    currentEraEventIndex: s.currentEraEventIndex,
+    macroMetrics: { ...s.macroMetrics },
+    macroMetricsPrev: { ...s.macroMetricsPrev },
+    activePatchIds: [...s.activePatchIds],
+    dashboardWidgets: [...s.dashboardWidgets],
+    chartData: Object.fromEntries(Object.entries(s.chartData).map(([k, v]) => [k, [...v]])),
+    players: s.players.map(p => ({ ...p, termStates: { ...p.termStates } })),
+    walkthroughSeenIds: [...s.walkthroughSeenIds],
+  };
+}
+
+/** Record a checkpoint keyed by the catalyst id the player is about to see (first time only).
+ *  `eventIndex` is the index into `baseState.currentEraEvents` for the catalyst gate. */
+function withCatalystCheckpoint(baseState: GameState, eventIndex: number): GameState {
+  const evt = baseState.currentEraEvents[eventIndex];
+  if (evt?.kind !== 'catalyst') return baseState;
+  if (baseState.checkpoints[evt.key]) return baseState;   // first encounter only
+  const snap = snapshotCheckpoint({ ...baseState, currentEraEventIndex: eventIndex });
+  return { ...baseState, checkpoints: { ...baseState.checkpoints, [evt.key]: snap } };
+}
+
 // ─── Action Types ──────────────────────────────────────────────────────────────
 export type GameAction =
   | { type: 'SET_LANGUAGE'; lang: 'en' | 'he' }
@@ -88,7 +114,8 @@ export type GameAction =
   | { type: 'ADVANCE_TO_NEXT_PARTY_VOTER' }
   | { type: 'REPLAY_DILEMMA_AS_PARTY'; playerId: string; partyId: PartyId }
   | { type: 'SKIP_GATED_DILEMMA' }
-  | { type: 'RESTART_GAME' };
+  | { type: 'RESTART_GAME' }
+  | { type: 'REWIND_TO_CATALYST'; catalystId: string };
 
 // ─── Reducer ───────────────────────────────────────────────────────────────────
 export function gameReducer(state: GameState, action: GameAction): GameState {
@@ -151,7 +178,8 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       // If a catalyst opens the era, defer the chart walkthroughs until the dashboard is first
       // reached (after the catalyst is dismissed). Otherwise land on the dashboard now.
       if (firstEvent?.kind === 'catalyst') {
-        return { ...baseState, walkthroughQueue: [], phase: 'CATALYST_GATE' };
+        const gated = withCatalystCheckpoint(baseState, 0);
+        return { ...gated, walkthroughQueue: [], phase: 'CATALYST_GATE' };
       }
       return { ...baseState, ...landOnDashboard(baseState, 0) };
     }
@@ -181,7 +209,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
           sourceType: 'catalyst',
           unlockedAtEraIndex: state.currentEraIndex,
           size: 'small',
-          catalystData: { year: catalyst.year },
+          catalystData: { year: catalyst.year, catalystId: catalyst.id },
         }
         if (!newDashboardWidgets.some(w => w.id === catalystWidget.id)) {
           newDashboardWidgets = [...newDashboardWidgets, catalystWidget]
@@ -199,7 +227,10 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       };
 
       if (!nextEvent) return { ...baseState, walkthroughQueue: [], phase: 'ERA_SCORE_BOARD' };
-      if (nextEvent.kind === 'catalyst') return { ...baseState, walkthroughQueue: [], phase: 'CATALYST_GATE' };
+      if (nextEvent.kind === 'catalyst') {
+        const gated = withCatalystCheckpoint(baseState, nextEventIndex);
+        return { ...gated, walkthroughQueue: [], phase: 'CATALYST_GATE' };
+      }
       return { ...baseState, ...landOnDashboard(baseState, nextEventIndex) };
     }
 
@@ -273,7 +304,10 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       };
 
       if (!nextEvent) return { ...baseState, walkthroughQueue: [], phase: 'ERA_SCORE_BOARD' };
-      if (nextEvent.kind === 'catalyst') return { ...baseState, walkthroughQueue: [], phase: 'CATALYST_GATE' };
+      if (nextEvent.kind === 'catalyst') {
+        const gated = withCatalystCheckpoint(baseState, nextEventIndex);
+        return { ...gated, walkthroughQueue: [], phase: 'CATALYST_GATE' };
+      }
       return { ...baseState, ...landOnDashboard(baseState, nextEventIndex) };
     }
 
@@ -493,7 +527,10 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       const skipNext = state.currentEraEvents[skipNextIdx];
       const baseState: GameState = { ...state, currentEraEventIndex: skipNextIdx };
       if (!skipNext) return { ...baseState, walkthroughQueue: [], phase: 'ERA_SCORE_BOARD' };
-      if (skipNext.kind === 'catalyst') return { ...baseState, walkthroughQueue: [], phase: 'CATALYST_GATE' };
+      if (skipNext.kind === 'catalyst') {
+        const gated = withCatalystCheckpoint(baseState, skipNextIdx);
+        return { ...gated, walkthroughQueue: [], phase: 'CATALYST_GATE' };
+      }
       return { ...baseState, ...landOnDashboard(baseState, skipNextIdx) };
     }
 
@@ -504,6 +541,38 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
 
     case 'EXIT_ERA_REVIEW':
       return { ...state, viewingEraIndex: null };
+
+    case 'REWIND_TO_CATALYST': {
+      const cp = state.checkpoints[action.catalystId];
+      if (!cp) return state;
+      return {
+        ...state,
+        currentEraIndex: cp.currentEraIndex,
+        currentEraEvents: cp.currentEraEvents,
+        currentEraEventIndex: cp.currentEraEventIndex,
+        macroMetrics: cp.macroMetrics,
+        macroMetricsPrev: cp.macroMetricsPrev,
+        activePatchIds: cp.activePatchIds,
+        dashboardWidgets: cp.dashboardWidgets,
+        chartData: cp.chartData,
+        players: cp.players,
+        walkthroughSeenIds: cp.walkthroughSeenIds,
+        viewingEraIndex: null,
+        walkthroughQueue: [],
+        walkthroughBatchTotal: 0,
+        activeWidgetWalkthroughId: null,
+        currentVotes: [],
+        votingPlayerIndex: 0,
+        votesScored: false,
+        showPassScreen: false,
+        characterAnswers: {},
+        deductionResults: {},
+        dilemmaPartyChoices: {},
+        replayingPlayerId: null,
+        phase: 'CATALYST_GATE',
+        // checkpoints map intentionally preserved (can rewind again)
+      };
+    }
 
     case 'RESTART_GAME':
       return { ...initialState, language: state.language };

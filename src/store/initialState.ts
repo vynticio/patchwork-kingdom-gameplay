@@ -94,4 +94,5 @@ export const initialState: GameState = {
   dilemmaPartyChoices: {},
   replayHistory: [],
   replayingPlayerId: null,
+  checkpoints: {},
 };
