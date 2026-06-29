@@ -1,20 +1,16 @@
 import { useState } from 'react'
 import { useGame } from '../../store/GameContext'
 import { useForceSimulation } from '../../hooks/useForceSimulation'
-import type { DashboardWidget, EntityNode } from '../../types'
+import { RELATION_COLORS } from '../../engine/selectors'
+import type { DashboardWidget, EntityNode, RelationType } from '../../types'
 
 const NODE_RADIUS = 18
-
-const LEGEND_ITEMS = [
-  { type: 'character', color: '#f59e0b', label: 'Actor' },
-  { type: 'organization', color: '#3b82f6', label: 'Institution / Org' },
-]
 
 const W = 500
 const H = 320
 
 export function EntityGraphWidget({ widget: _widget }: { widget: DashboardWidget }) {
-  const { orgEntityGraph, loc } = useGame()
+  const { orgEntityGraph, loc, t } = useGame()
   const { nodes, edges } = orgEntityGraph
   const [selectedNode, setSelectedNode] = useState<EntityNode | null>(null)
 
@@ -37,6 +33,14 @@ export function EntityGraphWidget({ widget: _widget }: { widget: DashboardWidget
     )
   }
 
+  // Collect distinct relation types present in current edges for the legend
+  const presentRelationTypes = Array.from(
+    new Set(edges.map(e => e.relationType).filter((rt): rt is RelationType => rt != null))
+  )
+
+  // Build a node lookup map for the relationship detail panel
+  const nodeById = new Map(nodes.map(n => [n.id, n]))
+
   return (
     <div className="h-full flex flex-col gap-1">
       {/* SVG canvas */}
@@ -47,21 +51,41 @@ export function EntityGraphWidget({ widget: _widget }: { widget: DashboardWidget
           viewBox={`0 0 ${W} ${H}`}
           preserveAspectRatio="xMidYMid meet"
         >
+          {/* Arrowhead markers — one per relation type */}
+          <defs>
+            {Object.entries(RELATION_COLORS).map(([type, color]) => (
+              <marker
+                key={type}
+                id={`arrow-${type}`}
+                markerWidth={6}
+                markerHeight={6}
+                refX={5}
+                refY={3}
+                orient="auto"
+              >
+                <path d="M0,0 L0,6 L6,3 z" fill={color} />
+              </marker>
+            ))}
+          </defs>
+
           {/* Edges */}
           {edges.map(edge => {
             const sid = typeof edge.source === 'string' ? edge.source : (edge.source as any).id
             const tid = typeof edge.target === 'string' ? edge.target : (edge.target as any).id
             const s = posMap.get(sid)
-            const t = posMap.get(tid)
-            if (!s || !t) return null
+            const tPos = posMap.get(tid)
+            if (!s || !tPos) return null
+            const edgeColor = edge.relationType ? RELATION_COLORS[edge.relationType] : '#4b5563'
+            const markerId = edge.relationType ? `arrow-${edge.relationType}` : undefined
             return (
               <line
                 key={edge.id}
                 x1={s.x} y1={s.y}
-                x2={t.x} y2={t.y}
-                stroke="#4b5563"
+                x2={tPos.x} y2={tPos.y}
+                stroke={edgeColor}
                 strokeWidth={edge.weight}
-                strokeOpacity={0.45}
+                strokeOpacity={0.7}
+                markerEnd={markerId ? `url(#${markerId})` : undefined}
               />
             )
           })}
@@ -97,42 +121,83 @@ export function EntityGraphWidget({ widget: _widget }: { widget: DashboardWidget
       </div>
 
       {/* Selected node detail */}
-      {selectedNode && (
-        <div
-          className="border-t px-2 py-1.5 flex items-start gap-2 flex-shrink-0"
-          style={{ borderColor: selectedNode.color + '40' }}
-        >
-          <span className="text-sm flex-shrink-0 mt-0.5">
-            {selectedNode.emoji ?? '●'}
-          </span>
-          <div className="min-w-0">
-            <div className="font-mono text-xs font-bold text-white truncate">
-              {loc(selectedNode.label)}
-            </div>
-            <div className="font-mono text-[10px] text-ink-500 uppercase tracking-widest">
-              {selectedNode.type}
-            </div>
-            {selectedNode.sublabel && (
-              <div className="font-mono text-[10px] text-ink-400 mt-0.5">
-                {loc(selectedNode.sublabel)}
-              </div>
-            )}
-          </div>
-          <button
-            className="ms-auto font-mono text-xs text-ink-600 hover:text-ink-400 flex-shrink-0"
-            onClick={() => setSelectedNode(null)}
+      {selectedNode && (() => {
+        // Find all edges touching this node
+        const relatedEdges = edges.filter(edge => {
+          const sid = typeof edge.source === 'string' ? edge.source : (edge.source as any).id
+          const tid = typeof edge.target === 'string' ? edge.target : (edge.target as any).id
+          return sid === selectedNode.id || tid === selectedNode.id
+        })
+        return (
+          <div
+            className="border-t px-2 py-1.5 flex items-start gap-2 flex-shrink-0"
+            style={{ borderColor: selectedNode.color + '40' }}
           >
-            ✕
-          </button>
-        </div>
-      )}
+            <span className="text-sm flex-shrink-0 mt-0.5">
+              {selectedNode.emoji ?? '●'}
+            </span>
+            <div className="min-w-0 flex-1">
+              <div className="font-mono text-xs font-bold text-white truncate">
+                {loc(selectedNode.label)}
+              </div>
+              <div className="font-mono text-[10px] text-ink-500 uppercase tracking-widest">
+                {selectedNode.type}
+              </div>
+              {selectedNode.sublabel && (
+                <div className="font-mono text-[10px] text-ink-400 mt-0.5">
+                  {loc(selectedNode.sublabel)}
+                </div>
+              )}
+              {relatedEdges.length > 0 && (
+                <div className="mt-1 border-t border-ink-800 pt-1">
+                  <div className="font-mono text-[10px] text-ink-500 uppercase tracking-widest mb-0.5">
+                    {t('entity_relationships_label')}
+                  </div>
+                  <div className="flex flex-col gap-0.5">
+                    {relatedEdges.map(edge => {
+                      const sid = typeof edge.source === 'string' ? edge.source : (edge.source as any).id
+                      const tid = typeof edge.target === 'string' ? edge.target : (edge.target as any).id
+                      const isSource = sid === selectedNode.id
+                      const otherId = isSource ? tid : sid
+                      const otherNode = nodeById.get(otherId)
+                      const otherLabel = otherNode ? loc(otherNode.label) : otherId
+                      const relationLabel = edge.relationType
+                        ? t(('relation_' + edge.relationType) as any)
+                        : '—'
+                      const edgeColor = edge.relationType ? RELATION_COLORS[edge.relationType] : '#4b5563'
+                      return (
+                        <div key={edge.id} className="flex items-center gap-1 font-mono text-[10px]">
+                          <span style={{ color: edgeColor }}>{relationLabel}</span>
+                          <span className="text-ink-600">{isSource ? '→' : '←'}</span>
+                          <span className="text-ink-400 truncate">{otherLabel}</span>
+                        </div>
+                      )
+                    })}
+                  </div>
+                </div>
+              )}
+            </div>
+            <button
+              className="ms-auto font-mono text-xs text-ink-600 hover:text-ink-400 flex-shrink-0"
+              onClick={() => setSelectedNode(null)}
+            >
+              ✕
+            </button>
+          </div>
+        )
+      })()}
 
-      {/* Legend */}
-      <div className="flex gap-2 px-1 pb-1 flex-shrink-0 flex-wrap">
-        {LEGEND_ITEMS.map(({ type, color, label }) => (
+      {/* Legend — relation types actually present in current edges */}
+      <div className="flex gap-2 px-1 pb-1 flex-shrink-0 flex-wrap items-center">
+        {presentRelationTypes.map(type => (
           <div key={type} className="flex items-center gap-1">
-            <div className="w-2 h-2 rounded-full" style={{ backgroundColor: color }} />
-            <span className="font-mono text-[10px] text-ink-500">{label}</span>
+            <div
+              className="w-3 h-0.5 rounded"
+              style={{ backgroundColor: RELATION_COLORS[type] }}
+            />
+            <span className="font-mono text-[10px] text-ink-500">
+              {t(('relation_' + type) as any)}
+            </span>
           </div>
         ))}
         <span className="ms-auto font-mono text-[10px] text-ink-600">
