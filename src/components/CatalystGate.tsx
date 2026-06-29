@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useGame } from '../store/GameContext'
 import { GlossaryText } from '../utils/glossary'
 
-type Stage = 'year' | 'title' | 'narrative' | 'metric' | 'ready'
+type Stage = 'year' | 'title' | 'narrative' | 'ready'
 
 export function CatalystGate() {
   const { state, actions, t, loc, currentCatalyst } = useGame()
@@ -13,15 +13,14 @@ export function CatalystGate() {
     setStage('year')
     const t1 = setTimeout(() => setStage('title'), 900)
     const t2 = setTimeout(() => setStage('narrative'), 1800)
-    const t3 = setTimeout(() => setStage(currentCatalyst?.metric_introduced ? 'metric' : 'ready'), 2700)
-    const t4 = setTimeout(() => setStage('ready'), 4200)
-    return () => { [t1, t2, t3, t4].forEach(clearTimeout) }
+    const t3 = setTimeout(() => setStage('ready'), 2700)
+    return () => { [t1, t2, t3].forEach(clearTimeout) }
   }, [currentCatalyst?.id])
 
   if (!currentCatalyst) return null
 
   const visible = (s: Stage) => {
-    const order: Stage[] = ['year', 'title', 'narrative', 'metric', 'ready']
+    const order: Stage[] = ['year', 'title', 'narrative', 'ready']
     return order.indexOf(stage) >= order.indexOf(s)
   }
 
@@ -62,23 +61,6 @@ export function CatalystGate() {
           <GlossaryText text={loc(currentCatalyst.narrative_context)} />
         </p>
       </div>
-
-      {/* New metric box */}
-      {currentCatalyst.metric_introduced && (
-        <div
-          className={`mt-8 border border-amber-600 bg-ink-900 p-5 max-w-xl transition-opacity duration-700 ${visible('metric') ? 'opacity-100' : 'opacity-0'}`}
-        >
-          <div className="font-mono text-xs text-amber-500 uppercase tracking-widest mb-2">
-            📊 {t('new_metric_introduced')}
-          </div>
-          <div className="font-mono text-lg font-bold text-amber-300 mb-1">
-            {loc(currentCatalyst.metric_introduced.label)}
-          </div>
-          <div className="font-mono text-sm text-ink-300">
-            {loc(currentCatalyst.metric_introduced.explanation)}
-          </div>
-        </div>
-      )}
 
       <button
         onClick={actions.dismissCatalyst}

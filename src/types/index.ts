@@ -166,11 +166,16 @@ export interface Dilemma {
   // Optional — only present for fully-authored eras; gating UI checks presence
   party_positions?: Record<PartyId, PartyPosition>;
   party_deductions?: Record<PartyId, DeductionChallenge>;
-  priming_metric?: {
-    metric_id: string;
-    label: LS;
+  /** An analytical widget surfaced on the dashboard BEFORE this dilemma, to help the
+   *  player read the environment they are about to make a prediction about. Rendered as
+   *  a single-figure stat widget and walked through automatically on first appearance. */
+  priming_widget?: {
+    widget_id: string;
+    title: LS;
     value: number;
-    explanation: LS;
+    unit?: LS;
+    description: LS;
+    walkthrough: WidgetWalkthrough;
   };
 }
 
@@ -178,13 +183,22 @@ export interface Dilemma {
 export type DashboardWidgetType =
   | 'metric_panel'
   | 'patch_card'
-  | 'character_card'
   | 'catalyst_card'
   | 'stat_chart'
+  | 'stat_figure'     // single-figure analytical stat (e.g. railroad fatality rate)
   | 'entity_graph'    // reserved for Plan 11
   | 'world_compare'   // reserved for Plan 12
 
 export type DashboardWidgetSize = 'small' | 'medium' | 'large'
+
+/** Per-widget explanation surfaced when an analytical widget first appears (and reopenable
+ *  via the widget's ⓘ button). Tells the player why it appeared now, how to use it to read
+ *  the structural state, and what its axes / figures mean. */
+export interface WidgetWalkthrough {
+  why: LS;          // why this widget appeared at this point
+  how: LS;          // how to read it to analyze the structural change
+  axes?: LS;        // what the axes / figure mean (auto-derived for charts when omitted)
+}
 
 export interface DashboardWidget {
   id: string
@@ -195,17 +209,14 @@ export interface DashboardWidget {
   sourceType: 'patch' | 'character' | 'catalyst' | 'chart' | 'system'
   unlockedAtEraIndex: number
   size: DashboardWidgetSize
+  /** Present on analytical widgets (stat figures, charts) — drives the auto-walkthrough
+   *  and the reopenable ⓘ explainer. Absent on patch/character/catalyst cards. */
+  walkthrough?: WidgetWalkthrough
   // Payload union — only the relevant field is set per widget type
   patchData?: {
     patch_id: string
     metrics_modifiers: MetricModifiers
     penalty_points: number
-  }
-  characterData?: {
-    characterId: string
-    eraId: string
-    entity_type: Character['entity_type']
-    avatar_emoji: string
   }
   catalystData?: {
     year: number
@@ -213,6 +224,10 @@ export interface DashboardWidget {
   chartData?: {
     chartId: string
     eraId: string
+  }
+  statFigureData?: {
+    value: number
+    unit?: LS
   }
 }
 
@@ -274,14 +289,6 @@ export interface CatalystEvent {
     target_chart_id: string;
     new_data_points: DataPoint[];
   };
-  metric_introduced?: {
-    metric_id: string;
-    label: LS;
-    explanation: LS;
-    baseline_value: number;
-    tension_with?: string;
-    color?: string;
-  };
 }
 
 // ─── Dashboard ────────────────────────────────────────────────────────────────
@@ -289,6 +296,9 @@ export interface HistoricalChart {
   chart_title: LS;
   axis_x_label: LS;
   axis_y_label: LS;
+  /** Optional authored why/how copy for this chart's dashboard widget. When omitted, a
+   *  generic structural-reading walkthrough is derived from the title and axis labels. */
+  walkthrough?: { why: LS; how: LS };
   historical_data_up_to_now: Record<number, { us_value: number; global_value: number }>;
 }
 
@@ -369,9 +379,15 @@ export type GamePhase =
 
 export type Language = 'en' | 'he';
 
+/** How much credibility a player stakes on a prediction (Engagement Layer · Instrument 1).
+ *  A confident bet on a wrong structural read costs more than a hedged one. */
+export type StakeLevel = 'hedge' | 'commit' | 'allin';
+
 export interface PlayerVote {
   playerId: string;
   choiceId: string;
+  /** Credibility staked on this prediction. Absent ⇒ 'commit' (backward-compatible default). */
+  confidence?: StakeLevel;
 }
 
 export interface GameState {
@@ -383,7 +399,15 @@ export interface GameState {
   currentEraEvents: EraEventRef[];
   currentEraEventIndex: number;
   viewingEraIndex: number | null;   // null = view current era; number = read-only review of past era
-  walkthroughTargetMetricId: string | null;
+  /** Widget IDs awaiting the auto-walkthrough modal (front of list shown first). Populated
+   *  when the player lands on the dashboard with unseen analytical widgets present. */
+  walkthroughQueue: string[];
+  /** Size of the current walkthrough batch when it began — drives the "step n of total" label. */
+  walkthroughBatchTotal: number;
+  /** Widget IDs whose walkthrough has already been shown — so each fires at most once. */
+  walkthroughSeenIds: string[];
+  /** Widget the player has reopened the walkthrough for via the ⓘ button (overlay, any phase). */
+  activeWidgetWalkthroughId: string | null;
   defaultPlayerCount: number;    // set at game start; used as default for each dilemma
   activePatchIds: string[];
   dashboardWidgets: DashboardWidget[];

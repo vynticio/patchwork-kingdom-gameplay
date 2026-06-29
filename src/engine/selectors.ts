@@ -249,29 +249,6 @@ export function selectEntityGraph(state: GameState): { nodes: EntityNode[]; edge
       })
     }
 
-    if (widget.type === 'character_card' && widget.characterData) {
-      const { characterId, eraId, entity_type, avatar_emoji } = widget.characterData
-      const nodeType: EntityNode['type'] =
-        entity_type === 'organization' || entity_type === 'political_party'
-          ? 'organization'
-          : 'character'
-      addNode({
-        id: `char_${characterId}`,
-        type: nodeType,
-        label: widget.title,
-        emoji: avatar_emoji,
-        color: nodeColors[nodeType],
-        eraIndex,
-      })
-      edges.push({
-        id: `edge_char_era_${characterId}_${eraId}`,
-        source: `char_${characterId}`,
-        target: `era_${eraId}`,
-        type: 'character_in_era',
-        weight: 1,
-      })
-    }
-
     if (widget.type === 'catalyst_card') {
       addNode({
         id: `catalyst_${widget.sourceId}`,
@@ -518,22 +495,6 @@ export function selectOrgEntityGraph(state: GameState): { nodes: EntityNode[]; e
     }
   }
 
-  // Collect org nodes from character_card widgets
-  for (const widget of state.dashboardWidgets) {
-    if (widget.type !== 'character_card' || !widget.characterData) continue
-    const { characterId, entity_type, avatar_emoji } = widget.characterData
-    if (entity_type !== 'organization' && entity_type !== 'political_party') continue
-
-    addNode({
-      id: `char_${characterId}`,
-      type: 'organization',
-      label: widget.title,
-      emoji: avatar_emoji,
-      color: '#3b82f6',
-      eraIndex: widget.unlockedAtEraIndex,
-    })
-  }
-
   // Edges: connect orgs that co-appear in the same dilemma (revealed eras only)
   for (let i = 0; i <= state.currentEraIndex; i++) {
     const eraId = state.eraOrder[i]
@@ -582,27 +543,9 @@ export interface RevealedCharacter {
 
 /**
  * Individual (non-org) characters that have been unlocked via dashboardWidgets.
- * Used by CharacterLegend to render the character pill row in the Dashboard.
+ * Character cards are no longer produced by the reducer (removed in dashboard overhaul Task 1).
+ * This stub is retained so GameContext.tsx consumers compile without change.
  */
-export function selectRevealedIndividualCharacters(state: GameState): RevealedCharacter[] {
-  const seen = new Set<string>()
-  const result: RevealedCharacter[] = []
-
-  for (const widget of state.dashboardWidgets) {
-    if (widget.type !== 'character_card' || !widget.characterData) continue
-    const { characterId, eraId, entity_type, avatar_emoji } = widget.characterData
-    if (entity_type !== 'individual') continue
-    if (seen.has(characterId)) continue
-    seen.add(characterId)
-
-    result.push({
-      characterId,
-      displayedName: widget.title,
-      avatarEmoji: avatar_emoji,
-      metaVibe: widget.description,
-      eraId,
-    })
-  }
-
-  return result
+export function selectRevealedIndividualCharacters(_state: GameState): RevealedCharacter[] {
+  return []
 }

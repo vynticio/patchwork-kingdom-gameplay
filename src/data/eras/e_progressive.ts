@@ -231,6 +231,170 @@ export const E_PROGRESSIVE: Era = {
           represented_interest: { en: 'Political Moderates (Wilson Administration)', he: 'מתונים פוליטיים (ממשל וילסון)' },
         },
       },
+      party_positions: {
+        labor_consumer: {
+          advocated_option_id: 'O_PASS_NHI',
+          rationale: {
+            en: "Industrial workers earning under $1,200 a year had no way to pay for a doctor when sick. The AALL model bill was written explicitly for them — wage replacement during illness, physician coverage, maternity benefits. The AFL leadership under Gompers made a tactical error opposing it (fearing union mutual aid funds would be displaced), but the structural interest of working people was unambiguous: compulsory coverage was the only protection available.",
+            he: "עובדים תעשייתיים שהרוויחו פחות מ-1,200 דולר בשנה לא היו מסוגלים לשלם לרופא בעת מחלה. הצעת החוק של ה-AALL נכתבה עבורם במפורש — החלפת שכר בזמן מחלה, כיסוי רפואי, הטבות לידה. מנהיגות ה-AFL תחת גומפרס טעתה טקטית בהתנגדה (מחשש שקופות הסיוע ההדדי של האיגוד ייעקרו), אך האינטרס המבני של העובדים היה חד-משמעי: כיסוי חובה היה ההגנה היחידה העומדת לרשותם.",
+          },
+        },
+        medical_profession: {
+          advocated_option_id: 'O_VOLUNTARY_PLANS',
+          rationale: {
+            en: "The AMA's reversal between 1916 and 1920 was not ideological — it was structural. The Flexner consolidation was now complete: physician supply was halved, AMA accreditation was the national standard, and doctor incomes had doubled. The profession no longer needed government to organize it. Now government was the threat — compulsory insurance would set fees, create oversight, and break the AMA's control over what physicians charged. Calling it 'German socialism' was the political vehicle; fee autonomy was the real interest.",
+            he: "ההיפוך של ה-AMA בין 1916 ל-1920 לא היה אידיאולוגי — הוא היה מבני. איחוד פלקסנר הושלם: אספקת הרופאים הוכפלה לרעה, הסמכת ה-AMA הייתה הסטנדרט הלאומי, והכנסות הרופאים הוכפלו. המקצוע כבר לא היה זקוק לממשלה כדי לארגן אותו. עכשיו הממשלה הייתה האיום — ביטוח חובה יקבע שכר טרחה, ייצור פיקוח, ויפגע בשליטת ה-AMA על מה שרופאים גובים. כינוי ההצעה 'סוציאליזם גרמני' היה הכלי הפוליטי; אוטונומיית השכר הייתה האינטרס האמיתי.",
+          },
+        },
+        private_industry: {
+          advocated_option_id: 'O_VOLUNTARY_PLANS',
+          rationale: {
+            en: "Insurance companies faced an existential threat: government-run sickness insurance would replace the commercial accident and life policies they were expanding into. Manufacturers opposed the employer premium share — the AALL bill required employers to contribute one-third of costs. Both ran campaigns framing compulsory insurance as a German import, an especially potent attack as WWI began. The preferred outcome was voluntary commercial coverage, which left insurance companies in control and employer contributions optional.",
+            he: "חברות הביטוח עמדו בפני איום קיומי: ביטוח מחלה ממשלתי יחליף את פוליסות התאונות והחיים המסחריות שהן הרחיבו לתחומן. היצרנים התנגדו לחלק הפרמיה של המעסיק — הצעת חוק ה-AALL דרשה ממעסיקים לתרום שליש מהעלויות. שניהם ניהלו קמפיינים שמסגרו את ביטוח החובה כיבוא גרמני — מתקפה יעילה במיוחד עם פרוץ מלחמת העולם הראשונה. התוצאה המועדפת הייתה כיסוי מסחרי וולונטרי, שהשאיר את חברות הביטוח בשליטה ואת תרומות המעסיקים רשות.",
+          },
+        },
+        public_health: {
+          advocated_option_id: 'O_PASS_NHI',
+          rationale: {
+            en: "State health boards, settlement house workers, and AALL reformers all supported compulsory coverage. They had seen what Germany's 1883 law and Britain's 1911 act produced: measurable reductions in industrial illness, infant mortality, and lost workdays. For public health officials, voluntary insurance was a known failure mode — it left the poorest and sickest workers unprotected, the exact population where prevention mattered most.",
+            he: "לשכות בריאות המדינה, עובדי בתי ההתנחלות ומתקני ה-AALL תמכו כולם בכיסוי חובה. הם ראו מה הניבו חוק גרמניה משנת 1883 וחוק הביטוח הלאומי הבריטי משנת 1911: ירידות מדידות במחלות תעשייתיות, תמותת תינוקות וימי עבודה אבודים. עבור פקידי בריאות הציבור, ביטוח וולונטרי היה כישלון ידוע מראש — הוא השאיר את העובדים העניים והחולים ביותר ללא הגנה, בדיוק האוכלוסייה בה המניעה חשובה ביותר.",
+          },
+        },
+      },
+      party_deductions: {
+        labor_consumer: {
+          question: {
+            en: "The AFL under Samuel Gompers opposed the AALL's compulsory health insurance bill despite it being designed to protect workers. What structural reason explains this apparent contradiction?",
+            he: "ה-AFL תחת סמואל גומפרס התנגד להצעת החוק לביטוח בריאות חובה של ה-AALL למרות שנועדה להגן על עובדים. מהי הסיבה המבנית המסבירה את הסתירה הנראית לעין?",
+          },
+          options: [
+            {
+              thesis_id: 'lc_nhi_a',
+              text: {
+                en: "AFL unions had built mutual aid sick funds as a core membership benefit — government insurance would make those funds redundant and weaken the unions' hold over their members.",
+                he: "איגודי ה-AFL בנו קרנות סיוע הדדי לחולים כהטבת חברות מרכזית — ביטוח ממשלתי היה הופך את הקרנות לאות מתות ומחליש את אחיזת האיגודים בחבריהם.",
+              },
+              is_correct: true,
+            },
+            {
+              thesis_id: 'lc_nhi_b',
+              text: {
+                en: "Gompers believed workers' wages were already high enough to afford private insurance, and that compulsory coverage was an insult to working-class self-sufficiency.",
+                he: "גומפרס האמין ששכרם של העובדים כבר גבוה מספיק לרכישת ביטוח פרטי, וכי כיסוי חובה הוא עלבון לסיפוק הצרכים העצמי של מעמד הפועלים.",
+              },
+              is_correct: false,
+            },
+            {
+              thesis_id: 'lc_nhi_c',
+              text: {
+                en: "The AFL had negotiated company health plans with major employers, and a government system would have voided those agreements.",
+                he: "ה-AFL ניהל משא ומתן על תוכניות בריאות חברה עם מעסיקים גדולים, ומערכת ממשלתית הייתה מבטלת את ההסכמים הללו.",
+              },
+              is_correct: false,
+            },
+          ],
+          points_value: 20,
+        },
+        medical_profession: {
+          question: {
+            en: "The AMA supported the AALL compulsory health insurance bill in 1916 and then reversed course by 1920. What structural change between those years explains the reversal — without invoking ideology?",
+            he: "ה-AMA תמך בהצעת החוק לביטוח בריאות חובה של ה-AALL ב-1916 ואחר כך הפך עמדתו עד 1920. אילו שינוי מבני בין השנים הללו מסביר את ההיפוך — מבלי להזכיר אידיאולוגיה?",
+          },
+          options: [
+            {
+              thesis_id: 'mp_nhi_a',
+              text: {
+                en: "The Flexner consolidation completed: physician supply was controlled, AMA accreditation was the national standard, and doctor incomes had doubled — making government fee-setting the new threat rather than a potential ally.",
+                he: "איחוד פלקסנר הושלם: אספקת הרופאים הייתה תחת שליטה, הסמכת ה-AMA הייתה הסטנדרט הלאומי, והכנסות הרופאים הוכפלו — מה שהפך את קביעת שכר הטרחה הממשלתית לאיום החדש במקום בעל ברית פוטנציאלי.",
+              },
+              is_correct: true,
+            },
+            {
+              thesis_id: 'mp_nhi_b',
+              text: {
+                en: "World War I created genuine anti-German sentiment that convinced AMA leaders the compulsory model was politically toxic and would damage the profession's reputation.",
+                he: "מלחמת העולם הראשונה יצרה סנטימנט אנטי-גרמני אמיתי ששכנע מנהיגי ה-AMA שהמודל החובה היה רעיל פוליטית ויפגע במוניטין המקצוע.",
+              },
+              is_correct: false,
+            },
+            {
+              thesis_id: 'mp_nhi_c',
+              text: {
+                en: "A new generation of AMA leadership with conservative political views displaced the reformist faction that had originally endorsed the bill.",
+                he: "דור חדש של מנהיגות ה-AMA בעל השקפות פוליטיות שמרניות הדיח את הפלג הרפורמיסטי שתחילה תמך בהצעת החוק.",
+              },
+              is_correct: false,
+            },
+          ],
+          points_value: 20,
+        },
+        private_industry: {
+          question: {
+            en: "Insurance companies and manufacturers used anti-German propaganda to defeat the AALL bill. What was the underlying commercial threat that made them invest so heavily in that campaign?",
+            he: "חברות ביטוח ויצרנים השתמשו בתעמולה אנטי-גרמנית כדי לדחות את הצעת החוק של ה-AALL. מהו האיום המסחרי הבסיסי שגרם להם להשקיע כל כך רבות בקמפיין ההוא?",
+          },
+          options: [
+            {
+              thesis_id: 'pi_nhi_a',
+              text: {
+                en: "Government sickness insurance would replace the commercial accident and life policies insurers were expanding into, while the employer premium mandate would add new labor costs manufacturers wanted to avoid.",
+                he: "ביטוח מחלה ממשלתי היה מחליף את פוליסות התאונות והחיים המסחריות שחברות הביטוח הרחיבו לתחומן, בעוד מנדט הפרמיה של המעסיק היה מוסיף עלויות עבודה חדשות שהיצרנים ביקשו להימנע מהן.",
+              },
+              is_correct: true,
+            },
+            {
+              thesis_id: 'pi_nhi_b',
+              text: {
+                en: "Industry feared the AALL bill would give labor unions administrative control over the insurance funds, strengthening union power across all industries.",
+                he: "התעשייה חששה שהצעת חוק ה-AALL תעניק לאיגודי עבודה שליטה מנהלית על קרנות הביטוח, ותחזק את כוח האיגוד בכל הענפים.",
+              },
+              is_correct: false,
+            },
+            {
+              thesis_id: 'pi_nhi_c',
+              text: {
+                en: "Manufacturers opposed the bill primarily because it would have required expensive improvements to factory safety conditions as a prerequisite for participation.",
+                he: "היצרנים התנגדו להצעת החוק בעיקר מכיוון שהיא דרשה שיפורים יקרים בתנאי בטיחות המפעל כתנאי להשתתפות.",
+              },
+              is_correct: false,
+            },
+          ],
+          points_value: 20,
+        },
+        public_health: {
+          question: {
+            en: "Public health reformers supported compulsory health insurance despite knowing that voluntary alternatives existed. What evidence from peer nations made voluntary coverage an unacceptable solution in their view?",
+            he: "מתקני בריאות הציבור תמכו בביטוח בריאות חובה למרות שידעו שקיימות חלופות וולונטריות. אילו ראיות ממדינות שוות-מעמד הפכו את הכיסוי הוולונטרי לפתרון בלתי מקובל בעיניהם?",
+          },
+          options: [
+            {
+              thesis_id: 'ph_nhi_a',
+              text: {
+                en: "Germany's 1883 and Britain's 1911 compulsory systems produced measurable reductions in industrial illness and infant mortality among covered workers — results voluntary schemes in those same countries had failed to achieve.",
+                he: "מערכות החובה של גרמניה ב-1883 ובריטניה ב-1911 הניבו ירידות מדידות במחלות תעשייתיות ותמותת תינוקות בקרב עובדים מכוסים — תוצאות שתוכניות וולונטריות באותן מדינות כשלו להשיג.",
+              },
+              is_correct: true,
+            },
+            {
+              thesis_id: 'ph_nhi_b',
+              text: {
+                en: "Public health reformers believed voluntary insurance was constitutionally suspect and would be struck down by courts, making compulsory coverage the only legally durable option.",
+                he: "מתקני בריאות הציבור האמינו שביטוח וולונטרי היה חשוד מבחינה חוקתית ויופל על ידי בתי משפט, מה שהפך את הכיסוי החובה לאפשרות המשפטית היציבה היחידה.",
+              },
+              is_correct: false,
+            },
+            {
+              thesis_id: 'ph_nhi_c',
+              text: {
+                en: "Settlement house workers documented that immigrant communities philosophically preferred collective mandatory systems over individual voluntary choice, making compulsory coverage more politically popular in urban districts.",
+                he: "עובדי בתי ההתנחלות תיעדו שקהילות מהגרים העדיפו פילוסופית מערכות חובה קולקטיביות על פני בחירה וולונטרית אישית, מה שהפך את הכיסוי החובה לפופולרי יותר מדינית בפרברים עירוניים.",
+              },
+              is_correct: false,
+            },
+          ],
+          points_value: 20,
+        },
+      },
       historical_truth_node: {
         historical_choice_id: 'O_VOLUNTARY_PLANS',
         narrative_reveal: {
@@ -312,6 +476,170 @@ export const E_PROGRESSIVE: Era = {
         O_AMA_MONOPOLY: {
           title: { en: 'AMA Accreditation Becomes the De Facto National Standard', he: 'הסמכת AMA הופכת לסטנדרט הלאומי בפועל' },
           represented_interest: { en: 'AMA & Johns Hopkins-Model Schools', he: "AMA ובתי ספר בדגם ג'ונס הופקינס" },
+        },
+      },
+      party_positions: {
+        labor_consumer: {
+          advocated_option_id: 'O_STATE_CONTROL',
+          rationale: {
+            en: "Working-class and immigrant communities in industrial cities depended on a diverse ecosystem of practitioners — homeopaths, midwives, osteopaths, and neighborhood doctors trained at non-elite schools who charged affordable fees. AMA monopoly through Flexner accreditation meant closing the schools that produced those practitioners. Workers did not oppose quality improvement; they opposed a supply restriction that would price medicine out of their reach.",
+            he: "קהילות מעמד הפועלים והמהגרים בערים התעשייתיות הסתמכו על מערכת אקולוגית מגוונת של מטפלים — הומיאופתים, מיילדות, אוסטאופתים ורופאי שכונה שהוכשרו בבתי ספר לא-עילית וגבו שכר טרחה סביר. מונופול ה-AMA דרך הסמכת פלקסנר פירושו סגירת בתי הספר שהכשירו את המטפלים הללו. העובדים לא התנגדו לשיפור האיכות; הם התנגדו להגבלת היצע שתוציא את הרפואה מידיהם.",
+          },
+        },
+        medical_profession: {
+          advocated_option_id: 'O_AMA_MONOPOLY',
+          rationale: {
+            en: "The AMA's core institutional interest was supply control. Fewer licensed physicians meant higher incomes for those who remained. The Flexner Report — secretly commissioned by the AMA — provided scientific legitimacy for what was ultimately an economic project: closing competing schools, driving out homeopaths and eclectics, and establishing Johns Hopkins-style training as the only valid credential. State licensing boards deferring to AMA accreditation handed the profession a government-backed monopoly without requiring a government job.",
+            he: "האינטרס המוסדי המרכזי של ה-AMA היה שליטה בהיצע. פחות רופאים מורשים פירושו הכנסות גבוהות יותר לאלה שנותרו. דוח פלקסנר — שהוזמן בסוד על ידי ה-AMA — סיפק לגיטימציה מדעית למה שהיה בסופו של דבר פרויקט כלכלי: סגירת בתי ספר מתחרים, סילוק הומיאופתים ואקלקטיים, וביסוס הכשרה בסגנון ג'ונס הופקינס כאישור התוקף היחיד. לוחות הרישוי הממלכתיים שנכנעו להסמכת ה-AMA מסרו למקצוע מונופול מגובה ממשלתית מבלי לדרוש משרה ממשלתית.",
+          },
+        },
+        private_industry: {
+          advocated_option_id: 'O_STATE_CONTROL',
+          rationale: {
+            en: "Factory owners and railroad companies had built extensive company doctor programs using cheaper practitioners — often non-AMA graduates or homeopaths willing to work on contract. AMA monopoly raised the cost of those contracts. Manufacturers also used diverse practitioners for workers' compensation examinations; limiting who could serve as a company physician meant paying more for the same service. Independent state licensing kept options open and costs down.",
+            he: "בעלי מפעלים וחברות רכבת בנו תוכניות רופאי חברה נרחבות באמצעות מטפלים זולים יותר — לעתים קרובות בוגרי בתי ספר שאינם AMA או הומיאופתים שהסכימו לעבוד בחוזה. מונופול ה-AMA העלה את עלות החוזים הללו. יצרנים גם השתמשו במטפלים מגוונים לבחינות פיצויי עובדים; הגבלת מי יכול לשמש כרופא חברה פירושה תשלום יותר עבור אותה שירות. רישוי מדינה עצמאי שמר על האפשרויות פתוחות ועל העלויות נמוכות.",
+          },
+        },
+        public_health: {
+          advocated_option_id: 'O_AMA_MONOPOLY',
+          rationale: {
+            en: "Public health reformers genuinely believed that standardized, science-based medical training would reduce the harm caused by unproven treatments. The pre-Flexner system included actual diploma mills selling degrees with no clinical training. Reformers like Abraham Jacobi and the progressives around the AMA's public health council saw accreditation as quality assurance. They were not wrong about quality — they underestimated how severely supply restriction would harm access, particularly for Black communities and rural areas.",
+            he: "מתקני בריאות הציבור האמינו באמת שהכשרה רפואית מדעית וסטנדרטית תפחית את הנזק שגרמו טיפולים שלא הוכחו. המערכת שלפני פלקסנר כללה מפעלי תארים ממשיים שמכרו תארים ללא כל הכשרה קלינית. מתקנים כמו אברהם יעקובי והמתקדמים סביב מועצת בריאות הציבור של ה-AMA ראו בהסמכה הבטחת איכות. הם לא טעו לגבי האיכות — הם לא הבינו עד כמה קשה הגבלת ההיצע תפגע בגישה, במיוחד לקהילות שחורות ולאזורים כפריים.",
+          },
+        },
+      },
+      party_deductions: {
+        labor_consumer: {
+          question: {
+            en: "Working-class communities in 1912 relied on practitioners like homeopaths and osteopaths who would soon be driven out by AMA accreditation. What structural condition made these practitioners so important to urban workers specifically?",
+            he: "קהילות מעמד הפועלים ב-1912 הסתמכו על מטפלים כמו הומיאופתים ואוסטאופתים שעמדו להיות מגורשים בקרוב על ידי הסמכת ה-AMA. איזה מצב מבני הפך את המטפלים הללו לכה חשובים לעובדים עירוניים במיוחד?",
+          },
+          options: [
+            {
+              thesis_id: 'lc_flex_a',
+              text: {
+                en: "Railroad and factory company doctor plans — the main healthcare access point for industrial workers — depended on cheaper non-AMA practitioners; monopoly accreditation would shrink the supply of affordable contracted doctors.",
+                he: "תוכניות רופאי חברה של מסילות הרכבת והמפעלים — נקודת הגישה העיקרית לשירותי בריאות לעובדים תעשייתיים — הסתמכו על מטפלים זולים שאינם AMA; הסמכת מונופול הייתה מצמצמת את היצע הרופאים המורשים הזולים.",
+              },
+              is_correct: true,
+            },
+            {
+              thesis_id: 'lc_flex_b',
+              text: {
+                en: "Immigrant workers distrusted mainstream physicians on cultural grounds and preferred practitioners from their own communities, making diverse licensing a matter of cultural rights.",
+                he: "עובדים מהגרים חששו מרופאים מהזרם המרכזי מסיבות תרבותיות והעדיפו מטפלים מקהילותיהם שלהם, מה שהפך רישוי מגוון לעניין של זכויות תרבות.",
+              },
+              is_correct: false,
+            },
+            {
+              thesis_id: 'lc_flex_c',
+              text: {
+                en: "Labor unions had invested in training programs for alternative practitioners as a source of union revenue, giving them a financial stake in maintaining diverse licensing.",
+                he: "איגודי עבודה השקיעו בתוכניות הכשרה למטפלים חלופיים כמקור להכנסות איגוד, מה שנתן להם עניין כספי בשמירה על רישוי מגוון.",
+              },
+              is_correct: false,
+            },
+          ],
+          points_value: 20,
+        },
+        medical_profession: {
+          question: {
+            en: "The AMA secretly funded the Flexner Report rather than commissioning a government study. What does this tell us about the AMA's strategic position in 1910 — and what patch from the prior era made this strategy viable?",
+            he: "ה-AMA מימן בסוד את דוח פלקסנר במקום להזמין מחקר ממשלתי. מה זה מלמד אותנו על המיצוב האסטרטגי של ה-AMA ב-1910 — ואיזה תיקון מהעידן הקודם הפך את האסטרטגיה הזו לישימה?",
+          },
+          options: [
+            {
+              thesis_id: 'mp_flex_a',
+              text: {
+                en: "The AMA's existing organizational infrastructure — built during the railroad era to negotiate company doctor contracts — gave it the institutional capacity to commission, fund, and deploy a national study through a private foundation rather than government channels.",
+                he: "התשתית הארגונית הקיימת של ה-AMA — שנבנתה בעידן הרכבות כדי לנהל משא ומתן על חוזי רופאי חברה — נתנה לה את הכושר המוסדי להזמין, לממן ולפרוס מחקר לאומי דרך קרן פרטית ולא דרך ערוצים ממשלתיים.",
+              },
+              is_correct: true,
+            },
+            {
+              thesis_id: 'mp_flex_b',
+              text: {
+                en: "The AMA chose a private foundation to avoid political scrutiny — state legislatures in the Progressive Era were hostile to professional monopolies and would have blocked a government-commissioned study.",
+                he: "ה-AMA בחר בקרן פרטית כדי להימנע מבדיקה פוליטית — בתי מחוקקים ממלכתיים בעידן המתקדם היו עוינים למונופולים מקצועיים והיו חוסמים מחקר שהוזמן על ידי הממשלה.",
+              },
+              is_correct: false,
+            },
+            {
+              thesis_id: 'mp_flex_c',
+              text: {
+                en: "By routing the report through Carnegie Foundation, the AMA gained access to Carnegie's national network of philanthropic connections, which was necessary to fund the closures of sub-standard schools.",
+                he: "על ידי ניתוב הדוח דרך קרן קרנגי, השיג ה-AMA גישה לרשת הפילנתרופית הלאומית של קרנגי, שהייתה נחוצה למימון סגירת בתי הספר ברמה נמוכה.",
+              },
+              is_correct: false,
+            },
+          ],
+          points_value: 20,
+        },
+        private_industry: {
+          question: {
+            en: "Factory owners and railroads opposed AMA accreditation monopoly in 1912. What specific feature of their existing healthcare arrangements made AMA supply control a direct cost increase for industry?",
+            he: "בעלי מפעלים ומסילות רכבת התנגדו למונופול הסמכת ה-AMA ב-1912. אילו תכונה ספציפית בהסדרי שירותי הבריאות הקיימים שלהם הפכה את שליטת ה-AMA בהיצע לעלייה ישירה בעלויות התעשייה?",
+          },
+          options: [
+            {
+              thesis_id: 'pi_flex_a',
+              text: {
+                en: "Company doctor programs — the dominant model for industrial healthcare since the railroad era — contracted practitioners at fixed low rates; AMA accreditation would reduce the supply of willing low-cost practitioners and force renegotiation upward.",
+                he: "תוכניות רופאי חברה — המודל השולט לשירותי בריאות תעשייתיים מאז עידן הרכבות — התקשרו עם מטפלים בתעריפים קבועים ונמוכים; הסמכת ה-AMA תצמצם את היצע המטפלים המוכנים בעלות נמוכה ותכריח משא ומתן מחדש כלפי מעלה.",
+              },
+              is_correct: true,
+            },
+            {
+              thesis_id: 'pi_flex_b',
+              text: {
+                en: "Manufacturers had made capital investments in training facilities for company doctors at their factory sites, and AMA accreditation would have invalidated those training programs.",
+                he: "יצרנים השקיעו הון במתקני הכשרה לרופאי חברה באתרי מפעליהם, והסמכת ה-AMA הייתה מבטלת את תוכניות ההכשרה הללו.",
+              },
+              is_correct: false,
+            },
+            {
+              thesis_id: 'pi_flex_c',
+              text: {
+                en: "Industry opposed AMA monopoly because it concentrated medical expertise in East Coast cities, creating geographic supply shortages that would force factory towns to pay premium rates for traveling physicians.",
+                he: "התעשייה התנגדה למונופול ה-AMA מכיוון שהוא ריכז מומחיות רפואית בערי החוף המזרחי, ויצר מחסור בהיצע גיאוגרפי שיאלץ ערי מפעלים לשלם תעריפים פרמיום לרופאים נודדים.",
+              },
+              is_correct: false,
+            },
+          ],
+          points_value: 20,
+        },
+        public_health: {
+          question: {
+            en: "Public health reformers supported AMA accreditation in 1912, believing standardized training would improve care quality. What evidence from the prior era gave them confidence that professional standardization produced public health gains?",
+            he: "מתקני בריאות הציבור תמכו בהסמכת ה-AMA ב-1912, בהאמינם שהכשרה סטנדרטית תשפר את איכות הטיפול. אילו ראיות מהעידן הקודם נתנו להם ביטחון שסטנדרטיזציה מקצועית הניבה רווחים לבריאות הציבור?",
+          },
+          options: [
+            {
+              thesis_id: 'ph_flex_a',
+              text: {
+                en: "The success of compulsory smallpox vaccination campaigns — administered by licensed physicians and enforced by state health boards — had demonstrated that standardized medical authority reduced mortality rates faster than voluntary alternatives.",
+                he: "הצלחת קמפיינים חיסון אבעבועות שחורות חובה — שניתנו על ידי רופאים מורשים ואכופים על ידי לוחות בריאות המדינה — הוכיחה שסמכות רפואית סטנדרטית הפחיתה את שיעורי התמותה מהר יותר מחלופות וולונטריות.",
+              },
+              is_correct: true,
+            },
+            {
+              thesis_id: 'ph_flex_b',
+              text: {
+                en: "Progressive Era public health reformers had studied the German and British systems, where state-licensed physicians produced better outcomes than the diverse practitioner markets in the US.",
+                he: "מתקני בריאות הציבור של העידן המתקדם למדו את המערכות הגרמנית והבריטית, שם רופאים בעלי רישיון ממדינה הניבו תוצאות טובות יותר משווקי המטפלים המגוונים בארה\"ב.",
+              },
+              is_correct: false,
+            },
+            {
+              thesis_id: 'ph_flex_c',
+              text: {
+                en: "Settlement house data from New York showed that immigrants who used trained physicians had lower infant mortality than those using traditional healers, providing direct empirical support for standardization.",
+                he: "נתוני בית ההתנחלות מניו יורק הראו שלמהגרים שהשתמשו ברופאים מוסמכים הייתה תמותת תינוקות נמוכה יותר מאלה שהשתמשו במרפאים מסורתיים, מה שסיפק תמיכה אמפירית ישירה לסטנדרטיזציה.",
+              },
+              is_correct: false,
+            },
+          ],
+          points_value: 20,
         },
       },
       historical_truth_node: {

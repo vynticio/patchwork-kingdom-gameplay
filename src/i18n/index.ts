@@ -220,9 +220,14 @@ const translations = {
     timeline_return_current: 'Return to current era',
 
     // Catalyst / Walkthrough
-    new_metric_introduced: 'New metric introduced',
-    walkthrough_new_metric: 'A new metric joins the dashboard',
     walkthrough_got_it: 'Got it',
+
+    // Widget walkthrough
+    widget_walkthrough_label: 'New on your dashboard',
+    widget_why: 'Why it appeared',
+    widget_how: 'How to read it',
+    widget_axes: 'What it measures',
+    widget_reopen_walkthrough: 'Explain this widget',
 
     // Party flow
     party_pick_step: 'Choose your party',
@@ -235,7 +240,6 @@ const translations = {
     vote_party_subtitle: 'Predict your party — not the country.',
     party_vote_confirm: 'Cast This Prediction',
     party_vote_skip: 'Skip',
-    priming_metric_label: 'Context',
     pass_device_to: 'Pass device to',
     pass_ready: 'Ready',
     coming_soon: 'Coming soon',
@@ -253,6 +257,19 @@ const translations = {
     reveal_vote_label: 'Vote',
     reveal_correct_was: 'The correct reasoning was:',
     deduction_locked: '✓ Reasoning locked — revealed after the vote',
+    // Credibility stake (Engagement Layer · Instrument 1)
+    stake_prompt: 'Stake your credibility',
+    stake_hint: 'Confident and right pays most. Confident and wrong costs most.',
+    stake_hedge: 'Hedge',
+    stake_commit: 'Commit',
+    stake_allin: 'All-in',
+    stake_hedge_sub: 'half stake',
+    stake_commit_sub: 'full stake',
+    stake_allin_sub: 'high stake',
+    // Mastery curve (Engagement Layer · Instrument 2)
+    mastery_era_note: 'Mastery era — a correct structural call now pays a bonus.',
+    mastery_bonus_label: 'mastery',
+    reveal_staked_label: 'staked',
 
     // Replay (Task 8.2)
     replay_label: 'Explore',
@@ -477,9 +494,14 @@ const translations = {
     timeline_return_current: 'חזור לעידן הנוכחי',
 
     // Catalyst / Walkthrough
-    new_metric_introduced: 'מדד חדש הוצג',
-    walkthrough_new_metric: 'מדד חדש מצטרף ללוח הבקרה',
     walkthrough_got_it: 'הבנתי',
+
+    // Widget walkthrough
+    widget_walkthrough_label: 'חדש בלוח הבקרה שלך',
+    widget_why: 'למה זה הופיע',
+    widget_how: 'איך לקרוא את זה',
+    widget_axes: 'מה זה מודד',
+    widget_reopen_walkthrough: 'הסבר על הווידג׳ט הזה',
 
     // Party flow
     party_pick_step: 'בחר את המפלגה שלך',
@@ -492,7 +514,6 @@ const translations = {
     vote_party_subtitle: 'נבא את המפלגה שלך — לא את המדינה.',
     party_vote_confirm: 'אשר הצבעה',
     party_vote_skip: 'דלג',
-    priming_metric_label: 'הקשר',
     pass_device_to: 'העבר מכשיר ל',
     pass_ready: 'מוכן',
     coming_soon: 'בקרוב',
@@ -510,6 +531,19 @@ const translations = {
     reveal_vote_label: 'הצבעה',
     reveal_correct_was: 'ההנמקה הנכונה הייתה:',
     deduction_locked: '✓ ההנמקה ננעלה — תיחשף אחרי ההצבעה',
+    // Credibility stake (Engagement Layer · Instrument 1)
+    stake_prompt: 'המר על האמינות שלך',
+    stake_hint: 'בטוח וצודק — מרוויח הכי הרבה. בטוח וטועה — מפסיד הכי הרבה.',
+    stake_hedge: 'גידור',
+    stake_commit: 'התחייבות',
+    stake_allin: 'הכל',
+    stake_hedge_sub: 'חצי הימור',
+    stake_commit_sub: 'הימור מלא',
+    stake_allin_sub: 'הימור גבוה',
+    // Mastery curve (Engagement Layer · Instrument 2)
+    mastery_era_note: 'עידן שליטה — ניתוח מבני נכון מזכה כעת בבונוס.',
+    mastery_bonus_label: 'שליטה',
+    reveal_staked_label: 'הומר',
 
     // Replay (Task 8.2)
     replay_label: 'חקור',

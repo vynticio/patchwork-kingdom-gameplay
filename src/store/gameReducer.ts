@@ -1,12 +1,61 @@
-import type { GameState, GamePhase, PlayerVote, DashboardWidget, PartyId } from '../types';
+import type { GameState, GamePhase, PlayerVote, DashboardWidget, Dilemma, PartyId, StakeLevel } from '../types';
 import { gameData } from '../data/gameData';
 import { playerColors } from '../data/playerConfig';
 import { scoreVote, scorePartyVote, scoreDeduction } from '../engine/scoring';
-import { registerMetric } from '../data/metrics';
 import { applyMetrics, addPoints } from './reducerHelpers';
+import { widgetHasWalkthrough } from '../utils/widgetWalkthrough';
 import { initialState, buildEraEvents } from './initialState';
 
 export { initialState };
+
+// ─── Dashboard-entry helpers ─────────────────────────────────────────────────────
+/** Build the single-figure analytical widget defined by a dilemma's priming_widget. */
+function buildPrimingWidget(
+  pw: NonNullable<Dilemma['priming_widget']>,
+  eraIndex: number,
+): DashboardWidget {
+  return {
+    id: pw.widget_id,
+    type: 'stat_figure',
+    title: pw.title,
+    description: pw.description,
+    sourceId: pw.widget_id,
+    sourceType: 'chart',
+    unlockedAtEraIndex: eraIndex,
+    size: 'small',
+    walkthrough: pw.walkthrough,
+    statFigureData: { value: pw.value, unit: pw.unit },
+  };
+}
+
+/** Compute the result of landing on the dashboard for the event at `eventIndex`.
+ *  If that event is a dilemma with a priming widget, the widget is injected FIRST (so it is
+ *  visible before the player engages the dilemma). Any analytical widgets present whose
+ *  walkthrough hasn't been seen are queued, routing to DASHBOARD_WALKTHROUGH when non-empty. */
+function landOnDashboard(
+  state: GameState,
+  eventIndex: number,
+): { dashboardWidgets: DashboardWidget[]; walkthroughQueue: string[]; walkthroughBatchTotal: number; phase: GamePhase } {
+  const evt = state.currentEraEvents[eventIndex];
+  let widgets = state.dashboardWidgets;
+  if (evt?.kind === 'dilemma') {
+    const eraId = state.eraOrder[state.currentEraIndex];
+    const dilemma = gameData.timeline.eras[eraId].dilemmas[evt.key];
+    const pw = dilemma?.priming_widget;
+    if (pw && !widgets.some(w => w.id === pw.widget_id)) {
+      widgets = [...widgets, buildPrimingWidget(pw, state.currentEraIndex)];
+    }
+  }
+  const pending = widgets
+    .filter(w => widgetHasWalkthrough(w) && !state.walkthroughSeenIds.includes(w.id))
+    .map(w => w.id);
+  return {
+    dashboardWidgets: widgets,
+    walkthroughQueue: pending,
+    walkthroughBatchTotal: pending.length,
+    phase: pending.length ? 'DASHBOARD_WALKTHROUGH' : 'DASHBOARD',
+  };
+}
 
 // ─── Action Types ──────────────────────────────────────────────────────────────
 export type GameAction =
@@ -28,10 +77,12 @@ export type GameAction =
   | { type: 'JUMP_TO_ERA_REVIEW'; eraIndex: number }
   | { type: 'EXIT_ERA_REVIEW' }
   | { type: 'DISMISS_WALKTHROUGH' }
+  | { type: 'OPEN_WIDGET_WALKTHROUGH'; widgetId: string }
+  | { type: 'CLOSE_WIDGET_WALKTHROUGH' }
   | { type: 'START_PARTY_PICK' }
   | { type: 'SELECT_PARTY_FOR_DILEMMA'; playerId: string; partyId: PartyId }
   | { type: 'SUBMIT_PARTY_DEDUCTION'; playerId: string; partyId: PartyId; optionId: string }
-  | { type: 'CAST_PARTY_VOTE'; playerId: string; choiceId: string }
+  | { type: 'CAST_PARTY_VOTE'; playerId: string; choiceId: string; confidence?: StakeLevel }
   | { type: 'SKIP_PARTY_VOTE'; playerId: string }
   | { type: 'ADVANCE_TO_NEXT_PARTY_VOTER' }
   | { type: 'REPLAY_DILEMMA_AS_PARTY'; playerId: string; partyId: PartyId }
@@ -75,42 +126,18 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         }))
         .filter(w => !state.dashboardWidgets.some(existing => existing.id === w.id))
 
-      const characterIds = [...new Set(
-        Object.values(era.dilemmas).flatMap(d => d.characters_involved)
-      )]
-      const characterWidgets: DashboardWidget[] = characterIds.flatMap(charId => {
-        const character = gameData.registry.characters[charId]
-        const evolution = character?.evolution_history[eraId]
-        if (!character || !evolution) return []
-        const widgetId = `widget_char_${charId}_${eraId}`
-        if (state.dashboardWidgets.some(w => w.id === widgetId)) return []
-        return [{
-          id: widgetId,
-          type: 'character_card' as const,
-          title: evolution.displayed_name,
-          description: evolution.meta_vibe,
-          sourceId: charId,
-          sourceType: 'character' as const,
-          unlockedAtEraIndex: state.currentEraIndex,
-          size: 'small' as const,
-          characterData: {
-            characterId: charId,
-            eraId,
-            entity_type: character.entity_type,
-            avatar_emoji: evolution.avatar_emoji,
-          },
-        }]
-      })
-
-      const nextPhase =
-        firstEvent?.kind === 'catalyst' ? 'CATALYST_GATE' : 'DASHBOARD';
-
-      return {
+      const baseState: GameState = {
         ...state,
         currentEraEventIndex: 0,
-        dashboardWidgets: [...state.dashboardWidgets, ...chartWidgets, ...characterWidgets],
-        phase: nextPhase,
+        dashboardWidgets: [...state.dashboardWidgets, ...chartWidgets],
       };
+
+      // If a catalyst opens the era, defer the chart walkthroughs until the dashboard is first
+      // reached (after the catalyst is dismissed). Otherwise land on the dashboard now.
+      if (firstEvent?.kind === 'catalyst') {
+        return { ...baseState, walkthroughQueue: [], phase: 'CATALYST_GATE' };
+      }
+      return { ...baseState, ...landOnDashboard(baseState, 0) };
     }
 
     case 'DISMISS_CATALYST': {
@@ -145,41 +172,19 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         }
       }
 
-      let newMacroMetrics = state.macroMetrics;
-      let walkthroughTargetMetricId: string | null = null;
-
-      if (catalyst?.metric_introduced) {
-        const { metric_id, baseline_value, label, explanation, color } = catalyst.metric_introduced;
-        if (!(metric_id in newMacroMetrics)) {
-          newMacroMetrics = { ...newMacroMetrics, [metric_id]: baseline_value };
-          registerMetric({ id: metric_id, label, description: explanation, color: color ?? '#fbbf24' });
-          walkthroughTargetMetricId = metric_id;
-        }
-      }
-
       const nextEventIndex = state.currentEraEventIndex + 1;
       const nextEvent = state.currentEraEvents[nextEventIndex];
 
-      let nextPhase: GamePhase;
-      if (walkthroughTargetMetricId) {
-        nextPhase = 'DASHBOARD_WALKTHROUGH';
-      } else if (!nextEvent) {
-        nextPhase = 'ERA_SCORE_BOARD';
-      } else if (nextEvent.kind === 'catalyst') {
-        nextPhase = 'CATALYST_GATE';
-      } else {
-        nextPhase = 'DASHBOARD';
-      }
-
-      return {
+      const baseState: GameState = {
         ...state,
         chartData: newChartData,
         dashboardWidgets: newDashboardWidgets,
-        macroMetrics: newMacroMetrics,
-        walkthroughTargetMetricId,
         currentEraEventIndex: nextEventIndex,
-        phase: nextPhase,
       };
+
+      if (!nextEvent) return { ...baseState, walkthroughQueue: [], phase: 'ERA_SCORE_BOARD' };
+      if (nextEvent.kind === 'catalyst') return { ...baseState, walkthroughQueue: [], phase: 'CATALYST_GATE' };
+      return { ...baseState, ...landOnDashboard(baseState, nextEventIndex) };
     }
 
     case 'OPEN_DASHBOARD':
@@ -231,12 +236,8 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
 
       const nextEventIndex = state.currentEraEventIndex + 1;
       const nextEvent = state.currentEraEvents[nextEventIndex];
-      const nextPhase =
-        !nextEvent ? 'ERA_SCORE_BOARD'
-        : nextEvent.kind === 'catalyst' ? 'CATALYST_GATE'
-        : 'DASHBOARD';
 
-      return {
+      const baseState: GameState = {
         ...state,
         macroMetrics,
         // Snapshot pre-patch values so the dashboard can animate the shift.
@@ -253,8 +254,11 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         dilemmaPartyChoices: {},
         replayingPlayerId: null,
         votesScored: false,
-        phase: nextPhase,
       };
+
+      if (!nextEvent) return { ...baseState, walkthroughQueue: [], phase: 'ERA_SCORE_BOARD' };
+      if (nextEvent.kind === 'catalyst') return { ...baseState, walkthroughQueue: [], phase: 'CATALYST_GATE' };
+      return { ...baseState, ...landOnDashboard(baseState, nextEventIndex) };
     }
 
     case 'NEXT_ERA': {
@@ -310,41 +314,36 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     }
 
     case 'DISMISS_WALKTHROUGH': {
-      const evt = state.currentEraEvents[state.currentEraEventIndex];
-      const fromDilemma = evt?.kind === 'dilemma' && Object.keys(state.dilemmaPartyChoices).length > 0;
-      if (fromDilemma) {
-        return { ...state, walkthroughTargetMetricId: null, phase: 'PARTY_DEDUCTION' };
-      }
-      const nextPhase: GamePhase = !evt ? 'ERA_SCORE_BOARD' : evt.kind === 'catalyst' ? 'CATALYST_GATE' : 'DASHBOARD';
-      return { ...state, walkthroughTargetMetricId: null, phase: nextPhase };
+      // Advance the auto-walkthrough queue one step. Each dismissed widget is marked seen so it
+      // never re-fires; when the queue empties, drop the player onto the dashboard.
+      const [head, ...rest] = state.walkthroughQueue;
+      const walkthroughSeenIds = head && !state.walkthroughSeenIds.includes(head)
+        ? [...state.walkthroughSeenIds, head]
+        : state.walkthroughSeenIds;
+      return {
+        ...state,
+        walkthroughSeenIds,
+        walkthroughQueue: rest,
+        phase: rest.length ? 'DASHBOARD_WALKTHROUGH' : 'DASHBOARD',
+      };
     }
+
+    case 'OPEN_WIDGET_WALKTHROUGH':
+      return { ...state, activeWidgetWalkthroughId: action.widgetId };
+
+    case 'CLOSE_WIDGET_WALKTHROUGH':
+      return { ...state, activeWidgetWalkthroughId: null };
 
     case 'START_PARTY_PICK':
       return { ...state, phase: 'PARTY_PICK', votingPlayerIndex: 0, dilemmaPartyChoices: {}, showPassScreen: false };
 
     case 'SELECT_PARTY_FOR_DILEMMA': {
-      const selEvt = state.currentEraEvents[state.currentEraEventIndex];
-      if (!selEvt || selEvt.kind !== 'dilemma') return state;
-      const selEraId = state.eraOrder[state.currentEraIndex];
-      const selDilemma = gameData.timeline.eras[selEraId].dilemmas[selEvt.key];
-      let selMetrics = state.macroMetrics;
-      let selWalkthrough: string | null = state.walkthroughTargetMetricId;
-      if (selDilemma?.priming_metric && !(selDilemma.priming_metric.metric_id in selMetrics)) {
-        selMetrics = { ...selMetrics, [selDilemma.priming_metric.metric_id]: selDilemma.priming_metric.value };
-        registerMetric({
-          id: selDilemma.priming_metric.metric_id,
-          label: selDilemma.priming_metric.label,
-          description: selDilemma.priming_metric.explanation,
-          color: '#a78bfa',
-        });
-        selWalkthrough = selDilemma.priming_metric.metric_id;
-      }
+      // Priming/analytical widgets are surfaced (and walked through) before the dilemma begins,
+      // so party selection routes straight to the deduction.
       return {
         ...state,
-        macroMetrics: selMetrics,
-        walkthroughTargetMetricId: selWalkthrough,
         dilemmaPartyChoices: { ...state.dilemmaPartyChoices, [action.playerId]: action.partyId },
-        phase: selWalkthrough ? 'DASHBOARD_WALKTHROUGH' : 'PARTY_DEDUCTION',
+        phase: 'PARTY_DEDUCTION',
       };
     }
 
@@ -392,7 +391,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     }
 
     case 'CAST_PARTY_VOTE': {
-      const partyVote: PlayerVote = { playerId: action.playerId, choiceId: action.choiceId };
+      const partyVote: PlayerVote = { playerId: action.playerId, choiceId: action.choiceId, confidence: action.confidence ?? 'commit' };
       return { ...state, currentVotes: [...state.currentVotes.filter(v => v.playerId !== action.playerId), partyVote] };
     }
 
@@ -449,7 +448,10 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
             for (const vote of state.currentVotes) {
               const partyId = state.dilemmaPartyChoices[vote.playerId];
               const partyPos = partyId ? dilemma!.party_positions?.[partyId] : undefined;
-              const delta = partyPos != null ? scorePartyVote(vote, partyPos, debt) : scoreVote(vote, truth);
+              // Stake (vote.confidence) and the era's mastery curve (currentEraIndex) scale the delta.
+              const delta = partyPos != null
+                ? scorePartyVote(vote, partyPos, debt, state.currentEraIndex)
+                : scoreVote(vote, truth, state.currentEraIndex);
               players = addPoints(players, vote.playerId, delta);
             }
           }
@@ -473,11 +475,10 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     case 'SKIP_GATED_DILEMMA': {
       const skipNextIdx = state.currentEraEventIndex + 1;
       const skipNext = state.currentEraEvents[skipNextIdx];
-      const skipPhase: GamePhase =
-        !skipNext ? 'ERA_SCORE_BOARD'
-        : skipNext.kind === 'catalyst' ? 'CATALYST_GATE'
-        : 'DASHBOARD';
-      return { ...state, currentEraEventIndex: skipNextIdx, phase: skipPhase };
+      const baseState: GameState = { ...state, currentEraEventIndex: skipNextIdx };
+      if (!skipNext) return { ...baseState, walkthroughQueue: [], phase: 'ERA_SCORE_BOARD' };
+      if (skipNext.kind === 'catalyst') return { ...baseState, walkthroughQueue: [], phase: 'CATALYST_GATE' };
+      return { ...baseState, ...landOnDashboard(baseState, skipNextIdx) };
     }
 
     case 'JUMP_TO_ERA_REVIEW': {

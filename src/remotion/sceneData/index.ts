@@ -1,6 +1,11 @@
-import { E_GILDED_ELEMENTS } from './e_gilded'
-import type { SceneElementConfig } from '../SceneElement'
+import { E_GILDED_ELEMENTS, E_GILDED_SPRITES } from './e_gilded'
+import type { SceneElementConfig, SpriteWalkerConfig } from '../SceneElement'
 
-export const SCENE_DATA: Record<string, SceneElementConfig[]> = {
-  E_GILDED: E_GILDED_ELEMENTS,
+export type SceneData = {
+  elements: SceneElementConfig[]
+  sprites: SpriteWalkerConfig[]
+}
+
+export const SCENE_DATA: Record<string, SceneData> = {
+  E_GILDED: { elements: E_GILDED_ELEMENTS, sprites: E_GILDED_SPRITES },
 }

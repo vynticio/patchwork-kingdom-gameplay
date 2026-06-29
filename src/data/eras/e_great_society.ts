@@ -240,6 +240,170 @@ export const E_GREAT_SOCIETY: Era = {
           represented_interest: { en: 'AMA, Russell Long (DEM, LA)', he: 'AMA, ראסל לונג (דמוקרטי, לואיזיאנה)' },
         },
       },
+      party_positions: {
+        labor_consumer: {
+          advocated_option_id: 'O_FEE_SCHEDULE',
+          rationale: {
+            en: 'Labor unions and senior citizen organizations were paying Medicare premiums and cost-sharing out of pocket. A government fee schedule was the only way to keep the program affordable for workers on fixed incomes. The AFL-CIO explicitly pushed for cost controls — they knew open-ended physician billing would eventually force premium increases onto beneficiaries.',
+            he: 'איגודי עבודה וארגוני קשישים שילמו פרמיות מדיקר ותשלומים שיתופיים מכיסם. לוח שכר ממשלתי היה הדרך היחידה לשמור על תוכנית בהישג ידם של עובדים בהכנסות קבועות. AFL-CIO דחף במפורש לפיקוח עלויות — הם ידעו שחשבון רופאים פתוח יאלץ בסופו של דבר להעלאות פרמיה על המוטבים.',
+          },
+        },
+        medical_profession: {
+          advocated_option_id: 'O_UCR',
+          rationale: {
+            en: "The AMA's price for non-opposition to Medicare was simple: no price controls. A government fee schedule would have made Medicare a regulated utility — with the government, not physicians, setting the value of medical work. UCR meant Medicare became a blank check: physicians set the \"customary\" baseline themselves, and it could only rise. AMA leadership called a fee schedule \"socialized medicine\" — and got their way.",
+            he: 'המחיר של ה-AMA לאי-התנגדות למדיקר היה פשוט: ללא פיקוח מחירים. לוח שכר ממשלתי היה הופך את מדיקר לשירות מפוקח — כאשר הממשלה, לא הרופאים, קובעת את ערך העבודה הרפואית. UCR פירושו שמדיקר הפך לצ\'ק בלתי מוגבל: הרופאים עצמם קבעו את הבסיס ה"מנהגי", וזה יכול היה רק לעלות. מנהיגות ה-AMA כינתה לוח שכר "רפואה סוציאליסטית" — וקיבלה את דרכה.',
+          },
+        },
+        private_industry: {
+          advocated_option_id: 'O_UCR',
+          rationale: {
+            en: "Commercial insurers and Blue Shield already used UCR pricing in their own contracts. A Medicare fee schedule would have set a government benchmark that would have pressured private carriers to renegotiate their own provider contracts downward. The industry quietly backed UCR — it preserved the pricing structure that their entire business model depended on.",
+            he: 'מבטחים מסחריים ו-Blue Shield כבר השתמשו בתמחור UCR בחוזיהם. לוח שכר של מדיקר היה קובע מדד ממשלתי שהיה לוחץ על חברות ביטוח פרטיות לנהל מחדש את חוזי הספקים שלהן כלפי מטה. התעשייה תמכה בשקט ב-UCR — הוא שמר על מבנה התמחור שכל מודל העסקים שלהן התבסס עליו.',
+          },
+        },
+        public_health: {
+          advocated_option_id: 'O_FEE_SCHEDULE',
+          rationale: {
+            en: "HEW economists and health planners modeled the cost trajectory of UCR and warned Congress: without a fee schedule, Medicare spending would far exceed projections within years. Their analysis was technically correct and politically ignored. The open-ended cost commitment they predicted materialized precisely — Medicare costs ran 300% over projection by 1969.",
+            he: 'כלכלנים ומתכנני בריאות של HEW מודלו את מסלול העלויות של UCR והזהירו את הקונגרס: ללא לוח שכר, הוצאות מדיקר יעלו בהרבה על התחזיות תוך שנים. הניתוח שלהם היה נכון טכנית ומתעלם ממנו פוליטית. התחייבות העלות הפתוחה שחזו התממשה במדויק — עלויות מדיקר עלו 300% על התחזית עד 1969.',
+          },
+        },
+      },
+      party_deductions: {
+        labor_consumer: {
+          question: {
+            en: "Why did labor unions push for a Medicare fee schedule rather than trusting physicians to keep their charges reasonable?",
+            he: "מדוע דחפו איגודי עבודה ללוח שכר של מדיקר במקום לסמוך על רופאים שישמרו על תשלומים סבירים?",
+          },
+          options: [
+            {
+              thesis_id: 'lc_pc_a',
+              text: {
+                en: "The employer-based insurance system already taught unions that medical costs were uncontrollable without structural limits — decades of negotiating health benefits had shown that provider pricing set its own ceiling.",
+                he: "מערכת הביטוח מבוסס-המעסיק כבר לימדה את האיגודים שעלויות רפואיות אינן ניתנות לשליטה ללא מגבלות מבניות — עשורים של משא ומתן על הטבות בריאות הראו שתמחור הספקים קובע את התקרה שלו עצמו.",
+              },
+              is_correct: true,
+            },
+            {
+              thesis_id: 'lc_pc_b',
+              text: {
+                en: "Unions wanted to use Medicare as a bargaining chip to extract lower group insurance rates from private insurers in their collective bargaining contracts.",
+                he: "האיגודים רצו להשתמש במדיקר ככרטיס מיקוח כדי לחלץ תעריפי ביטוח קבוצתי נמוכים יותר ממבטחים פרטיים בחוזי המשא ומתן הקולקטיבי שלהם.",
+              },
+              is_correct: false,
+            },
+            {
+              thesis_id: 'lc_pc_c',
+              text: {
+                en: "Labor leaders believed the AMA would voluntarily moderate physician fees once Medicare gave elderly workers stable coverage and reduced charity care burdens.",
+                he: "מנהיגי עבודה האמינו שה-AMA תמתן מרצון את שכר הרופאים ברגע שמדיקר ייתן לעובדים קשישים כיסוי יציב ויפחית את נטל הטיפול הצדקתי.",
+              },
+              is_correct: false,
+            },
+          ],
+          points_value: 20,
+        },
+        medical_profession: {
+          question: {
+            en: "What structural condition — already in place before 1965 — made the AMA's demand for UCR credible enough that Congress accepted it?",
+            he: "איזה מצב מבני — שכבר היה קיים לפני 1965 — הפך את דרישת ה-AMA ל-UCR לאמינה מספיק שהקונגרס קיבל אותה?",
+          },
+          options: [
+            {
+              thesis_id: 'mp_pc_a',
+              text: {
+                en: "Physicians had organized themselves into a professional monopoly through state licensing laws — there was no alternative labor pool, so a doctor boycott of Medicare would have made the program meaningless.",
+                he: "הרופאים ארגנו את עצמם למונופול מקצועי דרך חוקי רישוי ממלכתיים — לא היה מאגר עבודה חלופי, ולכן חרם רופאים על מדיקר היה הופך את התוכנית לחסרת משמעות.",
+              },
+              is_correct: true,
+            },
+            {
+              thesis_id: 'mp_pc_b',
+              text: {
+                en: "The AMA had successfully lobbied Congress to remove any fee-setting authority from HEW in a 1960 amendment, leaving UCR as the only legally permissible payment approach.",
+                he: "ה-AMA הצליחה ללחוץ על הקונגרס להסיר כל סמכות קביעת שכר מ-HEW בתיקון 1960, מה שהשאיר את UCR כגישת התשלום החוקית היחידה האפשרית.",
+              },
+              is_correct: false,
+            },
+            {
+              thesis_id: 'mp_pc_c',
+              text: {
+                en: "Surveys showed that most elderly Americans trusted their personal physicians more than government administrators, giving the AMA public opinion leverage over Congress.",
+                he: "סקרים הראו שרוב האמריקאים הקשישים סמכו על רופאיהם האישיים יותר ממנהלים ממשלתיים, מה שנתן ל-AMA מינוף דעת קהל על הקונגרס.",
+              },
+              is_correct: false,
+            },
+          ],
+          points_value: 20,
+        },
+        private_industry: {
+          question: {
+            en: "Why did commercial health insurers quietly support UCR pricing in Medicare — even though it would drive program costs higher?",
+            he: "מדוע תמכו מבטחי בריאות מסחריים בשקט בתמחור UCR במדיקר — גם כשהיה ברור שיעלה את עלויות התוכנית?",
+          },
+          options: [
+            {
+              thesis_id: 'pi_pc_a',
+              text: {
+                en: "Commercial insurers used UCR in their own contracts — a Medicare fee schedule would have set a government benchmark that pressured them to renegotiate and lower their own provider rates.",
+                he: "מבטחים מסחריים השתמשו ב-UCR בחוזיהם — לוח שכר של מדיקר היה קובע מדד ממשלתי שהיה לוחץ עליהם לנהל מחדש משא ומתן ולהוריד את תעריפי הספקים שלהם.",
+              },
+              is_correct: true,
+            },
+            {
+              thesis_id: 'pi_pc_b',
+              text: {
+                en: "Insurers believed that higher Medicare costs would prove the program unworkable, creating political pressure to privatize elderly coverage and expand their own market.",
+                he: "מבטחים האמינו שעלויות מדיקר גבוהות יותר יוכיחו שהתוכנית אינה ניתנת לביצוע, וייצרו לחץ פוליטי להפריט את כיסוי הקשישים ולהרחיב את השוק שלהם.",
+              },
+              is_correct: false,
+            },
+            {
+              thesis_id: 'pi_pc_c',
+              text: {
+                en: "Private industry was indifferent to Medicare pricing — they expected to be excluded from administering the program entirely and had no stake in its cost structure.",
+                he: "התעשייה הפרטית הייתה אדישה לתמחור מדיקר — הם ציפו להיות מוחרגים לחלוטין מניהול התוכנית ולא היה להם עניין במבנה העלויות שלה.",
+              },
+              is_correct: false,
+            },
+          ],
+          points_value: 20,
+        },
+        public_health: {
+          question: {
+            en: "HEW health economists opposed UCR and predicted cost explosion. What earlier structural condition gave them the analytical tools to make this prediction — but denied them the political leverage to stop it?",
+            he: "כלכלני בריאות של HEW התנגדו ל-UCR וחזו התפוצצות עלויות. איזה מצב מבני קודם נתן להם את הכלים האנליטיים לחזות זאת — אך שלל מהם את המינוף הפוליטי לעצור אותה?",
+          },
+          options: [
+            {
+              thesis_id: 'ph_pc_a',
+              text: {
+                en: "The employer-based insurance patch had already produced a decade of data on uncontrolled fee-for-service cost inflation — HEW economists could model the trajectory because it had already happened in private markets.",
+                he: "טלאי הביטוח מבוסס-המעסיק כבר יצר עשור של נתונים על אינפלציית עלויות שכר-לשירות בלתי מבוקרת — כלכלני HEW יכלו לדמות את המסלול מכיוון שכבר קרה בשווקים פרטיים.",
+              },
+              is_correct: true,
+            },
+            {
+              thesis_id: 'ph_pc_b',
+              text: {
+                en: "Public health officials had studied the British NHS fee schedule and could demonstrate that fixed-rate systems contained costs without reducing physician supply or care quality.",
+                he: "פקידי בריאות הציבור חקרו את לוח שכר NHS הבריטי ויכלו להוכיח שמערכות תעריף קבוע מכילות עלויות מבלי להפחית את היצע הרופאים או איכות הטיפול.",
+              },
+              is_correct: false,
+            },
+            {
+              thesis_id: 'ph_pc_c',
+              text: {
+                en: "HEW had been granted formal rate-setting authority for hospital construction under the Hill-Burton Act, giving planners direct experience of the cost dynamics of unregulated medical infrastructure.",
+                he: "HEW קיבל סמכות קביעת תעריפים רשמית לבניית בתי חולים תחת חוק Hill-Burton, ונתן למתכננים ניסיון ישיר בדינמיקת העלויות של תשתית רפואית לא מפוקחת.",
+              },
+              is_correct: false,
+            },
+          ],
+          points_value: 20,
+        },
+      },
       historical_truth_node: {
         historical_choice_id: 'O_UCR',
         narrative_reveal: {
@@ -302,6 +466,170 @@ export const E_GREAT_SOCIETY: Era = {
         O_STATE_MEDICAID: {
           title: { en: 'State-Administered Medicaid with Federal Matching Funds', he: 'מדיקייד מנוהל-מדינה עם כספי מיסוי פדרליים' },
           represented_interest: { en: 'Southern Democrats, Fiscal Conservatives', he: 'דמוקרטים דרומיים, שמרנים פיסקליים' },
+        },
+      },
+      party_positions: {
+        labor_consumer: {
+          advocated_option_id: 'O_FEDERAL_MEDICAID',
+          rationale: {
+            en: "Labor unions and civil rights organizations — especially the NAACP and Urban League — demanded federal standards for Medicaid. They had watched Southern states administer federal programs for decades: every state-controlled New Deal program had been used to exclude Black workers. State-administered Medicaid in the South was not a risk — it was a certainty of racial exclusion.",
+            he: "איגודי עבודה וארגוני זכויות אזרח — במיוחד NAACP והליג העירוני — דרשו תקנים פדרליים למדיקייד. הם צפו במדינות דרומיות מנהלות תוכניות פדרליות במשך עשורים: כל תוכנית ניו דיל ממלכתית שימשה להחרגת עובדים שחורים. מדיקייד ממלכתי בדרום לא היה סיכון — זו הייתה ודאות של הדרה גזעית.",
+          },
+        },
+        medical_profession: {
+          advocated_option_id: 'O_STATE_MEDICAID',
+          rationale: {
+            en: "State medical societies were far more amenable to physician influence than a federal bureaucracy. State-by-state Medicaid administration meant 50 separate fee negotiations — and physicians could exploit variation, lobbying each state legislature separately. A single federal program with uniform payment rates would have concentrated bargaining power on the government side.",
+            he: "אגודות רפואה ממלכתיות היו הרבה יותר פתוחות להשפעת רופאים מאשר בירוקרטיה פדרלית. ניהול מדיקייד ממדינה למדינה פירושו 50 משא ומתן שכר נפרדים — ורופאים יכלו לנצל את השונות, ללחוץ על כל בית מחוקקים ממלכתי בנפרד. תוכנית פדרלית אחת עם תעריפי תשלום אחידים הייתה מרכזת את כוח המיקוח בצד הממשלה.",
+          },
+        },
+        private_industry: {
+          advocated_option_id: 'O_STATE_MEDICAID',
+          rationale: {
+            en: "Southern business interests backed state control — states competing to attract industry wanted to keep Medicaid costs and taxes low, which meant restricted eligibility and minimal benefits. Federal minimum standards would have imposed a cost floor. State administration preserved the low-wage, low-benefit equilibrium that Southern employers depended on.",
+            he: "האינטרסים העסקיים הדרומיים תמכו בשליטת המדינה — מדינות המתחרות למשוך תעשייה רצו לשמור על עלויות מדיקייד ומסים נמוכים, שפירושו זכאות מוגבלת וקצבאות מינימליות. תקנים פדרליים מינימליים היו כופים רצפת עלויות. ניהול ממלכתי שמר על שיווי המשקל של שכר נמוך וקצבאות נמוכות שעליו הסתמכו מעסיקים דרומיים.",
+          },
+        },
+        public_health: {
+          advocated_option_id: 'O_FEDERAL_MEDICAID',
+          rationale: {
+            en: "The Surgeon General's office and HEW health planners wanted national minimum benefit standards. They foresaw that 50 separate eligibility systems would produce a coverage patchwork — where a poor family's access to healthcare depended entirely on which state they happened to live in. Federal administration was the only design that could create a genuine national safety net.",
+            he: "משרד הכירורג הכללי ומתכנני הבריאות של HEW רצו תקני הטבה לאומיים מינימליים. הם צפו ש-50 מערכות זכאות נפרדות יפיקו טלאי כיסוי — שבו גישתה של משפחה ענייה לשירותי בריאות תלויה לחלוטין באיזו מדינה הם מתגוררים. ניהול פדרלי היה העיצוב היחיד שיכול ליצור רשת ביטחון לאומית אמיתית.",
+          },
+        },
+      },
+      party_deductions: {
+        labor_consumer: {
+          question: {
+            en: "What historical pattern — already established before 1965 — led labor and civil rights groups to distrust state administration of Medicaid?",
+            he: "איזה דפוס היסטורי — שהתבסס כבר לפני 1965 — גרם לעבודה ולקבוצות זכויות אזרח לחשוד בניהול ממלכתי של מדיקייד?",
+          },
+          options: [
+            {
+              thesis_id: 'lc_mf_a',
+              text: {
+                en: "Southern states had used state-level administration of New Deal programs — unemployment insurance, agricultural subsidies — to systematically exclude Black workers from benefits they were legally entitled to.",
+                he: "מדינות דרומיות השתמשו בניהול ממלכתי של תוכניות ניו דיל — ביטוח אבטלה, סובסידיות חקלאיות — כדי להחריג באופן שיטתי עובדים שחורים מהטבות שהיו זכאים להם חוקית.",
+              },
+              is_correct: true,
+            },
+            {
+              thesis_id: 'lc_mf_b',
+              text: {
+                en: "State governors had openly stated their intention to restrict Medicaid to white residents, giving federal officials documented evidence of discriminatory intent before the program was even passed.",
+                he: "מושלי מדינות הצהירו בגלוי על כוונתם להגביל מדיקייד לתושבים לבנים, ונתנו לפקידים פדרליים עדויות מתועדות של כוונה מפלה לפני שהתוכנית אפילו אושרה.",
+              },
+              is_correct: false,
+            },
+            {
+              thesis_id: 'lc_mf_c',
+              text: {
+                en: "Labor unions calculated that state-administered Medicaid would undercut their bargaining power by making states — rather than employers — responsible for worker healthcare outside of employment.",
+                he: "איגודי עבודה חישבו שמדיקייד ממלכתי יחליש את כוח המיקוח שלהם על ידי כך שהמדינות — ולא המעסיקים — יהיו אחראיות לשירותי הבריאות של העובדים מחוץ לתעסוקה.",
+              },
+              is_correct: false,
+            },
+          ],
+          points_value: 20,
+        },
+        medical_profession: {
+          question: {
+            en: "Why did state medical societies prefer state-administered Medicaid — even though a federal program would have meant a larger and more reliable revenue stream?",
+            he: "מדוע העדיפו אגודות רפואה ממלכתיות מדיקייד מנוהל-מדינה — גם כשתוכנית פדרלית הייתה פירושה זרם הכנסות גדול ואמין יותר?",
+          },
+          options: [
+            {
+              thesis_id: 'mp_mf_a',
+              text: {
+                en: "State medical societies wielded decisive influence over state legislatures and could shape program rules, fee structures, and eligibility limits — power they would have lost to a federal bureaucracy.",
+                he: "לאגודות רפואה ממלכתיות הייתה השפעה מכרעת על בתי המחוקקים הממלכתיים ויכלו לעצב כללי תוכנית, מבני שכר ומגבלות זכאות — כוח שהיו מאבדים לטובת בירוקרטיה פדרלית.",
+              },
+              is_correct: true,
+            },
+            {
+              thesis_id: 'mp_mf_b',
+              text: {
+                en: "Physicians preferred state administration because it created 50 separate appeals processes — meaning any adverse coverage decision could be challenged locally rather than through a single federal adjudicator.",
+                he: "רופאים העדיפו ניהול ממלכתי מכיוון שהוא יצר 50 תהליכי ערעור נפרדים — כלומר כל החלטת כיסוי שלילית ניתן היה לערער עליה מקומית ולא דרך בורר פדרלי יחיד.",
+              },
+              is_correct: false,
+            },
+            {
+              thesis_id: 'mp_mf_c',
+              text: {
+                en: "The AMA feared that a federal Medicaid program would be administered by the same HEW officials pushing for Medicare fee schedules, bundling both cost-control threats into one program.",
+                he: "ה-AMA חששה שתוכנית מדיקייד פדרלית תנוהל על ידי אותם פקידי HEW שדוחפים ללוחות שכר של מדיקר, ומאגדת שני איומי פיקוח עלויות לתוכנית אחת.",
+              },
+              is_correct: false,
+            },
+          ],
+          points_value: 20,
+        },
+        private_industry: {
+          question: {
+            en: "What economic logic explained Southern business opposition to a uniform federal Medicaid floor in 1965?",
+            he: "איזה היגיון כלכלי הסביר את ההתנגדות העסקית הדרומית לרצפת מדיקייד פדרלית אחידה ב-1965?",
+          },
+          options: [
+            {
+              thesis_id: 'pi_mf_a',
+              text: {
+                en: "Southern states competed to attract Northern industry by offering lower labor costs — federal Medicaid minimums would have raised the floor on worker welfare costs, eroding that competitive advantage.",
+                he: "מדינות דרומיות התחרו למשוך תעשייה צפונית על ידי הצעת עלויות עבודה נמוכות יותר — מינימומי מדיקייד פדרליים היו מגביהים את הרצפה על עלויות רווחת העובדים, ומשחקים את היתרון התחרותי הזה.",
+              },
+              is_correct: true,
+            },
+            {
+              thesis_id: 'pi_mf_b',
+              text: {
+                en: "Southern business owners feared that a federal Medicaid program would come with federal workplace inspectors — linking healthcare access to labor standards enforcement.",
+                he: "בעלי עסקים דרומיים חששו שתוכנית מדיקייד פדרלית תגיע עם מפקחי עבודה פדרליים — שיקשרו גישה לשירותי בריאות לאכיפת תקני עבודה.",
+              },
+              is_correct: false,
+            },
+            {
+              thesis_id: 'pi_mf_c',
+              text: {
+                en: "Large Southern agricultural businesses depended on seasonal migrant workers who would have qualified for federal Medicaid, creating a liability they preferred to prevent through state-level exclusions.",
+                he: "עסקי חקלאות דרומיים גדולים הסתמכו על עובדים עונתיים נודדים שהיו מתאימים למדיקייד פדרלי, ויוצרים אחריות שהעדיפו למנוע דרך החרגות ממלכתיות.",
+              },
+              is_correct: false,
+            },
+          ],
+          points_value: 20,
+        },
+        public_health: {
+          question: {
+            en: "Public health planners at HEW predicted that state Medicaid administration would produce coverage patchwork. What prior policy structure gave them the evidence for this prediction?",
+            he: "מתכנני בריאות הציבור ב-HEW חזו שניהול ממלכתי של מדיקייד יפיק טלאי כיסוי. איזה מבנה מדיניות קודם נתן להם את הראיות לחיזוי זה?",
+          },
+          options: [
+            {
+              thesis_id: 'ph_mf_a',
+              text: {
+                en: "State-administered New Deal welfare programs — particularly the Social Security Act's public assistance titles — had already produced wide state-by-state benefit variation and racially unequal outcomes under federal matching-fund structures.",
+                he: "תוכניות רווחה של ניו דיל שנוהלו על ידי מדינות — בפרט כותרות הסיוע הציבורי של חוק הביטוח הלאומי — כבר הפיקו שונות רחבה מדינה למדינה בקצבאות ותוצאות גזעיות לא שוויוניות תחת מבני קרנות פדרליות תואמות.",
+              },
+              is_correct: true,
+            },
+            {
+              thesis_id: 'ph_mf_b',
+              text: {
+                en: "The Veterans Administration hospital system showed HEW planners that even a federal program without state administration produced geographic disparities — suggesting that federalization alone would not solve the equity problem.",
+                he: "מערכת בתי החולים של מינהל הוטרנים הראתה למתכנני HEW שאפילו תוכנית פדרלית ללא ניהול ממלכתי הפיקה אי-שוויון גיאוגרפי — מה שמרמז שפדרליזציה לבדה לא תפתור את בעיית השוויון.",
+              },
+              is_correct: false,
+            },
+            {
+              thesis_id: 'ph_mf_c',
+              text: {
+                en: "HEW conducted a formal study of state-administered maternal and child health grants in the 1950s and found that Southern states systematically directed funds away from Black clinics and hospitals.",
+                he: "HEW ערך מחקר רשמי על מענקי בריאות אמהות וילדים שנוהלו על ידי מדינות בשנות ה-50 ומצא שמדינות דרומיות הסיטו את הכספים באופן שיטתי מרפאות ובתי חולים שחורים.",
+              },
+              is_correct: false,
+            },
+          ],
+          points_value: 20,
         },
       },
       historical_truth_node: {

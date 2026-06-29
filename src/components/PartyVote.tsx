@@ -1,6 +1,10 @@
 import { useState } from 'react'
 import { useGame } from '../store/GameContext'
 import { parties } from '../data/playerConfig'
+import { STAKE_TABLE } from '../engine/scoring'
+import type { StakeLevel } from '../types'
+
+const STAKE_ORDER: StakeLevel[] = ['hedge', 'commit', 'allin']
 
 export function PartyVote() {
   const { state, currentDilemma, dispatch, t, loc } = useGame()
@@ -8,19 +12,28 @@ export function PartyVote() {
   const partyId = player ? state.dilemmaPartyChoices[player.id] : null
   const party = partyId ? parties.find(p => p.id === partyId) : null
   const [selected, setSelected] = useState<string | null>(null)
+  const [stake, setStake] = useState<StakeLevel | null>(null)
   const dir = state.language === 'he' ? 'rtl' : 'ltr'
+  // Engagement Layer · Instrument 2 — late eras reward earned mastery.
+  const isMasteryEra = state.currentEraIndex >= 3
 
   if (!player || !party || !currentDilemma) return null
 
   const handleVote = () => {
-    if (!selected) return
-    dispatch({ type: 'CAST_PARTY_VOTE', playerId: player.id, choiceId: selected })
+    if (!selected || !stake) return
+    dispatch({ type: 'CAST_PARTY_VOTE', playerId: player.id, choiceId: selected, confidence: stake })
     dispatch({ type: 'ADVANCE_TO_NEXT_PARTY_VOTER' })
   }
 
   const handleSkip = () => {
     dispatch({ type: 'SKIP_PARTY_VOTE', playerId: player.id })
     dispatch({ type: 'ADVANCE_TO_NEXT_PARTY_VOTER' })
+  }
+
+  const stakeMeta: Record<StakeLevel, { label: string; sub: string }> = {
+    hedge:  { label: t('stake_hedge'),  sub: t('stake_hedge_sub') },
+    commit: { label: t('stake_commit'), sub: t('stake_commit_sub') },
+    allin:  { label: t('stake_allin'),  sub: t('stake_allin_sub') },
   }
 
   return (
@@ -61,10 +74,45 @@ export function PartyVote() {
           ))}
         </div>
 
+        {/* ── Stake your credibility (Engagement Layer · Instrument 1) ───────── */}
+        <div className={`border bg-ink-900 p-4 mb-6 transition-opacity ${selected ? 'border-ink-700 opacity-100' : 'border-ink-800 opacity-50 pointer-events-none'}`}>
+          <div className="font-mono text-xs text-ink-300 uppercase tracking-wider mb-1">
+            ◆ {t('stake_prompt')}
+          </div>
+          <div className="font-mono text-[11px] text-ink-500 mb-3">{t('stake_hint')}</div>
+          <div className="grid grid-cols-3 gap-2">
+            {STAKE_ORDER.map(lvl => {
+              const tbl = STAKE_TABLE[lvl]
+              const win = Math.round(20 * tbl.reward * (1 + 0.2 * state.currentEraIndex))
+              const isSel = stake === lvl
+              return (
+                <button
+                  key={lvl}
+                  onClick={() => setStake(lvl)}
+                  className={`border p-2.5 text-center transition-colors ${
+                    isSel ? 'border-amber-500 bg-amber-950/30' : 'border-ink-700 hover:border-ink-500'
+                  }`}
+                >
+                  <div className={`font-mono text-sm font-bold ${isSel ? 'text-amber-300' : 'text-white'}`}>{stakeMeta[lvl].label}</div>
+                  <div className="font-mono text-[10px] text-ink-500 mt-0.5">{stakeMeta[lvl].sub}</div>
+                  <div className="font-mono text-[10px] mt-1">
+                    <span className="text-emerald-400">+{win}</span>
+                    <span className="text-ink-600"> / </span>
+                    <span className="text-rose-400">×{tbl.penalty}</span>
+                  </div>
+                </button>
+              )
+            })}
+          </div>
+          {isMasteryEra && (
+            <div className="font-mono text-[10px] text-sky-400/80 mt-3">★ {t('mastery_era_note')}</div>
+          )}
+        </div>
+
         <div className="flex gap-3">
           <button
             onClick={handleVote}
-            disabled={!selected}
+            disabled={!selected || !stake}
             className="flex-1 bg-amber-500 disabled:opacity-30 text-ink-950 font-mono font-bold py-3 tracking-wider uppercase"
           >
             {t('party_vote_confirm')}

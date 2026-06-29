@@ -17,6 +17,7 @@ import { GlossaryPanel }         from './components/GlossaryPanel'
 import { MiniDashboard }         from './components/MiniDashboard'
 import { WalkthroughModal }      from './components/WalkthroughModal'
 import { DashboardWalkthrough }  from './components/DashboardWalkthrough'
+import { WidgetWalkthroughOverlay } from './components/WidgetWalkthroughOverlay'
 import { PartyPick }             from './components/PartyPick'
 import { PartyDeduction }        from './components/PartyDeduction'
 import { PartyVote }             from './components/PartyVote'
@@ -92,6 +93,7 @@ function GameRouter() {
       )}
       <GlossaryPanel />
       <MiniDashboard />
+      <WidgetWalkthroughOverlay />
       <TimelineFooter />
     </>
   )

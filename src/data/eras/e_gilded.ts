@@ -19,6 +19,16 @@ export const E_GILDED: Era = {
         chart_title: { en: 'US Life Expectancy vs. Global Average (Years)', he: 'תוחלת חיים בארה"ב לעומת ממוצע עולמי (שנים)' },
         axis_x_label: { en: 'Year', he: 'שנה' },
         axis_y_label: { en: 'Life Expectancy (Years)', he: 'תוחלת חיים (שנים)' },
+        walkthrough: {
+          why: {
+            en: 'Life expectancy is the broadest read on whether the health system is working at all. It anchors the dashboard so every later decision can be judged against the single number people care about most.',
+            he: 'תוחלת חיים היא המדד הרחב ביותר לשאלה האם מערכת הבריאות בכלל עובדת. היא מעגנת את לוח הבקרה כדי שכל הכרעה מאוחרת תיבחן מול המספר היחיד שחשוב לאנשים יותר מכל.',
+          },
+          how: {
+            en: 'Watch how far the US line sits above the global average and whether that lead grows or stalls. In this era the gap is thin — the US has wealth but almost no public health machinery, so a rich country is barely outliving the world.',
+            he: 'עקבו עד כמה קו ארה"ב גבוה מהממוצע העולמי והאם הפער גדל או נתקע. בעידן הזה הפער דק — לארה"ב יש עושר אך כמעט אין מנגנון בריאות ציבורי, כך שמדינה עשירה בקושי חיה יותר מהעולם.',
+          },
+        },
         historical_data_up_to_now: {
           1840: { us_value: 38, global_value: 29 },
           1850: { us_value: 38.3, global_value: 29.5 },
@@ -31,6 +41,16 @@ export const E_GILDED: Era = {
         chart_title: { en: 'Infant Mortality Rate (per 1,000 live births)', he: 'שיעור תמותת תינוקות (לכל 1,000 לידות חי)' },
         axis_x_label: { en: 'Year', he: 'שנה' },
         axis_y_label: { en: 'Deaths per 1,000', he: 'מקרי מוות לכל 1,000' },
+        walkthrough: {
+          why: {
+            en: 'Infant mortality is the most sensitive early-warning signal in public health — it reacts to sanitation, clean water, and access to care long before life expectancy does. It appears here so you can see the system\'s floor, not just its average.',
+            he: 'תמותת תינוקות היא אות האזהרה המוקדם הרגיש ביותר בבריאות הציבור — היא מגיבה לתברואה, מים נקיים וגישה לטיפול הרבה לפני תוחלת החיים. היא מופיעה כאן כדי שתראו את רצפת המערכת, לא רק את הממוצע שלה.',
+          },
+          how: {
+            en: 'Lower is better here — a falling line is progress. Compare the rate of decline to the global line: where the US falls faster, something structural (a sanitation law, a vaccination mandate) is usually doing the work.',
+            he: 'כאן נמוך יותר טוב — קו יורד הוא התקדמות. השוו את קצב הירידה לקו העולמי: היכן שארה"ב יורדת מהר יותר, בדרך כלל משהו מבני (חוק תברואה, מנדט חיסון) עושה את העבודה.',
+          },
+        },
         historical_data_up_to_now: {
           1850: { us_value: 216, global_value: 230 },
           1860: { us_value: 200, global_value: 225 },
@@ -452,13 +472,28 @@ export const E_GILDED: Era = {
       year: 1887,
       topic: { en: 'Railroad Worker Compensation', he: 'פיצוי לפועלי רכבות' },
       characters_involved: ['C_RAILROAD_CORP', 'C_LABOR_LEADER'],
-      priming_metric: {
-        metric_id: 'railroad_fatality_rate',
-        label: { en: 'Railroad worker fatality rate (per 1,000)', he: 'שיעור תמותה של פועלי רכבות (ל-1,000)' },
+      priming_widget: {
+        widget_id: 'WIDGET_RAILROAD_FATALITY',
+        title: { en: 'Railroad worker fatality rate', he: 'שיעור תמותה של פועלי רכבות' },
         value: 5.6,
-        explanation: {
+        unit: { en: 'deaths per 1,000 workers / year', he: 'מקרי מוות לכל 1,000 עובדים / שנה' },
+        description: {
           en: 'In 1887, US railroads employed ~700,000 workers and killed 2,070 of them — roughly 1 in every 337 workers dead per year, and 1 in 35 seriously injured. No compensation system existed.',
           he: 'ב-1887, רכבות ארה"ב העסיקו כ-700,000 עובדים והרגו 2,070 מהם — כ-1 מכל 337 עובדים מת בשנה, ו-1 מכל 35 נפצע קשה. לא קיימת מערכת פיצויים.',
+        },
+        walkthrough: {
+          why: {
+            en: 'This figure appears now because Congress is about to decide who pays when a railroad worker is killed or maimed. Before you predict the outcome, weigh the scale of the harm the decision is responding to.',
+            he: 'הנתון הזה מופיע עכשיו כי הקונגרס עומד להכריע מי משלם כאשר פועל רכבת נהרג או נפצע. לפני שתנבאו את התוצאה, שקלו את היקף הנזק שאליו מגיבה ההכרעה.',
+          },
+          how: {
+            en: 'A fatality rate this high with no compensation system is raw structural pressure. Ask which institutional actor benefits from keeping the cost of these deaths off its own books — that tells you who will resist a federal mandate, and which option is therefore likely to win.',
+            he: 'שיעור תמותה כה גבוה ללא מערכת פיצויים הוא לחץ מבני גולמי. שאלו איזה שחקן מוסדי מרוויח משמירת עלות מקרי המוות מחוץ לספרים שלו — זה חושף מי יתנגד למנדט פדרלי, ולכן איזו אפשרות צפויה לנצח.',
+          },
+          axes: {
+            en: 'Deaths per 1,000 employed railroad workers, per year. There is no comparison line — with no compensation system, the entire figure is uncompensated loss absorbed by workers and their families.',
+            he: 'מקרי מוות לכל 1,000 פועלי רכבת מועסקים, בשנה. אין קו השוואה — בהיעדר מערכת פיצויים, כל הנתון הוא אובדן בלתי-מפוצה שנספג על ידי העובדים ומשפחותיהם.',
+          },
         },
       },
       party_positions: {

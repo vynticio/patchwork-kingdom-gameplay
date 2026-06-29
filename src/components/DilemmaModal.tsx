@@ -4,6 +4,10 @@ import { Layout } from './Layout'
 import { WorldComparison } from './WorldComparison'
 import { parties } from '../data/playerConfig'
 import { getMetricConfig } from '../data/metrics'
+import { scoreVote, scorePartyVote } from '../engine/scoring'
+import type { StakeLevel } from '../types'
+
+const STAKE_BADGE: Record<StakeLevel, string> = { hedge: 'HEDGE', commit: 'COMMIT', allin: 'ALL-IN' }
 
 function RevealScreen() {
   const { state, dispatch, actions, t, loc, currentDilemma, isLastDilemma } = useGame()
@@ -116,6 +120,16 @@ function RevealScreen() {
                 }
               }
 
+              // Actual credibility delta — scaled by the player's stake and the era's
+              // mastery curve (Engagement Layer · Instruments 1 & 2). Matches the reducer.
+              const stake: StakeLevel = vote?.confidence ?? 'commit'
+              const voteDelta = (!skipped && vote)
+                ? (hasPartyPositions && partyId
+                    ? scorePartyVote(vote, currentDilemma.party_positions?.[partyId], debt, state.currentEraIndex)
+                    : scoreVote(vote, truth, state.currentEraIndex))
+                : 0
+              const masteryEra = state.currentEraIndex >= 3
+
               // Deduction outcome — recorded at submit time so the player finally
               // learns whether their structural reasoning was right (and why).
               const ded = state.deductionResults[player.id]
@@ -139,13 +153,21 @@ function RevealScreen() {
                     )}
                     {skipped ? (
                       <span className="font-mono text-xs text-ink-500 uppercase">{t('skipped')}</span>
-                    ) : correct ? (
-                      <span className="font-mono text-xs text-emerald-400 font-bold">
-                        {t('reveal_vote_label')} ✓ {t('correct_plus_20')}
-                      </span>
                     ) : (
-                      <span className="font-mono text-xs text-rose-400 font-bold">
-                        {t('reveal_vote_label')} ✗ {t('wrong_minus', { pts: debt.penalty_points })}
+                      <span className="flex items-center gap-1.5">
+                        <span className="font-mono text-[9px] text-ink-500 border border-ink-700 px-1 py-0.5 rounded uppercase tracking-wide">
+                          {STAKE_BADGE[stake]}
+                        </span>
+                        {correct ? (
+                          <span className="font-mono text-xs text-emerald-400 font-bold">
+                            {t('reveal_vote_label')} ✓ +{voteDelta}
+                            {masteryEra && <span className="text-sky-400"> ★{t('mastery_bonus_label')}</span>}
+                          </span>
+                        ) : (
+                          <span className="font-mono text-xs text-rose-400 font-bold">
+                            {t('reveal_vote_label')} ✗ {voteDelta}
+                          </span>
+                        )}
                       </span>
                     )}
                   </div>

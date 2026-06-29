@@ -241,6 +241,170 @@ export const E_NEW_DEAL: Era = {
           represented_interest: { en: 'FDR, Treasury Secretary Morgenthau, AMA', he: 'רוזוולט, שר האוצר מורגנטאו, AMA' },
         },
       },
+      party_positions: {
+        labor_consumer: {
+          advocated_option_id: 'O_INCLUDE_HEALTH',
+          rationale: {
+            en: 'The Depression had wiped out union mutual aid funds — the informal safety nets workers had built over decades. CIO and AFL unions saw compulsory health insurance as the natural extension of social insurance: income security without health security was a half-measure that still left families ruined by illness.',
+            he: 'השפל הגדול מחק את קרנות הסיוע ההדדי של האיגודים — רשתות הביטחון הבלתי-פורמליות שהעובדים בנו לאורך עשרות שנים. איגודי ה-CIO וה-AFL ראו בביטוח בריאות חובה הרחבה טבעית של הביטוח הסוציאלי: ביטחון הכנסה ללא ביטחון בריאות הוא צעד חצי שעדיין משאיר משפחות מרוסקות על ידי מחלה.',
+          },
+        },
+        medical_profession: {
+          advocated_option_id: 'O_EXCLUDE_HEALTH',
+          rationale: {
+            en: 'The AMA mobilized against health inclusion with unprecedented fury, labeling it "compulsory sickness insurance" and a step toward a "dictator state." Physicians feared government administration would cap their fees and give bureaucrats authority over clinical decisions — ending the fee-for-service autonomy they had fought to protect since the Gilded Age.',
+            he: 'ה-AMA גייסה כוחות נגד הכללת הבריאות בעצמה חסרת תקדים, תוך שהיא מכנה זאת "ביטוח מחלה חובה" וצעד לעבר "מדינת דיקטטור". רופאים חששו שניהול ממשלתי יגביל את שכרם ויעניק לביורוקרטים סמכות על החלטות קליניות — וכך יסיים את אוטונומיית תשלום-לפי-שירות שלחמו להגן עליה מאז עידן הזהב.',
+          },
+        },
+        private_industry: {
+          advocated_option_id: 'O_EXCLUDE_HEALTH',
+          rationale: {
+            en: 'The Business Council and National Association of Manufacturers opposed the additional payroll tax burden that compulsory health insurance would require. Commercial insurers — just beginning to expand into the health market — saw government insurance as a direct competitor that would crowd them out before they could capture the profitable employer segment.',
+            he: 'מועצת העסקים וההתאחדות הלאומית של היצרנים התנגדו לנטל מס השכר הנוסף שביטוח בריאות חובה היה דורש. מבטחים מסחריים — שרק החלו להתרחב לשוק הבריאות — ראו בביטוח ממשלתי מתחרה ישיר שידחה אותם החוצה לפני שיצליחו לתפוס את מגזר המעסיקים הרווחי.',
+          },
+        },
+        public_health: {
+          advocated_option_id: 'O_INCLUDE_HEALTH',
+          rationale: {
+            en: 'Public health reformers in the Committee on Economic Security — especially Edgar Sydenstricker and Isidore Falk — argued that income support and health insurance were inseparable. Illness caused poverty and poverty caused illness; a social insurance system that covered the wallet but not the body was structurally incomplete. CES chair Edwin Witte would later call health "the rock on which the whole program might founder."',
+            he: 'מתקני בריאות הציבור בוועדה לביטחון כלכלי — בעיקר אדגר סידנשטרקר ואיזידור פאלק — טענו שתמיכת הכנסה וביטוח בריאות אינם ניתנים להפרדה. מחלה גרמה לעוני ועוני גרם למחלה; מערכת ביטוח סוציאלי שכיסתה את הארנק אך לא את הגוף הייתה חסרה מבנית. יו"ר ה-CES אדווין ויט יאמר מאוחר יותר שבריאות היא "הסלע שעל גביו כל התוכנית עלולה לקרוס".',
+          },
+        },
+      },
+      party_deductions: {
+        labor_consumer: {
+          question: {
+            en: 'Why were Depression-era labor unions more desperate for government health insurance than they had been during the prosperous 1920s?',
+            he: 'מדוע איגודי עבודה בתקופת השפל היו נואשים יותר לביטוח בריאות ממשלתי ממה שהיו בשנות העשרים השגשוגיות?',
+          },
+          options: [
+            {
+              thesis_id: 'lc_ssh_a',
+              text: {
+                en: 'The Depression had destroyed union mutual aid funds — the self-organized safety nets workers had built were gone, leaving members exposed to catastrophic medical costs with nothing to fall back on.',
+                he: 'השפל השמיד את קרנות הסיוע ההדדי של האיגודים — רשתות הביטחון שהעובדים ארגנו לעצמם נעלמו, מה שהותיר את החברים חשופים לעלויות רפואיות קטסטרופליות ללא כל גיבוי.',
+              },
+              is_correct: true,
+            },
+            {
+              thesis_id: 'lc_ssh_b',
+              text: {
+                en: 'Unions had negotiated comprehensive health benefits from employers during the 1920s boom and wanted the government to codify those gains into law.',
+                he: 'האיגודים ניהלו משא ומתן על הטבות בריאות מקיפות ממעסיקים בתקופת הגאות של שנות העשרים ורצו שהממשלה תעגן את ההישגים הללו בחוק.',
+              },
+              is_correct: false,
+            },
+            {
+              thesis_id: 'lc_ssh_c',
+              text: {
+                en: 'Labor leaders had shifted ideologically toward European-style socialism and saw health insurance as a first step toward nationalizing the entire economy.',
+                he: 'מנהיגי העבודה עברו אידיאולוגית לעבר סוציאליזם אירופאי וראו בביטוח בריאות צעד ראשון לכיוון הלאמת הכלכלה כולה.',
+              },
+              is_correct: false,
+            },
+          ],
+          points_value: 20,
+        },
+        medical_profession: {
+          question: {
+            en: 'What structural threat did the AMA believe government health insurance posed to physicians — beyond just lower fees?',
+            he: 'איזו איום מבני האמינה ה-AMA שביטוח בריאות ממשלתי מציב לרופאים — מעבר לסתם עמלות נמוכות יותר?',
+          },
+          options: [
+            {
+              thesis_id: 'mp_ssh_a',
+              text: {
+                en: 'Government administration would give bureaucrats authority over clinical decisions — ending the fee-for-service autonomy that physicians had successfully established as the dominant model during the Gilded Age.',
+                he: 'ניהול ממשלתי היה מעניק לביורוקרטים סמכות על החלטות קליניות — ומסיים את אוטונומיית תשלום-לפי-שירות שהרופאים ביססו בהצלחה כמודל הדומיננטי בעידן הזהב.',
+              },
+              is_correct: true,
+            },
+            {
+              thesis_id: 'mp_ssh_b',
+              text: {
+                en: 'Physicians feared that compulsory insurance would flood clinics with new patients, overwhelming the supply of licensed doctors and lowering the quality of care.',
+                he: 'רופאים חששו שביטוח חובה יציף מרפאות במטופלים חדשים, יעמיס על מלאי הרופאים המורשים ויוריד את איכות הטיפול.',
+              },
+              is_correct: false,
+            },
+            {
+              thesis_id: 'mp_ssh_c',
+              text: {
+                en: 'The AMA opposed health insurance because it would benefit patent medicine sellers by reducing demand for physician visits among newly insured patients.',
+                he: 'ה-AMA התנגדה לביטוח בריאות כי הוא היה מיטיב עם מוכרי תרופות פטנט על ידי הפחתת הביקוש לביקורים אצל רופאים בקרב מבוטחים חדשים.',
+              },
+              is_correct: false,
+            },
+          ],
+          points_value: 20,
+        },
+        private_industry: {
+          question: {
+            en: 'Why did commercial insurers oppose government health insurance in 1935 even though most Americans had no health coverage at all?',
+            he: 'מדוע התנגדו מבטחים מסחריים לביטוח בריאות ממשלתי ב-1935 למרות שרוב האמריקאים לא היו מכוסים כלל?',
+          },
+          options: [
+            {
+              thesis_id: 'pi_ssh_a',
+              text: {
+                en: 'A government program would capture the market before commercial insurers could establish themselves — closing off the profitable employer-sponsored segment before private industry could enter it.',
+                he: 'תוכנית ממשלתית הייתה כובשת את השוק לפני שמבטחים מסחריים יוכלו לבסס את עצמם — וסוגרת את מגזר המעסיקים הרווחי לפני שהתעשייה הפרטית תוכל להיכנס אליו.',
+              },
+              is_correct: true,
+            },
+            {
+              thesis_id: 'pi_ssh_b',
+              text: {
+                en: 'Commercial insurers had already built large, profitable health insurance businesses and feared that government competition would undercut their pricing model.',
+                he: 'מבטחים מסחריים כבר בנו עסקי ביטוח בריאות גדולים ורווחיים וחששו שתחרות ממשלתית תפגע במודל התמחור שלהם.',
+              },
+              is_correct: false,
+            },
+            {
+              thesis_id: 'pi_ssh_c',
+              text: {
+                en: 'Industry opposed health insurance specifically because including it in Social Security would have required a separate employer contribution on top of the pension payroll tax.',
+                he: 'התעשייה התנגדה לביטוח בריאות ספציפית מפני שהכללתו בביטוח סוציאלי הייתה דורשת תרומת מעסיק נפרדת מעל מס השכר לפנסיה.',
+              },
+              is_correct: false,
+            },
+          ],
+          points_value: 20,
+        },
+        public_health: {
+          question: {
+            en: "What did public health reformers argue would happen to the Social Security program's core mission if health insurance was excluded?",
+            he: 'מה טענו מתקני בריאות הציבור שיקרה לשליחות הליבה של הביטוח הסוציאלי אם ביטוח בריאות יוחרג ממנו?',
+          },
+          options: [
+            {
+              thesis_id: 'ph_ssh_a',
+              text: {
+                en: 'A serious illness could consume pension savings and push the elderly back into poverty — meaning income security without health security was structurally self-defeating.',
+                he: 'מחלה חמורה יכולה לצרוך את חסכונות הפנסיה ולדחוף את הקשישים בחזרה לעוני — כלומר, ביטחון הכנסה ללא ביטחון בריאות הוא מבנית מנוגד לעצמו.',
+              },
+              is_correct: true,
+            },
+            {
+              thesis_id: 'ph_ssh_b',
+              text: {
+                en: "Excluding health would signal to other countries that the United States was not serious about building a welfare state, damaging FDR's diplomatic standing.",
+                he: 'החרגת הבריאות הייתה מסמנת למדינות אחרות שארצות הברית אינה רצינית בבניית מדינת רווחה, ומזיקה למעמד הדיפלומטי של רוזוולט.',
+              },
+              is_correct: false,
+            },
+            {
+              thesis_id: 'ph_ssh_c',
+              text: {
+                en: 'Public health reformers predicted that without compulsory health insurance, patent medicine sellers would expand their market by claiming to provide affordable care.',
+                he: 'מתקני בריאות הציבור ניבאו שללא ביטוח בריאות חובה, מוכרי תרופות פטנט ירחיבו את שוקם בטענה שהם מספקים טיפול במחיר סביר.',
+              },
+              is_correct: false,
+            },
+          ],
+          points_value: 20,
+        },
+      },
       historical_truth_node: {
         historical_choice_id: 'O_EXCLUDE_HEALTH',
         narrative_reveal: {
@@ -321,6 +485,170 @@ export const E_NEW_DEAL: Era = {
         O_TAX_EXEMPT: {
           title: { en: 'Employer Health Benefits Are Tax-Exempt — Permanently', he: 'הטבות בריאות של מעסיק פטורות ממס — לצמיתות' },
           represented_interest: { en: 'IRS Administrative Ruling + Congress (1954 codification)', he: 'פסיקה מנהלית של מס הכנסה + קונגרס (קידוד 1954)' },
+        },
+      },
+      party_positions: {
+        labor_consumer: {
+          advocated_option_id: 'O_TAX_EXEMPT',
+          rationale: {
+            en: 'Wartime wage controls made health benefits the only legal mechanism unions could use to win real compensation gains for members. Tax-exempt status amplified the value of those benefits above equivalent cash wages — and the UAW, USW, and CIO unions secured comprehensive health plans through this route. The limitation was invisible at the time: the system only covered union members, excluding the unorganized majority.',
+            he: 'בקרות השכר בזמן מלחמה הפכו הטבות בריאות למנגנון החוקי היחיד שאיגודים יכלו להשתמש בו כדי לזכות בהישגי תגמול אמיתיים לחבריהם. הפטור ממס הגביר את ערך אותן הטבות מעל שכר שווה ערך — ואיגודי UAW, USW ו-CIO אבטחו תוכניות בריאות מקיפות בדרך זו. המגבלה הייתה בלתי-נראית באותו הזמן: המערכת כיסתה רק חברי איגוד, ולא את הרוב הלא-מאורגן.',
+          },
+        },
+        medical_profession: {
+          advocated_option_id: 'O_TAX_EXEMPT',
+          rationale: {
+            en: 'Tax-exempt employer coverage dramatically expanded the pool of insured, paying patients flowing to physicians. Blue Cross and Blue Shield — backed by hospitals and medical societies — were the primary vehicles for employer-sponsored plans. More insured workers meant more fee-for-service revenue, while the system kept payment in private hands rather than a government administrator who might cap fees.',
+            he: 'כיסוי מעסיק פטור ממס הרחיב דרמטית את מאגר המטופלים המבוטחים המשלמים שזרמו לרופאים. Blue Cross ו-Blue Shield — בגיבוי בתי חולים וחברות רפואה — היו הכלים העיקריים לתוכניות ממומנות על ידי מעסיקים. יותר עובדים מבוטחים משמעו יותר הכנסות תשלום-לפי-שירות, בעוד המערכת הותירה את התשלום בידיים פרטיות ולא אצל מנהל ממשלתי שעלול להגביל עמלות.',
+          },
+        },
+        private_industry: {
+          advocated_option_id: 'O_TAX_EXEMPT',
+          rationale: {
+            en: 'The wartime wage freeze made health benefits the only legal way for employers to compete for scarce skilled workers. Tax exemption made offering health insurance cost-effective compared to equivalent cash wages. Crucially, an employer-sponsored system gave companies control over benefit design and created workforce loyalty — a far better outcome than a government program that would impose uniform standards.',
+            he: 'הקפאת השכר בזמן מלחמה הפכה הטבות בריאות לדרך החוקית היחידה למעסיקים להתחרות על עובדים מיומנים נדירים. הפטור ממס הפך את הצעת ביטוח הבריאות לחסכונית בהשוואה לשכר שווה ערך. בנוסף, מערכת ממומנת על ידי מעסיקים נתנה לחברות שליטה על תכנון ההטבות ויצרה נאמנות כוח העבודה — תוצאה טובה בהרבה מתוכנית ממשלתית שתטיל תקנים אחידים.',
+          },
+        },
+        public_health: {
+          advocated_option_id: 'O_TAXABLE',
+          rationale: {
+            en: 'Public health economists warned that tying insurance to employment would systematically exclude the most vulnerable — the poor, elderly, unemployed, part-time workers, and self-employed. These were precisely the people with the greatest health needs and the least ability to pay out of pocket. A universal system funded by broad taxation would reach more people at lower administrative cost. These warnings were accurate and they were ignored.',
+            he: 'כלכלני בריאות הציבור הזהירו שקישור ביטוח לתעסוקה יוציא באופן שיטתי את הפגיעים ביותר — עניים, קשישים, מובטלים, עובדים במשרה חלקית ועצמאים. אלה היו בדיוק האנשים עם הצרכים הבריאותיים הגדולים ביותר ועם היכולת הנמוכה ביותר לשלם מכיסם. מערכת אוניברסלית הממומנת על ידי מיסוי רחב הייתה מגיעה ליותר אנשים בעלויות ניהול נמוכות יותר. האזהרות הללו היו מדויקות והן הושתקו.',
+          },
+        },
+      },
+      party_deductions: {
+        labor_consumer: {
+          question: {
+            en: 'Why did wartime wage controls, rather than free collective bargaining, produce the expansion of union health benefits in 1942?',
+            he: 'מדוע בקרות שכר בזמן מלחמה, ולא מו"מ קיבוצי חופשי, הניבו את הרחבת הטבות הבריאות של האיגודים ב-1942?',
+          },
+          options: [
+            {
+              thesis_id: 'lc_tx_a',
+              text: {
+                en: 'The NWLB wage freeze blocked cash raises — benefits became the only legal route to compensation gains, so unions concentrated bargaining power on health plans instead of wages.',
+                he: 'הקפאת שכר ה-NWLB חסמה העלאות שכר במזומן — הטבות הפכו לנתיב החוקי היחיד להישגי תגמול, כך שהאיגודים ריכזו את כוח המיקוח על תוכניות בריאות במקום על שכר.',
+              },
+              is_correct: true,
+            },
+            {
+              thesis_id: 'lc_tx_b',
+              text: {
+                en: 'Union leaders had abandoned wage demands after the failed strikes of the 1930s and shifted strategy toward negotiating non-wage benefits as a more achievable goal.',
+                he: 'מנהיגי האיגודים נטשו את דרישות השכר לאחר השביתות הכושלות של שנות השלושים ועברו לאסטרטגיה של מו"מ על הטבות שאינן שכר כיעד ברי-השגה יותר.',
+              },
+              is_correct: false,
+            },
+            {
+              thesis_id: 'lc_tx_c',
+              text: {
+                en: "Labor unions supported tax-exempt benefits primarily because the tax savings flowed to workers' take-home pay, making each benefit dollar worth more than an equivalent wage dollar.",
+                he: 'איגודי עבודה תמכו בהטבות פטורות ממס בעיקר מכיוון שחיסכוני המס זרמו לשכר הנטו של העובדים, מה שהפך כל דולר הטבה לשווה יותר מדולר שכר שווה ערך.',
+              },
+              is_correct: false,
+            },
+          ],
+          points_value: 20,
+        },
+        medical_profession: {
+          question: {
+            en: 'What made Blue Cross and Blue Shield the preferred vehicles for employer-sponsored health coverage, rather than commercial life insurance companies?',
+            he: 'מה הפך את Blue Cross ו-Blue Shield לכלים המועדפים לכיסוי בריאות ממומן על ידי מעסיקים, במקום חברות ביטוח חיים מסחריות?',
+          },
+          options: [
+            {
+              thesis_id: 'mp_tx_a',
+              text: {
+                en: 'Blue Cross and Blue Shield were created by hospitals and physician societies specifically to channel insured payments through fee-for-service arrangements — ensuring medical control over the payment structure rather than commercial insurers setting the terms.',
+                he: 'Blue Cross ו-Blue Shield נוצרו על ידי בתי חולים וחברות רופאים ספציפית כדי להפנות תשלומים מבוטחים דרך הסדרי תשלום-לפי-שירות — להבטיח שליטה רפואית על מבנה התשלום ולא שמבטחים מסחריים יקבעו את התנאים.',
+              },
+              is_correct: true,
+            },
+            {
+              thesis_id: 'mp_tx_b',
+              text: {
+                en: 'Blue Cross and Blue Shield offered cheaper premiums because they were non-profit organizations exempt from state insurance regulations that applied to commercial carriers.',
+                he: 'Blue Cross ו-Blue Shield הציעו פרמיות זולות יותר כי היו ארגוני ללא-מטרת רווח פטורים מתקנות ביטוח מדינה שחלו על מבטחים מסחריים.',
+              },
+              is_correct: false,
+            },
+            {
+              thesis_id: 'mp_tx_c',
+              text: {
+                en: 'Commercial insurers refused to offer health insurance to large employer groups because the risk pool was too unpredictable, leaving Blue Cross as the only practical option.',
+                he: 'מבטחים מסחריים סירבו להציע ביטוח בריאות לקבוצות מעסיקים גדולות כי מאגר הסיכון היה בלתי-צפוי מדי, מה שהותיר את Blue Cross כאפשרות המעשית היחידה.',
+              },
+              is_correct: false,
+            },
+          ],
+          points_value: 20,
+        },
+        private_industry: {
+          question: {
+            en: 'Why did employers prefer a tax-exempt employer-sponsored system over either taxable wages or a government health program in 1942?',
+            he: 'מדוע העדיפו מעסיקים מערכת פטורה ממס ממומנת על ידי מעסיקים על פני שכר חייב במס או תוכנית בריאות ממשלתית ב-1942?',
+          },
+          options: [
+            {
+              thesis_id: 'pi_tx_a',
+              text: {
+                en: 'Employer-controlled benefits created workforce loyalty and gave companies control over benefit design — while the tax exemption made it cheaper than equivalent wages, all without a government program that could impose uniform standards or expand state authority over employers.',
+                he: 'הטבות בשליטת מעסיקים יצרו נאמנות כוח עבודה ונתנו לחברות שליטה על תכנון ההטבות — בעוד הפטור ממס הפך אותן לזולות יותר משכר שווה ערך, הכל ללא תוכנית ממשלתית שיכולה להטיל תקנים אחידים או להרחיב את סמכות המדינה על מעסיקים.',
+              },
+              is_correct: true,
+            },
+            {
+              thesis_id: 'pi_tx_b',
+              text: {
+                en: 'Employers had no preference and simply followed the IRS ruling as an administrative convenience — the strategic implications of an employer-based system only became clear decades later.',
+                he: 'למעסיקים לא הייתה העדפה ופשוט פעלו לפי פסיקת ה-IRS כנוחות ניהולית — ההשלכות האסטרטגיות של מערכת מבוססת-מעסיקים התבהרו רק עשרות שנים מאוחר יותר.',
+              },
+              is_correct: false,
+            },
+            {
+              thesis_id: 'pi_tx_c',
+              text: {
+                en: 'Employers supported the tax exemption mainly to reduce their payroll tax burden, since health benefits were not subject to the Social Security payroll tax that cash wages were.',
+                he: 'מעסיקים תמכו בפטור ממס בעיקר כדי להפחית את נטל מס השכר שלהם, מכיוון שהטבות בריאות לא היו חייבות במס שכר הביטוח הסוציאלי שחל על שכר במזומן.',
+              },
+              is_correct: false,
+            },
+          ],
+          points_value: 20,
+        },
+        public_health: {
+          question: {
+            en: 'What specific structural gap did public health economists identify in the employer-sponsored model that would compound over time?',
+            he: 'איזו פער מבני ספציפי זיהו כלכלני בריאות הציבור במודל הממומן על ידי מעסיקים שהיה מתעצם עם הזמן?',
+          },
+          options: [
+            {
+              thesis_id: 'ph_tx_a',
+              text: {
+                en: 'Tying insurance to employment excluded the unemployed, elderly, self-employed, and part-time workers — precisely the people with the greatest health needs — creating a coverage gap that grew whenever the economy weakened.',
+                he: 'קישור ביטוח לתעסוקה הוציא מובטלים, קשישים, עצמאים ועובדים במשרה חלקית — בדיוק האנשים עם הצרכים הבריאותיים הגדולים ביותר — תוך יצירת פער כיסוי שגדל בכל פעם שהכלכלה נחלשה.',
+              },
+              is_correct: true,
+            },
+            {
+              thesis_id: 'ph_tx_b',
+              text: {
+                en: 'Employer-sponsored coverage would eventually cost more than government insurance because employers, unlike governments, could not spread risk across the entire population.',
+                he: 'כיסוי ממומן על ידי מעסיקים היה עולה בסופו של דבר יותר מביטוח ממשלתי כי מעסיקים, בניגוד לממשלות, לא יכלו לפזר סיכון על פני כל האוכלוסייה.',
+              },
+              is_correct: false,
+            },
+            {
+              thesis_id: 'ph_tx_c',
+              text: {
+                en: 'Public health experts warned that tax-exempt benefits would inflate healthcare costs by insulating patients from prices, reducing their incentive to seek lower-cost care.',
+                he: 'מומחי בריאות הציבור הזהירו שהטבות פטורות ממס יציפו את עלויות הבריאות על ידי בידוד המטופלים מהמחירים, מה שיפחית את התמריץ שלהם לחפש טיפול בעלות נמוכה יותר.',
+              },
+              is_correct: false,
+            },
+          ],
+          points_value: 20,
         },
       },
       historical_truth_node: {

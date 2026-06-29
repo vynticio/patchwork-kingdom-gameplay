@@ -43,7 +43,10 @@ export const initialState: GameState = {
   currentEraEvents: buildEraEvents(firstEraId),
   currentEraEventIndex: 0,
   viewingEraIndex: null,
-  walkthroughTargetMetricId: null,
+  walkthroughQueue: [],
+  walkthroughBatchTotal: 0,
+  walkthroughSeenIds: [],
+  activeWidgetWalkthroughId: null,
   defaultPlayerCount: 2,
 
   activePatchIds: [],

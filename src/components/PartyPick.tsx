@@ -49,20 +49,6 @@ export function PartyPick() {
         <h1 className="font-mono text-2xl font-bold text-white mb-2">{loc(currentDilemma.topic)}</h1>
         <p className="font-mono text-sm text-ink-400 mb-6"><GlossaryText text={loc(currentDilemma.the_historical_dilemma)} /></p>
 
-        {currentDilemma.priming_metric && (
-          <div className="border border-violet-700 bg-violet-950/30 p-4 mb-6">
-            <div className="font-mono text-xs text-violet-400 uppercase mb-1">
-              {t('priming_metric_label')}: {loc(currentDilemma.priming_metric.label)}
-            </div>
-            <div className="font-mono text-2xl font-bold text-white">
-              {currentDilemma.priming_metric.value}
-            </div>
-            <div className="font-mono text-xs text-ink-400 mt-1">
-              {loc(currentDilemma.priming_metric.explanation)}
-            </div>
-          </div>
-        )}
-
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-6">
           {parties.map(p => (
             <button

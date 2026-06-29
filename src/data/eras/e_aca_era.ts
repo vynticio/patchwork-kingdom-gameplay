@@ -248,6 +248,170 @@ export const E_ACA_ERA: Era = {
           represented_interest: { en: 'Insurance Industry, Nelson, Lieberman, Obama Administration', he: 'תעשיית הביטוח, נלסון, ליברמן, ממשל אובמה' },
         },
       },
+      party_positions: {
+        labor_consumer: {
+          advocated_option_id: 'O_WITH_PUBLIC_OPTION',
+          rationale: {
+            en: "AFL-CIO and progressive unions backed the public option as a competitive alternative to employer-sponsored insurance. A government plan competing on the exchanges would drive down premiums through administrative efficiency — Medicare runs at 2% overhead versus 14% for private insurers. For workers without union-negotiated coverage, the public option was a lifeline that didn't depend on which employer you happened to have.",
+            he: "ה-AFL-CIO ואיגודים מתקדמים תמכו באפשרות הציבורית כחלופה תחרותית לביטוח המעסיק. תוכנית ממשלתית שמתחרה בבורסות הייתה מורידה פרמיות דרך יעילות ניהולית — מדיקר פועל עם 2% תקורה לעומת 14% במבטחים פרטיים. לעובדים ללא כיסוי שנשא-ומותן על ידי איגוד, האפשרות הציבורית הייתה חבל הצלה שלא תלוי בקביעת המעסיק.",
+          },
+        },
+        medical_profession: {
+          advocated_option_id: 'O_NO_PUBLIC_OPTION',
+          rationale: {
+            en: "The AMA and hospital associations feared a public option would set reimbursement rates at Medicare levels — approximately 80 cents on the dollar compared to commercial rates. Medicare already paid below cost for many procedures. A public option that expanded Medicare-level pricing to working-age patients would compress physician incomes without adding administrative efficiency gains to providers. Hospitals preferred private exchange patients who paid commercial rates.",
+            he: "ה-AMA ואיגודי בתי החולים חששו שאפשרות ציבורית תקבע שיעורי החזר ברמות מדיקר — בערך 80 סנט לדולר בהשוואה לתעריפים מסחריים. מדיקר כבר שילם מתחת לעלות עבור הליכים רבים. אפשרות ציבורית שתרחיב תמחור ברמת מדיקר למטופלים בגיל עבודה הייתה מכווצת הכנסות רופאים מבלי להוסיף רווחי יעילות ניהולית לספקים. בתי החולים העדיפו מטופלי בורסה פרטיים ששילמו תעריפים מסחריים.",
+          },
+        },
+        private_industry: {
+          advocated_option_id: 'O_NO_PUBLIC_OPTION',
+          rationale: {
+            en: "AHIP (America's Health Insurance Plans) made the public option their red line. Insurers could accept the individual mandate — a captive market of legally required customers — but a public competitor with Medicare's administrative efficiency would attract healthy enrollees, destabilize private risk pools, and create a glide path toward single payer. The industry secretly funneled $100M+ through the Chamber of Commerce to oppose the public option while publicly cooperating with ACA negotiations.",
+            he: "AHIP (תוכניות ביטוח הבריאות של אמריקה) הפכו את האפשרות הציבורית לקו האדום שלהם. המבטחים יכלו לקבל את המנדט היחיד — שוק שבוי של לקוחות הנדרשים בחוק — אך מתחרה ציבורי עם יעילות ניהולית של מדיקר היה מושך נרשמים בריאים, מערער קופות סיכון פרטיות, ויוצר מסלול להחלקה לשלם-יחיד. התעשייה הזרימה בסתר 100+ מיליון דולר דרך לשכת המסחר להתנגדות לאפשרות הציבורית תוך שיתוף פעולה פומבי עם משא ומתן על החוק.",
+          },
+        },
+        public_health: {
+          advocated_option_id: 'O_WITH_PUBLIC_OPTION',
+          rationale: {
+            en: "Public health researchers demonstrated that a public option would reduce administrative waste — private insurers spend 25–30% of premiums on administration versus 2% for Medicare — and serve rural markets private insurers avoided as unprofitable. Without a public option, exchanges would remain fragile in thin markets where no private insurer could offer actuarially sound coverage at affordable premiums. The public option was the mechanism that would have made universal coverage structurally stable.",
+            he: "חוקרי בריאות הציבור הדגימו שאפשרות ציבורית תפחית בזבוז ניהולי — מבטחים פרטיים מוציאים 25-30% מהפרמיות על ניהול לעומת 2% במדיקר — ותשרת שווקים כפריים שמבטחים פרטיים הימנעו מהם כבלתי רווחיים. ללא אפשרות ציבורית, הבורסות היו נשארות שבריריות בשווקים דקים שבהם אף מבטח פרטי לא יכול להציע כיסוי אקטוארי סביר בפרמיות נגישות.",
+          },
+        },
+      },
+      party_deductions: {
+        labor_consumer: {
+          question: {
+            en: "The ACA was built on a private-market template rather than a public one. Which earlier structural patch explains why labor unions — despite supporting the public option — lacked the political leverage to force its inclusion?",
+            he: "חוק הטיפול הסביר נבנה על תבנית שוק פרטי ולא ציבורית. איזה טלאי מבני קודם מסביר מדוע לאיגודי העבודה — למרות שתמכו באפשרות הציבורית — חסרה הייתה ההשפעה הפוליטית לכפות את הכללתה?",
+          },
+          options: [
+            {
+              thesis_id: 'lc_po_a',
+              text: {
+                en: "P_ERISA_PREEMPTION fragmented labor's healthcare interests — unions in large employer plans were already insulated from the exchange market, reducing their incentive to fight for a public option that mainly helped non-union workers.",
+                he: "P_ERISA_PREEMPTION פיצל את האינטרסים הבריאותיים של העבודה — איגודים בתוכניות מעסיקים גדולים כבר היו מבודדים משוק הבורסה, מה שהפחית את תמריצם להילחם על אפשרות ציבורית שעיקרה עזרה לעובדים לא-מאוגדים.",
+              },
+              is_correct: true,
+            },
+            {
+              thesis_id: 'lc_po_b',
+              text: {
+                en: "Labor unions had formally withdrawn from ACA negotiations in 2008, leaving progressive advocates without institutional backing for the public option fight.",
+                he: "איגודי עבודה נסוגו רשמית ממשא ומתן חוק הטיפול הסביר ב-2008, והשאירו את התומכים המתקדמים ללא גיבוי מוסדי למאבק על האפשרות הציבורית.",
+              },
+              is_correct: false,
+            },
+            {
+              thesis_id: 'lc_po_c',
+              text: {
+                en: "Union membership had collapsed so sharply after World War II that by 2009, organized labor represented fewer than 5% of private-sector workers and could not mount an effective lobbying campaign.",
+                he: "חברות האיגוד קרסה כל כך חדות לאחר מלחמת העולם השנייה שעד 2009, העבודה המאורגנת ייצגה פחות מ-5% מעובדי המגזר הפרטי ולא יכלה לנהל קמפיין לובי אפקטיבי.",
+              },
+              is_correct: false,
+            },
+          ],
+          points_value: 20,
+        },
+        medical_profession: {
+          question: {
+            en: "The AMA opposed the public option in 2009. Which prior structural patch had already locked in the physician payment logic that made a Medicare-rate public option so threatening to the medical profession?",
+            he: "ה-AMA התנגדה לאפשרות הציבורית ב-2009. איזה טלאי מבני קודם כבר נעל את לוגיקת תשלום הרופאים שהפכה אפשרות ציבורית בשיעורי מדיקר למאיימת כל כך על המקצוע הרפואי?",
+          },
+          options: [
+            {
+              thesis_id: 'mp_po_a',
+              text: {
+                en: "P_FEE_FOR_SERVICE locked physician income to per-procedure commercial rates — a public option paying Medicare rates (80 cents on the dollar) would directly compress physician incomes through the same billing logic that made fee-for-service so lucrative.",
+                he: "P_FEE_FOR_SERVICE נעל את הכנסת הרופאים לתעריפים מסחריים לפי פרוצדורה — אפשרות ציבורית המשלמת תעריפי מדיקר (80 סנט לדולר) הייתה מכווצת ישירות את הכנסות הרופאים דרך אותה לוגיקת חיוב שהפכה שכר-לשירות כל כך משתלם.",
+              },
+              is_correct: true,
+            },
+            {
+              thesis_id: 'mp_po_b',
+              text: {
+                en: "P_HMO_ACT had already demonstrated that government-designed managed care plans always paid physicians at below-market rates, giving doctors historical evidence that a public option would follow the same pattern.",
+                he: "P_HMO_ACT כבר הדגים שתוכניות טיפול מנוהל בעיצוב ממשלתי תמיד שילמו לרופאים בתעריפים מתחת לשוק, ונתן לרופאים עדות היסטורית שאפשרות ציבורית תמשיך את אותו דפוס.",
+              },
+              is_correct: false,
+            },
+            {
+              thesis_id: 'mp_po_c',
+              text: {
+                en: "The AMA's opposition was driven primarily by ideology — physicians had opposed all government health programs since the 1930s regardless of payment rates, and the public option was simply the latest iteration of that principled stance.",
+                he: "התנגדות ה-AMA הייתה מונעת בעיקר מאידיאולוגיה — רופאים התנגדו לכל תוכניות הבריאות הממשלתיות מאז שנות ה-30 ללא קשר לתעריפי תשלום, והאפשרות הציבורית הייתה פשוט החזרה האחרונה של אותה עמדה עקרונית.",
+              },
+              is_correct: false,
+            },
+          ],
+          points_value: 20,
+        },
+        private_industry: {
+          question: {
+            en: "Private insurers treated the public option as an existential threat — not merely a competitor. Which prior structural patch explains why a public option with Medicare-level administrative efficiency was so threatening to their business model?",
+            he: "מבטחים פרטיים ראו באפשרות הציבורית איום קיומי — לא רק מתחרה. איזה טלאי מבני קודם מסביר מדוע אפשרות ציבורית עם יעילות ניהולית ברמת מדיקר הייתה כל כך מאיימת על מודל העסקים שלהם?",
+          },
+          options: [
+            {
+              thesis_id: 'pi_po_a',
+              text: {
+                en: "P_CLINTONCARE_FAIL had demonstrated that the insurance industry could successfully block universal coverage proposals — but only when unified. A public option embedded in legislation that already passed would not be blockable by the same outside-pressure strategy.",
+                he: "P_CLINTONCARE_FAIL הדגים שתעשיית הביטוח יכולה לחסום בהצלחה הצעות כיסוי אוניברסלי — אך רק כאשר מאוחדת. אפשרות ציבורית משובצת בחקיקה שכבר עברה לא תהיה ניתנת לחסימה באותה אסטרטגיית לחץ חיצוני.",
+              },
+              is_correct: false,
+            },
+            {
+              thesis_id: 'pi_po_b',
+              text: {
+                en: "P_ERISA_PREEMPTION had built private insurer dominance of employer-sponsored coverage into federal law — a public option threatening that market would undermine the regulatory moat ERISA had created around the most profitable insurance segment.",
+                he: "P_ERISA_PREEMPTION בנה את הדומיננטיות של מבטחים פרטיים בכיסוי הממומן על ידי המעסיק לתוך החוק הפדרלי — אפשרות ציבורית שמאיימת על שוק זה הייתה פוגעת בחפיר הרגולטורי שארי'סא יצרה סביב מגזר הביטוח הרווחי ביותר.",
+              },
+              is_correct: true,
+            },
+            {
+              thesis_id: 'pi_po_c',
+              text: {
+                en: "Private insurers feared the public option would eventually expand to cover all Americans, eliminating the private market entirely — but this concern was speculative and not grounded in any prior legislative pattern.",
+                he: "מבטחים פרטיים חששו שהאפשרות הציבורית תתרחב בסופו של דבר לכסות את כל האמריקאים, ותבטל את השוק הפרטי לחלוטין — אך חשש זה היה ספקולטיבי ולא מבוסס על שום דפוס חקיקתי קודם.",
+              },
+              is_correct: false,
+            },
+          ],
+          points_value: 20,
+        },
+        public_health: {
+          question: {
+            en: "Public health researchers argued the public option would solve coverage fragility in rural and thin markets. Which prior patch had created those thin markets in the first place — making the public option structurally necessary?",
+            he: "חוקרי בריאות הציבור טענו שהאפשרות הציבורית תפתור את שבריריות הכיסוי בשווקים כפריים ודקים. איזה טלאי קודם יצר את אותם שווקים דקים מלכתחילה — והפך את האפשרות הציבורית לנחוצה מבחינה מבנית?",
+          },
+          options: [
+            {
+              thesis_id: 'ph_po_a',
+              text: {
+                en: "P_DUAL_SYSTEM gave states control of Medicaid eligibility — states that kept Medicaid narrow left large pools of near-poor residents uninsured, creating thin exchange markets where private insurers couldn't price premiums actuarially.",
+                he: "P_DUAL_SYSTEM נתן למדינות שליטה על זכאות מדיקייד — מדינות שהשאירו את מדיקייד צר השאירו מאגרים גדולים של תושבים עניים-כמעט ללא ביטוח, מה שיצר שווקי בורסה דקים שבהם מבטחים פרטיים לא יכלו לתמחר פרמיות אקטוארית.",
+              },
+              is_correct: true,
+            },
+            {
+              thesis_id: 'ph_po_b',
+              text: {
+                en: "P_HMO_ACT had concentrated private insurance in urban markets by design — HMO legislation incentivized dense-population coverage and structurally excluded rural markets from the start.",
+                he: "P_HMO_ACT ריכז ביטוח פרטי בשווקים עירוניים לפי עיצוב — חקיקת HMO עודדה כיסוי אוכלוסייה צפופה ומלכתחילה אילצה שווקים כפריים מחוץ לתמונה.",
+              },
+              is_correct: false,
+            },
+            {
+              thesis_id: 'ph_po_c',
+              text: {
+                en: "P_FEE_FOR_SERVICE pushed physicians toward specialty practice in urban hospitals, leaving rural areas with physician shortages that made any insurance product — public or private — difficult to sustain.",
+                he: "P_FEE_FOR_SERVICE דחף רופאים לרפואה התמחותית בבתי חולים עירוניים, והשאיר אזורים כפריים עם מחסור ברופאים שהפך כל מוצר ביטוח — ציבורי או פרטי — לקשה לקיום.",
+              },
+              is_correct: false,
+            },
+          ],
+          points_value: 20,
+        },
+      },
       historical_truth_node: {
         historical_choice_id: 'O_NO_PUBLIC_OPTION',
         narrative_reveal: {
@@ -313,6 +477,170 @@ export const E_ACA_ERA: Era = {
           represented_interest: { en: '26 State Attorneys General, Republican Governors', he: "פרקליטי מדינה של 26 מדינות, מושלים רפובליקניים" },
         },
       },
+      party_positions: {
+        labor_consumer: {
+          advocated_option_id: 'O_MANDATORY_EXPANSION',
+          rationale: {
+            en: "Workers in non-expansion states — disproportionately Black, Latino, and rural — fell directly into the coverage gap: earning too little for exchange subsidies, too much for existing Medicaid. Unions in Southern and Midwestern non-expansion states saw members and their families lose coverage. The geographic coverage gap was a class issue as much as a legal one — it mapped almost perfectly onto where union density was lowest and employer coverage most sparse.",
+            he: "עובדים במדינות שלא הרחיבו — באופן לא פרופורציונלי שחורים, לטינים וכפריים — נפלו ישירות לפער הכיסוי: מרוויחים מדי מעט לסבסוד בורסה, יותר מדי למדיקייד הקיים. איגודים במדינות שלא הרחיבו בדרום ובמערב התיכון ראו חברים ומשפחותיהם מאבדים כיסוי. פער הכיסוי הגיאוגרפי היה בעיית מעמד לא פחות מבעיה משפטית — הוא מיפה כמעט בצורה מושלמת היכן שצפיפות האיגוד הייתה נמוכה ביותר וכיסוי המעסיק דל ביותר.",
+          },
+        },
+        medical_profession: {
+          advocated_option_id: 'O_MANDATORY_EXPANSION',
+          rationale: {
+            en: "Hospitals in non-expansion states faced the worst fiscal scenario: the ACA had cut Disproportionate Share Hospital (DSH) payments — federal funds compensating hospitals for uncompensated care — on the assumption that expansion would cover the formerly uninsured. When states refused expansion, hospitals absorbed the DSH cuts without getting the expansion patients. Rural hospitals in non-expansion states began closing within two years of the ruling. The AMA and hospital associations supported mandatory expansion as a financial survival issue.",
+            he: "בתי חולים במדינות שלא הרחיבו עמדו בפני התרחיש הפיסקלי הגרוע ביותר: חוק הטיפול הסביר קיצץ בתשלומי בית חולים לחלק לא פרופורציונלי (DSH) — כספים פדרליים המפצים בתי חולים על טיפול ללא פיצוי — בהנחה שהרחבה תכסה את מי שלא היה מבוטח. כאשר מדינות סירבו להרחיב, בתי החולים ספגו את קיצוצי DSH מבלי לקבל את מטופלי ההרחבה. בתי חולים כפריים במדינות שלא הרחיבו החלו להיסגר תוך שנתיים מהפסיקה.",
+          },
+        },
+        private_industry: {
+          advocated_option_id: 'O_OPTIONAL_EXPANSION',
+          rationale: {
+            en: "Conservative business groups and state chambers of commerce in Republican-controlled states backed the legal challenge on federalism grounds. Practically, their members — small and medium businesses — preferred states with lower regulatory burdens and payroll costs. Keeping low-income workers off Medicaid maintained pressure on those workers to accept lower wages and employer-free arrangements. The 'constitutional' argument was ideologically sincere but converged with labor cost interests.",
+            he: "קבוצות עסקיות שמרניות ולשכות מסחר ממלכתיות במדינות בשליטה רפובליקנית תמכו באתגר המשפטי על בסיס פדרליזם. בפועל, החברים שלהם — עסקים קטנים ובינוניים — העדיפו מדינות עם נטל רגולטורי ועלויות שכר נמוכות יותר. שמירת עובדים בהכנסה נמוכה מחוץ למדיקייד שמרה על לחץ על אותם עובדים לקבל שכר נמוך יותר וסידורים ללא מעסיק.",
+          },
+        },
+        public_health: {
+          advocated_option_id: 'O_MANDATORY_EXPANSION',
+          rationale: {
+            en: "Epidemiological modeling projected that mandatory expansion across all states would prevent an estimated 17,000 deaths per year compared to the optional scenario. Every state that delayed expansion showed measurable increases in uncompensated care costs, preventable hospitalizations, and mortality from treatable conditions. Public health researchers also identified the 'coverage gap' as a direct descendant of the Great Society's dual federalism — a 1965 architectural choice was about to create a 2012 coverage failure.",
+            he: "מודלים אפידמיולוגיים חזו שהרחבה חובה בכל המדינות תמנע כ-17,000 מקרי מוות בשנה בהשוואה לתרחיש האופציונלי. כל מדינה שעיכבה הרחבה הראתה עלייה מדידה בעלויות טיפול ללא פיצוי, אשפוז שניתן היה למנוע, ותמותה ממצבים ניתנים לטיפול. חוקרי בריאות הציבור גם זיהו את 'פער הכיסוי' כצאצא ישיר של הפדרליזם הכפול של החברה הגדולה — בחירה ארכיטקטונית משנת 1965 עמדה ליצור כישלון כיסוי ב-2012.",
+          },
+        },
+      },
+      party_deductions: {
+        labor_consumer: {
+          question: {
+            en: "Workers in non-expansion states ended up in the coverage gap — too poor for exchange subsidies, not poor enough for their state's Medicaid. Which prior structural patch had already locked in this specific failure mode?",
+            he: "עובדים במדינות שלא הרחיבו הסתיימו בפער הכיסוי — עניים מדי לסבסוד בורסה, לא מספיק עניים למדיקייד של מדינתם. איזה טלאי מבני קודם כבר נעל את מצב הכישלון הספציפי הזה?",
+          },
+          options: [
+            {
+              thesis_id: 'lc_mo_a',
+              text: {
+                en: "P_ACA_PASSED tied exchange subsidies to 100% FPL as a floor — because it assumed Medicaid would cover everyone below that line. When states could opt out of Medicaid expansion, the floor became a trap door.",
+                he: "P_ACA_PASSED קשר את סבסוד הבורסה ל-100% FPL כרצפה — כי הוא הניח שמדיקייד יכסה את כולם מתחת לקו זה. כאשר מדינות יכלו לבחור לצאת מהרחבת מדיקייד, הרצפה הפכה לדלת מלכודת.",
+              },
+              is_correct: true,
+            },
+            {
+              thesis_id: 'lc_mo_b',
+              text: {
+                en: "P_ERISA_PREEMPTION had already created a two-tier coverage system where workers in employer plans were insulated from state Medicaid decisions — leaving only the self-employed and unemployed exposed to state-level eligibility choices.",
+                he: "P_ERISA_PREEMPTION כבר יצר מערכת כיסוי דו-שכבתית שבה עובדים בתוכניות מעסיקים היו מבודדים מהחלטות מדיקייד ממלכתיות — והשאיר רק עצמאיים ומובטלים חשופים לבחירות זכאות ברמת המדינה.",
+              },
+              is_correct: false,
+            },
+            {
+              thesis_id: 'lc_mo_c',
+              text: {
+                en: "P_CLINTONCARE_FAIL had established that any federal health coverage mandate would face constitutional challenge — so the ACA designers knew from the start that Medicaid expansion would eventually be struck down.",
+                he: "P_CLINTONCARE_FAIL קבע שכל מנדט כיסוי בריאות פדרלי יעמוד בפני אתגר חוקתי — כך שמעצבי חוק הטיפול הסביר ידעו מהתחלה שהרחבת מדיקייד תבוטל בסופו של דבר.",
+              },
+              is_correct: false,
+            },
+          ],
+          points_value: 20,
+        },
+        medical_profession: {
+          question: {
+            en: "Hospitals in non-expansion states faced DSH payment cuts without the offsetting expansion enrollment. Which prior structural patch explains why hospitals were so financially exposed to this specific scenario?",
+            he: "בתי חולים במדינות שלא הרחיבו עמדו בפני קיצוצי DSH ללא הרשמת ההרחבה המפצה. איזה טלאי מבני קודם מסביר מדוע בתי החולים היו כל כך חשופים פיננסית לתרחיש הספציפי הזה?",
+          },
+          options: [
+            {
+              thesis_id: 'mp_mo_a',
+              text: {
+                en: "P_FEE_FOR_SERVICE had structured hospital revenue around insured-patient volume — a payment model that made uncompensated care a direct balance-sheet loss rather than a shared social cost, maximizing exposure when the coverage gap expanded.",
+                he: "P_FEE_FOR_SERVICE מבנה את הכנסות בית החולים סביב נפח מטופלים מבוטחים — מודל תשלום שהפך טיפול ללא פיצוי להפסד ישיר במאזן ולא לעלות חברתית משותפת, ומיקסם את החשיפה כאשר פער הכיסוי התרחב.",
+              },
+              is_correct: true,
+            },
+            {
+              thesis_id: 'mp_mo_b',
+              text: {
+                en: "P_DUAL_SYSTEM had forced hospitals to operate in states with narrow Medicaid — meaning rural hospitals had always carried high uncompensated care loads and were already financially marginal before the ACA's DSH cuts.",
+                he: "P_DUAL_SYSTEM אלץ בתי חולים לפעול במדינות עם מדיקייד צר — כלומר בתי חולים כפריים תמיד נשאו עומסי טיפול גבוהים ללא פיצוי והיו כבר שוליים פיננסית לפני קיצוצי DSH של חוק הטיפול הסביר.",
+              },
+              is_correct: false,
+            },
+            {
+              thesis_id: 'mp_mo_c',
+              text: {
+                en: "P_HMO_ACT had concentrated managed care enrollment in urban areas, leaving rural hospitals without managed care contracts and therefore fully dependent on fee-for-service Medicare and Medicaid rates that the ACA then cut.",
+                he: "P_HMO_ACT ריכז הרשמת טיפול מנוהל באזורים עירוניים, והשאיר בתי חולים כפריים ללא חוזי טיפול מנוהל ולכן תלויים לחלוטין בתעריפי מדיקר ומדיקייד לפי שכר-לשירות שחוק הטיפול הסביר אז קיצץ.",
+              },
+              is_correct: false,
+            },
+          ],
+          points_value: 20,
+        },
+        private_industry: {
+          question: {
+            en: "Conservative business groups backed the legal challenge to mandatory Medicaid expansion on federalism grounds. Which earlier structural patch had established the legal precedent they were building on — that states could maintain independent eligibility standards?",
+            he: "קבוצות עסקיות שמרניות תמכו באתגר המשפטי להרחבת מדיקייד חובה על בסיס פדרליזם. איזה טלאי מבני קודם קבע את התקדים המשפטי שעליו הם בנו — שמדינות יכולות לשמור על תקני זכאות עצמאיים?",
+          },
+          options: [
+            {
+              thesis_id: 'pi_mo_a',
+              text: {
+                en: "P_DUAL_SYSTEM — the 1965 decision to structure Medicaid as a federal-state partnership with state-set eligibility — was the constitutional load-bearing foundation that Roberts' ruling reinforced: Congress had always shared Medicaid control with states, so coercing them now exceeded its authority.",
+                he: "P_DUAL_SYSTEM — החלטת 1965 לבנות מדיקייד כשותפות פדרלית-ממלכתית עם זכאות שנקבעת על ידי המדינה — הייתה יסוד הנשיאה החוקתי שפסיקת רוברטס חיזקה: הקונגרס תמיד חלק שליטת מדיקייד עם המדינות, אז לכפות אותן עכשיו חרגה מסמכותו.",
+              },
+              is_correct: true,
+            },
+            {
+              thesis_id: 'pi_mo_b',
+              text: {
+                en: "P_CLINTONCARE_FAIL had established that employer mandates exceeded federal commerce power — business groups applied the same constitutional logic to Medicaid expansion as another form of government overreach into state economic decisions.",
+                he: "P_CLINTONCARE_FAIL קבע שמנדטי מעסיקים חרגו מסמכות המסחר הפדרלית — קבוצות עסקיות החילו את אותה הגיון חוקתי על הרחבת מדיקייד כצורה אחרת של חדירה ממשלתית להחלטות כלכליות ממלכתיות.",
+              },
+              is_correct: false,
+            },
+            {
+              thesis_id: 'pi_mo_c',
+              text: {
+                en: "P_ERISA_PREEMPTION had created a federal supremacy precedent in employer health benefits — business groups argued that the same federal supremacy logic that protected employer plans from state regulation should also protect states from federal Medicaid mandates.",
+                he: "P_ERISA_PREEMPTION יצר תקדים עליונות פדרלית בהטבות בריאות של מעסיקים — קבוצות עסקיות טענו שאותה הגיון עליונות פדרלית שהגן על תוכניות מעסיקים מרגולציה ממלכתית צריך גם להגן על מדינות ממנדטי מדיקייד פדרליים.",
+              },
+              is_correct: false,
+            },
+          ],
+          points_value: 20,
+        },
+        public_health: {
+          question: {
+            en: "Public health researchers identified the Medicaid coverage gap as a direct descendant of a prior era's structural decision. Which patch made it structurally predictable — before NFIB v. Sebelius was ever argued — that some states would choose to leave poor residents uncovered?",
+            he: "חוקרי בריאות הציבור זיהו את פער כיסוי מדיקייד כצאצא ישיר של החלטה מבנית מעידן קודם. איזה טלאי הפך מבחינה מבנית לצפוי — לפני שNFIB נ' סבליוס הועלתה כלל — שמדינות מסוימות יבחרו להשאיר תושבים עניים ללא כיסוי?",
+          },
+          options: [
+            {
+              thesis_id: 'ph_mo_a',
+              text: {
+                en: "P_DUAL_SYSTEM embedded state discretion over Medicaid eligibility into the program's founding structure — 45 years of states setting their own income thresholds made it structurally predictable that states with political incentives to keep Medicaid narrow would exercise that option when expansion became voluntary.",
+                he: "P_DUAL_SYSTEM שיבץ את שיקול דעת המדינה על זכאות מדיקייד לתוך המבנה המייסד של התוכנית — 45 שנים של מדינות שקובעות סף הכנסה משלהן הפכו מבחינה מבנית לצפוי שמדינות עם תמריצים פוליטיים לשמור את מדיקייד צר ינצלו את האפשרות הזו כאשר ההרחבה תהפוך לוולונטרית.",
+              },
+              is_correct: true,
+            },
+            {
+              thesis_id: 'ph_mo_b',
+              text: {
+                en: "P_ACA_PASSED had created the exchange subsidy floor at 100% FPL as a design error — the architects knew states might refuse expansion but included no fallback coverage mechanism for the gap population.",
+                he: "P_ACA_PASSED יצר את רצפת סבסוד הבורסה ב-100% FPL כטעות עיצוב — האדריכלים ידעו שמדינות עשויות לסרב להרחבה אבל לא כללו מנגנון כיסוי חלופי לאוכלוסיית הפער.",
+              },
+              is_correct: false,
+            },
+            {
+              thesis_id: 'ph_mo_c',
+              text: {
+                en: "P_HMO_ACT had established that states could opt out of federally-encouraged managed care models — Southern states used that precedent to justify opting out of Medicaid expansion under the same voluntary participation logic.",
+                he: "P_HMO_ACT קבע שמדינות יכולות לבחור לצאת ממודלי טיפול מנוהל שהמשתמש הפדרלי עודד — מדינות דרומיות השתמשו בתקדים זה להצדקת בחירה לצאת מהרחבת מדיקייד תחת אותה לוגיקת השתתפות וולונטרית.",
+              },
+              is_correct: false,
+            },
+          ],
+          points_value: 20,
+        },
+      },
       historical_truth_node: {
         historical_choice_id: 'O_OPTIONAL_EXPANSION',
         narrative_reveal: {
@@ -349,6 +677,170 @@ export const E_ACA_ERA: Era = {
         O_ZERO_MANDATE: {
           title: { en: 'Zero Out the Mandate Penalty (Tax Cuts and Jobs Act)', he: 'בטל את קנס המנדט (חוק קיצוצי מס ומשרות)' },
           represented_interest: { en: 'Republican Congressional Majority', he: 'רוב קונגרסיונאלי רפובליקני' },
+        },
+      },
+      party_positions: {
+        labor_consumer: {
+          advocated_option_id: 'O_KEEP_MANDATE',
+          rationale: {
+            en: "Labor economists warned that zeroing the mandate would destabilize ACA exchanges and hit hardest the workers least protected by unions: the self-employed, gig workers, and part-timers buying coverage on their own. While large union shops with employer coverage were insulated, the AFL-CIO supported the mandate as the structural backbone that made coverage affordable for the growing share of workers outside employer plans — the segment unionization had failed to reach.",
+            he: "כלכלני עבודה הזהירו שביטול המנדט יערער בורסות חוק הטיפול הסביר ויפגע קשה ביותר בעובדים הפחות מוגנים על ידי איגודים: עצמאיים, עובדי ג'יג ועובדים במשרה חלקית שקונים כיסוי בכוחות עצמם. בעוד שחנויות איגוד גדולות עם כיסוי מעסיק היו מבודדות, ה-AFL-CIO תמך במנדט כעמוד השדרה המבני שהפך כיסוי לנגיש לחלק הגדל של העובדים מחוץ לתוכניות מעסיקים.",
+          },
+        },
+        medical_profession: {
+          advocated_option_id: 'O_KEEP_MANDATE',
+          rationale: {
+            en: "The AMA supported preserving the mandate because without it, adverse selection would deteriorate the exchange risk pool — leaving a sicker, more expensive insured population that drives up premiums, drives out coverage, and ultimately sends more uninsured patients to emergency rooms and physician practices unable to pay. The mandate was the mechanism that converted the ACA's pre-existing condition protections into a sustainable insurance market rather than a death spiral.",
+            he: "ה-AMA תמכה בשמירת המנדט כי בלעדיו, ברירה שלילית תידרדר את קופת הסיכון של הבורסה — ותשאיר אוכלוסייה מבוטחת חולה יותר ויקרה יותר שמעלה פרמיות, מסלקת כיסוי, ובסופו של דבר שולחת מטופלים לא-מבוטחים יותר לחדרי מיון ולפרקטיקות רופאים שאינם מסוגלים לשלם.",
+          },
+        },
+        private_industry: {
+          advocated_option_id: 'O_ZERO_MANDATE',
+          rationale: {
+            en: "Small insurers in thin exchange markets wanted exit — the mandate was compelling them to price in risk pools they couldn't profitably serve. Large Republican donors and the Koch network viewed the mandate as unconstitutional government coercion — the philosophical objection to being required to purchase a private product. The TCJA gave the GOP its only viable ACA repeal option after three full repeal bills failed. Zeroing the mandate was the achievable compromise: ACA stays on the books, but its enforcement backbone is removed.",
+            he: "מבטחים קטנים בשווקי בורסה דקים רצו לצאת — המנדט כפה עליהם לתמחר בקופות סיכון שלא יכלו לשרת ברווחיות. תורמים רפובליקניים גדולים ורשת קוך ראו את המנדט ככפייה ממשלתית בלתי חוקתית — ההתנגדות הפילוסופית לכך שמחייבים לרכוש מוצר פרטי. חוק הורדת המסים נתן לרפובליקנים את אפשרות הביטול היחידה הכדאית לחוק הטיפול הסביר לאחר שלוש הצעות ביטול מלא נכשלו.",
+          },
+        },
+        public_health: {
+          advocated_option_id: 'O_KEEP_MANDATE',
+          rationale: {
+            en: "CBO projected that zeroing the mandate would result in 13 million more uninsured Americans by 2027 through adverse selection spiraling. Actuaries confirmed the mechanism: without a penalty for staying out, healthy people would rationally exit the risk pool, raising premiums for remaining enrollees, driving more healthy people out, and repeating until only the very sick remained. The AMA, APHA, American Cancer Society, and American Heart Association all submitted statements to Congress urging preservation of the mandate as a public health necessity.",
+            he: "ה-CBO חזה שביטול המנדט יביא ל-13 מיליון אמריקאים לא-מבוטחים יותר עד 2027 דרך סיחרור ברירה שלילית. אקטוארים אישרו את המנגנון: ללא קנס על הישארות מחוץ, אנשים בריאים יצאו באופן רציונלי מקופת הסיכון, יעלו פרמיות עבור הנרשמים הנותרים, ידחפו עוד אנשים בריאים החוצה, ויחזרו על כך עד שרק החולים מאוד ישארו.",
+          },
+        },
+      },
+      party_deductions: {
+        labor_consumer: {
+          question: {
+            en: "Labor unions supported keeping the mandate, but their members in large employer plans were already insulated from the exchange market. Which prior patch explains why gig workers and the self-employed — the workers most exposed to mandate zeroing — fell outside union protection in the first place?",
+            he: "איגודי עבודה תמכו בשמירת המנדט, אך חבריהם בתוכניות מעסיקים גדולות כבר היו מבודדים משוק הבורסה. איזה טלאי קודם מסביר מדוע עובדי ג'יג ועצמאיים — העובדים החשופים ביותר לביטול המנדט — נפלו מחוץ להגנת האיגוד מלכתחילה?",
+          },
+          options: [
+            {
+              thesis_id: 'lc_mn_a',
+              text: {
+                en: "P_ERISA_PREEMPTION had locked employer-based coverage into a federal framework that favored large, stable employment relationships — gig and self-employed workers, excluded from ERISA's protections, were structurally unorganizable and thus unprotected by union bargaining.",
+                he: "P_ERISA_PREEMPTION נעל כיסוי מבוסס-מעסיק למסגרת פדרלית שהעדיפה יחסי העסקה גדולים ויציבים — עובדי ג'יג ועצמאיים, שהוצאו מהגנות ERISA, לא היו ניתנים מבחינה מבנית לאירגון ולכן לא היו מוגנים על ידי מיקוח איגודי.",
+              },
+              is_correct: true,
+            },
+            {
+              thesis_id: 'lc_mn_b',
+              text: {
+                en: "P_MEDICAID_GAP had already demonstrated that the coverage system failed non-standard workers — gig workers who fell into the coverage gap showed that the structural fragility predated the mandate fight.",
+                he: "P_MEDICAID_GAP כבר הדגים שמערכת הכיסוי כשלה לעובדים לא-סטנדרטיים — עובדי ג'יג שנפלו לפער הכיסוי הראו שהשבריריות המבנית קדמה למאבק על המנדט.",
+              },
+              is_correct: false,
+            },
+            {
+              thesis_id: 'lc_mn_c',
+              text: {
+                en: "P_ACA_PASSED had included a provision requiring gig platforms to classify workers as independent contractors, explicitly excluding them from employer-sponsored coverage and leaving them dependent on exchange markets.",
+                he: "P_ACA_PASSED כלל הוראה המחייבת פלטפורמות ג'יג לסווג עובדים כקבלנים עצמאיים, ובאופן מפורש הוציאה אותם מכיסוי ממומן על ידי מעסיק והשאירה אותם תלויים בשווקי הבורסה.",
+              },
+              is_correct: false,
+            },
+          ],
+          points_value: 20,
+        },
+        medical_profession: {
+          question: {
+            en: "The AMA warned that zeroing the mandate would cause adverse selection and premium spiraling. Which earlier structural patch had already made ACA exchange markets uniquely vulnerable to adverse selection compared to employer-plan markets?",
+            he: "ה-AMA הזהירה שביטול המנדט יגרום לברירה שלילית ולסיחרור פרמיות. איזה טלאי מבני קודם כבר הפך את שווקי הבורסה של חוק הטיפול הסביר לפגיעים באופן ייחודי לברירה שלילית בהשוואה לשווקי תוכניות מעסיקים?",
+          },
+          options: [
+            {
+              thesis_id: 'mp_mn_a',
+              text: {
+                en: "P_ERISA_PREEMPTION had kept healthy workers in stable employer pools — the exchange market inherited only those left outside employer coverage, a systematically sicker and less stable pool that required the mandate to remain actuarially viable.",
+                he: "P_ERISA_PREEMPTION שמר על עובדים בריאים בקופות מעסיק יציבות — שוק הבורסה ירש רק את אלה שנשארו מחוץ לכיסוי המעסיק, קופה חולה ופחות יציבה באופן שיטתי שדרשה את המנדט להישאר בת-קיימא אקטוארית.",
+              },
+              is_correct: true,
+            },
+            {
+              thesis_id: 'mp_mn_b',
+              text: {
+                en: "P_ACA_PASSED had required insurers to accept all pre-existing conditions without actuarial pricing — this rule, without an offsetting mandate, was inherently unstable and the AMA knew from the signing date that the mandate was the linchpin.",
+                he: "P_ACA_PASSED חייב מבטחים לקבל את כל המצבים הקיימים ללא תמחור אקטוארי — כלל זה, ללא מנדט מאזן, היה מעצם טבעו לא יציב וה-AMA ידעה מיום החתימה שהמנדט הוא נקודת הציר.",
+              },
+              is_correct: false,
+            },
+            {
+              thesis_id: 'mp_mn_c',
+              text: {
+                en: "P_MEDICAID_GAP had already removed the lowest-income enrollees from ACA exchanges in non-expansion states — leaving a demographic profile on exchanges that was already sicker and costlier than the ACA designers had assumed.",
+                he: "P_MEDICAID_GAP כבר הסיר את הנרשמים בהכנסה הנמוכה ביותר מבורסות חוק הטיפול הסביר במדינות שלא הרחיבו — ומשאיר פרופיל דמוגרפי בבורסות שהיה כבר חולה ויקר יותר ממה שמעצבי חוק הטיפול הסביר הניחו.",
+              },
+              is_correct: false,
+            },
+          ],
+          points_value: 20,
+        },
+        private_industry: {
+          question: {
+            en: "Private insurers had actually lobbied FOR the individual mandate in 2009 — they needed it to make pre-existing condition acceptance actuarially viable. By 2017, some smaller insurers WANTED the mandate zeroed. Which patch explains what changed their position?",
+            he: "מבטחים פרטיים למעשה עשו לובי בעד המנדט היחיד ב-2009 — הם היו צריכים אותו כדי שקבלת מצב קיים תהיה בת-קיימא אקטוארית. עד 2017, כמה מבטחים קטנים יותר רצו שהמנדט יתאפס. איזה טלאי מסביר מה שינה את עמדתם?",
+          },
+          options: [
+            {
+              thesis_id: 'pi_mn_a',
+              text: {
+                en: "P_MEDICAID_GAP had made thin-market exchanges unviable for small insurers — the coverage gap removed the lowest-risk enrollees (working poor who are healthier on average) from exchange pools, making those pools too costly to serve profitably with or without the mandate.",
+                he: "P_MEDICAID_GAP הפך בורסות בשוק דק לבלתי קיימות עבור מבטחים קטנים — פער הכיסוי הסיר את הנרשמים בסיכון הנמוך ביותר (עניים עובדים שבריאים יותר בממוצע) מקופות הבורסה, והפך אותן ליקרות מדי לשירות ברווחיות עם או בלי המנדט.",
+              },
+              is_correct: true,
+            },
+            {
+              thesis_id: 'pi_mn_b',
+              text: {
+                en: "P_ACA_PASSED had set minimum loss ratio requirements that prevented insurers from adjusting premiums fast enough to respond to adverse selection — so small insurers preferred exit over continued losses, even though the mandate had originally made entry viable.",
+                he: "P_ACA_PASSED קבע דרישות יחס הפסד מינימלי שמנעו ממבטחים להתאים פרמיות מהר מספיק להגיב לברירה שלילית — כך שמבטחים קטנים העדיפו יציאה על פני הפסדים מתמשכים, למרות שהמנדט מלכתחילה הפך כניסה לכדאית.",
+              },
+              is_correct: false,
+            },
+            {
+              thesis_id: 'pi_mn_c',
+              text: {
+                en: "P_HMO_ACT precedent showed that government-administered insurance markets always eventually collapsed without private market pricing flexibility — small insurers cited this historical pattern to justify their 2017 position change.",
+                he: "תקדים P_HMO_ACT הראה שמוני ביטוח המנוהלים על ידי הממשלה תמיד קורסים בסופו של דבר ללא גמישות תמחור בשוק הפרטי — מבטחים קטנים ציינו את הדפוס ההיסטורי הזה להצדקת שינוי עמדתם ב-2017.",
+              },
+              is_correct: false,
+            },
+          ],
+          points_value: 20,
+        },
+        public_health: {
+          question: {
+            en: "Public health organizations projected a 13-million increase in uninsured if the mandate was zeroed. Which prior patch had already made ACA exchanges structurally fragile enough that removing the mandate enforcement was projected to have such a large cascading effect?",
+            he: "ארגוני בריאות ציבור חזו עלייה של 13 מיליון לא-מבוטחים אם המנדט יתאפס. איזה טלאי קודם כבר הפך את בורסות חוק הטיפול הסביר לשבריריות מבנית מספיק שהסרת אכיפת המנדט חוזתה שתגרום להשפעת אדווה כל כך גדולה?",
+          },
+          options: [
+            {
+              thesis_id: 'ph_mn_a',
+              text: {
+                en: "P_MEDICAID_GAP had already removed the lowest-income, often-younger and healthier enrollees from exchange risk pools in non-expansion states — the exchange risk pool was already partially depleted, so removing the mandate's healthy-enrollee compulsion threatened to cascade a pool that was already thinner than intended.",
+                he: "P_MEDICAID_GAP כבר הסיר את הנרשמים בהכנסה הנמוכה ביותר, לעתים קרובות צעירים ובריאים יותר, מקופות סיכון הבורסה במדינות שלא הרחיבו — קופת הסיכון של הבורסה כבר הייתה מדוללת חלקית, כך שהסרת כפיית הנרשמים הבריאים של המנדט איימה להסחף קופה שכבר הייתה דקה יותר ממה שנועד.",
+              },
+              is_correct: true,
+            },
+            {
+              thesis_id: 'ph_mn_b',
+              text: {
+                en: "P_ACA_PASSED had set premium subsidy caps at 400% FPL — meaning middle-income enrollees above that threshold faced full unsubsidized premiums and would be the first to exit if prices rose, triggering the adverse selection cascade that public health organizations projected.",
+                he: "P_ACA_PASSED קבע תקרות סבסוד פרמיה ב-400% FPL — כלומר נרשמים בהכנסה בינונית מעל הסף הזה עמדו בפני פרמיות מלאות ללא סבסוד והיו הראשונים לצאת אם מחירים יעלו, ומפעיל את מפל הברירה השלילית שארגוני בריאות הציבור חזו.",
+              },
+              is_correct: false,
+            },
+            {
+              thesis_id: 'ph_mn_c',
+              text: {
+                en: "P_CLINTONCARE_FAIL had demonstrated that any market without mandatory participation would immediately experience adverse selection collapse — public health researchers applied this established pattern directly to the ACA mandate fight.",
+                he: "P_CLINTONCARE_FAIL הדגים שכל שוק ללא השתתפות חובה יחווה מיד קריסת ברירה שלילית — חוקרי בריאות ציבור יישמו את הדפוס המבוסס הזה ישירות על מאבק מנדט חוק הטיפול הסביר.",
+              },
+              is_correct: false,
+            },
+          ],
+          points_value: 20,
         },
       },
       historical_truth_node: {

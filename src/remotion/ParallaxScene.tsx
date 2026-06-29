@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { SceneElement } from './SceneElement'
+import { SpriteWalker } from './SpriteWalker'
 import { SCENE_DATA } from './sceneData'
 
 const FPS               = 30
@@ -54,8 +55,8 @@ export function ParallaxScene({ eraId, introMode = false }: Props) {
   const loopedFrame  = ambientFrame % AMBIENT_LOOP_FRAMES
   const cameraX      = (loopedFrame / AMBIENT_LOOP_FRAMES) * MAX_CAMERA_PAN
 
-  const elements = SCENE_DATA[eraId]
-  if (!elements) return null
+  const sceneData = SCENE_DATA[eraId]
+  if (!sceneData) return null
 
   return (
     <div
@@ -67,7 +68,7 @@ export function ParallaxScene({ eraId, introMode = false }: Props) {
         backgroundColor: BG_COLORS[eraId] ?? '#080808',
       }}
     >
-      {elements.map(el => (
+      {sceneData.elements.map(el => (
         <SceneElement
           key={el.id}
           config={el}
@@ -76,6 +77,15 @@ export function ParallaxScene({ eraId, introMode = false }: Props) {
           sceneWidth={dims.w}
           sceneHeight={dims.h}
           skipEntrance={!introMode}
+        />
+      ))}
+      {sceneData.sprites.map(sp => (
+        <SpriteWalker
+          key={sp.id}
+          config={sp}
+          frame={frame}
+          sceneWidth={dims.w}
+          sceneHeight={dims.h}
         />
       ))}
     </div>

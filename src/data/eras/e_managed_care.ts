@@ -246,6 +246,170 @@ export const E_MANAGED_CARE: Era = {
           represented_interest: { en: 'Nixon Administration, Business Community', he: 'ממשל ניקסון, קהילת העסקים' },
         },
       },
+      party_positions: {
+        labor_consumer: {
+          advocated_option_id: 'O_NONPROFIT_ONLY',
+          rationale: {
+            en: 'Unions had built or joined nonprofit prepaid group plans — Kaiser, GHA, HIP — precisely because nonprofit governance gave enrollees a voice that shareholders would not. The UAW testified in Congress against the for-profit provisions: when an HMO answers to Wall Street, the incentive to deny care is structural, not incidental.',
+            he: 'האיגודים בנו תוכניות קבוצתיות שאינן למטרות רווח — Kaiser, GHA, HIP — בדיוק משום שניהול ללא כוונת רווח נתן לעמיתים קול שבעלי מניות לא היו נותנים. ה-UAW העיד בקונגרס נגד ההוראות הרווחיות: כאשר HMO מדווח לוול סטריט, התמריץ לדחות טיפול הוא מבני, לא מקרי.',
+          },
+        },
+        medical_profession: {
+          advocated_option_id: 'O_NONPROFIT_ONLY',
+          rationale: {
+            en: 'The AMA opposed all HMOs, but if managed care was coming regardless, physicians preferred nonprofit structures where clinical governance remained partly in physician hands. For-profit HMOs had a financial incentive to second-guess physician judgment on every costly procedure — a structural threat to professional autonomy the AMA could not ignore.',
+            he: 'ה-AMA התנגדה לכל HMOs, אך אם הטיפול המנוהל היה מגיע בכל מקרה, רופאים העדיפו מבנים ללא כוונת רווח שבהם הניהול הקליני נשאר בחלקו בידי הרופאים. ל-HMOs הרווחיים היה תמריץ כלכלי לפקפק בשיקול הדעת הרפואי בכל הליך יקר — איום מבני על האוטונומיה המקצועית.',
+          },
+        },
+        private_industry: {
+          advocated_option_id: 'O_FORPROFIT_ALLOWED',
+          rationale: {
+            en: 'Insurance companies saw for-profit HMOs as the vehicle to enter managed care and access federal startup funds. Wall Street capital could build physician networks and hospital contracts far faster than nonprofit cooperatives. The insurance lobby rewrote the HMO Act during committee markup to ensure for-profit entities qualified for federal certification and grants.',
+            he: 'חברות ביטוח ראו ב-HMOs הרווחיים את הכלי להיכנס לטיפול המנוהל ולגשת לכספי ההפעלה הפדרליים. הון של וול סטריט יכול לבנות רשתות רופאים וחוזי בתי חולים הרבה יותר מהר מאגודות שיתופיות ללא כוונת רווח. לובי הביטוח שכתב את חוק ה-HMO בוועדה כדי להבטיח שגופים רווחיים יעמדו בתנאים לקבלת אישור פדרלי ומענקים.',
+          },
+        },
+        public_health: {
+          advocated_option_id: 'O_NONPROFIT_ONLY',
+          rationale: {
+            en: 'Paul Ellwood\'s original HMO concept — the "health maintenance organization" coinage — was built around prepaid group practice modeled on Kaiser Permanente. Public health researchers showed nonprofit HMOs produced better preventive care outcomes and lower administrative costs than fee-for-service. The public health community\'s preference for nonprofit models was unambiguous, and it was overridden.',
+            he: 'הקונספט המקורי של Paul Ellwood — המונח "ארגון תחזוקת בריאות" — נבנה סביב תרגול קבוצתי משולם מראש בדגם Kaiser Permanente. חוקרי בריאות הציבור הראו ש-HMOs ללא כוונת רווח הפיקו תוצאות טיפול מניעתי טובות יותר ועלויות ניהול נמוכות יותר. העדפת קהילת בריאות הציבור למודלים ללא כוונת רווח הייתה חד משמעית — ונדחתה.',
+          },
+        },
+      },
+      party_deductions: {
+        labor_consumer: {
+          question: {
+            en: 'Union members had employer-sponsored insurance through collective bargaining. Why did they still care whether HMOs were for-profit or nonprofit?',
+            he: 'לחברי האיגוד היה ביטוח בחסות המעסיק דרך משא ומתן קיבוצי. מדוע בכל זאת אכפת להם אם ה-HMOs הם רווחיים או לא?',
+          },
+          options: [
+            {
+              thesis_id: 'lc_hmo_a',
+              text: {
+                en: 'The WAGE_FREEZE_TAX patch locked health benefits into the employment relationship — so whoever controlled the HMO structure controlled what workers\' negotiated benefits could actually purchase.',
+                he: 'טלאי WAGE_FREEZE_TAX נעל הטבות בריאות לתוך קשר התעסוקה — כך שמי ששלט במבנה ה-HMO שלט במה שהטבות המשא ומתן של העובדים יכלו לרכוש בפועל.',
+              },
+              is_correct: true,
+            },
+            {
+              thesis_id: 'lc_hmo_b',
+              text: {
+                en: 'Labor unions were philosophically opposed to private profit in any sector of the economy and applied that principle consistently to healthcare.',
+                he: 'איגודי עבודה התנגדו פילוסופית לרווח פרטי בכל מגזר של הכלכלה והחילו עיקרון זה באופן עקבי על שירותי הבריאות.',
+              },
+              is_correct: false,
+            },
+            {
+              thesis_id: 'lc_hmo_c',
+              text: {
+                en: 'Union leaders had personal investments in nonprofit healthcare cooperatives and stood to lose financially if for-profit HMOs displaced them.',
+                he: 'מנהיגי האיגודים השקיעו אישית באגודות שיתופיות ללא כוונת רווח בתחום הבריאות ועמדו להפסיד כלכלית אם HMOs רווחיים ידחקו אותם.',
+              },
+              is_correct: false,
+            },
+          ],
+          points_value: 20,
+        },
+        medical_profession: {
+          question: {
+            en: 'Given that the AMA had always opposed prepaid group practice, why would physicians prefer nonprofit HMOs over for-profit HMOs in 1973?',
+            he: 'בהתחשב בכך שה-AMA תמיד התנגדה לתרגול קבוצתי משולם מראש, מדוע היו רופאים מעדיפים HMOs ללא כוונת רווח על פני HMOs רווחיים ב-1973?',
+          },
+          options: [
+            {
+              thesis_id: 'mp_hmo_a',
+              text: {
+                en: 'The FEE_FOR_SERVICE patch had made physician income inseparable from procedure volume — for-profit HMOs threatened that income stream by substituting utilization review for clinical judgment.',
+                he: 'טלאי FEE_FOR_SERVICE הפך את הכנסת הרופא לבלתי נפרדת מנפח ההליכים — HMOs רווחיים איימו על זרם הכנסה זה על ידי החלפת בדיקת ניצול בשיקול דעת קליני.',
+              },
+              is_correct: true,
+            },
+            {
+              thesis_id: 'mp_hmo_b',
+              text: {
+                en: 'Physicians had philanthropic commitments to serving poor patients and believed nonprofit HMOs would cross-subsidize charity care more reliably.',
+                he: 'לרופאים היו מחויבויות פילנתרופיות לשרת מטופלים עניים והאמינו ש-HMOs ללא כוונת רווח יסבסדו טיפול צדקה בצורה אמינה יותר.',
+              },
+              is_correct: false,
+            },
+            {
+              thesis_id: 'mp_hmo_c',
+              text: {
+                en: 'The medical profession favored nonprofit structures because they had successfully lobbied to require physician majorities on nonprofit HMO boards.',
+                he: 'המקצוע הרפואי העדיף מבנים ללא כוונת רווח מכיוון שלובבו בהצלחה לדרוש רוב רופאים בדירקטוריון של HMO ללא כוונת רווח.',
+              },
+              is_correct: false,
+            },
+          ],
+          points_value: 20,
+        },
+        private_industry: {
+          question: {
+            en: 'Why were insurance companies — who already sold indemnity coverage — eager to enter the HMO market specifically as for-profit entities in 1973?',
+            he: 'מדוע חברות ביטוח — שכבר מכרו כיסוי שיפוי — היו להוטות להיכנס לשוק ה-HMO ספציפית כגופים רווחיים ב-1973?',
+          },
+          options: [
+            {
+              thesis_id: 'pi_hmo_a',
+              text: {
+                en: 'The EMPLOYER_TIE patch created a captive market of employer groups — for-profit HMOs could compete for those groups using Wall Street capital to undercut nonprofit premium rates before building market dominance.',
+                he: 'טלאי EMPLOYER_TIE יצר שוק שבוי של קבוצות מעסיקים — HMOs רווחיים יכלו להתחרות על אותן קבוצות באמצעות הון של וול סטריט כדי להוריד את תעריפי הפרמיה הלא רווחיים לפני בניית שליטה בשוק.',
+              },
+              is_correct: true,
+            },
+            {
+              thesis_id: 'pi_hmo_b',
+              text: {
+                en: 'Insurance companies opposed HMOs entirely but accepted for-profit provisions as a compromise to prevent the government from creating a single-payer system instead.',
+                he: 'חברות ביטוח התנגדו לכל ה-HMOs אך קיבלו הוראות רווחיות כפשרה כדי למנוע מהממשלה ליצור מערכת תשלום יחיד במקום זאת.',
+              },
+              is_correct: false,
+            },
+            {
+              thesis_id: 'pi_hmo_c',
+              text: {
+                en: 'For-profit status was primarily a governance preference — insurers believed publicly traded HMOs would be more transparent and accountable than cooperative structures.',
+                he: 'מעמד רווחי היה בעיקר העדפה ממשלית — מבטחים האמינו ש-HMOs הנסחרים בבורסה יהיו שקופים ואחראים יותר ממבנים שיתופיים.',
+              },
+              is_correct: false,
+            },
+          ],
+          points_value: 20,
+        },
+        public_health: {
+          question: {
+            en: 'Public health researchers had evidence that nonprofit HMOs outperformed fee-for-service on preventive care. Why was that evidence insufficient to block for-profit entry?',
+            he: 'לחוקרי בריאות הציבור היו ראיות ש-HMOs ללא כוונת רווח עלו על שירות בתשלום בטיפול מניעתי. מדוע ראיות אלה לא היו מספיקות לחסימת כניסת גופים רווחיים?',
+          },
+          options: [
+            {
+              thesis_id: 'ph_hmo_a',
+              text: {
+                en: 'The DUAL_SYSTEM patch had already normalized the principle that private markets, not public evidence, set the terms of American healthcare organization.',
+                he: 'טלאי DUAL_SYSTEM כבר ביסס את העיקרון שהשווקים הפרטיים, לא ראיות ציבוריות, קובעים את תנאי ארגון שירותי הבריאות האמריקאי.',
+              },
+              is_correct: true,
+            },
+            {
+              thesis_id: 'ph_hmo_b',
+              text: {
+                en: 'Public health researchers lacked credible data — the Kaiser model was too new and regionally specific to draw national policy conclusions from its outcomes.',
+                he: 'לחוקרי בריאות הציבור לא היו נתונים אמינים — מודל Kaiser היה חדש ומאזורי מדי כדי להסיק ממנו מסקנות מדיניות לאומיות.',
+              },
+              is_correct: false,
+            },
+            {
+              thesis_id: 'ph_hmo_c',
+              text: {
+                en: 'Public health agencies supported for-profit entry because they believed market competition would drive down premiums faster than nonprofit governance reforms.',
+                he: 'סוכנויות בריאות הציבור תמכו בכניסה הרווחית מכיוון שהאמינו שהתחרות בשוק תוריד את הפרמיות מהר יותר מרפורמות ניהוליות ללא כוונת רווח.',
+              },
+              is_correct: false,
+            },
+          ],
+          points_value: 20,
+        },
+      },
       historical_truth_node: {
         historical_choice_id: 'O_FORPROFIT_ALLOWED',
         narrative_reveal: {
@@ -282,6 +446,170 @@ export const E_MANAGED_CARE: Era = {
         O_ERISA_PREEMPT: {
           title: { en: 'ERISA Preempts All State Regulation of Self-Insured Plans', he: 'ERISA מבטל את כל הרגולציה הממלכתית על תוכניות שמבטחות-עצמן' },
           represented_interest: { en: 'Large Employer Lobby (unintended consequence of pension protection)', he: 'לובי מעסיקים גדולים (תוצאה בלתי מכוונת של הגנת פנסיה)' },
+        },
+      },
+      party_positions: {
+        labor_consumer: {
+          advocated_option_id: 'O_ERISA_PREEMPT',
+          rationale: {
+            en: 'Unions had fought for decades for pension protections — vesting rights, fiduciary standards, anti-cutback rules — and ERISA delivered them. The health preemption was collateral damage unions accepted because they believed federal pension law was the priority and trusted Congress would eventually strengthen federal health standards to compensate. It was a strategic miscalculation with a 50-year tail.',
+            he: 'האיגודים נלחמו עשרות שנים על הגנות פנסיה — זכויות הבשלה, סטנדרטים נאמנותיים, כללים נגד קיצוץ — ו-ERISA סיפק אותן. הגנת הבריאות הייתה נזק קולטרלי שהאיגודים קיבלו מכיוון שהאמינו שחוק הפנסיה הפדרלי הוא העדיפות וסמכו על הקונגרס לחזק בסופו של דבר תקני הבריאות הפדרליים. זה היה חישוב אסטרטגי שגוי עם זנב של 50 שנה.',
+          },
+        },
+        medical_profession: {
+          advocated_option_id: 'O_STATE_AUTHORITY',
+          rationale: {
+            en: 'State medical societies had cultivated working relationships with state insurance commissioners over decades. State coverage mandates — psychiatric care, chiropractic, maternity — were often won through state-level physician lobbying. ERISA preemption meant self-insured employers could strip those mandates entirely, eliminating guaranteed coverage for services physicians had spent years securing.',
+            he: 'האגודות הרפואיות הממלכתיות פיתחו קשרי עבודה עם נציבי ביטוח ממלכתיים לאורך עשרות שנים. מנדטי כיסוי ממלכתיים — טיפול פסיכיאטרי, כירופרקטיקה, לידה — נוצחו לעתים קרובות דרך לוביינג רופאים ברמה הממלכתית. הפטור מ-ERISA אפשר למעסיקים המבוטחים עצמאית להסיר מנדטים אלה לחלוטין, ובכך לבטל כיסוי מובטח לשירותים שרופאים הקדישו שנים להבטיח.',
+          },
+        },
+        private_industry: {
+          advocated_option_id: 'O_ERISA_PREEMPT',
+          rationale: {
+            en: 'Large multistate employers operating in dozens of states faced a patchwork of conflicting state insurance mandates. ERISA preemption created one uniform national standard — or rather, no standard at all for self-insured plans. The Business Roundtable and Chamber of Commerce championed the broadest possible preemption language precisely because it freed large employers from state-level benefit requirements entirely.',
+            he: 'מעסיקים גדולים הפועלים בעשרות מדינות עמדו בפני פסיפס של מנדטי ביטוח ממלכתיים סותרים. הפטור מ-ERISA יצר תקן לאומי אחיד — או ליתר דיוק, אין תקן כלל לתוכניות המבוטחות עצמאית. שולחן הנגולה העסקי והלשכה לסחר דגלו בשפת הפטור הרחבה ביותר האפשרית בדיוק מכיוון שהיא שחררה מעסיקים גדולים מדרישות הטבות ברמה הממלכתית לחלוטין.',
+          },
+        },
+        public_health: {
+          advocated_option_id: 'O_STATE_AUTHORITY',
+          rationale: {
+            en: 'State health departments had used insurance regulation as a public health instrument for decades — mandating coverage of vaccines, mental health treatment, and substance abuse services. Self-insured employer plans covered the majority of private-sector workers. ERISA preemption removed the primary regulatory lever over those workers\' coverage, making it impossible to use insurance mandates as a public health tool for most of the working-age population.',
+            he: 'מחלקות בריאות ממלכתיות השתמשו ברגולציה של ביטוח כאמצעי בריאות הציבור עשרות שנים — הורו על כיסוי חיסונים, טיפול בבריאות נפש ושירותי שימוש בסמים. תוכניות מעסיק המבוטחות עצמאית כיסו את רוב העובדים במגזר הפרטי. הפטור מ-ERISA הסיר את המנוף הרגולטורי העיקרי על כיסוי אותם עובדים.',
+          },
+        },
+      },
+      party_deductions: {
+        labor_consumer: {
+          question: {
+            en: 'Why did labor unions support ERISA\'s federal preemption of state insurance law, even though it eliminated state benefit mandates they had helped win?',
+            he: 'מדוע תמכו איגודי עבודה בפטור הפדרלי של ERISA מחוק ביטוח ממלכתי, למרות שהוא ביטל מנדטי הטבות ממלכתיים שעזרו לזכות בהם?',
+          },
+          options: [
+            {
+              thesis_id: 'lc_erisa_a',
+              text: {
+                en: 'The WAGE_FREEZE_TAX patch had made employer health benefits a key form of compensation — pension protections from ERISA were seen as equally urgent, so unions accepted health preemption as the price of securing pension vesting rights.',
+                he: 'טלאי WAGE_FREEZE_TAX הפך הטבות בריאות למעסיק לצורת פיצוי מרכזית — הגנות פנסיה מ-ERISA נחשבו לדחופות באותה מידה, ולכן האיגודים קיבלו פטור בריאות כמחיר להבטחת זכויות הבשלת פנסיה.',
+              },
+              is_correct: true,
+            },
+            {
+              thesis_id: 'lc_erisa_b',
+              text: {
+                en: 'Unions believed federal law would always be more generous than state law, so federal preemption guaranteed stronger protections than any state could provide.',
+                he: 'האיגודים האמינו שהחוק הפדרלי תמיד יהיה נדיב יותר מהחוק הממלכתי, ולכן הפטור הפדרלי הבטיח הגנות חזקות יותר ממה שכל מדינה יכולה לספק.',
+              },
+              is_correct: false,
+            },
+            {
+              thesis_id: 'lc_erisa_c',
+              text: {
+                en: 'Labor unions were excluded from the ERISA drafting process and only discovered the health preemption language after the bill had already passed.',
+                he: 'איגודי עבודה הודרו מתהליך ניסוח ERISA וגילו את שפת פטור הבריאות רק לאחר שהצעת החוק כבר עברה.',
+              },
+              is_correct: false,
+            },
+          ],
+          points_value: 20,
+        },
+        medical_profession: {
+          question: {
+            en: 'State-level physician lobbying had won benefit mandates over decades. What made those state-level wins suddenly vulnerable in 1974?',
+            he: 'לוביינג רופאים ברמה הממלכתית זכה במנדטי הטבות לאורך עשרות שנים. מה הפך את הניצחונות הממלכתיים האלה לפגיעים פתאום ב-1974?',
+          },
+          options: [
+            {
+              thesis_id: 'mp_erisa_a',
+              text: {
+                en: 'The EMPLOYER_TIE patch had shifted most private coverage into employer-sponsored plans — once those plans self-insured and invoked ERISA preemption, state mandates physicians had lobbied for became legally unenforceable against the dominant plan type.',
+                he: 'טלאי EMPLOYER_TIE העביר את רוב הכיסוי הפרטי לתוכניות בחסות מעסיק — ברגע שאותן תוכניות ביטחו עצמן והפעילו פטור ERISA, מנדטים ממלכתיים שרופאים לובבו להם הפכו לבלתי אכיפים מבחינה משפטית כנגד סוג התוכנית הדומיננטי.',
+              },
+              is_correct: true,
+            },
+            {
+              thesis_id: 'mp_erisa_b',
+              text: {
+                en: 'State insurance commissioners had become hostile to physician mandates under pressure from consumer groups who wanted lower premiums without required benefits.',
+                he: 'נציבי ביטוח ממלכתיים הפכו עוינים למנדטי רופאים תחת לחץ מקבוצות צרכנים שרצו פרמיות נמוכות יותר ללא הטבות נדרשות.',
+              },
+              is_correct: false,
+            },
+            {
+              thesis_id: 'mp_erisa_c',
+              text: {
+                en: 'The AMA had agreed to trade state benefit mandates for federal malpractice reform protections, accepting ERISA preemption as part of a broader political deal.',
+                he: 'ה-AMA הסכימה להחליף מנדטי הטבות ממלכתיים בהגנות רפורמה פדרלית של רשלנות רפואית, וקיבלה פטור ERISA כחלק מעסקה פוליטית רחבה יותר.',
+              },
+              is_correct: false,
+            },
+          ],
+          points_value: 20,
+        },
+        private_industry: {
+          question: {
+            en: 'Why did large employers want federal preemption of state insurance law rather than simply lobbying each state legislature to repeal mandates they disliked?',
+            he: 'מדוע רצו מעסיקים גדולים פטור פדרלי מחוק ביטוח ממלכתי במקום פשוט ללובות בכל מחוקק ממלכתי לבטל מנדטים שלא אהבו?',
+          },
+          options: [
+            {
+              thesis_id: 'pi_erisa_a',
+              text: {
+                en: 'The EMPLOYER_TIE patch had created national workforces employed by multistate firms — maintaining 50 different benefit structures for one workforce was administratively impossible, making uniform federal preemption more valuable than any single state win.',
+                he: 'טלאי EMPLOYER_TIE יצר כוחות עבודה לאומיים המועסקים על ידי חברות רב-ממלכתיות — שמירה על 50 מבני הטבות שונים לכוח עבודה אחד הייתה בלתי אפשרית מבחינה ניהולית, מה שהפך פטור פדרלי אחיד לבעל ערך רב יותר מכל ניצחון ממלכתי בודד.',
+              },
+              is_correct: true,
+            },
+            {
+              thesis_id: 'pi_erisa_b',
+              text: {
+                en: 'Large employers had lost a series of state legislative battles over benefit mandates and turned to federal preemption as a last resort after exhausting their state lobbying options.',
+                he: 'מעסיקים גדולים הפסידו סדרת קרבות מחוקקים ממלכתיים על מנדטי הטבות ופנו לפטור פדרלי כמוצא אחרון לאחר שמיצו את אפשרויות הלוביינג הממלכתיות שלהם.',
+              },
+              is_correct: false,
+            },
+            {
+              thesis_id: 'pi_erisa_c',
+              text: {
+                en: 'Federal preemption was primarily sought to protect employers from state tort liability claims arising from coverage denials, not to eliminate benefit mandates.',
+                he: 'הפטור הפדרלי נחפש בעיקר להגן על מעסיקים מתביעות אחריות עוולה ממלכתיות הנובעות מדחיות כיסוי, לא לבטל מנדטי הטבות.',
+              },
+              is_correct: false,
+            },
+          ],
+          points_value: 20,
+        },
+        public_health: {
+          question: {
+            en: 'Public health departments had long used insurance mandates as a regulatory tool. Why was ERISA preemption a particularly damaging blow to that strategy?',
+            he: 'מחלקות בריאות הציבור השתמשו זה מכבר במנדטי ביטוח ככלי רגולטורי. מדוע פטור ERISA היה מכה מזיקה במיוחד לאסטרטגיה זו?',
+          },
+          options: [
+            {
+              thesis_id: 'ph_erisa_a',
+              text: {
+                en: 'The EMPLOYER_TIE and WAGE_FREEZE_TAX patches together had made employer-sponsored plans the dominant coverage vehicle for working-age adults — preempting state authority over those plans meant losing regulatory reach over most of the insured population.',
+                he: 'טלאי EMPLOYER_TIE ו-WAGE_FREEZE_TAX יחד הפכו תוכניות בחסות מעסיק לכלי הכיסוי הדומיננטי עבור מבוגרים בגיל עבודה — פטור הסמכות הממלכתית על אותן תוכניות פירושו אובדן טווח רגולטורי על רוב האוכלוסייה המבוטחת.',
+              },
+              is_correct: true,
+            },
+            {
+              thesis_id: 'ph_erisa_b',
+              text: {
+                en: 'ERISA also preempted state public health laws directly, stripping health departments of authority to conduct inspections and enforce sanitation codes.',
+                he: 'ERISA גם פטרה ישירות חוקי בריאות ציבור ממלכתיים, ושללה ממחלקות הבריאות סמכות לבצע פיקוח ולאכוף קודי תברואה.',
+              },
+              is_correct: false,
+            },
+            {
+              thesis_id: 'ph_erisa_c',
+              text: {
+                en: 'The public health community actually supported ERISA preemption because they hoped a federal insurance framework would eventually create nationally uniform preventive care requirements.',
+                he: 'קהילת בריאות הציבור תמכה בפועל בפטור ERISA מכיוון שקיוותה שמסגרת ביטוח פדרלית תיצור בסופו של דבר דרישות טיפול מניעתי אחידות לאומיות.',
+              },
+              is_correct: false,
+            },
+          ],
+          points_value: 20,
         },
       },
       historical_truth_node: {
@@ -347,6 +675,170 @@ export const E_MANAGED_CARE: Era = {
         O_KILL_CLINTONCARE: {
           title: { en: "Kill the Bill — 'There's Got to Be a Better Way'", he: 'הרוג את הצעת החוק — "חייב להיות דרך טובה יותר"' },
           represented_interest: { en: "HIAA, NFIB, Gingrich GOP, 'Harry and Louise' Campaign", he: 'HIAA, NFIB, המפלגה הרפובליקנית של גינגריץ', },
+        },
+      },
+      party_positions: {
+        labor_consumer: {
+          advocated_option_id: 'O_PASS_CLINTONCARE',
+          rationale: {
+            en: 'The AFL-CIO had supported national health insurance since 1945. The Health Security Act\'s employer mandate was the culmination of labor\'s core demand: that coverage should not be contingent on employment status. Universal coverage would also eliminate the "job lock" phenomenon — workers staying in bad jobs for fear of losing health insurance — which the EMPLOYER_TIE patch had made a permanent feature of American working life.',
+            he: 'ה-AFL-CIO תמך בביטוח בריאות לאומי מאז 1945. מנדט המעסיק של חוק ביטחון הבריאות היה שיא הדרישה המרכזית של העבודה: שהכיסוי לא יהיה מותנה במעמד תעסוקתי. כיסוי אוניברסלי יבטל גם את תופעת "נעילת העבודה" — עובדים הנשארים בעבודות רעות מחשש לאבד ביטוח בריאות — שטלאי EMPLOYER_TIE הפך לתכונה קבועה של חיי העבודה האמריקאים.',
+          },
+        },
+        medical_profession: {
+          advocated_option_id: 'O_KILL_CLINTONCARE',
+          rationale: {
+            en: 'The AMA opposed the Health Security Act\'s regional health alliances, which would have aggregated purchasing power to negotiate physician fee schedules. The FEE_FOR_SERVICE patch had delivered decades of uncapped physician income growth; the alliances threatened to cap it. The AMA\'s opposition was quieter than in 1965 but structurally identical: any system that gave a payer monopsony power over physician fees was unacceptable.',
+            he: 'ה-AMA התנגדה לברית הבריאות האזורית של חוק ביטחון הבריאות, שהיה לה כוח רכישה מצטבר לניהול משא ומתן על לוחות שכר רופאים. טלאי FEE_FOR_SERVICE סיפק עשרות שנים של צמיחת הכנסת רופא בלתי מוגבלת; הבריתות איימו להגביל זאת. התנגדות ה-AMA הייתה שקטה יותר מב-1965 אך זהה מבחינה מבנית: כל מערכת שנתנה לרוכש כוח מונופסון על שכר רופאים הייתה בלתי מקובלת.',
+          },
+        },
+        private_industry: {
+          advocated_option_id: 'O_KILL_CLINTONCARE',
+          rationale: {
+            en: 'HIAA — representing small and medium insurers threatened by managed competition alliances — funded the "Harry and Louise" advertising campaign. NFIB led small business opposition to employer mandates. Large employers were split but mostly opposed the cost and complexity. The insurance industry read the bill correctly: regional alliances with purchasing power would compress insurer margins and force consolidation on unfavorable terms.',
+            he: 'HIAA — המייצגת מבטחים קטנים ובינוניים שאיומים על ידי ברית התחרות המנוהלת — מימנה את קמפיין הפרסום "הארי ולואיז". NFIB הוביל את התנגדות העסקים הקטנים למנדטי מעסיקים. מעסיקים גדולים היו מפוצלים אך רובם התנגדו לעלות ולמורכבות. תעשיית הביטוח קראה את הצעת החוק נכון: בריתות אזוריות עם כוח רכישה יכווצו מרווחי המבטח ויאלצו איחוד בתנאים בלתי נוחים.',
+          },
+        },
+        public_health: {
+          advocated_option_id: 'O_PASS_CLINTONCARE',
+          rationale: {
+            en: 'Forty-six million uninsured Americans by 1993 constituted a public health emergency the AIDS crisis had made undeniable. The Health Security Act\'s prevention provisions, community health center funding, and mandated mental health and substance abuse coverage addressed longstanding public health priorities. Surgeon General Joycelyn Elders championed the bill openly. The public health community saw defeat of the bill as a catastrophic missed opportunity.',
+            he: '46 מיליון אמריקאים ללא ביטוח עד 1993 היוו מצב חירום של בריאות הציבור שמשבר האיידס הפך לבלתי ניתן להכחשה. הוראות המניעה של חוק ביטחון הבריאות, מימון מרכזי הבריאות הקהילתיים וכיסוי בריאות נפש ושימוש בסמים המנודה טיפלו בסדרי עדיפויות ארוכי שנים של בריאות הציבור. מנכ"ל שירותי הבריאות Joycelyn Elders אמצה את הצעת החוק בגלוי. קהילת בריאות הציבור ראתה בתבוסת הצעת החוק הזדמנות שהוחמצה באופן קטסטרופלי.',
+          },
+        },
+      },
+      party_deductions: {
+        labor_consumer: {
+          question: {
+            en: 'The AFL-CIO supported the Health Security Act despite already having won employer-sponsored coverage for most union members. What structural problem made universal coverage still urgent for labor in 1993?',
+            he: 'ה-AFL-CIO תמך בחוק ביטחון הבריאות למרות שכבר זכה בכיסוי בחסות מעסיק עבור רוב חברי האיגוד. איזה בעיה מבנית הפכה כיסוי אוניברסלי לדחוף עדיין עבור העבודה ב-1993?',
+          },
+          options: [
+            {
+              thesis_id: 'lc_cc_a',
+              text: {
+                en: 'The EMPLOYER_TIE patch had bound health coverage to employment itself — meaning workers who struck, were laid off, or changed jobs lost coverage, giving employers structural leverage over labor action that unions needed to break.',
+                he: 'טלאי EMPLOYER_TIE קשר את כיסוי הבריאות לתעסוקה עצמה — כלומר עובדים שעשו שביתה, פוטרו או שינו עבודות איבדו כיסוי, מה שנתן למעסיקים מנוף מבני על פעולת העבודה שהאיגודים היו צריכים לשבור.',
+              },
+              is_correct: true,
+            },
+            {
+              thesis_id: 'lc_cc_b',
+              text: {
+                en: 'Labor unions had lost most of their collective bargaining agreements covering health benefits during the Reagan-era deregulation and needed a legislative substitute.',
+                he: 'איגודי עבודה איבדו את רוב הסכמי המשא ומתן הקיבוצי שלהם המכסים הטבות בריאות במהלך דה-רגולציית עידן רייגן והיו זקוקים לתחליף חקיקתי.',
+              },
+              is_correct: false,
+            },
+            {
+              thesis_id: 'lc_cc_c',
+              text: {
+                en: 'Union members\' health premiums had risen so fast under managed care HMOs that even covered workers were effectively uninsured due to unaffordable cost-sharing.',
+                he: 'פרמיות הבריאות של חברי האיגוד עלו כל כך מהר תחת HMOs הטיפול המנוהל שאפילו עובדים מכוסים היו למעשה בלתי מבוטחים עקב חלוקת עלויות בלתי סבירה.',
+              },
+              is_correct: false,
+            },
+          ],
+          points_value: 20,
+        },
+        medical_profession: {
+          question: {
+            en: 'The AMA had accepted Medicare in 1965 after initial opposition. Why did they oppose the Health Security Act in 1993 rather than negotiate their way into it?',
+            he: 'ה-AMA קיבלה את Medicare ב-1965 לאחר התנגדות ראשונית. מדוע התנגדו לחוק ביטחון הבריאות ב-1993 במקום לנהל משא ומתן לתוכו?',
+          },
+          options: [
+            {
+              thesis_id: 'mp_cc_a',
+              text: {
+                en: 'The FEE_FOR_SERVICE patch had protected physician income under Medicare — regional alliances in the Health Security Act would have replaced individual fee negotiation with collective purchasing power that physicians could not bargain around.',
+                he: 'טלאי FEE_FOR_SERVICE הגן על הכנסת הרופא תחת Medicare — הבריתות האזוריות בחוק ביטחון הבריאות היו מחליפות את משא ומתן העמלות האינדיבידואלי בכוח רכישה קולקטיבי שרופאים לא יכלו לנהל סביבו משא ומתן.',
+              },
+              is_correct: true,
+            },
+            {
+              thesis_id: 'mp_cc_b',
+              text: {
+                en: 'The AMA had learned from 1965 that accepting government health programs led inevitably to government control over medical education and licensing standards.',
+                he: 'ה-AMA למדה מ-1965 שקבלת תוכניות בריאות ממשלתיות הובילה בהכרח לשליטה ממשלתית בחינוך רפואי ובסטנדרטי רישוי.',
+              },
+              is_correct: false,
+            },
+            {
+              thesis_id: 'mp_cc_c',
+              text: {
+                en: 'By 1993 most physicians practiced through for-profit HMOs and opposed the Health Security Act because it threatened to nationalize those corporate structures.',
+                he: 'עד 1993 רוב הרופאים עבדו דרך HMOs רווחיים והתנגדו לחוק ביטחון הבריאות מכיוון שאיים להלאים את אותם מבנים תאגידיים.',
+              },
+              is_correct: false,
+            },
+          ],
+          points_value: 20,
+        },
+        private_industry: {
+          question: {
+            en: 'HIAA ran the Harry and Louise campaign against managed competition. What structural threat did the Clinton plan\'s regional alliances pose to the insurance industry?',
+            he: 'HIAA הפעילה את קמפיין הארי ולואיז נגד תחרות מנוהלת. איזה איום מבני הציבו הבריתות האזוריות של תוכנית קלינטון לתעשיית הביטוח?',
+          },
+          options: [
+            {
+              thesis_id: 'pi_cc_a',
+              text: {
+                en: 'Regional purchasing alliances would have aggregated the buying power of millions of enrollees, giving them negotiating leverage to compress insurer premiums — destroying the fragmented market structure that allowed for-profit insurers to operate with minimal price competition.',
+                he: 'בריתות רכישה אזוריות היו מצברות את כוח הקנייה של מיליוני עמיתים, ונותנות להן מנוף משא ומתן לכווץ פרמיות המבטח — ומהרסות את מבנה השוק המפוצל שאפשר למבטחים רווחיים לפעול עם תחרות מחירים מינימלית.',
+              },
+              is_correct: true,
+            },
+            {
+              thesis_id: 'pi_cc_b',
+              text: {
+                en: 'The Health Security Act would have eliminated private insurance entirely and replaced it with a single government payer, so the insurance industry had no choice but total opposition.',
+                he: 'חוק ביטחון הבריאות היה מבטל לחלוטין את הביטוח הפרטי ומחליף אותו בתשלום ממשלתי יחיד, ולכן לתעשיית הביטוח לא הייתה ברירה אלא התנגדות מוחלטת.',
+              },
+              is_correct: false,
+            },
+            {
+              thesis_id: 'pi_cc_c',
+              text: {
+                en: 'HIAA opposed managed competition because the bill required insurers to offer community-rated premiums regardless of health status, eliminating the actuarial underwriting that was the core of their business model.',
+                he: 'HIAA התנגדה לתחרות מנוהלת מכיוון שהצעת החוק דרשה ממבטחים להציע פרמיות בדירוג קהילתי ללא קשר למצב הבריאות, ומבטלת את חיתום הביטוח האקטוארי שהיה ליבת מודל העסקי שלהם.',
+              },
+              is_correct: false,
+            },
+          ],
+          points_value: 20,
+        },
+        public_health: {
+          question: {
+            en: 'Why did the public health community support the Health Security Act, given that it was based on market competition rather than a single public system?',
+            he: 'מדוע קהילת בריאות הציבור תמכה בחוק ביטחון הבריאות, בהתחשב בכך שהיה מבוסס על תחרות שוק ולא על מערכת ציבורית אחת?',
+          },
+          options: [
+            {
+              thesis_id: 'ph_cc_a',
+              text: {
+                en: 'The DUAL_SYSTEM patch had established that single-payer was politically impossible in the US — universal coverage through any vehicle was more achievable than the perfect public system, and 46 million uninsured was an immediate crisis that could not wait for ideal conditions.',
+                he: 'טלאי DUAL_SYSTEM ביסס שתשלום יחיד בלתי אפשרי פוליטית בארה"ב — כיסוי אוניברסלי דרך כל כלי היה ניתן להשגה יותר מהמערכת הציבורית המושלמת, ו-46 מיליון ללא ביטוח היה משבר מיידי שלא יכול היה לחכות לתנאים אידיאליים.',
+              },
+              is_correct: true,
+            },
+            {
+              thesis_id: 'ph_cc_b',
+              text: {
+                en: 'Public health researchers had conducted studies showing that managed competition systems produce better population health outcomes than single-payer systems in comparable countries.',
+                he: 'חוקרי בריאות הציבור ערכו מחקרים המראים שמערכות תחרות מנוהלות מייצרות תוצאות בריאות אוכלוסייה טובות יותר ממערכות תשלום יחיד במדינות דומות.',
+              },
+              is_correct: false,
+            },
+            {
+              thesis_id: 'ph_cc_c',
+              text: {
+                en: 'The public health community was divided — major public health organizations actively opposed the bill because its prevention provisions were underfunded relative to its curative care commitments.',
+                he: 'קהילת בריאות הציבור הייתה מפוצלת — ארגוני בריאות ציבור מרכזיים התנגדו באופן פעיל לצעת החוק מכיוון שהוראות המניעה שלה היו ממומנות בחסר ביחס למחויבויות הטיפול הריפויי שלה.',
+              },
+              is_correct: false,
+            },
+          ],
+          points_value: 20,
         },
       },
       historical_truth_node: {
