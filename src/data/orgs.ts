@@ -168,13 +168,6 @@ export const institutionalEntities: Record<string, InstitutionalEntity> = {
           he: 'האיגוד הלאומי של יצרנים וקבוצות עסקיות בעלות-ברית עושות לובי נגד הצעת הביטוח הכפוי של AALL ב-1915, ומציגות תרומות מעסיקים כמס בלתי-הוגן על תחרותיות — עמדה מבנית שחוזרת בכל ויכוח רפורמה עוקב.',
         },
       },
-      E_MANAGED_CARE: {
-        role: { en: 'Defenders of the employer-benefit tax exclusion', he: 'מגינות על פטור המס להטבות המעסיק' },
-        blurb: {
-          en: 'Large employers benefit from the WWII-era tax exclusion for health benefits (P_WAGE_FREEZE_TAX) and resist any reform that would cap or eliminate it. The US Chamber opposes the Clinton Health Security Act (1993–94), framing employer mandates as job-destroyers.',
-          he: 'מעסיקים גדולים נהנים מפטור המס מעידן המלחמה להטבות בריאות (P_WAGE_FREEZE_TAX) ומתנגדים לכל רפורמה שתגביל אותו. לשכת המסחר מתנגדת לחוק הביטחון הבריאותי של קלינטון (1993–94) ומציגה חובות מעסיק כמשמידות מקומות עבודה.',
-        },
-      },
     },
   },
 

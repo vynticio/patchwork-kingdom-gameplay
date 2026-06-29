@@ -1,6 +1,5 @@
 import type { DashboardWidget } from '../../types'
 import { useGame } from '../../store/GameContext'
-import { institutionalEntities } from '../../data/orgs'
 
 /** Kind → i18n translation key. */
 const KIND_KEY = {
@@ -15,9 +14,6 @@ export function OrgCardWidget({ widget }: { widget: DashboardWidget }) {
   const { orgData } = widget
   if (!orgData) return null
 
-  const entity = institutionalEntities[orgData.entityId]
-  const presence = entity?.presence[orgData.eraId]
-
   return (
     <div className="h-full flex flex-col gap-2">
       {/* Emoji + kind badge row */}
@@ -31,11 +27,9 @@ export function OrgCardWidget({ widget }: { widget: DashboardWidget }) {
       </div>
 
       {/* Era role */}
-      {presence && (
-        <p className="font-mono text-xs font-bold text-white leading-snug">
-          {loc(presence.role)}
-        </p>
-      )}
+      <p className="font-mono text-xs font-bold text-white leading-snug">
+        {loc(orgData.role)}
+      </p>
 
       {/* Blurb (== widget.description, already era-scoped by the reducer) */}
       <p className="font-mono text-xs text-ink-300 leading-relaxed flex-1 min-h-0 overflow-hidden">

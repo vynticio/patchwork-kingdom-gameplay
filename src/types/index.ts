@@ -249,6 +249,7 @@ export interface DashboardWidget {
     eraId: string
     kind: InstitutionalEntityKind
     emoji: string
+    role: LS
   }
 }
 

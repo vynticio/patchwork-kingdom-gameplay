@@ -138,7 +138,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
           sourceType: 'character' as const,   // reuse amber accent colour
           unlockedAtEraIndex: state.currentEraIndex,
           size: 'small' as const,
-          orgData: { entityId: e.id, eraId, kind: e.kind, emoji: e.emoji },
+          orgData: { entityId: e.id, eraId, kind: e.kind, emoji: e.emoji, role: e.presence[eraId].role },
         }))
         .filter(w => !state.dashboardWidgets.some(x => x.id === w.id));
 
