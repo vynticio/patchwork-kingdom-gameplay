@@ -24,16 +24,22 @@ const CAT_H = 44
 // Eras currently top out at 2 catalysts → 2 × 50 + 8 = 108.
 const CAT_BAND_H = 108
 
-// Split a label into up to 2 lines of <= ~24 chars on word boundaries.
+// Wrap a label into at most 2 lines. Line 1 fills to `max` on word boundaries; ALL remaining
+// words go on line 2 (so trailing tokens like a year are never silently dropped). Line 2 may
+// run slightly wider than line 1 to fit them, and only ellipsizes if it still overflows.
 function wrapLabel(label: string, max = 24): string[] {
   const words = label.split(' ')
-  const lines: string[] = ['']
-  for (const w of words) {
-    const i = lines.length - 1
-    if ((lines[i] + ' ' + w).trim().length <= max) lines[i] = (lines[i] + ' ' + w).trim()
-    else lines.push(w)
+  const line1: string[] = []
+  let i = 0
+  while (i < words.length && [...line1, words[i]].join(' ').length <= max) {
+    line1.push(words[i]); i++
   }
-  return lines.slice(0, 2)
+  if (line1.length === 0) { line1.push(words[0]); i = 1 }   // first word alone exceeds max
+  const rest = words.slice(i).join(' ')
+  if (!rest) return [line1.join(' ')]
+  const cap = max + 4   // a little extra room on line 2 to preserve trailing tokens (e.g. years)
+  const line2 = rest.length > cap ? rest.slice(0, cap - 1).trimEnd() + '…' : rest
+  return [line1.join(' '), line2]
 }
 
 // Strip leading "BULLETIN: " prefix from catalyst titles

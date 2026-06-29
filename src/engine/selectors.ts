@@ -235,9 +235,10 @@ export function selectCatalystChainNodes(): CatalystChainNode[] {
  */
 export function selectPatchNameById(): Record<string, LS> {
   const map: Record<string, LS> = {};
-  // (a) seed every static-chain node with its label as both-language fallback
+  // (a) seed every static-chain node with its label; use the Hebrew label where authored,
+  //     else fall back to the English label (PATCH_DEPENDENCIES labels are otherwise EN-only)
   for (const [patchId, node] of Object.entries(PATCH_DEPENDENCIES)) {
-    map[patchId] = { en: node.label, he: node.label };
+    map[patchId] = { en: node.label, he: node.label_he ?? node.label };
   }
   // (b) override with dilemma-authored bilingual names where present
   for (const era of Object.values(gameData.timeline.eras)) {

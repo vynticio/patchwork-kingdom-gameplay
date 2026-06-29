@@ -6,6 +6,9 @@
 
 export interface PatchNode {
   label: string
+  /** Hebrew label — only needed for static-chain nodes no dilemma generates
+   *  (dilemma-generated patches supply their own bilingual patch_name). */
+  label_he?: string
   era: string
   requires?: string[]
   enables?: string[]
@@ -47,6 +50,7 @@ export const PATCH_DEPENDENCIES: Record<string, PatchNode> = {
   },
   P_BLUECROSS_BIRTH: {
     label: 'Blue Cross Pre-payment Plans (1929–1939)',
+    label_he: 'תוכניות התשלום-מראש של בלו קרוס (1929–1939)',
     era: 'E_NEW_DEAL',
     enables: ['P_WAGE_FREEZE_TAX'],
   },
@@ -58,6 +62,7 @@ export const PATCH_DEPENDENCIES: Record<string, PatchNode> = {
   },
   P_MEDICARE_MEDICAID: {
     label: 'Medicare/Medicaid Enacted (1965)',
+    label_he: 'חקיקת מדיקייר/מדיקייד (1965)',
     era: 'E_GREAT_SOCIETY',
     enables: ['P_FEE_FOR_SERVICE', 'P_DUAL_SYSTEM'],
   },
@@ -86,6 +91,7 @@ export const PATCH_DEPENDENCIES: Record<string, PatchNode> = {
   },
   P_HOSPITAL_CORP: {
     label: 'For-Profit Hospital Chains',
+    label_he: 'רשתות בתי חולים למטרות רווח',
     era: 'E_MANAGED_CARE',
     requires: ['P_FEE_FOR_SERVICE'],
   },
@@ -112,6 +118,7 @@ export const PATCH_DEPENDENCIES: Record<string, PatchNode> = {
   },
   P_COVID_EXPOSED: {
     label: 'COVID-19 Exposes Structural Fragility (2020)',
+    label_he: 'קוביד-19 חושף שבריריות מבנית (2020)',
     era: 'E_ACA_ERA',
   },
 }
