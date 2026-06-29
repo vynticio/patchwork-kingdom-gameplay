@@ -289,6 +289,15 @@ const translations = {
     rewind_confirm: 'Discard progress & replay from here?',
     rewind_confirm_yes: 'Rewind',
     rewind_cancel: 'Cancel',
+
+    // Entity relationships (entity-graph feature)
+    relation_supported: 'supported',
+    relation_opposed: 'opposed',
+    relation_enacted: 'enacted',
+    relation_affiliated: 'affiliated with',
+    relation_profited_from: 'profited from',
+    relation_blocked: 'blocked',
+    entity_relationships_label: 'Relationships',
   },
   he: {
     // App
@@ -578,6 +587,15 @@ const translations = {
     rewind_confirm: 'לבטל התקדמות ולשחק מחדש מנקודה זו?',
     rewind_confirm_yes: 'חזור',
     rewind_cancel: 'ביטול',
+
+    // Entity relationships (entity-graph feature)
+    relation_supported: 'תמך/ה ב',
+    relation_opposed: 'התנגד/ה ל',
+    relation_enacted: 'חוקק/ה',
+    relation_affiliated: 'משויך/ת ל',
+    relation_profited_from: 'הרוויח/ה מ',
+    relation_blocked: 'חסם/ה',
+    entity_relationships_label: 'קשרים',
   },
 } as const;
 

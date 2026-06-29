@@ -177,6 +177,9 @@ export interface Dilemma {
     description: LS;
     walkthrough: WidgetWalkthrough;
   };
+  /** Relationships between entities revealed when this dilemma resolves. Surfaced on
+   *  the entity graph as typed edges connecting characters, orgs, and other nodes. */
+  revealed_relationships?: EntityRelationship[];
 }
 
 // ─── Dashboard Widget System ──────────────────────────────────────────────────
@@ -273,11 +276,23 @@ export interface EntityNode {
   fy?: number | null
 }
 
+export type RelationType =
+  | 'supported' | 'opposed' | 'enacted'
+  | 'affiliated' | 'profited_from' | 'blocked';
+
+export interface EntityRelationship {
+  from: string;   // 'C_*' (registry character) | 'ORG_*|IG_*|POL_*|LAW_*' (orgs.ts)
+  to: string;
+  type: RelationType;
+  label?: LS;      // optional override; else the type's i18n label is used
+}
+
 export type EntityEdgeType =
   | 'character_in_era'
   | 'patch_enables_patch'
   | 'catalyst_in_era'
   | 'character_involved_in_dilemma'
+  | 'entity_relationship'
 
 export interface EntityEdge {
   id: string
@@ -285,6 +300,7 @@ export interface EntityEdge {
   target: string          // EntityNode.id
   type: EntityEdgeType
   weight: number          // visual thickness 1–3
+  relationType?: RelationType
 }
 
 // ─── Catalyst Events ──────────────────────────────────────────────────────────
