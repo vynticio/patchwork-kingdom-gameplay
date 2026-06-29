@@ -530,22 +530,3 @@ export function selectOrgEntityGraph(state: GameState): { nodes: EntityNode[]; e
 
   return { nodes, edges }
 }
-
-// ─── Revealed Individual Characters ───────────────────────────────────────────
-
-export interface RevealedCharacter {
-  characterId: string
-  displayedName: LS
-  avatarEmoji: string
-  metaVibe: LS
-  eraId: string
-}
-
-/**
- * Individual (non-org) characters that have been unlocked via dashboardWidgets.
- * Character cards are no longer produced by the reducer (removed in dashboard overhaul Task 1).
- * This stub is retained so GameContext.tsx consumers compile without change.
- */
-export function selectRevealedIndividualCharacters(_state: GameState): RevealedCharacter[] {
-  return []
-}

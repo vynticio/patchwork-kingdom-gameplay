@@ -23,13 +23,11 @@ import {
   selectRevealedTimelineEvents,
   selectTimelineChartSeries,
   selectOrgEntityGraph,
-  selectRevealedIndividualCharacters,
   type PatchDetail,
   type CharacterWithEvolution,
   type EraListItem,
   type TimelineEvent,
   type TimelineChartSeries,
-  type RevealedCharacter,
 } from '../engine/selectors';
 
 interface GameContextValue {
@@ -57,7 +55,6 @@ interface GameContextValue {
   revealedTimelineEvents: TimelineEvent[];
   timelineChartSeries: TimelineChartSeries[];
   orgEntityGraph: { nodes: EntityNode[]; edges: EntityEdge[] };
-  revealedIndividualCharacters: RevealedCharacter[];
 
   // Action helpers — call these instead of raw dispatch
   actions: {
@@ -126,7 +123,6 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
     revealedTimelineEvents: selectRevealedTimelineEvents(state),
     timelineChartSeries: selectTimelineChartSeries(state),
     orgEntityGraph: selectOrgEntityGraph(state),
-    revealedIndividualCharacters: selectRevealedIndividualCharacters(state),
     actions,
   };
 
