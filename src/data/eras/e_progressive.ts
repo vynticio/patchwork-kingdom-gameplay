@@ -189,6 +189,7 @@ export const E_PROGRESSIVE: Era = {
           { year: 1930, us_value: 76, global_value: 0, note: 'Consolidation complete' },
         ],
       },
+      connected_patch_ids: ['P_FLEXNER_MONOPOLY'],
     },
     CE_AALL_BILL: {
       id: 'CE_AALL_BILL',
@@ -211,6 +212,7 @@ export const E_PROGRESSIVE: Era = {
           { year: 1920, us_value: 85, global_value: 0, note: 'AMA reversal complete; NHI dead for a decade' },
         ],
       },
+      connected_patch_ids: ['P_NHI_DEFEAT'],
     },
   },
 

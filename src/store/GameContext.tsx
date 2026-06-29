@@ -24,11 +24,14 @@ import {
   selectTimelineChartSeries,
   selectOrgEntityGraph,
   selectOrgsForCurrentEra,
+  selectCatalystChainNodes,
+  selectPatchNameById,
   type PatchDetail,
   type CharacterWithEvolution,
   type EraListItem,
   type TimelineEvent,
   type TimelineChartSeries,
+  type CatalystChainNode,
 } from '../engine/selectors';
 
 interface GameContextValue {
@@ -57,6 +60,8 @@ interface GameContextValue {
   timelineChartSeries: TimelineChartSeries[];
   orgEntityGraph: { nodes: EntityNode[]; edges: EntityEdge[] };
   orgsForEra: InstitutionalEntity[];
+  catalystChainNodes: CatalystChainNode[];
+  patchNameById: Record<string, string>;
 
   // Action helpers — call these instead of raw dispatch
   actions: {
@@ -126,6 +131,9 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
     timelineChartSeries: selectTimelineChartSeries(state),
     orgEntityGraph: selectOrgEntityGraph(state),
     orgsForEra: selectOrgsForCurrentEra(state),
+    // Static — derived from game data, no state dependency; stable across renders
+    catalystChainNodes: React.useMemo(() => selectCatalystChainNodes(), []),
+    patchNameById: React.useMemo(() => selectPatchNameById(), []),
     actions,
   };
 

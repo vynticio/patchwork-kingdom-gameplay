@@ -209,6 +209,7 @@ export const E_ACA_ERA: Era = {
           { year: 2016, us_value: 8.8, global_value: 0, note: 'Peak ACA enrollment; individual mandate still enforceable' },
         ],
       },
+      connected_patch_ids: ['P_ACA_PASSED'],
     },
     CE_MANDATE_ZEROED: {
       id: 'CE_MANDATE_ZEROED',
@@ -232,6 +233,7 @@ export const E_ACA_ERA: Era = {
           { year: 2020, us_value: 8.6, global_value: 0, note: 'COVID: 5.4M lose employer coverage; Medicaid enrollment surges' },
         ],
       },
+      connected_patch_ids: ['P_MANDATE_GUTTED'],
     },
   },
 

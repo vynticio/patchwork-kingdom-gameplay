@@ -209,6 +209,7 @@ export const E_MANAGED_CARE: Era = {
           { year: 1980, us_value: 9.1, global_value: 6.2, note: 'HMOs have not bent the cost curve' },
         ],
       },
+      connected_patch_ids: ['P_HMO_ACT'],
     },
     CE_HARRY_LOUISE: {
       id: 'CE_HARRY_LOUISE',
@@ -230,6 +231,7 @@ export const E_MANAGED_CARE: Era = {
           { year: 1993, us_value: 13.4, global_value: 7.1, note: 'Clintoncare defeated — cost escalation continues unchecked' },
         ],
       },
+      connected_patch_ids: ['P_CLINTONCARE_FAIL'],
     },
   },
 

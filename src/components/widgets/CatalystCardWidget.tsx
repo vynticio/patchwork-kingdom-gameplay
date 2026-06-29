@@ -4,12 +4,17 @@ import type { DashboardWidget } from '../../types'
 import { GlossaryText } from '../../utils/glossary'
 
 export function CatalystCardWidget({ widget }: { widget: DashboardWidget }) {
-  const { loc, t, state, dispatch } = useGame()
+  const { loc, t, state, dispatch, catalystChainNodes, patchNameById } = useGame()
   const { catalystData } = widget
   const [confirming, setConfirming] = useState(false)
 
   const catalystId = catalystData?.catalystId
   const hasCheckpoint = !!catalystId && !!state.checkpoints[catalystId]
+
+  // Find connected patch IDs for this specific catalyst
+  const connectedPatchIds = catalystId
+    ? (catalystChainNodes.find(n => n.id === catalystId)?.connectedPatchIds ?? [])
+    : []
 
   // Reset the destructive confirm prompt if this component instance is reused for a
   // different catalyst (grid re-order / unmount-remount), so it never shows pre-armed.
@@ -38,6 +43,16 @@ export function CatalystCardWidget({ widget }: { widget: DashboardWidget }) {
       <p className="font-mono text-xs text-ink-300 leading-relaxed">
         <GlossaryText text={loc(widget.description)} />
       </p>
+
+      {connectedPatchIds.length > 0 && (
+        <div className="flex flex-col gap-0.5 pt-1">
+          {connectedPatchIds.map(patchId => (
+            <div key={patchId} className="font-mono text-[10px] text-rose-400 leading-snug">
+              → {t('connects_to_debt')}: {patchNameById[patchId] ?? patchId}
+            </div>
+          ))}
+        </div>
+      )}
 
       {hasCheckpoint && (
         <div className="mt-auto pt-2 border-t border-ink-700">

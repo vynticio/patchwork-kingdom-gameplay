@@ -194,6 +194,55 @@ export function selectAllCatalystRefs(): CatalystRef[] {
   );
 }
 
+// ─── Catalyst Chain Nodes (for PatchChain DAG) ────────────────────────────────
+
+export interface CatalystChainNode {
+  id: string;
+  year: number;
+  eraId: string;
+  /** Short display title (EN) — used as the node label in the DAG. */
+  titleEn: string;
+  connectedPatchIds: string[];
+}
+
+/**
+ * Returns every catalyst that has at least one connected_patch_id.
+ * Used by PatchChain to render catalyst nodes in the DAG.
+ * No state dependency — derived purely from static game data.
+ */
+export function selectCatalystChainNodes(): CatalystChainNode[] {
+  return Object.entries(gameData.timeline.eras).flatMap(([eraId, era]) =>
+    Object.values(era.catalyst_events)
+      .filter(c => c.connected_patch_ids && c.connected_patch_ids.length > 0)
+      .map(c => ({
+        id: c.id,
+        year: c.year,
+        eraId,
+        titleEn: c.title.en,
+        connectedPatchIds: c.connected_patch_ids!,
+      }))
+  );
+}
+
+/**
+ * Returns a map of patch_id → patch_name (EN string).
+ * Derived by scanning all era dilemmas' structural_debt_generated.
+ * Used by CatalystCardWidget to display "→ Structural debt: <patch name>".
+ * Stable reference — call once and memoize in context.
+ */
+export function selectPatchNameById(): Record<string, string> {
+  const map: Record<string, string> = {};
+  for (const era of Object.values(gameData.timeline.eras)) {
+    for (const dilemma of Object.values(era.dilemmas)) {
+      const debt = dilemma.historical_truth_node.structural_debt_generated;
+      if (debt.patch_id && debt.patch_name) {
+        map[debt.patch_id] = debt.patch_name.en;
+      }
+    }
+  }
+  return map;
+}
+
 // ─── Entity Graph ─────────────────────────────────────────────────────────────
 const nodeColors: Record<string, string> = {
   era:          '#374151',

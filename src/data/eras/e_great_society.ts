@@ -201,6 +201,7 @@ export const E_GREAT_SOCIETY: Era = {
           { year: 1961, us_value: 0, global_value: 0, note: 'Operation Coffee Cup delays Medicare by 4 years' },
         ],
       },
+      connected_patch_ids: ['P_MEDICARE_MEDICAID'],
     },
     CE_MEDICARE_SIGNING: {
       id: 'CE_MEDICARE_SIGNING',
@@ -224,6 +225,7 @@ export const E_GREAT_SOCIETY: Era = {
           { year: 1968, us_value: 5.7, global_value: 3.8, note: 'Year 3 — 50% above projection; fee-for-service unconstrained' },
         ],
       },
+      connected_patch_ids: ['P_FEE_FOR_SERVICE', 'P_DUAL_SYSTEM'],
     },
   },
 

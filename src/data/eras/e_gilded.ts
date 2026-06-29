@@ -213,6 +213,7 @@ export const E_GILDED: Era = {
           { year: 1887, us_value: 39.8, global_value: 0, note: '2,070 railroad deaths — no recourse' },
         ],
       },
+      connected_patch_ids: ['P_EMPLOYER_TIE'],
     },
     CE_PATENT_MED_BOOM: {
       id: 'CE_PATENT_MED_BOOM',
@@ -235,6 +236,7 @@ export const E_GILDED: Era = {
           { year: 1885, us_value: 39.5, global_value: 0, note: 'Market reaches $75M; no regulation' },
         ],
       },
+      connected_patch_ids: ['P_PATENT_MED_VOID'],
     },
   },
 

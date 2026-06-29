@@ -204,6 +204,7 @@ export const E_NEW_DEAL: Era = {
           { year: 1945, us_value: 63, global_value: 0, note: 'Wartime employer competition locks in the system' },
         ],
       },
+      connected_patch_ids: ['P_BLUECROSS_BIRTH'],
     },
     CE_SS_HEALTH_DROPPED: {
       id: 'CE_SS_HEALTH_DROPPED',
@@ -225,6 +226,7 @@ export const E_NEW_DEAL: Era = {
           { year: 1935, us_value: 8, global_value: 0, note: 'Health excluded from Social Security — no public baseline created' },
         ],
       },
+      connected_patch_ids: ['P_SOCIAL_SEC_NO_HEALTH'],
     },
   },
 

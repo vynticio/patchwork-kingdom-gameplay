@@ -28,6 +28,7 @@ const translations = {
     // Catalyst Gate
     breaking_news: 'FROM THE RECORD',
     catalyst_year: 'Year',
+    connects_to_debt: 'Structural debt',
     new_widget_unlocked: 'New Dashboard Widget Unlocked',
     dismiss_catalyst: 'Continue',
 
@@ -315,6 +316,7 @@ const translations = {
     // Catalyst Gate
     breaking_news: '⚡ אירוע היסטורי מתפרץ',
     catalyst_year: 'שנה',
+    connects_to_debt: 'חוב מבני',
     new_widget_unlocked: 'ווידג\'ט לוח בקרה חדש נפתח',
     dismiss_catalyst: 'המשך לחקירה',
 
