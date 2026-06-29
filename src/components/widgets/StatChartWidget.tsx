@@ -94,9 +94,21 @@ export function StatChartWidget({ widget }: { widget: DashboardWidget }) {
         <span className="font-mono text-xs text-ink-500">— {t('global_avg')}</span>
       </div>
       {chartMeta.data_source && (
-        <div className="font-mono text-[10px] text-ink-600 truncate" title={loc(chartMeta.data_source.citation)}>
-          {t('chart_source_label')}: {loc(chartMeta.data_source.citation)}
-        </div>
+        chartMeta.data_source.url ? (
+          <a
+            href={chartMeta.data_source.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-mono text-[10px] text-ink-600 hover:text-amber-400 truncate underline decoration-dotted"
+            title={loc(chartMeta.data_source.citation)}
+          >
+            {t('chart_source_label')}: {loc(chartMeta.data_source.citation)}
+          </a>
+        ) : (
+          <div className="font-mono text-[10px] text-ink-600 truncate" title={loc(chartMeta.data_source.citation)}>
+            {t('chart_source_label')}: {loc(chartMeta.data_source.citation)}
+          </div>
+        )
       )}
     </div>
   )
