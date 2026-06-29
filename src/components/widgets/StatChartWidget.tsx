@@ -35,6 +35,9 @@ export function StatChartWidget({ widget }: { widget: DashboardWidget }) {
   const horizonYear = selectRevealHorizonYear(state)
   const sorted = points.filter(p => p.year <= horizonYear).sort((a, b) => a.year - b.year)
   const chartMax = Math.max(...sorted.map(p => Math.max(p.us_value, p.global_value)), 0)
+  // Single-series charts (e.g. railroad fatalities) carry global_value 0 — hide the flat
+  // baseline line + its legend entry so they don't read as a misleading "global = 0".
+  const hasGlobal = sorted.some(p => p.global_value !== 0)
 
   // Current era band
   const viewingEraId = state.eraOrder[state.viewingEraIndex ?? state.currentEraIndex]
@@ -67,7 +70,9 @@ export function StatChartWidget({ widget }: { widget: DashboardWidget }) {
           {/* isAnimationActive=false: the draw animation only fired on interaction
               re-renders, leaving charts blank/dot-only on mount. Render deterministically. */}
           <Line type="monotone" dataKey="us_value" stroke="#f59e0b" dot={false} strokeWidth={1.5} name={t('us_data')} isAnimationActive={false} />
-          <Line type="monotone" dataKey="global_value" stroke="#6b7280" dot={false} strokeWidth={1} name={t('global_avg')} isAnimationActive={false} />
+          {hasGlobal && (
+            <Line type="monotone" dataKey="global_value" stroke="#6b7280" dot={false} strokeWidth={1} name={t('global_avg')} isAnimationActive={false} />
+          )}
           {/* Catalyst dots */}
           {catalystRefs.map(c => {
             const dotColor = eraMeta[c.eraId]?.accentColor ?? '#fbbf24'
@@ -91,7 +96,7 @@ export function StatChartWidget({ widget }: { widget: DashboardWidget }) {
       </ResponsiveContainer>
       <div className="flex gap-3 justify-end">
         <span className="font-mono text-xs text-amber-500">— {t('us_data')}</span>
-        <span className="font-mono text-xs text-ink-500">— {t('global_avg')}</span>
+        {hasGlobal && <span className="font-mono text-xs text-ink-500">— {t('global_avg')}</span>}
       </div>
       {chartMeta.data_source && (
         chartMeta.data_source.url ? (

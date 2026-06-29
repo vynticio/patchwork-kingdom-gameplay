@@ -6,6 +6,7 @@ import type { DashboardWidget, EntityNode } from '../../types'
 const NODE_RADIUS = 18
 
 const LEGEND_ITEMS = [
+  { type: 'character', color: '#f59e0b', label: 'Actor' },
   { type: 'organization', color: '#3b82f6', label: 'Institution / Org' },
 ]
 

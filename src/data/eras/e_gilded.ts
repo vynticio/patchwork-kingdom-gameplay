@@ -72,6 +72,40 @@ export const E_GILDED: Era = {
           1880: { us_value: 165, global_value: 210 },
         },
       },
+      CHART_RAILROAD_DEATHS: {
+        chart_title: { en: 'Railroad Worker Fatality Rate (per 1,000 employees)', he: 'שיעור תמותת עובדי רכבת (לכל 1,000 מועסקים)' },
+        axis_x_label: { en: 'Year', he: 'שנה' },
+        axis_y_label: { en: 'Deaths per 1,000 workers', he: 'מקרי מוות לכל 1,000 עובדים' },
+        walkthrough: {
+          why: {
+            en: 'This is the human cost that forced the 1887 compensation dilemma onto the agenda. Track it to see whether the structural fix — who pays when a worker is maimed — actually reached the people dying.',
+            he: 'זהו המחיר האנושי שדחף את דילמת הפיצויים של 1887 לסדר היום. עקבו אחריו כדי לראות אם התיקון המבני — מי משלם כשעובד נפצע — אכן הגיע לאנשים שמתו.',
+          },
+          how: {
+            en: 'Watch the slope. The rate barely moves until the Safety Appliance Act (1893) forces automatic couplers and air brakes, then falls steadily as federal liability (1908) and state workers’ comp (1910s) take hold — the line going flat is the issue ceasing to be structurally urgent.',
+            he: 'עקבו אחר השיפוע. השיעור כמעט אינו זז עד שחוק אביזרי הבטיחות (1893) כופה מצמדים אוטומטיים ובלמי אוויר, ואז יורד בהתמדה עם אחריות פדרלית (1908) ופיצויי עובדים מדינתיים (שנות ה-1910) — קו שמתיישר הוא הסוגיה שחדלה להיות דחופה מבנית.',
+          },
+        },
+        data_source: {
+          citation: {
+            en: 'ICC railroad accident statistics (from 1889) & M. Aldrich, "History of Workplace Safety in the US, 1880–1970" (EH.net); National Safety Council. Rates are approximate per-1,000-employee fatalities.',
+            he: 'סטטיסטיקת תאונות רכבת של ה-ICC (מ-1889) ומ. אולדריץ’, "תולדות בטיחות העבודה בארה"ב, 1880–1970" (EH.net); המועצה הלאומית לבטיחות. השיעורים מקורבים, לכל 1,000 מועסקים.',
+          },
+          url: 'https://eh.net/encyclopedia/history-of-workplace-safety-in-the-united-states-1880-1970-2/',
+        },
+        historical_data_up_to_now: {
+          1880: { us_value: 3.2, global_value: 0 },
+          1885: { us_value: 3.1, global_value: 0 },
+          1889: { us_value: 3.0, global_value: 0 },
+          1893: { us_value: 2.8, global_value: 0 },
+          1900: { us_value: 2.5, global_value: 0 },
+          1907: { us_value: 2.2, global_value: 0 },
+          1910: { us_value: 1.9, global_value: 0 },
+          1920: { us_value: 1.3, global_value: 0 },
+          1930: { us_value: 0.8, global_value: 0 },
+          1940: { us_value: 0.5, global_value: 0 },
+        },
+      },
     },
     geo_distribution: {
       state_political_geography: {
@@ -488,30 +522,6 @@ export const E_GILDED: Era = {
       year: 1887,
       topic: { en: 'Railroad Worker Compensation', he: 'פיצוי לפועלי רכבות' },
       characters_involved: ['C_RAILROAD_CORP', 'C_LABOR_LEADER'],
-      priming_widget: {
-        widget_id: 'WIDGET_RAILROAD_FATALITY',
-        title: { en: 'Railroad worker fatality rate', he: 'שיעור תמותה של פועלי רכבות' },
-        value: 5.6,
-        unit: { en: 'deaths per 1,000 workers / year', he: 'מקרי מוות לכל 1,000 עובדים / שנה' },
-        description: {
-          en: 'In 1887, US railroads employed ~700,000 workers and killed 2,070 of them — roughly 1 in every 337 workers dead per year, and 1 in 35 seriously injured. No compensation system existed.',
-          he: 'ב-1887, רכבות ארה"ב העסיקו כ-700,000 עובדים והרגו 2,070 מהם — כ-1 מכל 337 עובדים מת בשנה, ו-1 מכל 35 נפצע קשה. לא קיימת מערכת פיצויים.',
-        },
-        walkthrough: {
-          why: {
-            en: 'This figure appears now because Congress is about to decide who pays when a railroad worker is killed or maimed. Before you predict the outcome, weigh the scale of the harm the decision is responding to.',
-            he: 'הנתון הזה מופיע עכשיו כי הקונגרס עומד להכריע מי משלם כאשר פועל רכבת נהרג או נפצע. לפני שתנבאו את התוצאה, שקלו את היקף הנזק שאליו מגיבה ההכרעה.',
-          },
-          how: {
-            en: 'A fatality rate this high with no compensation system is raw structural pressure. Ask which institutional actor benefits from keeping the cost of these deaths off its own books — that tells you who will resist a federal mandate, and which option is therefore likely to win.',
-            he: 'שיעור תמותה כה גבוה ללא מערכת פיצויים הוא לחץ מבני גולמי. שאלו איזה שחקן מוסדי מרוויח משמירת עלות מקרי המוות מחוץ לספרים שלו — זה חושף מי יתנגד למנדט פדרלי, ולכן איזו אפשרות צפויה לנצח.',
-          },
-          axes: {
-            en: 'Deaths per 1,000 employed railroad workers, per year. There is no comparison line — with no compensation system, the entire figure is uncompensated loss absorbed by workers and their families.',
-            he: 'מקרי מוות לכל 1,000 פועלי רכבת מועסקים, בשנה. אין קו השוואה — בהיעדר מערכת פיצויים, כל הנתון הוא אובדן בלתי-מפוצה שנספג על ידי העובדים ומשפחותיהם.',
-          },
-        },
-      },
       party_positions: {
         labor_consumer: {
           advocated_option_id: 'O_FEDERAL_COMP',
