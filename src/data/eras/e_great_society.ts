@@ -235,6 +235,12 @@ export const E_GREAT_SOCIETY: Era = {
       year: 1965,
       topic: { en: 'Should Medicare Control Physician Fees?', he: 'האם מדיקר צריך לשלוט בשכר הרופאים?' },
       characters_involved: ['C_PATENT_DOC', 'C_RAILROAD_CORP'],
+      revealed_relationships: [
+        { from: 'POL_LBJ', to: 'LAW_MEDICARE', type: 'enacted' },
+        { from: 'ORG_AMA', to: 'LAW_MEDICARE', type: 'opposed' },
+        { from: 'C_PATENT_DOC', to: 'ORG_AMA', type: 'affiliated' },
+        { from: 'C_RAILROAD_CORP', to: 'LAW_MEDICARE', type: 'profited_from' },
+      ],
       the_historical_dilemma: {
         en: "Year: 1965. Medicare is being designed. The critical question: how will physicians be paid? Option A: a government fee schedule (capitation or fixed rates) — the approach used in Britain and Canada. Option B: 'usual, customary, reasonable' fees — physicians are paid whatever they were already charging. The AMA makes clear that fee schedules mean non-participation. Wilbur Cohen (HEW) argues for cost controls. What actually happened?",
         he: 'שנה: 1965. מדיקר נמצא בתהליך תכנון. השאלה הקריטית: איך ישולם לרופאים? אפשרות א: לוח שכר ממשלתי (קפיטציה או תעריפים קבועים) — הגישה שבה משתמשים בבריטניה ובקנדה. אפשרות ב: שכר "רגיל, מנהגי, סביר" — לרופאים משולם מה שכבר גבו. ה-AMA מבהיר שלוחות שכר פירושם אי-השתתפות. וילבור כהן (HEW) טוען לפיקוח עלויות. מה קרה בפועל?',
@@ -463,6 +469,12 @@ export const E_GREAT_SOCIETY: Era = {
       year: 1965,
       topic: { en: 'Federal or State Control of Medicaid?', he: 'שליטה פדרלית או ממלכתית על מדיקייד?' },
       characters_involved: ['C_LABOR_LEADER', 'C_RAILROAD_CORP'],
+      revealed_relationships: [
+        { from: 'POL_LBJ', to: 'LAW_MEDICARE', type: 'enacted' },
+        { from: 'IG_LABOR', to: 'LAW_MEDICARE', type: 'supported' },
+        { from: 'C_LABOR_LEADER', to: 'IG_LABOR', type: 'affiliated' },
+        { from: 'C_RAILROAD_CORP', to: 'LAW_MEDICARE', type: 'profited_from' },
+      ],
       the_historical_dilemma: {
         en: "Year: 1965. Medicaid is being designed alongside Medicare. A key structural question: should Medicaid be a fully federal program like Medicare — identical eligibility nationwide — or a federal-state matching program where each state sets its own eligibility rules? Southern Democrats (who hold the committee chairmanships) insist on state control. Civil rights advocates warn that state control means racial exclusion. What happened?",
         he: 'שנה: 1965. מדיקייד מתוכנן לצד מדיקר. שאלה מבנית מרכזית: האם מדיקייד צריך להיות תוכנית פדרלית מלאה כמו מדיקר — זכאות זהה ברחבי הארץ — או תוכנית פדרלי-מדינה תואמת שבה כל מדינה קובעת את כללי הזכאות שלה? דמוקרטים דרומיים (המחזיקים בנשיאות הוועדות) מתעקשים על שליטת המדינה. תומכי זכויות אזרח מזהירים שהשליטה הממלכתית פירושה הדרה גזעית. מה קרה?',

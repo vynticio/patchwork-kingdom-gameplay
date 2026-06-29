@@ -241,6 +241,12 @@ export const E_MANAGED_CARE: Era = {
       year: 1973,
       topic: { en: 'Should the HMO Act Allow For-Profit HMOs?', he: 'האם חוק ה-HMO צריך לאפשר HMOs למטרות-רווח?' },
       characters_involved: ['C_PATENT_DOC', 'C_RAILROAD_CORP'],
+      revealed_relationships: [
+        { from: 'POL_NIXON', to: 'LAW_HMO_ACT', type: 'enacted' },
+        { from: 'C_RAILROAD_CORP', to: 'LAW_HMO_ACT', type: 'profited_from' },
+        { from: 'ORG_AMA', to: 'LAW_HMO_ACT', type: 'opposed' },
+        { from: 'C_PATENT_DOC', to: 'ORG_AMA', type: 'affiliated' },
+      ],
       the_historical_dilemma: {
         en: "Year: 1973. The HMO Act is being drafted. Senator Ted Kennedy, the bill's main Senate sponsor, wants only non-profit HMOs to qualify for federal support — citing Kaiser Permanente's 30-year non-profit track record. The Nixon administration wants for-profit HMOs to compete freely. The structural question: does investor ownership create incentives to deny care? What did Congress decide?",
         he: 'שנה: 1973. חוק ה-HMO מנוסח. הסנטור טד קנדי, הנותן הראשי בסנאט להצעת החוק, רוצה שרק HMOs לא-למטרות-רווח יזכו לתמיכה פדרלית — בציינו את רקורד קייזר פרמננטה לא-למטרות-רווח בן 30 השנה. ממשל ניקסון רוצה ש-HMOs למטרות-רווח יתחרו בחופשיות. השאלה המבנית: האם בעלות על ידי משקיעים יוצרת תמריצים לסרב טיפול? מה הקונגרס החליט?',
@@ -443,6 +449,11 @@ export const E_MANAGED_CARE: Era = {
       year: 1974,
       topic: { en: 'Should ERISA Preempt State Regulation of Self-Insured Plans?', he: 'האם ERISA צריך לבטל רגולציה ממלכתית על תוכניות שמבטחות-עצמן?' },
       characters_involved: ['C_RAILROAD_CORP', 'C_LABOR_LEADER'],
+      revealed_relationships: [
+        { from: 'C_RAILROAD_CORP', to: 'ORG_PRIVATE_INSURERS', type: 'affiliated' },
+        { from: 'IG_LABOR', to: 'ORG_PRIVATE_INSURERS', type: 'opposed' },
+        { from: 'C_LABOR_LEADER', to: 'IG_LABOR', type: 'affiliated' },
+      ],
       the_historical_dilemma: {
         en: "Year: 1974. The Employee Retirement Income Security Act (ERISA) is primarily a pension protection law — triggered by the Studebaker auto company pension collapse. But Section 514 contains a sweeping preemption of state laws for employer benefit plans. The question nobody voted on explicitly: should this preemption extend to employer health plans, shielding self-insured employers from state insurance regulations? What happened?",
         he: 'שנה: 1974. חוק ביטחון הכנסת פנסיה לעובדים (ERISA) הוא בעיקר חוק הגנת פנסיה — שהופעל על ידי קריסת פנסיית חברת מכוניות סטיידבייקר. אבל סעיף 514 מכיל ביטול נרחב של חוקי מדינה לתוכניות הטבות מעסיק. השאלה שאף אחד לא הצביע עליה במפורש: האם ביטול זה צריך להתרחב לתוכניות בריאות מעסיק, ולהגן על מעסיקים שמבטחים-עצמם מרגולציות ביטוח ממלכתיות? מה קרה?',
@@ -672,6 +683,12 @@ export const E_MANAGED_CARE: Era = {
       year: 1993,
       topic: { en: 'Should the Health Security Act Pass?', he: 'האם חוק ביטחון הבריאות צריך לעבור?' },
       characters_involved: ['C_PATENT_DOC', 'C_LABOR_LEADER', 'C_RAILROAD_CORP'],
+      revealed_relationships: [
+        { from: 'ORG_PRIVATE_INSURERS', to: 'IG_LABOR', type: 'opposed' },
+        { from: 'ORG_AMA', to: 'IG_LABOR', type: 'opposed' },
+        { from: 'C_PATENT_DOC', to: 'ORG_AMA', type: 'affiliated' },
+        { from: 'C_LABOR_LEADER', to: 'IG_LABOR', type: 'affiliated' },
+      ],
       the_historical_dilemma: {
         en: "Year: 1993. The Clinton Health Security Act proposes universal coverage through 'managed competition' — everyone joins regional health alliances that purchase from competing private insurers; individual mandate; employer mandate. The Heritage Foundation proposed nearly the same framework in 1989. Every major interest group initially signals openness. Then the industry coalitions mobilize. What actually happened?",
         he: 'שנה: 1993. חוק ביטחון הבריאות של קלינטון מציע כיסוי אוניברסלי דרך "תחרות מנוהלת" — כולם מצטרפים לברית בריאות אזורית שרוכשת ממבטחים פרטיים מתחרים; מנדט יחיד; מנדט מעסיק. קרן הריטג\' הציעה כמעט אותה מסגרת ב-1989. כל קבוצת אינטרס ראשית מסמנת פתיחות תחילה. ואחר כך קואליציות התעשייה מגייסות. מה קרה בפועל?',

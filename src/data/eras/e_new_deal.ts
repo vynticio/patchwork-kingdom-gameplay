@@ -236,6 +236,12 @@ export const E_NEW_DEAL: Era = {
       year: 1935,
       topic: { en: 'Health Insurance in the Social Security Act', he: 'ביטוח בריאות בחוק הביטוח הסוציאלי' },
       characters_involved: ['C_PATENT_DOC', 'C_LABOR_LEADER', 'C_RAILROAD_CORP'],
+      revealed_relationships: [
+        { from: 'POL_FDR', to: 'LAW_SSA', type: 'enacted' },
+        { from: 'ORG_AMA', to: 'LAW_SSA', type: 'blocked' },
+        { from: 'C_PATENT_DOC', to: 'ORG_AMA', type: 'affiliated' },
+        { from: 'C_LABOR_LEADER', to: 'IG_LABOR', type: 'affiliated' },
+      ],
       the_historical_dilemma: {
         en: "Year: 1935. The Social Security Act is being drafted. The Committee on Economic Security has included compulsory health insurance in the bill. The AMA immediately mobilizes, calling it a 'German-style takeover.' Treasury Secretary Morgenthau warns that adding health will sink the entire bill — including pensions and unemployment insurance. FDR must decide. What actually happened?",
         he: 'שנה: 1935. חוק הביטוח הסוציאלי מנוסח. הוועדה לביטחון כלכלי כללה ביטוח בריאות חובה בהצעת החוק. ה-AMA מתגייס מיד, מכנה זאת "השתלטות בסגנון גרמני." שר האוצר מורגנטאו מזהיר שהוספת בריאות תטביע את כל הצעת החוק — כולל פנסיות וביטוח אבטלה. רוזוולט חייב להחליט. מה קרה בפועל?',
@@ -482,6 +488,11 @@ export const E_NEW_DEAL: Era = {
       year: 1942,
       topic: { en: 'Should Employer Health Benefits Be Tax-Exempt?', he: 'האם הטבות בריאות של מעסיק צריכות להיות פטורות ממס?' },
       characters_involved: ['C_RAILROAD_CORP', 'C_LABOR_LEADER'],
+      revealed_relationships: [
+        { from: 'C_RAILROAD_CORP', to: 'ORG_BLUE_CROSS', type: 'supported' },
+        { from: 'IG_LABOR', to: 'ORG_BLUE_CROSS', type: 'supported' },
+        { from: 'C_LABOR_LEADER', to: 'IG_LABOR', type: 'affiliated' },
+      ],
       the_historical_dilemma: {
         en: "Year: 1943. The War Labor Board has frozen wages to control wartime inflation. But health benefits were excluded from the freeze definition. The IRS now must rule: are employer-paid health premiums taxable income for employees? If yes, the wartime benefit boom slows. If no, employer insurance becomes permanently advantaged over cash wages. What did the IRS rule?",
         he: 'שנה: 1943. לוח העבודה של המלחמה הקפיא שכרים לשליטה באינפלציה בזמן המלחמה. אבל הטבות בריאות הוחרגו מהגדרת ההקפאה. מס הכנסה חייב כיום לפסוק: האם פרמיות בריאות ששולמו על ידי המעסיק הן הכנסה חייבת לעובדים? אם כן, בום ההטבות בזמן המלחמה מואט. אם לא, ביטוח מעסיק הופך לבעל יתרון קבוע על שכר מזומן. מה פסק מס הכנסה?',

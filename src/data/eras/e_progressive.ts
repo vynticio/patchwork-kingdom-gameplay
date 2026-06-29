@@ -222,6 +222,12 @@ export const E_PROGRESSIVE: Era = {
       year: 1915,
       topic: { en: 'National Compulsory Health Insurance', he: 'ביטוח בריאות לאומי חובה' },
       characters_involved: ['C_PATENT_DOC', 'C_LABOR_LEADER', 'C_RAILROAD_CORP'],
+      revealed_relationships: [
+        { from: 'C_PATENT_DOC', to: 'ORG_AMA', type: 'affiliated' },
+        { from: 'ORG_AMA', to: 'C_LABOR_LEADER', type: 'opposed' },
+        { from: 'IG_BUSINESS', to: 'C_LABOR_LEADER', type: 'opposed' },
+        { from: 'C_RAILROAD_CORP', to: 'IG_BUSINESS', type: 'affiliated' },
+      ],
       the_historical_dilemma: {
         en: "Year: 1916. The American Association for Labor Legislation proposes a model bill for compulsory health insurance — covering all workers earning under $1,200/year. Germany has had it since 1883. Britain since 1911. The AMA initially supports it, then reverses. The insurance industry calls it \"un-American.\" World War I begins, and anything German becomes politically toxic. State legislatures in New York, Massachusetts, and California consider the bill. What happened in real history?",
         he: 'שנה: 1916. האגודה האמריקאית לחקיקת עבודה מציעה הצעת חוק לביטוח בריאות חובה — המכסה את כל העובדים המרוויחים פחות מ-1,200 דולר בשנה. גרמניה הייתה לה מאז 1883. בריטניה מאז 1911. ה-AMA תחילה תומך ואחר כך הופך עמדתו. תעשיית הביטוח קוראת לה "אנטי-אמריקאית". מלחמת העולם הראשונה מתחילה, וכל דבר גרמני הופך לרעיל פוליטית. בתי מחוקקים בניו יורק, מסצ\'וסטס וקליפורניה שוקלים את הצעת החוק. מה קרה בהיסטוריה האמיתית?',
@@ -473,6 +479,10 @@ export const E_PROGRESSIVE: Era = {
       year: 1915,
       topic: { en: 'Who Controls Medical Licensing?', he: 'מי שולט ברישוי הרפואי?' },
       characters_involved: ['C_PATENT_DOC', 'C_RAILROAD_CORP'],
+      revealed_relationships: [
+        { from: 'C_PATENT_DOC', to: 'ORG_AMA', type: 'affiliated' },
+        { from: 'ORG_AMA', to: 'ORG_PATENT_MED', type: 'opposed' },
+      ],
       the_historical_dilemma: {
         en: "Year: 1912. The Flexner Report has given the AMA extraordinary power to decide which medical schools — and therefore which doctors — are legitimate. State medical boards now require AMA accreditation. Homeopaths, eclectics, and osteopaths are being driven out. Should state governments retain independent oversight of medical licensing, or defer entirely to the AMA's private accreditation system?",
         he: 'שנה: 1912. דוח פלקסנר העניק ל-AMA כוח יוצא דופן להחליט אילו בתי ספר לרפואה — ולכן אילו רופאים — הם לגיטימיים. לוחות הרפואה הממלכתיים כיום דורשים הסמכת AMA. הומיאופתים, אקלקטיים ואוסטאופתים מוסרים. האם ממשלות המדינה צריכות לשמור על פיקוח עצמאי על רישוי רפואי, או לדחות לחלוטין למערכת ההסמכה הפרטית של ה-AMA?',

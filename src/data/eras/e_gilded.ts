@@ -280,6 +280,10 @@ export const E_GILDED: Era = {
       year: 1882,
       topic: { en: 'Mandatory Smallpox Vaccination', he: 'חיסון אבעבועות שחורות חובה' },
       characters_involved: ['C_PATENT_DOC', 'C_LABOR_LEADER'],
+      revealed_relationships: [
+        { from: 'C_PATENT_DOC', to: 'ORG_PATENT_MED', type: 'affiliated' },
+        { from: 'C_LABOR_LEADER', to: 'ORG_PATENT_MED', type: 'opposed' },
+      ],
       party_positions: {
         labor_consumer: {
           advocated_option_id: 'O_MANDATE',
@@ -522,6 +526,9 @@ export const E_GILDED: Era = {
       year: 1887,
       topic: { en: 'Railroad Worker Compensation', he: 'פיצוי לפועלי רכבות' },
       characters_involved: ['C_RAILROAD_CORP', 'C_LABOR_LEADER'],
+      revealed_relationships: [
+        { from: 'C_RAILROAD_CORP', to: 'C_LABOR_LEADER', type: 'opposed' },
+      ],
       party_positions: {
         labor_consumer: {
           advocated_option_id: 'O_FEDERAL_COMP',
@@ -764,6 +771,9 @@ export const E_GILDED: Era = {
       year: 1891,
       topic: { en: 'Regulation of Patent Medicines', he: 'רגולציה על תרופות פטנט' },
       characters_involved: ['C_PATENT_DOC'],
+      revealed_relationships: [
+        { from: 'C_PATENT_DOC', to: 'ORG_PATENT_MED', type: 'affiliated' },
+      ],
       party_positions: {
         labor_consumer: {
           advocated_option_id: 'O_LABEL_LAW',
