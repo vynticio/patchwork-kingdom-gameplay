@@ -479,7 +479,8 @@ export function selectTimelineChartSeries(state: GameState): TimelineChartSeries
  * that have a presence entry for the current era.
  */
 export function selectOrgsForCurrentEra(state: GameState): InstitutionalEntity[] {
-  const eraId = state.eraOrder[state.currentEraIndex];
+  // Respect era-review mode so a past-era view shows that era's entities (matches selectViewingEra).
+  const eraId = state.eraOrder[state.viewingEraIndex ?? state.currentEraIndex];
   return Object.values(institutionalEntities).filter(e => e.presence[eraId]);
 }
 
