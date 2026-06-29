@@ -16,11 +16,13 @@ const PAD    = 28
 const BOX_W  = 196
 const BOX_H  = 64
 
-// Height of the catalyst band above patch rows
-const CAT_BAND_H = 72
 // Catalyst pill dimensions
 const CAT_W = 180
 const CAT_H = 44
+// Height of the catalyst band above patch rows.
+// Must fit the tallest era's stacked pills: maxCats × (CAT_H + 6px gap) + 8px bottom pad.
+// Eras currently top out at 2 catalysts → 2 × 50 + 8 = 108.
+const CAT_BAND_H = 108
 
 // Split a label into up to 2 lines of <= ~24 chars on word boundaries.
 function wrapLabel(label: string, max = 24): string[] {
@@ -98,6 +100,10 @@ export function PatchChain() {
           {/* Arrow marker for patch→patch edges */}
           <marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
             <path d="M0,0 L0,6 L6,3 z" fill="#1e3a5f" />
+          </marker>
+          {/* Active (rose) arrow marker — matches active patch-chain stroke */}
+          <marker id="arrow-active" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L6,3 z" fill="#f43f5e" />
           </marker>
           {/* Violet arrow marker for catalyst→patch edges */}
           <marker id="arrow-catalyst" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
@@ -198,7 +204,7 @@ export function PatchChain() {
                 stroke={isActive ? '#f43f5e' : '#1e3a5f'}
                 strokeWidth={isActive ? 1.5 : 1}
                 strokeDasharray={isActive ? undefined : '4 3'}
-                markerEnd="url(#arrow)"
+                markerEnd={isActive ? 'url(#arrow-active)' : 'url(#arrow)'}
               />
             )
           })
