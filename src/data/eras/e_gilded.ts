@@ -19,6 +19,13 @@ export const E_GILDED: Era = {
         chart_title: { en: 'US Life Expectancy vs. Global Average (Years)', he: 'תוחלת חיים בארה"ב לעומת ממוצע עולמי (שנים)' },
         axis_x_label: { en: 'Year', he: 'שנה' },
         axis_y_label: { en: 'Life Expectancy (Years)', he: 'תוחלת חיים (שנים)' },
+        data_source: {
+          citation: {
+            en: 'US (1900+): CDC/NCHS National Vital Statistics System; pre-1900 US & global: Human Mortality Database / Our World in Data.',
+            he: 'ארה"ב (1900+): מערכת הסטטיסטיקה הלאומית של CDC/NCHS; לפני 1900 ארה"ב ועולמי: Human Mortality Database / Our World in Data.',
+          },
+          url: 'https://www.cdc.gov/nchs/nvss/life-expectancy.htm',
+        },
         walkthrough: {
           why: {
             en: 'Life expectancy is the broadest read on whether the health system is working at all. It anchors the dashboard so every later decision can be judged against the single number people care about most.',
@@ -41,6 +48,13 @@ export const E_GILDED: Era = {
         chart_title: { en: 'Infant Mortality Rate (per 1,000 live births)', he: 'שיעור תמותת תינוקות (לכל 1,000 לידות חי)' },
         axis_x_label: { en: 'Year', he: 'שנה' },
         axis_y_label: { en: 'Deaths per 1,000', he: 'מקרי מוות לכל 1,000' },
+        data_source: {
+          citation: {
+            en: 'US: CDC/NCHS Vital Statistics of the US 1890–1938 & MMWR (PMC6487507); global: Our World in Data estimates.',
+            he: 'ארה"ב: CDC/NCHS סטטיסטיקה חיונית של ארה"ב 1890–1938 ו-MMWR; עולמי: אומדני Our World in Data.',
+          },
+          url: 'https://www.cdc.gov/nchs/products/vsus/vsus_1890_1938.htm',
+        },
         walkthrough: {
           why: {
             en: 'Infant mortality is the most sensitive early-warning signal in public health — it reacts to sanitation, clean water, and access to care long before life expectancy does. It appears here so you can see the system\'s floor, not just its average.',

@@ -48,6 +48,13 @@ export const E_GREAT_SOCIETY: Era = {
         chart_title: { en: 'Medicare Spending: Actual vs. Original Projection ($ Billions)', he: 'הוצאות מדיקר: בפועל לעומת תחזית מקורית (מיליארד דולר)' },
         axis_x_label: { en: 'Year', he: 'שנה' },
         axis_y_label: { en: '$ Billions', he: 'מיליארד דולר' },
+        data_source: {
+          citation: {
+            en: 'Actual: CMS/SSA "National Health Expenditures 1950–67" (SSB v32n1); projections: House Ways & Means Committee actuarial estimates (1965), via Washington Post fact-check 2013.',
+            he: 'בפועל: CMS/SSA "הוצאות בריאות לאומיות 1950–67" (SSB v32n1); תחזיות: אומדנים אקטואריים של ועדת דרכים ואמצעים של בית הנבחרים (1965).',
+          },
+          url: 'https://www.ssa.gov/policy/docs/ssb/v32n1/v32n1p3.pdf',
+        },
         historical_data_up_to_now: {
           1966: { us_value: 3.4, global_value: 3.1 },
           1967: { us_value: 4.5, global_value: 3.5 },

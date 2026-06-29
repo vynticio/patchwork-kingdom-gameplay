@@ -48,11 +48,18 @@ export const E_NEW_DEAL: Era = {
         chart_title: { en: 'Share of Americans with Health Insurance (%)', he: 'חלק האמריקאים עם ביטוח בריאות (%)' },
         axis_x_label: { en: 'Year', he: 'שנה' },
         axis_y_label: { en: 'Insured (%)', he: 'מבוטחים (%)' },
+        data_source: {
+          citation: {
+            en: 'SSA/BLS: "The Development and Growth of Employer-Provided Health Benefits" (BLS MLR 1994); AEI / Census Bureau estimates; NCHS Health Insurance Coverage Trends 1959–2007.',
+            he: 'SSA/BLS: "פיתוח וצמיחת הטבות בריאות מוענקות על ידי מעסיקים" (BLS MLR 1994); אומדני AEI / לשכת המפקד; NCHS מגמות כיסוי ביטוח בריאות 1959–2007.',
+          },
+          url: 'https://www.bls.gov/opub/mlr/1994/03/art1full.pdf',
+        },
         historical_data_up_to_now: {
           1929: { us_value: 3, global_value: 0 },
           1935: { us_value: 8, global_value: 0 },
-          1940: { us_value: 18, global_value: 0 },
-          1945: { us_value: 63, global_value: 0 },
+          1940: { us_value: 9, global_value: 0 },
+          1945: { us_value: 25, global_value: 0 },
         },
       },
     },

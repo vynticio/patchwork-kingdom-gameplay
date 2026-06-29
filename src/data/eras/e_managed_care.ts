@@ -50,6 +50,13 @@ export const E_MANAGED_CARE: Era = {
         chart_title: { en: 'US Healthcare Spending as % of GDP', he: 'הוצאות שירותי בריאות בארה"ב כ-% מהתוצר הלאומי הגולמי' },
         axis_x_label: { en: 'Year', he: 'שנה' },
         axis_y_label: { en: '% of GDP', he: '% מהתוצר הלאומי הגולמי' },
+        data_source: {
+          citation: {
+            en: 'CMS National Health Expenditure Accounts (NHEA), historical series 1960–present; OECD Health Statistics for international comparison.',
+            he: 'חשבונות הוצאות בריאות לאומיות של CMS (NHEA), סדרה היסטורית 1960–עד כה; נתוני בריאות OECD להשוואה בינלאומית.',
+          },
+          url: 'https://www.cms.gov/data-research/statistics-trends-and-reports/national-health-expenditure-data/historical',
+        },
         historical_data_up_to_now: {
           1965: { us_value: 5.9, global_value: 5.1 },
           1970: { us_value: 7.2, global_value: 5.5 },

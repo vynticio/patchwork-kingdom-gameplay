@@ -93,6 +93,11 @@ export function StatChartWidget({ widget }: { widget: DashboardWidget }) {
         <span className="font-mono text-xs text-amber-500">— {t('us_data')}</span>
         <span className="font-mono text-xs text-ink-500">— {t('global_avg')}</span>
       </div>
+      {chartMeta.data_source && (
+        <div className="font-mono text-[10px] text-ink-600 truncate" title={loc(chartMeta.data_source.citation)}>
+          {t('chart_source_label')}: {loc(chartMeta.data_source.citation)}
+        </div>
+      )}
     </div>
   )
 }

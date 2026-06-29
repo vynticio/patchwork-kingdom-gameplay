@@ -299,6 +299,8 @@ export interface HistoricalChart {
   /** Optional authored why/how copy for this chart's dashboard widget. When omitted, a
    *  generic structural-reading walkthrough is derived from the title and axis labels. */
   walkthrough?: { why: LS; how: LS };
+  /** Authoritative source for the series — shown on the chart widget and in its walkthrough. */
+  data_source?: { citation: LS; url?: string };
   historical_data_up_to_now: Record<number, { us_value: number; global_value: number }>;
 }
 

@@ -49,6 +49,13 @@ export const E_ACA_ERA: Era = {
         chart_title: { en: 'Share of Americans Without Health Insurance (%)', he: 'חלק האמריקאים ללא ביטוח בריאות (%)' },
         axis_x_label: { en: 'Year', he: 'שנה' },
         axis_y_label: { en: 'Uninsured (%)', he: 'לא מבוטחים (%)' },
+        data_source: {
+          citation: {
+            en: 'US Census Bureau CPS ASEC; KFF analysis of National Health Interview Survey (NHIS). ACA-era trend: KFF "Key Facts about the Uninsured Population."',
+            he: 'לשכת המפקד של ארה"ב CPS ASEC; ניתוח KFF של הסקר הלאומי לראיונות בריאות (NHIS). מגמת עידן ACA: KFF "עובדות מפתח על אוכלוסיית הלא-מבוטחים".',
+          },
+          url: 'https://www.kff.org/uninsured/health-policy-101-the-uninsured-population-and-health-coverage/',
+        },
         historical_data_up_to_now: {
           2008: { us_value: 15.4, global_value: 0 },
           2010: { us_value: 15.8, global_value: 0 },

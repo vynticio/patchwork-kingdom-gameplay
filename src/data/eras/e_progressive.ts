@@ -48,6 +48,13 @@ export const E_PROGRESSIVE: Era = {
         chart_title: { en: 'US Medical Schools (Open vs. Accredited)', he: 'בתי ספר לרפואה בארה"ב (פתוחים לעומת מוסמכים)' },
         axis_x_label: { en: 'Year', he: 'שנה' },
         axis_y_label: { en: 'Number of Schools', he: 'מספר בתי ספר' },
+        data_source: {
+          citation: {
+            en: 'Flexner, A. (1910). Medical Education in the United States and Canada. Carnegie Foundation Bulletin No. 4; counts confirmed in PMC3178858.',
+            he: 'פלקסנר, א. (1910). חינוך רפואי בארה"ב ובקנדה. עלון קרן קרנגי מס׳ 4; הנתונים אושרו ב-PMC3178858.',
+          },
+          url: 'https://archive.carnegiefoundation.org/publications/pdfs/elibrary/Carnegie_Flexner_Report.pdf',
+        },
         historical_data_up_to_now: {
           1880: { us_value: 90, global_value: 0 },
           1890: { us_value: 130, global_value: 0 },

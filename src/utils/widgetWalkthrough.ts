@@ -47,9 +47,16 @@ export function resolveWidgetWalkthrough(widget: DashboardWidget): ResolvedWalkt
     const chart = findChart(widget.chartData.chartId)
     if (!chart) return null
     const axes = widget.walkthrough?.axes ?? combineAxes(chart.axis_x_label, chart.axis_y_label)
+    const baseHow = widget.walkthrough?.how ?? chart.walkthrough?.how ?? DEFAULT_CHART_HOW
+    const how: LS = chart.data_source
+      ? {
+          en: baseHow.en + '\n\nSource: ' + chart.data_source.citation.en,
+          he: baseHow.he + '\n\nמקור: ' + chart.data_source.citation.he,
+        }
+      : baseHow
     return {
       why: widget.walkthrough?.why ?? chart.walkthrough?.why ?? DEFAULT_CHART_WHY,
-      how: widget.walkthrough?.how ?? chart.walkthrough?.how ?? DEFAULT_CHART_HOW,
+      how,
       axes,
     }
   }
