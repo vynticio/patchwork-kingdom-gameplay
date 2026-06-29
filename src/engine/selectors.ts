@@ -1,4 +1,4 @@
-import type { GameState, LS, EntityNode, EntityEdge, EraEventRef, InstitutionalEntity } from '../types';
+import type { GameState, LS, EntityNode, EntityEdge, EraEventRef, InstitutionalEntity, RelationType } from '../types';
 import type { Era, Dilemma, Player, Character, CharacterEvolution, CatalystEvent } from '../types';
 import { gameData } from '../data/gameData';
 import { institutionalEntities } from '../data/orgs';
@@ -544,25 +544,59 @@ export function selectOrgsForCurrentEra(state: GameState): InstitutionalEntity[]
 
 // ─── Org-Only Entity Graph ─────────────────────────────────────────────────────
 
+export const RELATION_COLORS: Record<RelationType, string> = {
+  supported:    '#10b981',
+  opposed:      '#f43f5e',
+  enacted:      '#3b82f6',
+  affiliated:   '#6b7280',
+  profited_from:'#8b5cf6',
+  blocked:      '#f59e0b',
+}
+
+function resolveEntityNode(id: string, eraId: string, eraIndex: number): EntityNode | null {
+  if (id.startsWith('C_')) {
+    const char = gameData.registry.characters[id]
+    if (!char) return null
+    const evo = char.evolution_history[eraId] ?? Object.values(char.evolution_history)[0]
+    const isOrg = char.entity_type === 'organization' || char.entity_type === 'political_party'
+    return {
+      id: `char_${id}`,
+      type: isOrg ? 'organization' : 'character',
+      label: evo?.displayed_name ?? { en: id, he: id },
+      emoji: evo?.avatar_emoji,
+      color: isOrg ? '#3b82f6' : '#f59e0b',
+      eraIndex,
+    }
+  }
+  const ent = institutionalEntities[id]
+  if (!ent) return null
+  const color = ent.kind === 'politician' ? '#10b981' : ent.kind === 'law' ? '#94a3b8' : '#3b82f6'
+  return {
+    id: `org_${id}`,
+    type: 'organization',
+    label: ent.name,
+    emoji: ent.emoji,
+    color,
+    eraIndex,
+  }
+}
+
 /**
- * The "Causal Entity Graph" widget feed: the institutional ACTORS the player has
- * encountered, drawn as a network. An actor appears once a dilemma it argued has
- * resolved (its structural-debt patch is active), and actors that argued the same
- * dilemma are linked. Individuals (e.g. the patent doctor) and organisations both
- * appear — the framework treats characters as institutional positions.
+ * The "Causal Entity Graph" widget feed: nodes and typed edges drawn from
+ * `revealed_relationships` on each dilemma. A relationship (and both its
+ * endpoint nodes) is surfaced only after the dilemma's structural-debt patch
+ * is active — no spoilers. Supports C_ character IDs and ORG/IG/POL/LAW prefixed
+ * institutional IDs. Edges carry a relationType for colour-coding in the widget.
  */
 export function selectOrgEntityGraph(state: GameState): { nodes: EntityNode[]; edges: EntityEdge[] } {
   const nodes: EntityNode[] = []
   const edges: EntityEdge[] = []
   const nodeSet = new Set<string>()
   const edgeSet = new Set<string>()
-  const activePatches = new Set(state.activePatchIds)
+  const active = new Set(state.activePatchIds)
 
-  const addNode = (node: EntityNode) => {
-    if (!nodeSet.has(node.id)) {
-      nodes.push(node)
-      nodeSet.add(node.id)
-    }
+  const add = (n: EntityNode | null) => {
+    if (n && !nodeSet.has(n.id)) { nodes.push(n); nodeSet.add(n.id) }
   }
 
   for (let i = 0; i <= state.currentEraIndex; i++) {
@@ -571,40 +605,24 @@ export function selectOrgEntityGraph(state: GameState): { nodes: EntityNode[]; e
     if (!era) continue
 
     for (const dilemma of Object.values(era.dilemmas)) {
-      // Only surface actors once their dilemma has resolved (no spoilers).
-      const patchId = dilemma.historical_truth_node.structural_debt_generated.patch_id
-      if (!activePatches.has(patchId)) continue
+      if (!active.has(dilemma.historical_truth_node.structural_debt_generated.patch_id)) continue
 
-      const involved = dilemma.characters_involved.filter(id => gameData.registry.characters[id])
-
-      for (const charId of involved) {
-        const char = gameData.registry.characters[charId]
-        const evo = char.evolution_history[eraId] ?? Object.values(char.evolution_history)[0]
-        const isOrg = char.entity_type === 'organization' || char.entity_type === 'political_party'
-        addNode({
-          id: `char_${charId}`,
-          type: isOrg ? 'organization' : 'character',
-          label: evo?.displayed_name ?? { en: charId, he: charId },
-          emoji: evo?.avatar_emoji,
-          color: nodeColors[isOrg ? 'organization' : 'character'],
-          eraIndex: i,
+      for (const rel of dilemma.revealed_relationships ?? []) {
+        const a = resolveEntityNode(rel.from, eraId, i)
+        const b = resolveEntityNode(rel.to, eraId, i)
+        if (!a || !b) continue
+        add(a); add(b)
+        const edgeId = `rel_${rel.from}_${rel.to}_${rel.type}`
+        if (edgeSet.has(edgeId)) continue
+        edgeSet.add(edgeId)
+        edges.push({
+          id: edgeId,
+          source: a.id,
+          target: b.id,
+          type: 'entity_relationship',
+          relationType: rel.type,
+          weight: 1.5,
         })
-      }
-
-      for (let a = 0; a < involved.length; a++) {
-        for (let b = a + 1; b < involved.length; b++) {
-          const edgeId = `edge_codilemma_${involved[a]}_${involved[b]}`
-          if (!edgeSet.has(edgeId)) {
-            edgeSet.add(edgeId)
-            edges.push({
-              id: edgeId,
-              source: `char_${involved[a]}`,
-              target: `char_${involved[b]}`,
-              type: 'character_involved_in_dilemma',
-              weight: 1,
-            })
-          }
-        }
       }
     }
   }
