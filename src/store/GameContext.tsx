@@ -61,7 +61,7 @@ interface GameContextValue {
   orgEntityGraph: { nodes: EntityNode[]; edges: EntityEdge[] };
   orgsForEra: InstitutionalEntity[];
   catalystChainNodes: CatalystChainNode[];
-  patchNameById: Record<string, string>;
+  patchNameById: Record<string, LS>;
 
   // Action helpers — call these instead of raw dispatch
   actions: {

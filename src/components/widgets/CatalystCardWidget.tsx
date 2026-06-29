@@ -48,7 +48,7 @@ export function CatalystCardWidget({ widget }: { widget: DashboardWidget }) {
         <div className="flex flex-col gap-0.5 pt-1">
           {connectedPatchIds.map(patchId => (
             <div key={patchId} className="font-mono text-[10px] text-rose-400 leading-snug">
-              → {t('connects_to_debt')}: {patchNameById[patchId] ?? patchId}
+              → {t('connects_to_debt')}: {patchNameById[patchId] ? loc(patchNameById[patchId]) : patchId}
             </div>
           ))}
         </div>

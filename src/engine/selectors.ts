@@ -3,6 +3,7 @@ import type { Era, Dilemma, Player, Character, CharacterEvolution, CatalystEvent
 import { gameData } from '../data/gameData';
 import { institutionalEntities } from '../data/orgs';
 import { glossaryTermUnlockEra } from '../data/glossary';
+import { PATCH_DEPENDENCIES } from '../data/patches';
 import { scoreDeduction } from './scoring';
 import { parseEraYears } from '../utils/eraYears';
 
@@ -225,18 +226,25 @@ export function selectCatalystChainNodes(): CatalystChainNode[] {
 }
 
 /**
- * Returns a map of patch_id → patch_name (EN string).
- * Derived by scanning all era dilemmas' structural_debt_generated.
- * Used by CatalystCardWidget to display "→ Structural debt: <patch name>".
+ * Returns a map of patch_id → patch_name (bilingual LS).
+ * Seeded from PATCH_DEPENDENCIES labels so static-chain nodes that no dilemma
+ * generates (e.g. P_BLUECROSS_BIRTH, P_MEDICARE_MEDICAID) still resolve to a
+ * real name. Then overridden with each dilemma's bilingual patch_name where
+ * available (richer, fully-localised). Used by CatalystCardWidget.
  * Stable reference — call once and memoize in context.
  */
-export function selectPatchNameById(): Record<string, string> {
-  const map: Record<string, string> = {};
+export function selectPatchNameById(): Record<string, LS> {
+  const map: Record<string, LS> = {};
+  // (a) seed every static-chain node with its label as both-language fallback
+  for (const [patchId, node] of Object.entries(PATCH_DEPENDENCIES)) {
+    map[patchId] = { en: node.label, he: node.label };
+  }
+  // (b) override with dilemma-authored bilingual names where present
   for (const era of Object.values(gameData.timeline.eras)) {
     for (const dilemma of Object.values(era.dilemmas)) {
       const debt = dilemma.historical_truth_node.structural_debt_generated;
       if (debt.patch_id && debt.patch_name) {
-        map[debt.patch_id] = debt.patch_name.en;
+        map[debt.patch_id] = debt.patch_name;
       }
     }
   }
