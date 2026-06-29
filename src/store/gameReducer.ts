@@ -115,6 +115,7 @@ export type GameAction =
   | { type: 'REPLAY_DILEMMA_AS_PARTY'; playerId: string; partyId: PartyId }
   | { type: 'SKIP_GATED_DILEMMA' }
   | { type: 'RESTART_GAME' }
+  | { type: 'OPEN_CATALYST' }
   | { type: 'REWIND_TO_CATALYST'; catalystId: string };
 
 // ─── Reducer ───────────────────────────────────────────────────────────────────
@@ -175,12 +176,11 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         dashboardWidgets: [...state.dashboardWidgets, ...chartWidgets, ...orgWidgets],
       };
 
-      // If a catalyst opens the era, defer the chart walkthroughs until the dashboard is first
-      // reached (after the catalyst is dismissed). Otherwise land on the dashboard now.
-      if (firstEvent?.kind === 'catalyst') {
-        const gated = withCatalystCheckpoint(baseState, 0);
-        return { ...gated, walkthroughQueue: [], phase: 'CATALYST_GATE' };
-      }
+      // Always land on the dashboard first so the player surveys the era (charts, orgs, patch
+      // chain) BEFORE the opening event. If the first event is a catalyst, the dashboard shows a
+      // "Continue" CTA (OPEN_CATALYST) to proceed into it — the catalyst checkpoint is recorded
+      // there, not here. If it's a dilemma, the usual dilemma CTA applies.
+      void firstEvent;
       return { ...baseState, ...landOnDashboard(baseState, 0) };
     }
 
@@ -236,6 +236,15 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
 
     case 'OPEN_DASHBOARD':
       return { ...state, phase: 'DASHBOARD' };
+
+    case 'OPEN_CATALYST': {
+      // Proceed from the dashboard into the current catalyst's gate (used at era start, where
+      // the dashboard is surveyed first). Records the rewind checkpoint as the gate is entered.
+      const evt = state.currentEraEvents[state.currentEraEventIndex];
+      if (evt?.kind !== 'catalyst') return state;
+      const gated = withCatalystCheckpoint(state, state.currentEraEventIndex);
+      return { ...gated, phase: 'CATALYST_GATE' };
+    }
 
     case 'PASS_CONFIRMED':
       return { ...state, showPassScreen: false };

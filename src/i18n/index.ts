@@ -253,6 +253,7 @@ const translations = {
     coming_soon: 'Coming soon',
     era_content_pending: 'This era is still being researched. Continue the timeline to skip.',
     start_dilemma_cta: 'Confront the Decision',
+    proceed_to_catalyst: 'Continue',
 
     // Reveal panel (Task 8.1)
     reveal_party_positions: "Each party's historical position",
@@ -541,6 +542,7 @@ const translations = {
     coming_soon: 'בקרוב',
     era_content_pending: 'עידן זה עדיין נחקר. המשך את ציר הזמן כדי לדלג.',
     start_dilemma_cta: 'התחל דילמה',
+    proceed_to_catalyst: 'המשך',
 
     // Reveal panel (Task 8.1)
     reveal_party_positions: 'עמדת כל מפלגה היסטורית',

@@ -8,9 +8,11 @@ export function Dashboard() {
   const { dashboardWidgets } = state
   const isReviewing = state.viewingEraIndex !== null
 
-  // CTA is only shown when viewing the current era and the next event is a dilemma
+  // CTA depends on the current event: a catalyst (surveyed at era start) gets a "Continue"
+  // button into its gate; a dilemma gets the party-pick / coming-soon CTA.
   const currentEvt = state.currentEraEvents[state.currentEraEventIndex]
   const isDilemmaNext = currentEvt?.kind === 'dilemma'
+  const isCatalystNext = currentEvt?.kind === 'catalyst'
   const hasPartyContent = currentDilemma?.party_positions != null
 
   return (
@@ -34,6 +36,14 @@ export function Dashboard() {
               </>
             )}
           </div>
+          {!isReviewing && isCatalystNext && (
+            <button
+              onClick={() => dispatch({ type: 'OPEN_CATALYST' })}
+              className="bg-amber-500 hover:bg-amber-400 text-ink-950 font-mono font-bold px-4 py-2 text-xs tracking-wider uppercase transition-colors"
+            >
+              {t('proceed_to_catalyst')} →
+            </button>
+          )}
           {!isReviewing && isDilemmaNext && (
             hasPartyContent ? (
               <button
