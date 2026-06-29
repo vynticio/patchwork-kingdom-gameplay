@@ -180,6 +180,20 @@ export interface Dilemma {
 }
 
 // ─── Dashboard Widget System ──────────────────────────────────────────────────
+// ─── Institutional Entities ──────────────────────────────────────────────────
+export type InstitutionalEntityKind = 'organization' | 'interest_group' | 'politician' | 'law';
+
+export interface InstitutionalEntity {
+  id: string;                         // e.g. 'ORG_AMA', 'POL_LBJ', 'LAW_HIPAA'
+  kind: InstitutionalEntityKind;
+  name: LS;
+  emoji: string;
+  /** Eras in which this entity is shown on the dashboard, with a short era-specific blurb. */
+  presence: Record<string, { role: LS; blurb: LS }>;   // keyed by eraId
+  /** For laws: the patch this statute produced, to link cards to the structural-debt chain. */
+  related_patch_id?: string;
+}
+
 export type DashboardWidgetType =
   | 'metric_panel'
   | 'patch_card'
@@ -188,6 +202,7 @@ export type DashboardWidgetType =
   | 'stat_figure'     // single-figure analytical stat (e.g. railroad fatality rate)
   | 'entity_graph'    // reserved for Plan 11
   | 'world_compare'   // reserved for Plan 12
+  | 'org_card'        // authored institutional entity (org / interest group / politician / law)
 
 export type DashboardWidgetSize = 'small' | 'medium' | 'large'
 
@@ -228,6 +243,12 @@ export interface DashboardWidget {
   statFigureData?: {
     value: number
     unit?: LS
+  }
+  orgData?: {
+    entityId: string
+    eraId: string
+    kind: InstitutionalEntityKind
+    emoji: string
   }
 }
 

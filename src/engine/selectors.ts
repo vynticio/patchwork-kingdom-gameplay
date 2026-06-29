@@ -1,6 +1,7 @@
-import type { GameState, LS, EntityNode, EntityEdge, EraEventRef } from '../types';
+import type { GameState, LS, EntityNode, EntityEdge, EraEventRef, InstitutionalEntity } from '../types';
 import type { Era, Dilemma, Player, Character, CharacterEvolution, CatalystEvent } from '../types';
 import { gameData } from '../data/gameData';
+import { institutionalEntities } from '../data/orgs';
 import { glossaryTermUnlockEra } from '../data/glossary';
 import { scoreDeduction } from './scoring';
 import { parseEraYears } from '../utils/eraYears';
@@ -469,6 +470,17 @@ export function selectTimelineChartSeries(state: GameState): TimelineChartSeries
   }
 
   return results
+}
+
+// ─── Institutional Entities ───────────────────────────────────────────────────
+
+/**
+ * Returns all institutional entities (orgs, interest groups, politicians, laws)
+ * that have a presence entry for the current era.
+ */
+export function selectOrgsForCurrentEra(state: GameState): InstitutionalEntity[] {
+  const eraId = state.eraOrder[state.currentEraIndex];
+  return Object.values(institutionalEntities).filter(e => e.presence[eraId]);
 }
 
 // ─── Org-Only Entity Graph ─────────────────────────────────────────────────────

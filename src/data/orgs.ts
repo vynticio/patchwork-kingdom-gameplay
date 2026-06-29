@@ -1,0 +1,333 @@
+/**
+ * Authored dataset of institutional entities: organizations, interest groups,
+ * politicians, and landmark laws. Shown as org_card widgets on the dashboard
+ * for eras in which they have a `presence` entry.
+ *
+ * Authoring constraints:
+ * - Historically accurate; sourced from docs/vault/players/ and era files.
+ * - Structural framing (CLAUDE.md methodology): describe each entity by the
+ *   structural interest its position serves, shaped by active patches.
+ * - ≤5 cards per era.
+ * - Bilingual EN/HE for every LS field.
+ */
+
+import type { InstitutionalEntity } from '../types';
+
+export const institutionalEntities: Record<string, InstitutionalEntity> = {
+
+  // ─── Organizations ───────────────────────────────────────────────────────────
+
+  ORG_AMA: {
+    id: 'ORG_AMA',
+    kind: 'organization',
+    name: { en: 'American Medical Association', he: 'ההסתדרות הרפואית האמריקאית' },
+    emoji: '🏥',
+    presence: {
+      E_PROGRESSIVE: {
+        role: { en: 'Gatekeeper of the profession', he: 'שומרת הסף של המקצוע' },
+        blurb: {
+          en: 'After the 1910 Flexner Report, the AMA controls medical-school accreditation, shrinks physician supply, and blocks the AALL\'s 1915 compulsory-insurance bill — framing any state-managed health scheme as a threat to professional autonomy.',
+          he: 'אחרי דוח פלקסנר (1910), ה-AMA שולטת באקרדיטציה של בתי הספר לרפואה, מצמצמת את היצע הרופאים ומחסמת את הצעת הביטוח הכפוי של AALL (1915) — ומציגה כל תוכנית בריאות ממלכתית כאיום על האוטונומיה המקצועית.',
+        },
+      },
+      E_NEW_DEAL: {
+        role: { en: 'Lobby that blocked health from the New Deal', he: 'לובי שחסם בריאות מהניו-דיל' },
+        blurb: {
+          en: 'The AMA\'s credible threat to oppose the Social Security Act in 1935 persuades FDR to drop health coverage from the bill entirely, embedding the absence of public health insurance as a structural default for decades.',
+          he: 'האיום המהימן של ה-AMA להתנגד לחוק הביטוח הסוציאלי ב-1935 משכנע את רוזוולט להשמיט לחלוטין את כיסוי הבריאות מהצעת החוק — ומבסס את היעדר ביטוח הבריאות הציבורי כברירת מחדל מבנית לעשורים.',
+        },
+      },
+      E_GREAT_SOCIETY: {
+        role: { en: 'Opponent of public insurance', he: 'מתנגדת לביטוח ציבורי' },
+        blurb: {
+          en: 'Runs "Operation Coffee Cup" (1961) featuring Ronald Reagan against Medicare, then — once Medicare passes — successfully demands that the fee-for-service payment structure mirror private billing, locking in cost-escalation incentives.',
+          he: 'מנהלת את "מבצע ספל הקפה" (1961) עם רונלד רייגן נגד מדיקייר, ולאחר אישורו דורשת בהצלחה שמבנה תשלום שירות-עבור-שירות ישקף את החיוב הפרטי — ומבסס תמריצים להסלמת עלויות.',
+        },
+      },
+      E_MANAGED_CARE: {
+        role: { en: 'Adapting to managed care — reluctantly', he: 'מסתגלת לטיפול מנוהל — בלית ברירה' },
+        blurb: {
+          en: 'With P_FEE_FOR_SERVICE already locked in, the AMA resists HMO capitation models but cannot stop the 1973 HMO Act. Its institutional power shifts toward CPT code ownership — controlling how physician work is priced across all payers.',
+          he: 'עם P_FEE_FOR_SERVICE כבר נעול, ה-AMA מתנגדת למודלי קפיטציה של HMO אך אינה יכולה לעצור את חוק ה-HMO ב-1973. כוחה המוסדי עובר לבעלות על קודי CPT — ושליטה על תמחור עבודת הרופאים אצל כל המשלמים.',
+        },
+      },
+    },
+  },
+
+  ORG_BLUE_CROSS: {
+    id: 'ORG_BLUE_CROSS',
+    kind: 'organization',
+    name: { en: 'Blue Cross / Blue Shield', he: 'בלו קרוס / בלו שילד' },
+    emoji: '🔵',
+    presence: {
+      E_NEW_DEAL: {
+        role: { en: 'Inventor of pre-payment hospital insurance', he: 'ממציאת ביטוח בית-חולים מראש' },
+        blurb: {
+          en: 'The 1929 Baylor University Hospital pre-payment plan becomes the Blue Cross model: employer-grouped coverage that competes with public alternatives by offering a private solution before government acts, seeding the employer-tied insurance patch.',
+          he: 'תוכנית התשלום מראש של בית-חולים ביילור (1929) הופכת למודל בלו קרוס: כיסוי מקובץ-מעסיק שמתחרה בחלופות ציבוריות על-ידי הצעת פתרון פרטי לפני שהממשלה פועלת — וזורע את תיקון הביטוח הקשור-למעסיק.',
+        },
+      },
+      E_GREAT_SOCIETY: {
+        role: { en: 'Fiscal intermediary for Medicare', he: 'מתווכת פיסקלית למדיקייר' },
+        blurb: {
+          en: 'Rather than being displaced by Medicare, Blue Cross is contracted by the federal government to administer Medicare Part A claims — converting a potential competitor into a gatekeeper with a structural interest in the existing fee-for-service billing system.',
+          he: 'במקום להידחק על-ידי מדיקייר, בלו קרוס מוזמנת על-ידי הממשלה הפדרלית לנהל תביעות מדיקייר חלק א — והופכת מתחרה פוטנציאלית לשוערת בעלת אינטרס מבני במערכת החיוב שירות-עבור-שירות הקיימת.',
+        },
+      },
+    },
+  },
+
+  ORG_PRIVATE_INSURERS: {
+    id: 'ORG_PRIVATE_INSURERS',
+    kind: 'organization',
+    name: { en: 'Commercial Health Insurers', he: 'חברות ביטוח בריאות מסחריות' },
+    emoji: '💼',
+    presence: {
+      E_MANAGED_CARE: {
+        role: { en: 'Beneficiaries of the employer-tied, ERISA-preempted market', he: 'המרוויחות מהשוק הקשור-למעסיק, ה-ERISA' },
+        blurb: {
+          en: 'ERISA (1974) prevents states from mandating coverage or regulating self-insured employer plans, fragmenting the risk pool and protecting commercial insurers from state-level competition rules — structurally advantaging for-profit carriers over community-rated plans.',
+          he: 'ERISA (1974) מונעת ממדינות לחייב כיסוי או להסדיר תוכניות מעסיק עצמיות, מפצלת את מאגר הסיכונים ומגינה על מבטחים מסחריים מכללי תחרות ברמת המדינה — ומעניקה יתרון מבני לספקים ציבוריים על פני תוכניות תעריף-קהילה.',
+        },
+      },
+      E_ACA_ERA: {
+        role: { en: 'Co-architects of the individual mandate', he: 'שותפות בעיצוב המנדט האישי' },
+        blurb: {
+          en: 'AHIP (America\'s Health Insurance Plans) secretly negotiates with the White House in 2009 to accept guaranteed issue and community rating — in exchange for the individual mandate that expands their customer base. The mandate is their structural prize; its later zeroing-out (2017) exposes the fragility of the deal.',
+          he: 'AHIP (תוכניות ביטוח הבריאות האמריקאיות) מנהלת משא ומתן סודי עם הבית הלבן ב-2009 לקבל הנפקה מובטחת ותעריף קהילה — בתמורה למנדט האישי שמרחיב את בסיס לקוחותיה. המנדט הוא הפרס המבני שלהן; ביטולו המאוחר (2017) חושף את שבירותה של העסקה.',
+        },
+      },
+    },
+  },
+
+  ORG_PATENT_MED: {
+    id: 'ORG_PATENT_MED',
+    kind: 'organization',
+    name: { en: 'Patent Medicine Industry', he: 'תעשיית התרופות הקניין' },
+    emoji: '🧪',
+    presence: {
+      E_GILDED: {
+        role: { en: 'Unregulated market dominant', he: 'מובילת שוק בלתי-מוסדר' },
+        blurb: {
+          en: 'Soothing syrups with morphine, cocaine toothache drops, and tonics with 40% alcohol are sold without disclosure or regulatory review. The industry\'s lobbying blocks federal labeling requirements, creating a regulatory void that will eventually make the AMA\'s licensing monopoly structurally necessary.',
+          he: 'סירופים מרגיעים עם מורפיום, טיפות כאב שיניים עם קוקאין ותמציות עם 40% אלכוהול נמכרות ללא גילוי נאות או ביקורת. לובי התעשייה חוסם דרישות תיוג פדרליות ויוצר חלל רגולטורי שבסופו של דבר יהפוך את מונופול הרישוי של ה-AMA למחויב מבנית.',
+        },
+      },
+      E_PROGRESSIVE: {
+        role: { en: 'Target of federal regulation', he: 'יעד של רגולציה פדרלית' },
+        blurb: {
+          en: 'The Pure Food and Drug Act (1906) and muckraker journalism dismantle the industry\'s regulatory void. The resulting contraction concentrates legitimate pharmaceutical production — a precondition for the Flexner-era physician monopoly over prescribing authority.',
+          he: 'חוק המזון והתרופות הטהורות (1906) ועיתונות ה"מאנקרייקרים" מפרקים את החלל הרגולטורי של התעשייה. ההתכנסות המתקבלת מרכזת ייצור תרופות לגיטימי — תנאי מוקדם למונופול הרופאים בעידן פלקסנר על סמכות המרשם.',
+        },
+      },
+    },
+  },
+
+  // ─── Interest Groups ─────────────────────────────────────────────────────────
+
+  IG_LABOR: {
+    id: 'IG_LABOR',
+    kind: 'interest_group',
+    name: { en: 'Organized Labor (AFL / AFL-CIO)', he: 'איגודי עובדים (AFL / AFL-CIO)' },
+    emoji: '✊',
+    presence: {
+      E_NEW_DEAL: {
+        role: { en: 'Advocate for public health insurance — then abandoned', he: 'סנגורית ביטוח בריאות ציבורי — שנטשה' },
+        blurb: {
+          en: 'The Congress of Industrial Organizations (CIO) lobbies for national health insurance in the late 1930s and early 1940s. But the WWII wage freeze (1942) makes employer-provided health benefits the only way to compensate workers without violating controls — trapping labor in an employer-based system it did not choose.',
+          he: 'הקונגרס של ארגוני התעשייה (CIO) עושה לובי לביטוח בריאות לאומי בסוף שנות ה-30 ותחילת ה-40. אך הקפאת השכר בתקופת המלחמה (1942) הופכת את הטבות הבריאות ממעסיק לדרך היחידה לפצות עובדים ללא הפרת הבקרות — ולוכדת את האיגוד במערכת מבוססת-מעסיק שלא בחר בה.',
+        },
+      },
+      E_GREAT_SOCIETY: {
+        role: { en: 'Coalition partner for Medicare', he: 'שותפה בקואליציה למדיקייר' },
+        blurb: {
+          en: 'AFL-CIO is a key coalition partner for Medicare\'s passage in 1965. But its primary structural interest — employer-negotiated benefits — means labor has less incentive to push for universal coverage than for improvements to the existing employer-based patch it inhabits.',
+          he: 'ה-AFL-CIO היא שותפה מרכזית בקואליציה לאישור מדיקייר ב-1965. אך האינטרס המבני העיקרי שלה — הטבות שנוגעות בשיג ושיח עם המעסיק — אומר שלאיגוד יש פחות תמריץ לדחוף לכיסוי אוניברסלי מאשר לשיפורים בתיקון מבוסס-המעסיק הקיים.',
+        },
+      },
+      E_MANAGED_CARE: {
+        role: { en: 'Declining leverage as union membership falls', he: 'השפעה פוחתת עם ירידת חברות האיגוד' },
+        blurb: {
+          en: 'Union membership falls from 35% (1954) toward 15% by the mid-1990s. The structural trap deepens: as fewer workers are covered by union contracts, the employer-tied patch serves a shrinking share of the workforce — but labor\'s political power to replace it weakens in proportion.',
+          he: 'חברות האיגוד יורדת מ-35% (1954) לכ-15% באמצע שנות ה-90. המלכודת המבנית מעמיקה: ככל שפחות עובדים מכוסים בחוזי איגוד, תיקון הקשור-למעסיק משרת חלק מצטמצם של כוח העבודה — אך הכוח הפוליטי של האיגוד להחליפו פוחת בהתאם.',
+        },
+      },
+    },
+  },
+
+  IG_BUSINESS: {
+    id: 'IG_BUSINESS',
+    kind: 'interest_group',
+    name: { en: 'Business Interest Groups (NAM / US Chamber)', he: 'קבוצות אינטרס עסקיות (NAM / לשכת המסחר)' },
+    emoji: '🏦',
+    presence: {
+      E_PROGRESSIVE: {
+        role: { en: 'Opponents of compulsory health insurance', he: 'מתנגדים לביטוח בריאות כפוי' },
+        blurb: {
+          en: 'The National Association of Manufacturers and allied business groups lobby against the AALL\'s 1915 compulsory insurance bill, framing employer contributions as an unfair tax on competitiveness — a structural position that recurs in every subsequent reform debate.',
+          he: 'האיגוד הלאומי של יצרנים וקבוצות עסקיות בעלות-ברית עושות לובי נגד הצעת הביטוח הכפוי של AALL ב-1915, ומציגות תרומות מעסיקים כמס בלתי-הוגן על תחרותיות — עמדה מבנית שחוזרת בכל ויכוח רפורמה עוקב.',
+        },
+      },
+      E_MANAGED_CARE: {
+        role: { en: 'Defenders of the employer-benefit tax exclusion', he: 'מגינות על פטור המס להטבות המעסיק' },
+        blurb: {
+          en: 'Large employers benefit from the WWII-era tax exclusion for health benefits (P_WAGE_FREEZE_TAX) and resist any reform that would cap or eliminate it. The US Chamber opposes the Clinton Health Security Act (1993–94), framing employer mandates as job-destroyers.',
+          he: 'מעסיקים גדולים נהנים מפטור המס מעידן המלחמה להטבות בריאות (P_WAGE_FREEZE_TAX) ומתנגדים לכל רפורמה שתגביל אותו. לשכת המסחר מתנגדת לחוק הביטחון הבריאותי של קלינטון (1993–94) ומציגה חובות מעסיק כמשמידות מקומות עבודה.',
+        },
+      },
+    },
+  },
+
+  // ─── Politicians ─────────────────────────────────────────────────────────────
+
+  POL_FDR: {
+    id: 'POL_FDR',
+    kind: 'politician',
+    name: { en: 'Franklin D. Roosevelt', he: 'פרנקלין ד. רוזוולט' },
+    emoji: '🎩',
+    presence: {
+      E_NEW_DEAL: {
+        role: { en: 'Architect of structural exclusion', he: 'אדריכל ההדרה המבנית' },
+        blurb: {
+          en: 'FDR drops health insurance from the Social Security Act (1935) after the AMA signals it will campaign against the entire bill. The decision is not ideological: it is strategic. The patch created — absence of public health coverage — outlasts the political calculation that produced it by eight decades.',
+          he: 'רוזוולט מוחק ביטוח בריאות מחוק הביטוח הסוציאלי (1935) לאחר שה-AMA מסמנת שתסע נגד כל הצעת החוק. ההחלטה אינה אידיאולוגית — היא אסטרטגית. התיקון שנוצר — היעדר כיסוי בריאות ציבורי — מאריך את החיים שמונים שנה מעבר לחישוב הפוליטי שיצר אותו.',
+        },
+      },
+    },
+  },
+
+  POL_LBJ: {
+    id: 'POL_LBJ',
+    kind: 'politician',
+    name: { en: 'Lyndon B. Johnson', he: 'לינדון ב. ג\'ונסון' },
+    emoji: '🤠',
+    presence: {
+      E_GREAT_SOCIETY: {
+        role: { en: 'Enactor of Medicare and Medicaid', he: 'מחוקק מדיקייר ומדיקייד' },
+        blurb: {
+          en: 'LBJ signs Medicare and Medicaid into law in July 1965, using his legendary legislative mastery to overcome AMA opposition. But to secure passage he accepts the AMA\'s demand for fee-for-service billing — making Medicare structurally dependent on a payment model that will generate cost overruns within four years.',
+          he: 'LBJ חותם על מדיקייר ומדיקייד ביולי 1965, תוך שימוש בכישוריו הפרלמנטריים האגדיים לגבור על התנגדות ה-AMA. אך כדי להבטיח את האישור הוא מקבל את דרישת ה-AMA לחיוב שירות-עבור-שירות — מה שהופך את מדיקייר תלויה מבנית במודל תשלום שייצור חריגות עלות תוך ארבע שנים.',
+        },
+      },
+    },
+  },
+
+  POL_NIXON: {
+    id: 'POL_NIXON',
+    kind: 'politician',
+    name: { en: 'Richard Nixon', he: 'ריצ\'רד ניקסון' },
+    emoji: '🇺🇸',
+    presence: {
+      E_MANAGED_CARE: {
+        role: { en: 'Accidental architect of managed care', he: 'אדריכל מקרי של הטיפול המנוהל' },
+        blurb: {
+          en: 'Nixon signs the HMO Act (1973) after aide John Ehrlichman frames HMOs as cost-control tools — not as expanded access. By opening HMO incentives to for-profit entities (over Ted Kennedy\'s non-profit preference), Nixon\'s signature sets the structural path toward hospital chains and investor-owned managed care.',
+          he: 'ניקסון חותם על חוק ה-HMO (1973) לאחר שעוזרו ג\'ון ארליכמן מציג HMOs ככלי בקרת עלויות — לא כהרחבת גישה. בכך שהוא פותח את תמריצי ה-HMO לגופים מסחריים (בניגוד להעדפת טד קנדי לגופים ללא-כוונת רווח), חתימת ניקסון קובעת את המסלול המבני לקראת רשתות בתי-חולים וטיפול מנוהל בבעלות משקיעים.',
+        },
+      },
+    },
+  },
+
+  POL_OBAMA: {
+    id: 'POL_OBAMA',
+    kind: 'politician',
+    name: { en: 'Barack Obama', he: 'ברק אובמה' },
+    emoji: '🌟',
+    presence: {
+      E_ACA_ERA: {
+        role: { en: 'Enactor of the ACA within structural constraints', he: 'מחוקק ה-ACA בתוך אילוצים מבניים' },
+        blurb: {
+          en: 'Obama signs the Affordable Care Act (2010) — built on the Heritage Foundation\'s 1989 individual-mandate model — after the accumulated patches (P_NHI_DEFEAT, P_EMPLOYER_TIE, P_ERISA_PREEMPTION) close off single-payer or employer-mandate alternatives. The ACA expands coverage significantly but operates within, rather than replacing, the structural debt chain.',
+          he: 'אובמה חותם על חוק הטיפול הסביר (2010) — שנבנה על מודל המנדט האישי של מוסד ה-Heritage ב-1989 — לאחר שהתיקונים שנצברו (P_NHI_DEFEAT, P_EMPLOYER_TIE, P_ERISA_PREEMPTION) חוסמים חלופות תשלום יחיד או חובת מעסיק. ה-ACA מרחיב כיסוי משמעותית אך פועל בתוך שרשרת החוב המבנית, לא מחליף אותה.',
+        },
+      },
+    },
+  },
+
+  // ─── Laws ─────────────────────────────────────────────────────────────────────
+
+  LAW_PURE_FOOD_DRUG: {
+    id: 'LAW_PURE_FOOD_DRUG',
+    kind: 'law',
+    name: { en: 'Pure Food and Drug Act (1906)', he: 'חוק המזון והתרופות הטהורות (1906)' },
+    emoji: '⚖️',
+    presence: {
+      E_PROGRESSIVE: {
+        role: { en: 'First federal health product regulation', he: 'הרגולציה הפדרלית הראשונה על מוצרי בריאות' },
+        blurb: {
+          en: 'The 1906 Act ends the patent-medicine industry\'s regulatory void, requiring accurate labeling of ingredients and banning adulterated foods and drugs. It creates the federal regulatory capacity that later enables the AMA\'s licensing monopoly to function as the dominant safety standard — closing the market space the patent-medicine void had occupied.',
+          he: 'חוק 1906 מסיים את החלל הרגולטורי של תעשיית התרופות הקניין, מחייב תיוג מדויק של רכיבים ואוסר על מזון ותרופות מזויפים. הוא יוצר יכולת רגולטורית פדרלית שמאוחר יותר מאפשרת למונופול הרישוי של ה-AMA לתפקד כסטנדרט הבטיחות הדומיננטי — וסוגר את מרחב השוק שאותו מילא החלל של התרופות הקניין.',
+        },
+      },
+    },
+    related_patch_id: 'P_PATENT_MED_VOID',
+  },
+
+  LAW_SSA: {
+    id: 'LAW_SSA',
+    kind: 'law',
+    name: { en: 'Social Security Act (1935)', he: 'חוק הביטוח הסוציאלי (1935)' },
+    emoji: '📋',
+    presence: {
+      E_NEW_DEAL: {
+        role: { en: 'Foundation of the welfare state — without health', he: 'יסוד מדינת הרווחה — בלי בריאות' },
+        blurb: {
+          en: 'The Social Security Act establishes old-age insurance and unemployment compensation, but health coverage is stripped from the bill before passage. The gap is not accidental: it is a concession to AMA opposition. The absence becomes a structural default — future reformers inherit a system where old-age benefits and health coverage are structurally separated.',
+          he: 'חוק הביטוח הסוציאלי מבסס ביטוח לגיל הזקנה ופיצויי אבטלה, אך כיסוי הבריאות נגזר מהצעת החוק לפני האישור. הפער אינו מקרי: הוא ויתור להתנגדות ה-AMA. ההיעדר הופך לברירת מחדל מבנית — מתקני רפורמה עתידיים יורשים מערכת שבה הטבות גיל הזקנה וכיסוי הבריאות מופרדים מבנית.',
+        },
+      },
+    },
+    related_patch_id: 'P_SOCIAL_SEC_NO_HEALTH',
+  },
+
+  LAW_MEDICARE: {
+    id: 'LAW_MEDICARE',
+    kind: 'law',
+    name: { en: 'Medicare and Medicaid (1965)', he: 'מדיקייר ומדיקייד (1965)' },
+    emoji: '🏛️',
+    presence: {
+      E_GREAT_SOCIETY: {
+        role: { en: 'Breakthrough public coverage — on AMA terms', he: 'כיסוי ציבורי פורץ דרך — בתנאי ה-AMA' },
+        blurb: {
+          en: 'Medicare covers the elderly and Medicaid the categorically poor — partial public coverage after thirty years of structural exclusion. The AMA\'s fee-for-service payment demand is accepted as the price of passage. Medicare costs reach 300% of original projections by 1969, demonstrating how structural patches shape outcomes regardless of the enacting coalition\'s intent.',
+          he: 'מדיקייר מכסה את הקשישים ומדיקייד את העניים הקטגוריים — כיסוי ציבורי חלקי לאחר שלושים שנות הדרה מבנית. דרישת ה-AMA לתשלום שירות-עבור-שירות מתקבלת כמחיר האישור. עלויות מדיקייר מגיעות ל-300% מהתחזיות המקוריות עד 1969, ומדגימות כיצד תיקונים מבניים מעצבים תוצאות ללא קשר לכוונת הקואליציה המחוקקת.',
+        },
+      },
+    },
+    related_patch_id: 'P_MEDICARE_MEDICAID',
+  },
+
+  LAW_HMO_ACT: {
+    id: 'LAW_HMO_ACT',
+    kind: 'law',
+    name: { en: 'HMO Act (1973)', he: 'חוק ה-HMO (1973)' },
+    emoji: '📑',
+    presence: {
+      E_MANAGED_CARE: {
+        role: { en: 'Catalyst for managed care and for-profit chains', he: 'קטליזטור לטיפול מנוהל ורשתות מסחריות' },
+        blurb: {
+          en: 'The HMO Act federally preempts state barriers to HMOs and requires employers with 25+ workers to offer an HMO option. By not restricting HMOs to non-profit structures, it opens the field to investor-owned managed-care companies — enabling the hospital-chain patch (P_HOSPITAL_CORP) and accelerating consolidation across the 1980s and 1990s.',
+          he: 'חוק ה-HMO מבטל פדרלית מחסומי מדינה ל-HMOs ומחייב מעסיקים עם 25+ עובדים להציע אפשרות HMO. על-ידי אי-הגבלת HMOs למבנים ללא-כוונת רווח, הוא פותח את השדה לחברות טיפול מנוהל בבעלות משקיעים — מאפשר את תיקון רשת בתי-החולים (P_HOSPITAL_CORP) ומאיץ איחוד לאורך שנות ה-80 וה-90.',
+        },
+      },
+    },
+    related_patch_id: 'P_HMO_ACT',
+  },
+
+  LAW_ACA: {
+    id: 'LAW_ACA',
+    kind: 'law',
+    name: { en: 'Affordable Care Act (2010)', he: 'חוק הטיפול הסביר (2010)' },
+    emoji: '📜',
+    presence: {
+      E_ACA_ERA: {
+        role: { en: 'Largest coverage expansion since 1965 — within the existing structure', he: 'הרחבת הכיסוי הגדולה ביותר מאז 1965 — בתוך המבנה הקיים' },
+        blurb: {
+          en: 'The ACA adds 20+ million insured through Medicaid expansion and regulated marketplaces, but does not replace the employer-based, ERISA-preempted, fee-for-service core. The individual mandate (the structural prize for insurers) is zeroed out in 2017 (Tax Cuts and Jobs Act), and the SCOTUS Medicaid ruling (2012) makes expansion optional — creating a coverage gap of approximately 2 million people in non-expansion states.',
+          he: 'ה-ACA מוסיף 20+ מיליון מבוטחים באמצעות הרחבת מדיקייד ושווקים מוסדרים, אך אינו מחליף את הליבה מבוססת-המעסיק, ERISA-מוקדמת, שירות-עבור-שירות. המנדט האישי (הפרס המבני עבור המבטחים) מתאפס ב-2017 (חוק הפחתות המס ומשרות), ופסיקת SCOTUS בנוגע למדיקייד (2012) הופכת הרחבה לאופציונלית — ויוצרת פער כיסוי של כ-2 מיליון אנשים במדינות שלא הרחיבו.',
+        },
+      },
+    },
+    related_patch_id: 'P_ACA_PASSED',
+  },
+};

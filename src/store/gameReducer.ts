@@ -1,5 +1,6 @@
 import type { GameState, GamePhase, PlayerVote, DashboardWidget, Dilemma, PartyId, StakeLevel } from '../types';
 import { gameData } from '../data/gameData';
+import { institutionalEntities } from '../data/orgs';
 import { playerColors } from '../data/playerConfig';
 import { scoreVote, scorePartyVote, scoreDeduction } from '../engine/scoring';
 import { applyMetrics, addPoints } from './reducerHelpers';
@@ -126,10 +127,25 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         }))
         .filter(w => !state.dashboardWidgets.some(existing => existing.id === w.id))
 
+      const orgWidgets: DashboardWidget[] = Object.values(institutionalEntities)
+        .filter(e => e.presence[eraId])
+        .map(e => ({
+          id: `widget_org_${e.id}_${eraId}`,
+          type: 'org_card' as const,
+          title: e.name,
+          description: e.presence[eraId].blurb,
+          sourceId: e.id,
+          sourceType: 'character' as const,   // reuse amber accent colour
+          unlockedAtEraIndex: state.currentEraIndex,
+          size: 'small' as const,
+          orgData: { entityId: e.id, eraId, kind: e.kind, emoji: e.emoji },
+        }))
+        .filter(w => !state.dashboardWidgets.some(x => x.id === w.id));
+
       const baseState: GameState = {
         ...state,
         currentEraEventIndex: 0,
-        dashboardWidgets: [...state.dashboardWidgets, ...chartWidgets],
+        dashboardWidgets: [...state.dashboardWidgets, ...chartWidgets, ...orgWidgets],
       };
 
       // If a catalyst opens the era, defer the chart walkthroughs until the dashboard is first

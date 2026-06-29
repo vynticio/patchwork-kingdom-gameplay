@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useReducer } from 'react';
-import type { GameState, LS, EntityNode, EntityEdge } from '../types';
+import type { GameState, LS, EntityNode, EntityEdge, InstitutionalEntity } from '../types';
 import type { Era, Dilemma, Player, CatalystEvent, GlossaryTerm } from '../types';
 import { gameData } from '../data/gameData';
 import { gameReducer, initialState } from './gameReducer';
@@ -23,6 +23,7 @@ import {
   selectRevealedTimelineEvents,
   selectTimelineChartSeries,
   selectOrgEntityGraph,
+  selectOrgsForCurrentEra,
   type PatchDetail,
   type CharacterWithEvolution,
   type EraListItem,
@@ -55,6 +56,7 @@ interface GameContextValue {
   revealedTimelineEvents: TimelineEvent[];
   timelineChartSeries: TimelineChartSeries[];
   orgEntityGraph: { nodes: EntityNode[]; edges: EntityEdge[] };
+  orgsForEra: InstitutionalEntity[];
 
   // Action helpers — call these instead of raw dispatch
   actions: {
@@ -123,6 +125,7 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
     revealedTimelineEvents: selectRevealedTimelineEvents(state),
     timelineChartSeries: selectTimelineChartSeries(state),
     orgEntityGraph: selectOrgEntityGraph(state),
+    orgsForEra: selectOrgsForCurrentEra(state),
     actions,
   };
 

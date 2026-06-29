@@ -6,6 +6,7 @@ import { CatalystCardWidget } from './CatalystCardWidget'
 import { StatChartWidget } from './StatChartWidget'
 import { StatFigureWidget } from './StatFigureWidget'
 import { EntityGraphWidget } from './EntityGraphWidget'
+import { OrgCardWidget } from './OrgCardWidget'
 import { widgetHasWalkthrough } from '../../utils/widgetWalkthrough'
 
 const sizeClasses: Record<string, string> = {
@@ -64,6 +65,7 @@ export function WidgetCard({ widget }: { widget: DashboardWidget }) {
         {widget.type === 'stat_chart' && <StatChartWidget widget={widget} />}
         {widget.type === 'stat_figure' && <StatFigureWidget widget={widget} />}
         {widget.type === 'entity_graph' && <EntityGraphWidget widget={widget} />}
+        {widget.type === 'org_card' && <OrgCardWidget widget={widget} />}
         {widget.type === 'world_compare' && (
           <div className="font-mono text-xs text-ink-600 flex items-center justify-center h-full">
             Coming soon

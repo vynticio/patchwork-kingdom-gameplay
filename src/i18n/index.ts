@@ -62,6 +62,12 @@ const translations = {
     debt_index: 'Institutional Debt',
     active_patches: 'Active Structural Patches',
 
+    // Institutional Entity kinds
+    entity_kind_organization: 'Organization',
+    entity_kind_interest_group: 'Interest Group',
+    entity_kind_politician: 'Politician',
+    entity_kind_law: 'Law',
+
     // Character Registry
     character_title: 'Character Registry — Detective Phase',
     character_subtitle: 'Examine how historical actors have evolved. Identify the structural forces shaping their behavior.',
@@ -336,6 +342,12 @@ const translations = {
     market_cap: 'כוח שוק פרטי',
     debt_index: 'חוב מבני',
     active_patches: 'טלאי מבנה פעילים',
+
+    // Institutional Entity kinds
+    entity_kind_organization: 'ארגון',
+    entity_kind_interest_group: 'קבוצת אינטרס',
+    entity_kind_politician: 'פוליטיקאי',
+    entity_kind_law: 'חוק',
 
     // Character Registry
     character_title: 'מאגר דמויות — שלב הבלש',
