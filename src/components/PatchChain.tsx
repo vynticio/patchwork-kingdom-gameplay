@@ -179,11 +179,11 @@ export function PatchChain() {
                 key={`cat-${cat.id}-${patchId}`}
                 d={`M${x1},${y1} C${x1},${cy} ${x2},${cy} ${x2},${y2}`}
                 fill="none"
-                stroke={isActive ? '#a78bfa' : '#3b1f7a'}
-                strokeWidth={isActive ? 1.5 : 1}
+                stroke={isActive ? '#a78bfa' : '#6d28d9'}
+                strokeWidth={isActive ? 1.5 : 1.25}
                 strokeDasharray={isActive ? undefined : '4 3'}
                 markerEnd={isActive ? 'url(#arrow-catalyst-active)' : 'url(#arrow-catalyst)'}
-                opacity={isActive ? 1 : 0.6}
+                opacity={isActive ? 1 : 0.85}
               />
             )
           })
