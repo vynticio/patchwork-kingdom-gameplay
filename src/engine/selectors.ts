@@ -575,6 +575,7 @@ function resolveEntityNode(id: string, eraId: string, eraIndex: number): EntityN
     id: `org_${id}`,
     type: 'organization',
     label: ent.name,
+    sublabel: ent.interest,
     emoji: ent.emoji,
     color,
     eraIndex,

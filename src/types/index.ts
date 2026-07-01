@@ -261,7 +261,7 @@ export interface DashboardWidget {
 }
 
 // ─── Entity Graph ─────────────────────────────────────────────────────────────
-export type EntityNodeType = 'character' | 'organization' | 'patch' | 'catalyst' | 'era'
+export type EntityNodeType = 'character' | 'organization' | 'patch' | 'catalyst' | 'era' | 'party'
 
 export interface EntityNode {
   id: string
