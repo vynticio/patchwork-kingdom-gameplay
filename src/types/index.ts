@@ -191,6 +191,9 @@ export interface InstitutionalEntity {
   kind: InstitutionalEntityKind;
   name: LS;
   emoji: string;
+  /** One-line constant structural interest — what this entity's position is served by,
+   *  independent of era. Shown as the entity-graph node's sublabel. */
+  interest: LS;
   /** Eras in which this entity is shown on the dashboard, with a short era-specific blurb. */
   presence: Record<string, { role: LS; blurb: LS }>;   // keyed by eraId
   /** For laws: the patch this statute produced, to link cards to the structural-debt chain. */

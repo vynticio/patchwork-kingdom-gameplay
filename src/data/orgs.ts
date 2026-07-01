@@ -22,6 +22,7 @@ export const institutionalEntities: Record<string, InstitutionalEntity> = {
     kind: 'organization',
     name: { en: 'American Medical Association', he: 'ההסתדרות הרפואית האמריקאית' },
     emoji: '🏥',
+    interest: { en: 'Protect physician autonomy and control over medical licensing, pricing, and practice.', he: 'להגן על האוטונומיה של הרופאים והשליטה ברישוי, בתמחור ובעיסוק הרפואי.' },
     presence: {
       E_PROGRESSIVE: {
         role: { en: 'Gatekeeper of the profession', he: 'שומרת הסף של המקצוע' },
@@ -59,6 +60,7 @@ export const institutionalEntities: Record<string, InstitutionalEntity> = {
     kind: 'organization',
     name: { en: 'Blue Cross / Blue Shield', he: 'בלו קרוס / בלו שילד' },
     emoji: '🔵',
+    interest: { en: 'Keep hospital financing privately administered before government fills the gap.', he: 'לשמור על מימון בתי החולים בניהול פרטי לפני שהממשלה תמלא את החלל.' },
     presence: {
       E_NEW_DEAL: {
         role: { en: 'Inventor of pre-payment hospital insurance', he: 'ממציאת ביטוח בית-חולים מראש' },
@@ -82,6 +84,7 @@ export const institutionalEntities: Record<string, InstitutionalEntity> = {
     kind: 'organization',
     name: { en: 'Commercial Health Insurers', he: 'חברות ביטוח בריאות מסחריות' },
     emoji: '💼',
+    interest: { en: 'Grow market share within the employer-tied, ERISA-shielded insurance system.', he: 'להרחיב נתח שוק בתוך מערכת הביטוח הקשורה-למעסיק המוגנת על ידי ERISA.' },
     presence: {
       E_MANAGED_CARE: {
         role: { en: 'Beneficiaries of the employer-tied, ERISA-preempted market', he: 'המרוויחות מהשוק הקשור-למעסיק, ה-ERISA' },
@@ -105,6 +108,7 @@ export const institutionalEntities: Record<string, InstitutionalEntity> = {
     kind: 'organization',
     name: { en: 'Patent Medicine Industry', he: 'תעשיית התרופות הקניין' },
     emoji: '🧪',
+    interest: { en: 'Preserve an unregulated market for proprietary remedies, free of labeling or safety review.', he: 'לשמר שוק בלתי-מוסדר לתרופות קנייניות, ללא חובת תיוג או ביקורת בטיחות.' },
     presence: {
       E_GILDED: {
         role: { en: 'Unregulated market dominant', he: 'מובילת שוק בלתי-מוסדר' },
@@ -130,6 +134,7 @@ export const institutionalEntities: Record<string, InstitutionalEntity> = {
     kind: 'interest_group',
     name: { en: 'Organized Labor (AFL / AFL-CIO)', he: 'איגודי עובדים (AFL / AFL-CIO)' },
     emoji: '✊',
+    interest: { en: 'Win health coverage for workers — increasingly through employer contracts rather than public policy.', he: 'להשיג כיסוי בריאות לעובדים — יותר ויותר דרך חוזי מעסיקים ולא מדיניות ציבורית.' },
     presence: {
       E_NEW_DEAL: {
         role: { en: 'Advocate for public health insurance — then abandoned', he: 'סנגורית ביטוח בריאות ציבורי — שנטשה' },
@@ -160,6 +165,7 @@ export const institutionalEntities: Record<string, InstitutionalEntity> = {
     kind: 'interest_group',
     name: { en: 'Business Interest Groups (NAM / US Chamber)', he: 'קבוצות אינטרס עסקיות (NAM / לשכת המסחר)' },
     emoji: '🏦',
+    interest: { en: 'Minimize employer mandates and contribution costs in any health-financing scheme.', he: 'למזער חובות מעסיקים ועלויות תרומה בכל תוכנית מימון בריאות.' },
     presence: {
       E_PROGRESSIVE: {
         role: { en: 'Opponents of compulsory health insurance', he: 'מתנגדים לביטוח בריאות כפוי' },
@@ -178,6 +184,7 @@ export const institutionalEntities: Record<string, InstitutionalEntity> = {
     kind: 'politician',
     name: { en: 'Franklin D. Roosevelt', he: 'פרנקלין ד. רוזוולט' },
     emoji: '🎩',
+    interest: { en: 'Build the welfare state\'s core programs without provoking a fight he cannot win.', he: 'לבנות את תוכניות הליבה של מדינת הרווחה בלי לעורר קרב שאין לו סיכוי לנצח בו.' },
     presence: {
       E_NEW_DEAL: {
         role: { en: 'Architect of structural exclusion', he: 'אדריכל ההדרה המבנית' },
@@ -194,6 +201,7 @@ export const institutionalEntities: Record<string, InstitutionalEntity> = {
     kind: 'politician',
     name: { en: 'Lyndon B. Johnson', he: 'לינדון ב. ג\'ונסון' },
     emoji: '🤠',
+    interest: { en: 'Deliver landmark public coverage while keeping the legislative coalition that can pass it intact.', he: 'לספק כיסוי ציבורי פורץ דרך תוך שמירה על הקואליציה המחוקקת שיכולה להעביר אותו.' },
     presence: {
       E_GREAT_SOCIETY: {
         role: { en: 'Enactor of Medicare and Medicaid', he: 'מחוקק מדיקייר ומדיקייד' },
@@ -210,6 +218,7 @@ export const institutionalEntities: Record<string, InstitutionalEntity> = {
     kind: 'politician',
     name: { en: 'Richard Nixon', he: 'ריצ\'רד ניקסון' },
     emoji: '🇺🇸',
+    interest: { en: 'Control federal health spending growth through market-based mechanisms rather than direct regulation.', he: 'לשלוט בצמיחת ההוצאה הפדרלית על בריאות באמצעות מנגנוני שוק ולא רגולציה ישירה.' },
     presence: {
       E_MANAGED_CARE: {
         role: { en: 'Accidental architect of managed care', he: 'אדריכל מקרי של הטיפול המנוהל' },
@@ -226,6 +235,7 @@ export const institutionalEntities: Record<string, InstitutionalEntity> = {
     kind: 'politician',
     name: { en: 'Barack Obama', he: 'ברק אובמה' },
     emoji: '🌟',
+    interest: { en: 'Expand coverage as far as the accumulated structural constraints allow, without replacing them.', he: 'להרחיב כיסוי עד כמה שהאילוצים המבניים שנצברו מאפשרים, בלי להחליף אותם.' },
     presence: {
       E_ACA_ERA: {
         role: { en: 'Enactor of the ACA within structural constraints', he: 'מחוקק ה-ACA בתוך אילוצים מבניים' },
@@ -244,6 +254,7 @@ export const institutionalEntities: Record<string, InstitutionalEntity> = {
     kind: 'law',
     name: { en: 'Pure Food and Drug Act (1906)', he: 'חוק המזון והתרופות הטהורות (1906)' },
     emoji: '⚖️',
+    interest: { en: 'Close the regulatory void that let unregulated remedies compete with legitimate medicine.', he: 'לסגור את הוואקום הרגולטורי שאיפשר לתרופות בלתי-מוסדרות להתחרות ברפואה לגיטימית.' },
     presence: {
       E_PROGRESSIVE: {
         role: { en: 'First federal health product regulation', he: 'הרגולציה הפדרלית הראשונה על מוצרי בריאות' },
@@ -261,6 +272,7 @@ export const institutionalEntities: Record<string, InstitutionalEntity> = {
     kind: 'law',
     name: { en: 'Social Security Act (1935)', he: 'חוק הביטוח הסוציאלי (1935)' },
     emoji: '📋',
+    interest: { en: 'Establish federal social insurance — at the price of excluding health coverage entirely.', he: 'לבסס ביטוח סוציאלי פדרלי — במחיר הדרה מוחלטת של כיסוי בריאות.' },
     presence: {
       E_NEW_DEAL: {
         role: { en: 'Foundation of the welfare state — without health', he: 'יסוד מדינת הרווחה — בלי בריאות' },
@@ -278,6 +290,7 @@ export const institutionalEntities: Record<string, InstitutionalEntity> = {
     kind: 'law',
     name: { en: 'Medicare and Medicaid (1965)', he: 'מדיקייר ומדיקייד (1965)' },
     emoji: '🏛️',
+    interest: { en: 'Extend public coverage to the elderly and poor, on payment terms organized medicine accepts.', he: 'להרחיב כיסוי ציבורי לקשישים ולעניים, בתנאי תשלום שהרפואה המאורגנת מקבלת.' },
     presence: {
       E_GREAT_SOCIETY: {
         role: { en: 'Breakthrough public coverage — on AMA terms', he: 'כיסוי ציבורי פורץ דרך — בתנאי ה-AMA' },
@@ -295,6 +308,7 @@ export const institutionalEntities: Record<string, InstitutionalEntity> = {
     kind: 'law',
     name: { en: 'HMO Act (1973)', he: 'חוק ה-HMO (1973)' },
     emoji: '📑',
+    interest: { en: 'Open managed care to the market, without restricting it to non-profit operators.', he: 'לפתוח את הטיפול המנוהל לשוק, בלי להגביל אותו למפעילים ללא-כוונת-רווח.' },
     presence: {
       E_MANAGED_CARE: {
         role: { en: 'Catalyst for managed care and for-profit chains', he: 'קטליזטור לטיפול מנוהל ורשתות מסחריות' },
@@ -312,6 +326,7 @@ export const institutionalEntities: Record<string, InstitutionalEntity> = {
     kind: 'law',
     name: { en: 'Affordable Care Act (2010)', he: 'חוק הטיפול הסביר (2010)' },
     emoji: '📜',
+    interest: { en: 'Expand coverage through regulated private markets rather than replacing the employer-based core.', he: 'להרחיב כיסוי דרך שווקים פרטיים מוסדרים במקום להחליף את הליבה מבוססת-המעסיק.' },
     presence: {
       E_ACA_ERA: {
         role: { en: 'Largest coverage expansion since 1965 — within the existing structure', he: 'הרחבת הכיסוי הגדולה ביותר מאז 1965 — בתוך המבנה הקיים' },
