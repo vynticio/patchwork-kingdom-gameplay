@@ -223,7 +223,7 @@ font-mono           used for ALL text in this project (no sans-serif)
 
 1. **Eras 1–5 gated** — `E_PROGRESSIVE`, `E_NEW_DEAL`, `E_GREAT_SOCIETY`, `E_MANAGED_CARE`, `E_ACA_ERA` dilemmas have no `party_positions` and show a "coming soon" card. Players can Skip through them. Full migration is in `docs/todo.md`.
 
-2. **`CharacterEvolution.deduction_challenge`** — this field is still referenced in `selectors.ts` (entity graph edges + `selectCharactersForCurrentEra`). Once all eras migrate to `party_deductions`, this field and the selector references can be removed.
+2. **`CharacterEvolution.deduction_challenge`** — still referenced in `selectCharactersForCurrentEra` (unrelated to the entity graph, which no longer references it as of the recap redesign — see `docs/plans/2026-07-01-entity-graph-recap-intent.md`). Once all eras migrate to `party_deductions`, this field and that selector reference can be removed.
 
 3. **Glossary quiz has no score feedback** — `CLOSE_GLOSSARY` awards points silently. A brief "+10 pts" toast would close the loop.
 
@@ -239,7 +239,8 @@ See `docs/plans/2026-05-19-03-track-b-data-extension.md` for the full research p
 2. Append the era ID to `eraOrder` at the correct position.
 3. Add `eraMeta[eraId]` in `src/data/eraMeta.ts` (icon + accentColor).
 4. For characters appearing in the new era: add `evolution_history[eraId]`. Deduction options must only reference patches from **prior** eras.
-5. Run `bun run build` — TypeScript will surface any shape mismatches.
+5. **Reflect the change in the entity graph.** The graph is a *derived view of content* — any new era, dilemma, or actor must show up in it: complete `party_positions` for all four parties (drives derived alignment + the party dossier), author `revealed_relationships` for new stances, and add any new actor to `orgs.ts` with an `interest` line. Run `bun scripts/verify-entity-graph.ts` after any content change — it fails loudly on missing interests, dangling edges, or absent party nodes. This content⇄graph parity is a standing invariant — see `docs/plans/2026-07-01-entity-graph-recap-intent.md`.
+6. Run `bun run build` — TypeScript will surface any shape mismatches.
 
 Statistical data for charts goes in `src/data/stats/` (currently empty; import into `gameData.ts` chart definitions). Do not start statistical research before the era's patch graph is fully designed — see the parent `CLAUDE.md` for why.
 
