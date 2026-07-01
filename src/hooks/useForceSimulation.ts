@@ -63,13 +63,6 @@ export function useForceSimulation(
         setSimNodes([...simData] as SimNode[])
       })
 
-    // d3-force schedules its ticks via requestAnimationFrame, which browsers throttle or
-    // fully suspend in backgrounded/hidden tabs. Pre-warm synchronously so the graph still
-    // has a usable (if not fully relaxed) layout the instant it mounts, rather than staying
-    // blank until the tab regains focus and rAF resumes.
-    sim.tick(120)
-    setSimNodes([...simData] as SimNode[])
-
     simulationRef.current = sim
 
     return () => {
