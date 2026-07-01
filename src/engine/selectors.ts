@@ -361,6 +361,67 @@ export function selectEntityGraph(state: GameState): { nodes: EntityNode[]; edge
   return { nodes, edges }
 }
 
+export interface PartyDossierEntry {
+  eraId: string
+  dilemmaId: string
+  topic: LS
+  chosenOptionId: string
+  ownOptionId: string
+  won: boolean
+  allies: PartyId[]
+  opponents: PartyId[]
+}
+
+/**
+ * Per-party track record across every resolved dilemma with `party_positions` — who this
+ * party allied with or opposed, dilemma by dilemma. This is where "evolution across eras"
+ * lives; the main graph stays cumulative and does not carry these as permanent edges.
+ */
+export function selectAllPartyDossiers(state: GameState): Record<PartyId, PartyDossierEntry[]> {
+  const result: Record<PartyId, PartyDossierEntry[]> = {
+    labor_consumer: [],
+    medical_profession: [],
+    private_industry: [],
+    public_health: [],
+  }
+  const active = new Set(state.activePatchIds)
+
+  for (let i = 0; i <= state.currentEraIndex; i++) {
+    const eraId = state.eraOrder[i]
+    const era = gameData.timeline.eras[eraId]
+    if (!era) continue
+
+    for (const dilemma of Object.values(era.dilemmas)) {
+      if (!active.has(dilemma.historical_truth_node.structural_debt_generated.patch_id)) continue
+      if (!dilemma.party_positions) continue
+
+      const chosenId = dilemma.historical_truth_node.historical_choice_id
+      const entries = Object.entries(dilemma.party_positions) as [PartyId, PartyPosition][]
+
+      for (const [partyId, pos] of entries) {
+        const allies = entries
+          .filter(([pid, p]) => pid !== partyId && p.advocated_option_id === pos.advocated_option_id)
+          .map(([pid]) => pid)
+        const opponents = entries
+          .filter(([pid, p]) => pid !== partyId && p.advocated_option_id !== pos.advocated_option_id)
+          .map(([pid]) => pid)
+        result[partyId].push({
+          eraId,
+          dilemmaId: dilemma.id,
+          topic: dilemma.topic,
+          chosenOptionId: chosenId,
+          ownOptionId: pos.advocated_option_id,
+          won: pos.advocated_option_id === chosenId,
+          allies,
+          opponents,
+        })
+      }
+    }
+  }
+
+  return result
+}
+
 // ─── Timeline Events ──────────────────────────────────────────────────────────
 
 export interface TimelineEvent {
