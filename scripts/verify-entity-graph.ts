@@ -25,10 +25,9 @@ const warnings: string[] = []
 const { nodes, edges } = selectOrgEntityGraph(fakeState)
 const nodeIds = new Set(nodes.map(n => n.id))
 
-// 1. Every party/organization node must carry an interest (sublabel). Character nodes are
-//    out of scope (see plan Task 0 scope boundary) and may lack one.
+// 1. Every node must carry an interest (sublabel) — organizations via `interest`, characters
+//    via `meta_vibe`. No type exemption: all node types now have a sublabel source.
 for (const n of nodes) {
-  if (n.type === 'character') continue
   if (!n.sublabel || !n.sublabel.en || !n.sublabel.he) {
     errors.push(`node ${n.id} (${n.type}) is missing an interest/sublabel`)
   }

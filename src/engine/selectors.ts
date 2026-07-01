@@ -625,6 +625,7 @@ function resolveEntityNode(id: string, eraId: string, eraIndex: number): EntityN
       id: `char_${id}`,
       type: isOrg ? 'organization' : 'character',
       label: evo?.displayed_name ?? { en: id, he: id },
+      sublabel: evo?.meta_vibe,
       emoji: evo?.avatar_emoji,
       color: isOrg ? '#3b82f6' : '#f59e0b',
       eraIndex,
