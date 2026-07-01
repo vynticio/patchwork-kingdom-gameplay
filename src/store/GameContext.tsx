@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useReducer } from 'react';
-import type { GameState, LS, EntityNode, EntityEdge, InstitutionalEntity } from '../types';
+import type { GameState, LS, EntityNode, EntityEdge, InstitutionalEntity, PartyId } from '../types';
 import type { Era, Dilemma, Player, CatalystEvent, GlossaryTerm } from '../types';
 import { gameData } from '../data/gameData';
 import { gameReducer, initialState } from './gameReducer';
@@ -23,6 +23,7 @@ import {
   selectRevealedTimelineEvents,
   selectTimelineChartSeries,
   selectOrgEntityGraph,
+  selectAllPartyDossiers,
   selectOrgsForCurrentEra,
   selectCatalystChainNodes,
   selectPatchNameById,
@@ -32,6 +33,7 @@ import {
   type TimelineEvent,
   type TimelineChartSeries,
   type CatalystChainNode,
+  type PartyDossierEntry,
 } from '../engine/selectors';
 
 interface GameContextValue {
@@ -59,6 +61,7 @@ interface GameContextValue {
   revealedTimelineEvents: TimelineEvent[];
   timelineChartSeries: TimelineChartSeries[];
   orgEntityGraph: { nodes: EntityNode[]; edges: EntityEdge[] };
+  partyDossiers: Record<PartyId, PartyDossierEntry[]>;
   orgsForEra: InstitutionalEntity[];
   catalystChainNodes: CatalystChainNode[];
   patchNameById: Record<string, LS>;
@@ -130,6 +133,7 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
     revealedTimelineEvents: selectRevealedTimelineEvents(state),
     timelineChartSeries: selectTimelineChartSeries(state),
     orgEntityGraph: selectOrgEntityGraph(state),
+    partyDossiers: selectAllPartyDossiers(state),
     orgsForEra: selectOrgsForCurrentEra(state),
     // Static — derived from game data, no state dependency; stable across renders
     catalystChainNodes: React.useMemo(() => selectCatalystChainNodes(), []),
