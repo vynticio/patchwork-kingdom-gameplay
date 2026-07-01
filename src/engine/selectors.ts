@@ -1,7 +1,8 @@
-import type { GameState, LS, EntityNode, EntityEdge, EraEventRef, InstitutionalEntity, RelationType } from '../types';
+import type { GameState, LS, EntityNode, EntityEdge, EraEventRef, InstitutionalEntity, RelationType, PartyId, PartyPosition } from '../types';
 import type { Era, Dilemma, Player, Character, CharacterEvolution, CatalystEvent } from '../types';
 import { gameData } from '../data/gameData';
 import { institutionalEntities } from '../data/orgs';
+import { parties } from '../data/playerConfig';
 import { glossaryTermUnlockEra } from '../data/glossary';
 import { PATCH_DEPENDENCIES } from '../data/patches';
 import { scoreDeduction } from './scoring';
@@ -582,6 +583,29 @@ function resolveEntityNode(id: string, eraId: string, eraIndex: number): EntityN
   }
 }
 
+function buildPartyNode(partyId: PartyId): EntityNode {
+  const party = parties.find(p => p.id === partyId)!
+  return {
+    id: `party_${partyId}`,
+    type: 'party',
+    label: party.name,
+    sublabel: party.description,
+    emoji: party.icon,
+    color: party.color,
+    eraIndex: 0,
+  }
+}
+
+/** Finds the law node (if any) revealed alongside a dilemma's relationships — the "what
+ *  actually got enacted" anchor for deriving party support/opposition edges. */
+function findLawNodeId(rels: { from: string; to: string }[]): string | null {
+  for (const r of rels) {
+    if (r.from.startsWith('LAW_')) return `org_${r.from}`
+    if (r.to.startsWith('LAW_')) return `org_${r.to}`
+  }
+  return null
+}
+
 /**
  * The "Causal Entity Graph" widget feed: nodes and typed edges drawn from
  * `revealed_relationships` on each dilemma. A relationship (and both its
@@ -595,6 +619,7 @@ export function selectOrgEntityGraph(state: GameState): { nodes: EntityNode[]; e
   const nodeSet = new Set<string>()
   const edgeSet = new Set<string>()
   const active = new Set(state.activePatchIds)
+  let partiesAdded = false
 
   const add = (n: EntityNode | null) => {
     if (n && !nodeSet.has(n.id)) { nodes.push(n); nodeSet.add(n.id) }
@@ -608,7 +633,8 @@ export function selectOrgEntityGraph(state: GameState): { nodes: EntityNode[]; e
     for (const dilemma of Object.values(era.dilemmas)) {
       if (!active.has(dilemma.historical_truth_node.structural_debt_generated.patch_id)) continue
 
-      for (const rel of dilemma.revealed_relationships ?? []) {
+      const revealedRels = dilemma.revealed_relationships ?? []
+      for (const rel of revealedRels) {
         const a = resolveEntityNode(rel.from, eraId, i)
         const b = resolveEntityNode(rel.to, eraId, i)
         if (!a || !b) continue
@@ -624,6 +650,38 @@ export function selectOrgEntityGraph(state: GameState): { nodes: EntityNode[]; e
           relationType: rel.type,
           weight: 1.5,
         })
+      }
+
+      // Party spine: the 4 parties are always-present once any dilemma has taken a position —
+      // not edge-driven like the org/law satellites. See the "spine vs satellite" appearance
+      // rule in docs/plans/2026-07-01-entity-graph-recap-intent.md.
+      if (dilemma.party_positions && !partiesAdded) {
+        for (const p of parties) add(buildPartyNode(p.id))
+        partiesAdded = true
+      }
+
+      // Derived party -> law edges: which parties backed the option that actually became law.
+      // Only fires for dilemmas that reveal a LAW_* relationship this same pass.
+      if (dilemma.party_positions) {
+        const lawNodeId = findLawNodeId(revealedRels)
+        if (lawNodeId && nodeSet.has(lawNodeId)) {
+          const chosenId = dilemma.historical_truth_node.historical_choice_id
+          for (const [partyId, pos] of Object.entries(dilemma.party_positions) as [PartyId, PartyPosition][]) {
+            const relType: RelationType = pos.advocated_option_id === chosenId ? 'supported' : 'opposed'
+            const partyNodeId = `party_${partyId}`
+            const edgeId = `partylaw_${partyId}_${lawNodeId}`
+            if (edgeSet.has(edgeId)) continue
+            edgeSet.add(edgeId)
+            edges.push({
+              id: edgeId,
+              source: partyNodeId,
+              target: lawNodeId,
+              type: 'entity_relationship',
+              relationType: relType,
+              weight: 1.5,
+            })
+          }
+        }
       }
     }
   }
