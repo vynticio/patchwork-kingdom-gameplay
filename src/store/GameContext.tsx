@@ -17,7 +17,6 @@ import {
   selectCharactersForCurrentEra,
   selectIsLastDilemma,
   selectIsLastEra,
-  selectEntityGraph,
   selectViewingEra,
   selectEraList,
   selectRevealedTimelineEvents,
@@ -56,7 +55,6 @@ interface GameContextValue {
   isLastDilemma: boolean;
   isLastEra: boolean;
   activeGlossaryTermData: GlossaryTerm | null;
-  entityGraph: { nodes: EntityNode[]; edges: EntityEdge[] };
   eraList: EraListItem[];
   revealedTimelineEvents: TimelineEvent[];
   timelineChartSeries: TimelineChartSeries[];
@@ -128,7 +126,6 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
     activeGlossaryTermData: state.activeGlossaryTerm
       ? (gameData.glossary.clickable_terms[state.activeGlossaryTerm] ?? null)
       : null,
-    entityGraph: selectEntityGraph(state),
     eraList: selectEraList(state),
     revealedTimelineEvents: selectRevealedTimelineEvents(state),
     timelineChartSeries: selectTimelineChartSeries(state),
