@@ -508,6 +508,9 @@ export const RELATION_COLORS: Record<RelationType, string> = {
 }
 
 function resolveEntityNode(id: string, eraId: string, eraIndex: number): EntityNode | null {
+  if (id.startsWith('PARTY_')) {
+    return buildPartyNode(id.slice('PARTY_'.length).toLowerCase() as PartyId)
+  }
   if (id.startsWith('C_')) {
     const char = gameData.registry.characters[id]
     if (!char) return null

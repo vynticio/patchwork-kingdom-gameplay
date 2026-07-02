@@ -48,11 +48,19 @@ for (const pid of PARTY_IDS) {
 // 4. Every ORG_/IG_/POL_/LAW_ id referenced by any dilemma's revealed_relationships must
 //    resolve to a real orgs.ts entry — an unresolvable id is silently dropped by
 //    resolveEntityNode today, which reads as "the relationship never happened."
+//    PARTY_* ids resolve via buildPartyNode instead, so they're checked against PARTY_IDS.
 for (const [eraId, era] of Object.entries(gameData.timeline.eras)) {
   for (const dilemma of Object.values(era.dilemmas)) {
     for (const rel of dilemma.revealed_relationships ?? []) {
       for (const id of [rel.from, rel.to]) {
         if (id.startsWith('C_')) continue
+        if (id.startsWith('PARTY_')) {
+          const pid = id.slice('PARTY_'.length).toLowerCase()
+          if (!PARTY_IDS.includes(pid)) {
+            errors.push(`${eraId}/${dilemma.id} revealed_relationships references unknown party id ${id}`)
+          }
+          continue
+        }
         if (!(id in institutionalEntities)) {
           errors.push(`${eraId}/${dilemma.id} revealed_relationships references unknown entity id ${id}`)
         }

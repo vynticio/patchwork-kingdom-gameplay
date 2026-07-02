@@ -284,7 +284,7 @@ export type RelationType =
   | 'affiliated' | 'profited_from' | 'blocked';
 
 export interface EntityRelationship {
-  from: string;   // 'C_*' (registry character) | 'ORG_*|IG_*|POL_*|LAW_*' (orgs.ts)
+  from: string;   // 'C_*' (registry character) | 'ORG_*|IG_*|POL_*|LAW_*' (orgs.ts) | 'PARTY_*' (PartyId, uppercased)
   to: string;
   type: RelationType;
   label?: LS;      // optional override; else the type's i18n label is used
