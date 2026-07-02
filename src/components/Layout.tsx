@@ -22,12 +22,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
           <span className="font-mono text-ink-600 text-xs">{currentEra.years}</span>
         </div>
 
-        <div className="flex items-center gap-3 flex-shrink-0">
+        <div className="flex items-center gap-2 sm:gap-3 flex-shrink min-w-0 overflow-x-auto">
           {state.players.map(p => {
             const choiceId = state.dilemmaPartyChoices[p.id]
             const party = showPartyBadge && choiceId ? parties.find(party => party.id === choiceId) : null
             return (
-              <div key={p.id} className="flex items-center gap-1.5">
+              <div key={p.id} className="flex items-center gap-1.5 flex-shrink-0">
                 <div className="w-2 h-2 rounded-full flex-shrink-0" style={{ backgroundColor: p.color }} />
                 <span className="font-mono text-xs text-ink-400 hidden md:block">{p.name}</span>
                 {party && (

@@ -16,7 +16,9 @@ export function MiniDashboard() {
 
       {/* Panel — anchored above the toggle button, bottom-start */}
       <div
-        className="fixed bottom-[44px] start-4 z-50 w-72 bg-ink-900 border border-ink-700 shadow-2xl"
+        className="fixed z-50 bg-ink-900 border border-ink-700 shadow-2xl
+                   inset-x-2 bottom-[44px] max-h-[70vh] overflow-y-auto rounded-t-lg
+                   sm:inset-x-auto sm:start-4 sm:w-72 sm:max-h-none sm:overflow-visible sm:rounded-none"
         onClick={e => e.stopPropagation()}
       >
         {/* Header */}

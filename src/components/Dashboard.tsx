@@ -1,11 +1,19 @@
 import { useGame } from '../store/GameContext'
 import { WidgetCard } from './widgets/WidgetCard'
+import { MetricPanelWithPatches } from './widgets/MetricPanelWithPatches'
 import { PatchChain } from './PatchChain'
 import { Layout } from './Layout'
 
 export function Dashboard() {
   const { state, currentDilemma, dispatch, t, loc, viewingEra } = useGame()
   const { dashboardWidgets } = state
+  const metricWidget = dashboardWidgets.find(w => w.type === 'metric_panel')
+  const patchWidgets = dashboardWidgets.filter(w => w.type === 'patch_card')
+  // catalyst_card widgets surface via the purple badge on the Structural Patch Chain
+  // instead of the dashboard grid — see PatchChain.tsx
+  const otherWidgets = dashboardWidgets.filter(w =>
+    w.type !== 'metric_panel' && w.type !== 'patch_card' && w.type !== 'catalyst_card'
+  )
   const isReviewing = state.viewingEraIndex !== null
 
   // CTA depends on the current event: a catalyst (surveyed at era start) gets a "Continue"
@@ -19,7 +27,7 @@ export function Dashboard() {
     <Layout>
       <div className="px-4 py-4 pb-14">
         {/* Era context bar */}
-        <div className="flex items-center justify-between mb-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div className="font-mono text-xs text-ink-500 uppercase tracking-widest">
             {isReviewing ? (
               <span className="text-amber-400">
@@ -72,9 +80,12 @@ export function Dashboard() {
         {/* Widget grid */}
         <div
           className="grid gap-3 auto-rows-[160px]"
-          style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))' }}
+          style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))' }}
         >
-          {dashboardWidgets.map(widget => (
+          {metricWidget && (
+            <MetricPanelWithPatches metricWidget={metricWidget} patchWidgets={patchWidgets} />
+          )}
+          {otherWidgets.map(widget => (
             <WidgetCard key={widget.id} widget={widget} />
           ))}
         </div>

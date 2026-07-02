@@ -1,19 +1,24 @@
 import { useState } from 'react'
 import { useGame } from '../../store/GameContext'
 import { useForceSimulation } from '../../hooks/useForceSimulation'
+import { useElementWidth } from '../../hooks/useElementWidth'
+import { clamp } from '../../utils/responsive'
 import { RELATION_COLORS } from '../../engine/selectors'
 import { parties } from '../../data/playerConfig'
 import type { DashboardWidget, EntityNode, RelationType, PartyId } from '../../types'
 
 const NODE_RADIUS = 18
 
-const W = 500
-const H = 320
-
 export function EntityGraphWidget({ widget: _widget }: { widget: DashboardWidget }) {
   const { orgEntityGraph, partyDossiers, loc, t } = useGame()
   const { nodes, edges } = orgEntityGraph
   const [selectedNode, setSelectedNode] = useState<EntityNode | null>(null)
+
+  // Size the graph to its container: full width, with a taller aspect on narrow
+  // phones so nodes aren't cramped. Falls back to 500×320 before first measure.
+  const [canvasRef, canvasW] = useElementWidth<HTMLDivElement>()
+  const W = canvasW > 0 ? Math.round(canvasW) : 500
+  const H = clamp(Math.round(W * 0.7), 240, 340)
 
   const simNodes = useForceSimulation(nodes, edges, W, H)
   const posMap = new Map(simNodes.map(n => [n.id, { x: n.x, y: n.y }]))
@@ -45,12 +50,13 @@ export function EntityGraphWidget({ widget: _widget }: { widget: DashboardWidget
   return (
     <div className="h-full flex flex-col gap-1">
       {/* SVG canvas */}
-      <div className="flex-1 min-h-0 relative overflow-hidden">
+      <div ref={canvasRef} className="flex-1 min-h-0 relative overflow-hidden">
         <svg
           width="100%"
-          height="100%"
+          height={H}
           viewBox={`0 0 ${W} ${H}`}
           preserveAspectRatio="xMidYMid meet"
+          style={{ maxWidth: '100%' }}
         >
           {/* Arrowhead markers — one per relation type */}
           <defs>

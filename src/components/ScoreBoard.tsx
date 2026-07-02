@@ -26,22 +26,25 @@ export function ScoreBoard() {
           </div>
           <div className="space-y-4">
             {sortedPlayers.map((player, i) => (
-              <div key={player.id} className="flex items-center gap-4">
+              <div key={player.id} className="flex flex-wrap items-center gap-x-3 gap-y-2">
                 <span className="font-mono text-xs text-ink-500 w-6">{RANK_LABELS[i]}</span>
                 <div className="w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ backgroundColor: player.color }} />
-                <span className="font-mono text-sm text-ink-200 flex-1">{player.name}</span>
-                <div className="flex-1 bg-ink-800 h-2 rounded-full overflow-hidden">
-                  <div
-                    className="h-full rounded-full transition-all duration-700"
-                    style={{
-                      width: `${maxScore > 0 ? (player.score / maxScore) * 100 : 0}%`,
-                      backgroundColor: player.color,
-                    }}
-                  />
+                <span className="font-mono text-sm text-ink-200 flex-1 min-w-0 truncate">{player.name}</span>
+                {/* Bar + terms: their own full-width line on phones, inline from sm: up */}
+                <div className="basis-full order-last flex items-center gap-3 sm:basis-0 sm:flex-1 sm:order-none">
+                  <div className="flex-1 bg-ink-800 h-2 rounded-full overflow-hidden">
+                    <div
+                      className="h-full rounded-full transition-all duration-700"
+                      style={{
+                        width: `${maxScore > 0 ? (player.score / maxScore) * 100 : 0}%`,
+                        backgroundColor: player.color,
+                      }}
+                    />
+                  </div>
+                  <span className="font-mono text-xs text-amber-600 whitespace-nowrap">
+                    {Object.keys(player.termStates).length} {t('glossary_terms_collected')}
+                  </span>
                 </div>
-                <span className="font-mono text-xs text-amber-600">
-                  {Object.keys(player.termStates).length} {t('glossary_terms_collected')}
-                </span>
                 <span className="font-mono text-sm font-bold" style={{ color: player.color }}>
                   {player.score}
                 </span>

@@ -42,7 +42,7 @@ export function GlossaryPanel() {
 
   return (
     <div
-      className={`fixed top-0 end-0 h-full w-80 bg-ink-900 border-s border-ink-700 z-40 flex flex-col transition-transform duration-300 ${
+      className={`fixed top-0 end-0 h-full w-full sm:w-80 bg-ink-900 border-s border-ink-700 z-40 flex flex-col transition-transform duration-300 ${
         state.glossaryPanelOpen ? 'translate-x-0' : state.language === 'he' ? '-translate-x-full' : 'translate-x-full'
       }`}
       dir={state.language === 'he' ? 'rtl' : 'ltr'}

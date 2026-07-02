@@ -125,7 +125,7 @@ export function TimelineFooter() {
       {/* Chart + legend — only when expanded */}
       {expanded && hasData && (
         <>
-          <div className="border-t border-ink-800" style={{ height: 140 }}>
+          <div className="border-t border-ink-800" style={{ height: 'clamp(96px, 18vh, 150px)' }}>
             <ResponsiveContainer width="100%" height="100%">
               <ComposedChart
                 data={chartData}

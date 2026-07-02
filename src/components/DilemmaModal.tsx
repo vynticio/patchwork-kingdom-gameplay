@@ -140,7 +140,7 @@ function RevealScreen() {
 
               return (
                 <div key={player.id} className="border border-ink-700 p-3">
-                  <div className="flex items-center gap-3">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
                     <div className="w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ backgroundColor: player.color }} />
                     <span className="font-mono text-sm text-ink-200 flex-1">{player.name}</span>
                     {party && (

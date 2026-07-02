@@ -80,7 +80,7 @@ export function PartyVote() {
             ◆ {t('stake_prompt')}
           </div>
           <div className="font-mono text-[11px] text-ink-500 mb-3">{t('stake_hint')}</div>
-          <div className="grid grid-cols-3 gap-2">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
             {STAKE_ORDER.map(lvl => {
               const tbl = STAKE_TABLE[lvl]
               const win = Math.round(20 * tbl.reward * (1 + 0.2 * state.currentEraIndex))

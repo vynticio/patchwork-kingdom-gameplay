@@ -41,7 +41,7 @@ export function WorldComparison({ comparison }: Props) {
           <div
             className="grid gap-3"
             style={{
-              gridTemplateColumns: `repeat(${comparison.entries.length}, minmax(0, 1fr))`,
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 150px), 1fr))',
             }}
           >
             {comparison.entries.map((entry, i) => (

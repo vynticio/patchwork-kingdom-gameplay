@@ -1,14 +1,18 @@
 import { useGame } from '../store/GameContext'
 import { stateGrid, mapCellSize, mapGap } from '../data/map'
+import { useElementWidth } from '../hooks/useElementWidth'
+import { fitCellSize } from '../utils/responsive'
 
 export function InteractiveMap() {
   const { state, dispatch, t, loc, currentEra } = useGame()
   const geoData = currentEra.era_dashboard.geo_distribution
   const stateGeo = geoData.state_political_geography
 
-  const svgW = 13 * mapCellSize
-  const svgH = 9 * mapCellSize
-  const size = mapCellSize - mapGap * 2
+  const [mapRef, mapW] = useElementWidth<HTMLDivElement>()
+  const cell = fitCellSize(mapW, 13, { min: 22, max: mapCellSize })
+  const svgW = 13 * cell
+  const svgH = 9 * cell
+  const size = cell - mapGap * 2
 
   const selectedInfo = state.selectedStateCode
     ? stateGeo[state.selectedStateCode]
@@ -16,14 +20,14 @@ export function InteractiveMap() {
 
   return (
     <div className="flex flex-col lg:flex-row gap-4">
-      <div className="flex-1 min-w-0">
+      <div ref={mapRef} className="flex-1 min-w-0">
         <svg viewBox={`0 0 ${svgW} ${svgH}`} className="w-full" style={{ maxHeight: 380 }}>
           {Object.entries(stateGrid).map(([code, [col, row]]) => {
             const info = stateGeo[code]
             const fill = info?.fill_color_hex ?? '#1e293b'
             const isSelected = state.selectedStateCode === code
-            const x = col * mapCellSize + mapGap
-            const y = row * mapCellSize + mapGap
+            const x = col * cell + mapGap
+            const y = row * cell + mapGap
 
             return (
               <g
