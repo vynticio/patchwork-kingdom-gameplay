@@ -393,6 +393,7 @@ export function PatchChain() {
                           <button
                             key={cat.id}
                             type="button"
+                            aria-label={`Open catalyst dossier: ${shortCatalystLabel(cat.titleEn)}`}
                             disabled={!isEncountered}
                             onClick={() =>
                               isEncountered &&
@@ -404,7 +405,7 @@ export function PatchChain() {
                                 : 'border-violet-700/60 bg-violet-950/20'
                             } ${isEncountered ? 'hover:border-violet-300 cursor-pointer' : 'opacity-70 cursor-default'}`}
                           >
-                            <span className="text-violet-300">⚡</span>
+                            <span className="text-violet-300" aria-hidden="true">⚡</span>
                             <span className="font-mono text-[10px] text-violet-300 flex-shrink-0">{cat.year}</span>
                             <span className="font-mono text-[11px] font-bold text-violet-100 leading-tight">
                               {shortCatalystLabel(cat.titleEn)}
