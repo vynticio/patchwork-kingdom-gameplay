@@ -39,7 +39,7 @@ export function EraIntro() {
         <div className="relative z-10 min-h-screen flex flex-col items-center justify-center px-6">
           <div className="pk-animate-fade-in flex flex-col items-center gap-8 max-w-2xl w-full text-center">
             <div
-              className="text-7xl"
+              className="text-6xl sm:text-7xl"
               style={{ filter: 'sepia(1) saturate(0.5) brightness(0.95)', opacity: 0.9 }}
             >
               {meta.icon}
@@ -83,7 +83,7 @@ export function EraIntro() {
     <div dir={dir} className="min-h-screen flex items-center justify-center px-4">
       <button
         onClick={() => dispatch({ type: 'SET_LANGUAGE', lang: state.language === 'en' ? 'he' : 'en' })}
-        className="fixed top-4 right-4 font-mono text-xs text-ink-400 border border-ink-700 px-3 py-1 hover:border-amber-500 hover:text-amber-400 transition-colors z-10"
+        className="fixed top-4 end-4 font-mono text-xs text-ink-400 border border-ink-700 px-3 py-1 hover:border-amber-500 hover:text-amber-400 transition-colors z-10"
       >
         {t('lang_toggle')}
       </button>
@@ -97,7 +97,7 @@ export function EraIntro() {
         </div>
 
         <div className="border bg-ink-900 p-8 mb-4" style={{ borderColor: 'var(--era-accent)' }}>
-          <div className="text-5xl mb-4">{meta.icon}</div>
+          <div className="text-4xl sm:text-5xl mb-4">{meta.icon}</div>
           <div
             className="font-mono text-xs tracking-widest uppercase mb-2"
             style={{ color: 'var(--era-accent)' }}
