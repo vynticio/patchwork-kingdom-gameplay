@@ -24,7 +24,7 @@ are untouched. The 3 recurring `C_*` characters never appear in `revealed_relati
 and are out of scope for this pass — `EntityNode.sublabel` (used for the interest line) stays
 optional so the character branch of `resolveEntityNode` is unaffected. The two "open decisions"
 from the intent doc that don't block this recap (politicians as their own nodes — already true,
-no change needed; spine↔occupant `affiliated` edges) are Task 13, marked optional.
+no change needed; spine↔occupant `affiliated` edges) are Task 12, marked optional.
 
 ---
 
