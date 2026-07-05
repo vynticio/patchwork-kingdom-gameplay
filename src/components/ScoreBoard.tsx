@@ -7,7 +7,10 @@ const RANK_LABELS = ['1st', '2nd', '3rd', '4th']
 export function ScoreBoard() {
   const { dispatch, t, loc, currentEra, sortedPlayers, isLastEra } = useGame()
 
-  const maxScore = sortedPlayers[0]?.score ?? 1
+  // Scores can be negative (the addPoints floor was removed). Clamp ONLY the bar geometry —
+  // both here and at the width numerator below — the raw score TEXT (line ~49) must stay
+  // truthful and show real negative values. Don't remove these clamps; don't clamp the text.
+  const maxScore = Math.max(0, sortedPlayers[0]?.score ?? 1)
 
   return (
     <Layout>
@@ -36,7 +39,7 @@ export function ScoreBoard() {
                     <div
                       className="h-full rounded-full transition-all duration-700"
                       style={{
-                        width: `${maxScore > 0 ? (player.score / maxScore) * 100 : 0}%`,
+                        width: `${maxScore > 0 ? (Math.max(0, player.score) / maxScore) * 100 : 0}%`,
                         backgroundColor: player.color,
                       }}
                     />

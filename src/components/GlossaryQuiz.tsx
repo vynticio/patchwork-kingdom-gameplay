@@ -28,11 +28,12 @@ export function GlossaryQuiz() {
   const [guessIdx, setGuessIdx] = useState<number | null>(null)
   const [quizIdx, setQuizIdx] = useState<number | null>(null)
   const [quizResult, setQuizResult] = useState<'correct' | 'wrong' | null>(null)
+  const [hadWrongAttempt, setHadWrongAttempt] = useState(false)
 
   // Re-derive the entry view whenever the term or the answering player changes.
   useEffect(() => {
     setView(startView())
-    setGuessIdx(null); setQuizIdx(null); setQuizResult(null)
+    setGuessIdx(null); setQuizIdx(null); setQuizResult(null); setHadWrongAttempt(false)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [termId, playerId])
 
@@ -61,7 +62,8 @@ export function GlossaryQuiz() {
     if (quizIdx === null || quizResult) return
     const correct = term.quiz.options[quizIdx]?.is_correct === true
     setQuizResult(correct ? 'correct' : 'wrong')
-    if (correct) actions.advanceTerm(player.id, termId, 'mastered', INFERENCE_POINTS)
+    if (!correct) setHadWrongAttempt(true)
+    if (correct) actions.advanceTerm(player.id, termId, 'mastered', hadWrongAttempt ? 0 : INFERENCE_POINTS)
   }
 
   const close = () => actions.closeGlossary()
@@ -192,7 +194,7 @@ export function GlossaryQuiz() {
 
             {quizResult && (
               <div className={`font-mono text-sm font-bold text-center py-2 mb-3 ${quizResult === 'correct' ? 'text-emerald-400' : 'text-rose-400'}`}>
-                {quizResult === 'correct' ? t('glossary_correct') : t('glossary_wrong')}
+                {quizResult === 'correct' ? t(hadWrongAttempt ? 'lexicon_mastered_no_points' : 'glossary_correct') : t('glossary_wrong')}
               </div>
             )}
 

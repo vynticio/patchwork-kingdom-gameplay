@@ -12,6 +12,6 @@ export function applyMetrics(current: MacroMetrics, mods: MetricModifiers): Macr
 
 export function addPoints(players: Player[], playerId: string, delta: number): Player[] {
   return players.map(p =>
-    p.id === playerId ? { ...p, score: Math.max(0, p.score + delta) } : p
+    p.id === playerId ? { ...p, score: p.score + delta } : p
   );
 }
