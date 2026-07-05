@@ -21,7 +21,13 @@
       "Skill(refactor:*)",
       "Bash(git commit *)",
       "Bash(mkdir -p \"/Users/amitrahav/Documents/Claude/Projects/American Health Insurance archicture/patchwork-kingdom/.claude/skills/narrative-director\" \\\\ *)",
-      "mcp__Claude_Preview__preview_start"
+      "mcp__Claude_Preview__preview_start",
+      "mcp__visualize__read_me",
+      "Bash(bun test *)",
+      "Bash(git -C \"/Users/amitrahav/Documents/Claude/Projects/American Health Insurance archicture/patchwork-kingdom\" branch -vv --all)",
+      "Bash(git -C \"/Users/amitrahav/Documents/Claude/Projects/American Health Insurance archicture/patchwork-kingdom\" status --short)",
+      "Bash(bun scripts/verify-entity-graph.ts)",
+      "Bash(bun scripts/verify-content.ts)"
     ]
   }
 }
