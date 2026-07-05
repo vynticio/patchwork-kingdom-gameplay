@@ -5,6 +5,7 @@ import { WorldComparison } from './WorldComparison'
 import { parties } from '../data/playerConfig'
 import { getMetricConfig } from '../data/metrics'
 import { scoreVote, scorePartyVote } from '../engine/scoring'
+import { getDilemmaImagePath, hideImageContainerOnError } from '../utils/assetPaths'
 import type { StakeLevel } from '../types'
 
 const STAKE_BADGE: Record<StakeLevel, string> = { hedge: 'HEDGE', commit: 'COMMIT', allin: 'ALL-IN' }
@@ -20,6 +21,15 @@ function RevealScreen() {
   return (
     <Layout>
       <div className="max-w-2xl mx-auto px-4 py-8 pb-24">
+
+        <div className="mb-6 border border-ink-700 overflow-hidden aspect-[21/9]">
+          <img
+            src={getDilemmaImagePath(currentDilemma.id)}
+            alt=""
+            className="w-full h-full object-cover"
+            onError={hideImageContainerOnError}
+          />
+        </div>
 
         {/* ── Party positions ─────────────────────────────────────── */}
         {hasPartyPositions && (
