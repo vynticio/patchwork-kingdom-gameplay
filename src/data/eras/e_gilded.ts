@@ -116,10 +116,10 @@ export const E_GILDED: Era = {
           active_local_regulations: [
             {
               reg_id: 'NY_VAC_1881',
-              title: { en: 'Smallpox Vaccination Act (1881)', he: 'חוק חיסון אבעבועות שחורות (1881)' },
+              title: { en: 'NY School Vaccination Law (1862)', he: 'חוק חיסון לבתי ספר בניו יורק (1862)' },
               impact_description: {
-                en: 'New York mandates vaccination for public school enrollment — the first such law in a major state.',
-                he: 'ניו יורק מחייבת חיסון לרישום לבית ספר ציבורי — החוק הראשון מסוגו במדינה גדולה.',
+                en: 'New York mandates vaccination for public school enrollment — a school-entry requirement that follows Massachusetts\' own 1855 precedent.',
+                he: 'ניו יורק מחייבת חיסון לרישום לבית ספר ציבורי — דרישת רישום שבאה בעקבות התקדים של מסצ\'וסטס משנת 1855.',
               },
             },
           ],
@@ -131,10 +131,10 @@ export const E_GILDED: Era = {
           active_local_regulations: [
             {
               reg_id: 'MA_VAC_1882',
-              title: { en: 'Compulsory Vaccination Law (1882)', he: 'חוק חיסון חובה (1882)' },
+              title: { en: 'Compulsory Vaccination Enforced (1855–1905)', he: 'חיסון חובה נאכף (1855–1905)' },
               impact_description: {
-                en: "Massachusetts passes America's first statewide compulsory vaccination law, upheld by the Supreme Court in Jacobson v. Massachusetts (1905).",
-                he: "מסצ'וסטס מעבירה את חוק חיסון החובה הראשון ברחבי המדינה באמריקה, אושר על ידי בית המשפט העליון בפרשת ג'ייקובסון נ' מסצ'וסטס (1905).",
+                en: "Massachusetts' compulsory vaccination law (1809; school requirement 1855) is enforced through the era and upheld by the Supreme Court in Jacobson v. Massachusetts (1905).",
+                he: "חוק חיסון החובה של מסצ'וסטס (1809; דרישת רישום לבית ספר משנת 1855) נאכף לאורך התקופה ואושר על ידי בית המשפט העליון בפרשת ג'ייקובסון נ' מסצ'וסטס (1905).",
               },
             },
           ],
@@ -231,8 +231,8 @@ export const E_GILDED: Era = {
       title: { en: 'BULLETIN: Railroad Workers Die — No Compensation Exists', he: 'עדכון: פועלי רכבות מתים — אין פיצויים' },
       year: 1887,
       narrative_context: {
-        en: 'In 1887 alone, US railroads killed 2,070 workers and injured 20,028 more — one in every 357 employees killed, one in 35 injured. There is no federal compensation system. Injured workers sue under common law where three doctrines make recovery nearly impossible: "assumption of risk" (you knew the job was dangerous), "contributory negligence" (any fault by the worker bars all recovery), and the "fellow servant rule" (employers aren\'t liable if a coworker caused the injury). The company doctor, paid by the railroad, decides who is fit to return to work.',
-        he: 'ב-1887 בלבד, רכבות ארה"ב הרגו 2,070 עובדים ופצעו עוד 20,028 — אחד מכל 357 עובדים נהרג, אחד מכל 35 נפצע. אין מערכת פיצויים פדרלית. עובדים פצועים תובעים לפי המשפט המקובל שם שלושה דוקטרינות הופכות פיצוי כמעט בלתי אפשרי: "הנחת סיכון", "רשלנות תורמת", ו"כלל העבד הנלווה". הרופא החברה, ששולם על ידי הרכבת, מחליט מי מתאים לחזור לעבודה.',
+        en: 'When the Interstate Commerce Commission published its first casualty census (1889), US railroads had killed 1,972 workers and injured 20,028 more in a single year — roughly one in every 357 employees killed, one in 35 injured. There is no federal compensation system. Injured workers sue under common law where three doctrines make recovery nearly impossible: "assumption of risk" (you knew the job was dangerous), "contributory negligence" (any fault by the worker bars all recovery), and the "fellow servant rule" (employers aren\'t liable if a coworker caused the injury). The company doctor, paid by the railroad, decides who is fit to return to work.',
+        he: 'כאשר ה-Interstate Commerce Commission פרסמה את מפקד הנפגעים הראשון שלה (1889), רכבות ארה"ב הרגו 1,972 עובדים ופצעו עוד 20,028 בשנה אחת — בקירוב אחד מכל 357 עובדים נהרג, אחד מכל 35 נפצע. אין מערכת פיצויים פדרלית. עובדים פצועים תובעים לפי המשפט המקובל שם שלושה דוקטרינות הופכות פיצוי כמעט בלתי אפשרי: "הנחת סיכון", "רשלנות תורמת", ו"כלל העבד הנלווה". הרופא החברה, ששולם על ידי הרכבת, מחליט מי מתאים לחזור לעבודה.',
       },
       widget_unlock: {
         widget_id: 'WIDGET_RAILROAD_DEATHS',
@@ -243,7 +243,7 @@ export const E_GILDED: Era = {
       graph_progression_update: {
         target_chart_id: 'CHART_RAILROAD_DEATHS',
         new_data_points: [
-          { year: 1887, us_value: 3.05, global_value: 0, note: '2,070 killed, 20,028 injured — fewer than 1 in 10 received any compensation' },
+          { year: 1889, us_value: 3.0, global_value: 0, note: '1,972 killed, 20,028 injured — the ICC\'s first casualty census' },
           { year: 1890, us_value: 3.0, global_value: 0, note: 'No federal compensation law — voluntary company funds dominant' },
         ],
       },
@@ -254,8 +254,8 @@ export const E_GILDED: Era = {
       title: { en: 'BULLETIN: Patent Medicine Industry Reaches $75 Million/Year', he: 'עדכון: תעשיית תרופות הפטנט מגיעה ל-75 מיליון דולר לשנה' },
       year: 1880,
       narrative_context: {
-        en: 'By 1880 the US patent medicine industry generates $75 million annually. Soothing Syrup for teething babies contains morphine. Cocaine Toothache Drops are sold at every pharmacy. Lydia Pinkham\'s Vegetable Compound — 18% alcohol — is marketed to women for "female complaints." None require ingredient disclosure. Newspapers depend on patent medicine advertising revenue, making investigative coverage financially impossible. This market failure is what will eventually produce the FDA.',
-        he: 'עד 1880, תעשיית תרופות הפטנט האמריקאית מייצרת 75 מיליון דולר בשנה. סירופ מרגיע לתינוקות מכיל מורפיין. טיפות קוקאין לכאב שיניים נמכרות בכל בית מרקחת. תרכובת הירק של לידיה פינקהאם — 18% אלכוהול — משווקת לנשים ל"תלונות נשיות". אף אחת מהן אינה דורשת גילוי רכיבים. עיתונים תלויים בהכנסות פרסום תרופות פטנט, מה שהופך סיקור חקירתי לבלתי אפשרי. כשל שוק זה הוא מה שיפיק בסופו של דבר את ה-FDA.',
+        en: 'By the early 1900s the US patent medicine industry generates $75 million annually. Soothing Syrup for teething babies contains morphine. Cocaine Toothache Drops are sold at every pharmacy. Lydia Pinkham\'s Vegetable Compound — 18% alcohol — is marketed to women for "female complaints." None require ingredient disclosure. Newspapers depend on patent medicine advertising revenue, making investigative coverage financially impossible. This market failure is what will eventually produce the FDA.',
+        he: 'עד תחילת שנות ה-1900, תעשיית תרופות הפטנט האמריקאית מייצרת 75 מיליון דולר בשנה. סירופ מרגיע לתינוקות מכיל מורפיין. טיפות קוקאין לכאב שיניים נמכרות בכל בית מרקחת. תרכובת הירק של לידיה פינקהאם — 18% אלכוהול — משווקת לנשים ל"תלונות נשיות". אף אחת מהן אינה דורשת גילוי רכיבים. עיתונים תלויים בהכנסות פרסום תרופות פטנט, מה שהופך סיקור חקירתי לבלתי אפשרי. כשל שוק זה הוא מה שיפיק בסופו של דבר את ה-FDA.',
       },
       widget_unlock: {
         widget_id: 'WIDGET_PATENT_MED_MARKET',
@@ -380,15 +380,15 @@ export const E_GILDED: Era = {
         },
         private_industry: {
           question: {
-            en: 'What specific commercial threat made the patent medicine industry mobilize against vaccination mandates in 1882?',
-            he: 'איזה איום מסחרי ספציפי גרם לתעשיית תרופות הפטנט לגייס כוחות נגד מנדטי חיסון ב-1882?',
+            en: 'Which commercial actors had a material stake in weakening vaccination enforcement in the 1880s?',
+            he: 'אילו גורמים מסחריים היה להם אינטרס ממשי בהחלשת אכיפת החיסון בשנות ה-80 של המאה ה-19?',
           },
           options: [
             {
               thesis_id: 'pi_vax_a',
               text: {
-                en: 'Compulsory state vaccination would eliminate demand for their "smallpox cure" products — a multi-million dollar market built on the fear of the disease.',
-                he: 'חיסון חובה ממלכתי יבטל את הביקוש למוצרי "תרופת האבעבועות" שלהם — שוק של מיליוני דולרים שנבנה על הפחד מהמחלה.',
+                en: "Irregular practitioners and patent-medicine sellers whose remedies competed with orthodox preventive medicine — every enforced mandate strengthened the licensed profession's claim to sole authority.",
+                he: 'מרפאים בלתי מוסמכים ומוכרי תרופות פטנט שתרופותיהם התחרו ברפואה המונעת הממוסדת — כל אכיפת מנדט חיזקה את טענת המקצוע המורשה לסמכות בלעדית.',
               },
               is_correct: true,
             },
@@ -442,8 +442,8 @@ export const E_GILDED: Era = {
         },
       },
       the_historical_dilemma: {
-        en: "Year: 1882. Smallpox kills thousands annually. Massachusetts proposes the nation's first statewide COMPULSORY vaccination law. Anti-vaccination leagues — some led by patent medicine sellers who profit from \"smallpox cures\" — lobby fiercely against it. The state legislature must vote. What happened in real history?",
-        he: 'שנה: 1882. אבעבועות שחורות הורגות אלפים מדי שנה. מסצ\'וסטס מציעה את חוק חיסון החובה הראשון ברחבי המדינה. ליגות נגד חיסון — חלקן בהנהגת מוכרי תרופות פטנט המרוויחים מ"תרופות לאבעבועות שחורות" — מלובות בנחרצות נגדו. בית המחוקקים הממלכתי צריך להצביע. מה קרה בהיסטוריה האמיתית?',
+        en: "Year: 1882. Smallpox still kills thousands annually. Massachusetts has had a compulsory vaccination law on the books since 1809 — and a school-entry requirement since 1855 — but enforcement is contested in every outbreak. Anti-vaccination leagues (the Anti-Vaccination Society of America formed in 1879) campaign on personal liberty and fears of contaminated vaccine lymph, joined by irregular practitioners whose 'cures' compete with vaccination. Legislatures across the country must decide: hold the line on compulsion, or retreat to voluntary persuasion? What happened in real history?",
+        he: 'שנה: 1882. אבעבועות שחורות עדיין הורגות אלפים מדי שנה. במסצ\'וסטס קיים חוק חיסון חובה מאז 1809 — ודרישת חיסון לרישום לבית ספר מאז 1855 — אך האכיפה שנויה במחלוקת בכל התפרצות. ליגות נגד חיסון (Anti-Vaccination Society of America שנוסדה ב-1879) נאבקות בשם החירות האישית והחשש מנוזל חיסון מזוהם, ומצטרפים אליהן מרפאים בלתי מוסמכים ש"תרופותיהם" מתחרות בחיסון. בתי המחוקקים ברחבי הארץ צריכים להחליט: לשמור על קו האכיפה, או לסגת לשכנוע וולונטרי? מה קרה בהיסטוריה האמיתית?',
       },
       options: {
         O_MANDATE: {
@@ -462,12 +462,12 @@ export const E_GILDED: Era = {
       historical_truth_node: {
         historical_choice_id: 'O_MANDATE',
         narrative_reveal: {
-          en: "Massachusetts passed America's first compulsory vaccination law in 1882. The Supreme Court upheld it in Jacobson v. Massachusetts (1905), establishing the precedent that states can override individual liberty for public health. Anti-vaccination movements, often funded by patent medicine interests, were defeated — temporarily. The structural irony: this law also created the legal architecture that would later be used to justify forced sterilizations.",
-          he: "מסצ'וסטס עברה את חוק החיסון הכפוי הראשון באמריקה בשנת 1882. בית המשפט העליון אישרו בפרשת ג'ייקובסון נ' מסצ'וסטס (1905), וקבע את התקדים שמדינות יכולות לעקוף חירות אישית לטובת בריאות הציבור. תנועות נגד חיסון, שנתמכו לעתים קרובות על ידי תרופות פטנט, הובסו — בינתיים. האירוניה המבנית: חוק זה יצר גם את הארכיטקטורה המשפטית שתשמש מאוחר יותר להצדקת עיקורים כפויים.",
+          en: "The states held the line. Massachusetts kept and enforced its compulsory law — and when Cambridge fined pastor Henning Jacobson for refusing vaccination, the Supreme Court upheld the state in Jacobson v. Massachusetts (1905), establishing that states may override individual liberty for public health. The same police-power logic had already let states hand medicine its licensing monopoly (Dent v. West Virginia, 1889). Anti-vaccination movements were defeated — temporarily. The structural irony: the Jacobson precedent later supplied the legal architecture cited to justify forced sterilization in Buck v. Bell (1927).",
+          he: "המדינות שמרו על עמדתן. מסצ'וסטס שימרה ואכפה את חוק החובה שלה — וכאשר קיימברידג' קנסה את הכומר הנינג ג'ייקובסון על סירובו להתחסן, בית המשפט העליון תמך במדינה בפרשת ג'ייקובסון נ' מסצ'וסטס (1905), וקבע שמדינות רשאיות לעקוף חירות אישית לטובת בריאות הציבור. אותו הגיון של סמכות המשטרה כבר איפשר למדינות להעניק לרפואה את מונופול הרישוי שלה (Dent v. West Virginia, 1889). תנועות נגד חיסון הובסו — בינתיים. האירוניה המבנית: התקדים של ג'ייקובסון סיפק מאוחר יותר את הארכיטקטורה המשפטית שצוטטה להצדקת עיקור כפוי בפרשת Buck v. Bell (1927).",
         },
         structural_debt_generated: {
           patch_id: 'P_VAX_MANDATE',
-          patch_name: { en: 'Compulsory Vaccination Precedent (1882)', he: 'תקדים חיסון כפוי (1882)' },
+          patch_name: { en: 'State Police Power over Public Health (1809–1905)', he: 'סמכות המשטרה הממלכתית על בריאות הציבור (1809–1905)' },
           penalty_points: 10,
           metrics_modifiers: {
             social_cohesion_or_labor_protection: -8,
@@ -536,8 +536,8 @@ export const E_GILDED: Era = {
         labor_consumer: {
           advocated_option_id: 'O_FEDERAL_COMP',
           rationale: {
-            en: 'The Brotherhood of Locomotive Engineers and other railroad unions demanded federal mandatory compensation — state-by-state variation meant workers in weaker states had zero protection. Only federal law could override the railroad industry\'s political control of state legislatures.',
-            he: 'אחוות הנהגים ואיגודי הרכבות האחרים דרשו פיצוי פדרלי חובה — שינויים ממדינה למדינה אומרים שלעובדים בתחומי שיפוט חלשים יותר אין הגנה. רק חוק פדרלי יכול לעקוף את השליטה הפוליטית של תעשיית הרכבות בבתי המחוקק של המדינות.',
+            en: "The Brotherhood of Locomotive Engineers and the other railroad brotherhoods ran their own member-funded insurance and disability funds — and fought the fellow-servant rule in state courts and legislatures, demanding employer liability laws. Their position pointed toward compensation guaranteed by law rather than by the company: protection that followed the worker, not the employer's goodwill.",
+            he: 'אחוות הנהגים ואחוות הרכבות האחרות ניהלו קרנות ביטוח ונכות משלהן במימון חברים — ונאבקו נגד "כלל העבד הנלווה" בבתי משפט ובתי מחוקקים ממלכתיים, ודרשו חוקי אחריות מעסיקים. עמדתם כיוונה לפיצוי המובטח בחוק ולא בחסדי החברה: הגנה שעוקבת אחרי העובד, לא אחרי רצונו הטוב של המעסיק.',
           },
         },
         medical_profession: {
@@ -557,8 +557,8 @@ export const E_GILDED: Era = {
         public_health: {
           advocated_option_id: 'O_FEDERAL_COMP',
           rationale: {
-            en: 'Public health reformers saw industrial injury as a structural health crisis requiring federal intervention. At 2,070 deaths per year — more than many epidemic outbreaks — railroad accidents were a preventable public health emergency that the industry had no incentive to address voluntarily.',
-            he: 'מתקני בריאות הציבור ראו בפציעה תעשייתית משבר בריאות מבני הדורש התערבות פדרלית. ב-2,070 הרוגים בשנה — יותר מהתפרצויות מגפה רבות — תאונות הרכבת היו מצב חירום בריאותי שניתן היה למנוע.',
+            en: 'Public health reformers saw industrial injury as a structural health crisis requiring federal intervention. At nearly 2,000 deaths per year — more than many epidemic outbreaks — railroad accidents were a preventable public health emergency that the industry had no incentive to address voluntarily.',
+            he: 'מתקני בריאות הציבור ראו בפציעה תעשייתית משבר בריאות מבני הדורש התערבות פדרלית. בכמעט 2,000 הרוגים בשנה — יותר מהתפרצויות מגפה רבות — תאונות הרכבת היו מצב חירום בריאותי שניתן היה למנוע.',
           },
         },
       },
@@ -689,8 +689,8 @@ export const E_GILDED: Era = {
         },
       },
       the_historical_dilemma: {
-        en: "Year: 1887. Railroad accidents kill 2,000 workers and injure 20,000 more per year. The Interstate Commerce Act is debated in Congress. Labor unions demand mandatory workers' compensation for injured railroad employees. The Railroad Syndicate counters that voluntary company plans are sufficient. What did Congress actually do?",
-        he: 'שנה: 1887. תאונות רכבת הורגות 2,000 עובדים ומחייבות 20,000 נוספים מדי שנה. חוק המסחר הבין-מדינתי נדון בקונגרס. איגודי עובדים דורשים פיצוי חובה לעובדי רכבות שנפצעו. איגוד הרכבות טוען שתוכניות חברה וולונטריות מספיקות. מה הקונגרס עשה בפועל?',
+        en: "Year: 1887. Railroad accidents kill 2,000 workers and injure 20,000 more per year. The Interstate Commerce Act is debated in Congress. Labor unions demand mandatory workers' compensation for injured railroad employees. The Railroad Syndicate counters that voluntary company plans are sufficient. No federal compensation bill reached a vote — the real decision was made by default. The question is why the default won. What did Congress actually do?",
+        he: 'שנה: 1887. תאונות רכבת הורגות 2,000 עובדים ומחייבות 20,000 נוספים מדי שנה. חוק המסחר הבין-מדינתי נדון בקונגרס. איגודי עובדים דורשים פיצוי חובה לעובדי רכבות שנפצעו. איגוד הרכבות טוען שתוכניות חברה וולונטריות מספיקות. אף הצעת חוק לפיצוי פדרלי לא הגיעה להצבעה — ההחלטה האמיתית התקבלה כברירת מחדל. השאלה היא מדוע ברירת המחדל ניצחה. מה הקונגרס עשה בפועל?',
       },
       options: {
         O_FEDERAL_COMP: {
@@ -978,21 +978,21 @@ export const E_GILDED: Era = {
           },
           entries: [
             {
-              country_name: { en: 'Germany', he: 'גרמניה' },
-              country_flag: '🇩🇪',
-              years: '1869–1906',
+              country_name: { en: 'United Kingdom', he: 'הממלכה המאוחדת' },
+              country_flag: '🇬🇧',
+              years: '1868–1906',
               structural_choice: {
-                en: "Germany's 1869 Pharmacy Law required pharmaceutical products to meet pharmacopoeia standards — effectively pre-market quality requirements — and state health offices had authority to withdraw dangerous drugs from the market.",
-                he: "חוק בית המרקחת הגרמני של 1869 דרש שמוצרים פרמצבטיים יעמדו בתקני פרמקופיאה — בעצם דרישות איכות לפני השוק — ולמשרדי הבריאות הממלכתיים הייתה סמכות לסלק תרופות מסוכנות מהשוק.",
+                en: "The Pharmacy Act of 1868 restricted the sale of listed poisons — including opium — to registered pharmacists, decades before the US regulated anything an American could buy from a catalog.",
+                he: "חוק בתי המרקחת הבריטי של 1868 הגביל את מכירת הרעלים הרשומים — כולל אופיום — לרוקחים רשומים בלבד, עשרות שנים לפני שארה\"ב הסדירה משהו שאמריקאי יכל לקנות מקטלוג.",
               },
               outcome_summary: {
-                en: "Germany had a functioning drug regulatory infrastructure 37 years before the US passed its first drug law — and that infrastructure had withdrawal authority the US wouldn't get until 1938.",
-                he: "לגרמניה הייתה תשתית רגולטורית תרופות פועלת 37 שנה לפני שארה\"ב העבירה את חוק התרופות הראשון שלה — ולתשתית ההיא הייתה סמכות משיכה שארה\"ב לא תקבל עד 1938.",
+                en: "Britain restricted who could sell dangerous substances 38 years before the US required even honest labeling — a point-of-sale control the US would not attempt until 1906.",
+                he: "בריטניה הגבילה מי רשאי למכור חומרים מסוכנים 38 שנה לפני שארה\"ב דרשה אפילו תיוג כנה — בקרת נקודת מכירה שארה\"ב לא ניסתה עד 1906.",
               },
               key_metric: {
-                label: { en: 'Years until drug withdrawal authority', he: 'שנים עד לסמכות משיכת תרופות' },
-                us_value: '32 years after 1906 (1938)',
-                their_value: '0 (built-in from 1869)',
+                label: { en: 'Years until point-of-sale drug control', he: 'שנים עד לבקרת מכירת תרופות' },
+                us_value: '38 years after 1868 (1906)',
+                their_value: '0 (built-in from 1868)',
               },
             },
           ],

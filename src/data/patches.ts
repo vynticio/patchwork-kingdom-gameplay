@@ -16,7 +16,7 @@ export interface PatchNode {
 
 export const PATCH_DEPENDENCIES: Record<string, PatchNode> = {
   P_VAX_MANDATE: {
-    label: 'Compulsory Vaccination Precedent (1882)',
+    label: 'State Police Power over Public Health (1809–1905)',
     era: 'E_GILDED',
     enables: ['P_FLEXNER_MONOPOLY'],
   },
@@ -26,7 +26,7 @@ export const PATCH_DEPENDENCIES: Record<string, PatchNode> = {
     enables: ['P_WAGE_FREEZE_TAX', 'P_ERISA_PREEMPTION', 'P_CLINTONCARE_FAIL'],
   },
   P_PATENT_MED_VOID: {
-    label: 'Patent Medicine Regulatory Void (1891)',
+    label: 'Drug Disclosure Without Safety Approval (1906)',
     era: 'E_GILDED',
     enables: ['P_FLEXNER_MONOPOLY'],
   },
