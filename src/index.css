@@ -77,3 +77,53 @@ body { background-color: #08182d; margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   .pk-dossier { animation: none; }
 }
+
+@keyframes pkKen {
+  0%   { transform: scale(1.06) translate(1.5%, 1%); }
+  100% { transform: scale(1.16) translate(-1.5%, -1.5%); }
+}
+@keyframes pkKen2 {
+  0%   { transform: scale(1.1) translate(-1%, 0); }
+  100% { transform: scale(1.02) translate(1%, -1%); }
+}
+@keyframes pkGrain {
+  0%   { transform: translate(0, 0); }
+  20%  { transform: translate(-6%, 4%); }
+  40%  { transform: translate(3%, -5%); }
+  60%  { transform: translate(-4%, 2%); }
+  80%  { transform: translate(5%, 3%); }
+  100% { transform: translate(0, 0); }
+}
+@keyframes pkFlick {
+  0%, 100% { opacity: .85; }
+  45%      { opacity: .35; }
+  55%      { opacity: .9; }
+}
+
+.pk-grain {
+  position: absolute;
+  inset: -40%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  opacity: .10;
+  pointer-events: none;
+  animation: pkGrain 1.2s steps(4) infinite;
+}
+
+.pk-scene-frame {
+  box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .9), 0 0 0 1px #201c15;
+}
+
+.pk-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(6, 4, 3, 0) 30%, rgba(4, 3, 2, .55) 78%, rgba(2, 1, 1, .9) 100%);
+  pointer-events: none;
+}
+
+.pk-letterbox {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(4, 3, 2, .72) 0%, transparent 24%, transparent 54%, rgba(4, 3, 2, .94) 100%);
+  pointer-events: none;
+}
