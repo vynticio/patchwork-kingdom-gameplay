@@ -102,7 +102,7 @@ function RevealScreen() {
                         {loc(party.name)}
                       </span>
                       {isWinner && (
-                        <span className="font-mono text-xs font-bold" style={{ color: '#1f7a4d' }}>
+                        <span className="font-mono text-xs font-bold" style={{ color: '#155e3d' }}>
                           ✓ {t('reveal_won')}
                         </span>
                       )}
