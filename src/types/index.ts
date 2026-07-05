@@ -51,9 +51,13 @@ export interface StructuralDebt {
 export interface DeductionOption {
   thesis_id: string;
   text: LS;
-  /** Unconditionally correct (use for era-1 deductions with no prior patches). */
+  /** Correct when NO patch condition is set. When `is_correct_if_patch_present` is also
+   *  present, the engine uses ONLY the patch condition and IGNORES this field
+   *  (see scoreDeduction() in engine/scoring.ts). Keeping `is_correct: true` alongside a
+   *  patch condition is an intentional defensive fallback, not an unconditional-correct flag. */
   is_correct?: boolean;
-  /** Correct only when this patch is active from a PRIOR era (CLAUDE.md sequencing rule). */
+  /** Correct only when this patch is active from a PRIOR era (CLAUDE.md sequencing rule).
+   *  When set, this takes precedence over `is_correct`. */
   is_correct_if_patch_present?: string;
 }
 
