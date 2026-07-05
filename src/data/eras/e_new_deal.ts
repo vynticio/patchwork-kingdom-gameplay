@@ -173,8 +173,8 @@ export const E_NEW_DEAL: Era = {
           marker_type: 'legislation',
           title: { en: 'Social Security Act Signed — Without Health (August 14, 1935)', he: 'חוק הביטוח הסוציאלי חתום — ללא בריאות (14 באוגוסט 1935)' },
           description: {
-            en: "FDR signs Social Security. The health insurance provisions were removed two weeks earlier on Roosevelt's order. Secretary Perkins was told he 'wanted no action in Congress the next year.' The gap this creates will shape every healthcare reform for the next 90 years.",
-            he: "רוזוולט חותם על ביטוח סוציאלי. הוראות ביטוח הבריאות הוסרו שבועיים קודם לכן בפקודת רוזוולט. המזכירה פרקינס נאמר לה שהוא 'לא רצה שום פעולה בקונגרס בשנה הבאה.' הפער שנוצר יעצב כל רפורמת שירותי בריאות במשך 90 השנים הבאות.",
+            en: "FDR signs Social Security. Roosevelt had dropped the health insurance provisions back in January, declining to send the CES health report to Congress. Secretary Perkins was told he 'wanted no action in Congress the next year.' The gap this creates will shape every healthcare reform for the next 90 years.",
+            he: "רוזוולט חותם על ביטוח סוציאלי. רוזוולט השמיט את הוראות ביטוח הבריאות עוד בינואר, בכך שנמנע משליחת דוח הבריאות של ה-CES לקונגרס. המזכירה פרקינס נאמר לה שהוא 'לא רצה שום פעולה בקונגרס בשנה הבאה.' הפער שנוצר יעצב כל רפורמת שירותי בריאות במשך 90 השנים הבאות.",
           },
         },
       ],
@@ -201,7 +201,7 @@ export const E_NEW_DEAL: Era = {
         new_data_points: [
           { year: 1939, us_value: 12, global_value: 0, note: 'Blue Cross goes national' },
           { year: 1942, us_value: 28, global_value: 0, note: 'Wage freeze + IRS ruling accelerate employer benefits' },
-          { year: 1945, us_value: 63, global_value: 0, note: 'Wartime employer competition locks in the system' },
+          { year: 1953, us_value: 63, global_value: 0, note: 'Postwar employer competition locks in the system — 63% covered by 1953' },
         ],
       },
       connected_patch_ids: ['P_BLUECROSS_BIRTH'],
@@ -211,8 +211,8 @@ export const E_NEW_DEAL: Era = {
       title: { en: 'BULLETIN: AMA Mobilizes — Social Security Health Debate Reaches Breaking Point', he: 'עדכון: AMA מגייס כוחות — ויכוח הבריאות בביטוח הסוציאלי מגיע לנקודת שבירה' },
       year: 1934,
       narrative_context: {
-        en: "August 1935. The Social Security Act is two weeks from a presidential signature. The Committee on Economic Security's draft included compulsory health insurance. The AMA has mobilized every physician in the country. Roosevelt makes his decision: the health provisions come out. Secretary Perkins is told he wants 'no action in Congress the next year.' Old-age pensions and unemployment insurance will pass. Health insurance will wait — for what turns out to be 30 years. The committee member who drafted the health provisions, Dr. Edgar Sydenstricker, will die before seeing a national health program enacted. The structural void he identified in 1935 — that every other reform would have to work around — will still be visible in the architecture of the ACA in 2010.",
-        he: "אוגוסט 1935. חוק הביטוח הסוציאלי שבועיים מחתימת הנשיאה. טיוטת הוועדה לביטחון כלכלי כללה ביטוח בריאות חובה. ה-AMA גייס כל רופא במדינה. רוזוולט מקבל את החלטתו: הוראות הבריאות יוצאות. המזכירה פרקינס נאמר לה שהוא רוצה 'שום פעולה בקונגרס בשנה הבאה.' פנסיות גיל זקנה וביטוח אבטלה יאושרו. ביטוח בריאות ימתין — למה שמתברר כ-30 שנה. חבר הוועדה שניסח הוראות הבריאות, ד\"ר אדגר סידנסטריקר, ימות לפני שיראה תוכנית בריאות לאומית שנחקקה. החלל המבני שזיהה ב-1935 — שכל רפורמה אחרת תצטרך לעבוד מסביבו — עדיין יהיה נראה בארכיטקטורה של חוק הטיפול הסביר ב-2010.",
+        en: "August 1935: the Social Security Act reaches the president's desk. The Committee on Economic Security's original draft had included compulsory health insurance — Roosevelt cut it in January, and the last study-only reference was struck in committee that spring. The AMA has mobilized every physician in the country. Secretary Perkins is told he wants 'no action in Congress the next year.' Old-age pensions and unemployment insurance will pass. Health insurance will wait — for what turns out to be 30 years. The committee member who drafted the health provisions, Dr. Edgar Sydenstricker, will die before seeing a national health program enacted. The structural void he identified in 1935 — that every other reform would have to work around — will still be visible in the architecture of the ACA in 2010.",
+        he: "אוגוסט 1935: חוק הביטוח הסוציאלי מגיע לשולחנו של הנשיא. הטיוטה המקורית של הוועדה לביטחון כלכלי כללה ביטוח בריאות חובה — רוזוולט השמיט אותו כבר בינואר, וההתייחסות האחרונה שנותרה, שהוגבלה למחקר בלבד, נמחקה בוועדה באותו אביב. ה-AMA גייס כל רופא במדינה. המזכירה פרקינס נאמר לה שהוא רוצה 'שום פעולה בקונגרס בשנה הבאה.' פנסיות גיל זקנה וביטוח אבטלה יאושרו. ביטוח בריאות ימתין — למה שמתברר כ-30 שנה. חבר הוועדה שניסח הוראות הבריאות, ד\"ר אדגר סידנסטריקר, ימות לפני שיראה תוכנית בריאות לאומית שנחקקה. החלל המבני שזיהה ב-1935 — שכל רפורמה אחרת תצטרך לעבוד מסביבו — עדיין יהיה נראה בארכיטקטורה של חוק הטיפול הסביר ב-2010.",
       },
       widget_unlock: {
         widget_id: 'WIDGET_SS_VOID',
@@ -241,8 +241,8 @@ export const E_NEW_DEAL: Era = {
         { from: 'ORG_AMA', to: 'LAW_SSA', type: 'blocked' },
       ],
       the_historical_dilemma: {
-        en: "Year: 1935. The Social Security Act is being drafted. The Committee on Economic Security has included compulsory health insurance in the bill. The AMA immediately mobilizes, calling it a 'German-style takeover.' Treasury Secretary Morgenthau warns that adding health will sink the entire bill — including pensions and unemployment insurance. FDR must decide. What actually happened?",
-        he: 'שנה: 1935. חוק הביטוח הסוציאלי מנוסח. הוועדה לביטחון כלכלי כללה ביטוח בריאות חובה בהצעת החוק. ה-AMA מתגייס מיד, מכנה זאת "השתלטות בסגנון גרמני." שר האוצר מורגנטאו מזהיר שהוספת בריאות תטביע את כל הצעת החוק — כולל פנסיות וביטוח אבטלה. רוזוולט חייב להחליט. מה קרה בפועל?',
+        en: "Year: 1935. The Social Security Act is being drafted. The Committee on Economic Security has included compulsory health insurance in the bill. The AMA immediately mobilizes, calling it a 'German-style takeover.' Edwin Witte, the bill's executive director, warns that adding health will sink the entire bill — including pensions and unemployment insurance. FDR must decide. What actually happened?",
+        he: 'שנה: 1935. חוק הביטוח הסוציאלי מנוסח. הוועדה לביטחון כלכלי כללה ביטוח בריאות חובה בהצעת החוק. ה-AMA מתגייס מיד, מכנה זאת "השתלטות בסגנון גרמני." אדווין ויט, המנהל המבצע של הצעת החוק, מזהיר שהוספת בריאות תטביע את כל הצעת החוק — כולל פנסיות וביטוח אבטלה. רוזוולט חייב להחליט. מה קרה בפועל?',
       },
       options: {
         O_INCLUDE_HEALTH: {
@@ -251,7 +251,7 @@ export const E_NEW_DEAL: Era = {
         },
         O_EXCLUDE_HEALTH: {
           title: { en: "Drop Health — Pass Pensions and Unemployment Insurance", he: 'השמט בריאות — העבר פנסיות וביטוח אבטלה' },
-          represented_interest: { en: 'FDR, Treasury Secretary Morgenthau, AMA', he: 'רוזוולט, שר האוצר מורגנטאו, AMA' },
+          represented_interest: { en: 'FDR, Edwin Witte, congressional leadership', he: 'רוזוולט, אדווין ויט, הנהגת הקונגרס' },
         },
       },
       party_positions: {
@@ -671,8 +671,8 @@ export const E_NEW_DEAL: Era = {
       historical_truth_node: {
         historical_choice_id: 'O_TAX_EXEMPT',
         narrative_reveal: {
-          en: "No one voted for this. The IRS issued an administrative ruling in 1943 that employer-paid health premiums were not taxable income. Congress codified it permanently in 1954 — and removed the wartime cap, making the exclusion unlimited. The consequence: employer health benefits are worth more to high-income workers (who face higher marginal tax rates) than to low-income workers. The biggest government subsidy for health insurance flows to those who need it least. By 2023, the tax exclusion costs the federal treasury $400 billion per year — more than Medicare. No politician can remove it because 160 million Americans who have employer coverage would face an immediate tax increase.",
-          he: "אף אחד לא הצביע על זה. מס הכנסה הוציא פסיקה מנהלית ב-1943 שפרמיות בריאות ששולמו על ידי המעסיק אינן הכנסה חייבת. הקונגרס קידד אותה לצמיתות ב-1954 — והסיר את תקרת זמן המלחמה, מה שהפך את ההחרגה לבלתי מוגבלת. התוצאה: הטבות בריאות של מעסיק שוות יותר לעובדים בעלי הכנסה גבוהה (שמתמודדים עם שיעורי מס שולי גבוהים יותר) מאשר לעובדים בעלי הכנסה נמוכה. הסובסידיה הממשלתית הגדולה ביותר לביטוח בריאות זורמת לאלה שצריכים אותה פחות. עד 2023, ההחרגה ממס עולה לאוצר הפדרלי 400 מיליארד דולר בשנה — יותר ממדיקר. אף פוליטיקאי לא יכול להסיר אותה כי 160 מיליון אמריקאים שיש להם כיסוי מעסיק יתמודדו עם העלאת מס מידית.",
+          en: "No one voted for this. The IRS issued an administrative ruling in 1943 that employer-paid health premiums were not taxable income. Congress codified it permanently in 1954 — and removed the wartime cap, making the exclusion unlimited. The consequence: employer health benefits are worth more to high-income workers (who face higher marginal tax rates) than to low-income workers. The biggest government subsidy for health insurance flows to those who need it least. By the 2020s, the tax exclusion costs the federal treasury over $300 billion a year — the single largest tax expenditure in the budget, bigger than the mortgage-interest deduction. No politician can remove it because 160 million Americans who have employer coverage would face an immediate tax increase.",
+          he: "אף אחד לא הצביע על זה. מס הכנסה הוציא פסיקה מנהלית ב-1943 שפרמיות בריאות ששולמו על ידי המעסיק אינן הכנסה חייבת. הקונגרס קידד אותה לצמיתות ב-1954 — והסיר את תקרת זמן המלחמה, מה שהפך את ההחרגה לבלתי מוגבלת. התוצאה: הטבות בריאות של מעסיק שוות יותר לעובדים בעלי הכנסה גבוהה (שמתמודדים עם שיעורי מס שולי גבוהים יותר) מאשר לעובדים בעלי הכנסה נמוכה. הסובסידיה הממשלתית הגדולה ביותר לביטוח בריאות זורמת לאלה שצריכים אותה פחות. עד שנות ה-2020, ההחרגה ממס עולה לאוצר הפדרלי למעלה מ-300 מיליארד דולר בשנה — הוצאת המס הגדולה ביותר בתקציב, גדולה יותר מניכוי הריבית על משכנתא. אף פוליטיקאי לא יכול להסיר אותה כי 160 מיליון אמריקאים שיש להם כיסוי מעסיק יתמודדו עם העלאת מס מידית.",
         },
         structural_debt_generated: {
           patch_id: 'P_WAGE_FREEZE_TAX',
