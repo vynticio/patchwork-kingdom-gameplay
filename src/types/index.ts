@@ -347,6 +347,24 @@ export interface CatalystEvent {
   connected_patch_ids?: string[];
 }
 
+// ─── Chart sources & dots ──────────────────────────────────────────────────────
+/** Credibility of a source for THIS series. A = official producer … D = weak/derivative.
+ *  Rubric: .claude/skills/add-stat-chart/references/data-sourcing.md */
+export type SourceTier = 'A' | 'B' | 'C' | 'D';
+
+export interface DataSourceRef {
+  citation: LS;
+  url?: string;
+  tier: SourceTier;
+}
+
+/** A direction-change marker: the event/decision that bent the line at `year`. */
+export interface DataDot {
+  year: number;
+  kind: 'catalyst' | 'dilemma';
+  ref: string;          // real catalyst/dilemma id, for the popup title
+}
+
 // ─── Dashboard ────────────────────────────────────────────────────────────────
 export interface HistoricalChart {
   chart_title: LS;
@@ -355,8 +373,12 @@ export interface HistoricalChart {
   /** Optional authored why/how copy for this chart's dashboard widget. When omitted, a
    *  generic structural-reading walkthrough is derived from the title and axis labels. */
   walkthrough?: { why: LS; how: LS };
-  /** Authoritative source for the series — shown on the chart widget and in its walkthrough. */
+  /** @deprecated superseded by data_sources — migrate then remove. */
   data_source?: { citation: LS; url?: string };
+  /** THREE independent sources, each tiered. Shown ONLY in the info (i) popup. */
+  data_sources?: DataSourceRef[];
+  /** Direction-change dots — the decisions that changed the line's trajectory. */
+  data_dots?: DataDot[];
   historical_data_up_to_now: Record<number, { us_value: number; global_value: number; note?: string }>;
 }
 

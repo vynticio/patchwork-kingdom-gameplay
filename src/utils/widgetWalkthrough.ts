@@ -1,10 +1,12 @@
-import type { DashboardWidget, LS } from '../types'
+import type { DashboardWidget, LS, DataSourceRef, DataDot } from '../types'
 import { gameData } from '../data/gameData'
 
 export interface ResolvedWalkthrough {
   why: LS
   how: LS
   axes: LS | null
+  sources: DataSourceRef[]      // NEW — empty array if none
+  dots: DataDot[]               // NEW — empty array if none
 }
 
 /** Generic fallback copy for chart widgets that don't carry authored walkthrough text.
@@ -47,17 +49,15 @@ export function resolveWidgetWalkthrough(widget: DashboardWidget): ResolvedWalkt
     const chart = findChart(widget.chartData.chartId)
     if (!chart) return null
     const axes = widget.walkthrough?.axes ?? combineAxes(chart.axis_x_label, chart.axis_y_label)
-    const baseHow = widget.walkthrough?.how ?? chart.walkthrough?.how ?? DEFAULT_CHART_HOW
-    const how: LS = chart.data_source
-      ? {
-          en: baseHow.en + '\n\nSource: ' + chart.data_source.citation.en,
-          he: baseHow.he + '\n\nמקור: ' + chart.data_source.citation.he,
-        }
-      : baseHow
+    const how = widget.walkthrough?.how ?? chart.walkthrough?.how ?? DEFAULT_CHART_HOW  // no source append
+    const sources: DataSourceRef[] = chart.data_sources
+      ?? (chart.data_source ? [{ citation: chart.data_source.citation, url: chart.data_source.url, tier: 'B' }] : [])
     return {
       why: widget.walkthrough?.why ?? chart.walkthrough?.why ?? DEFAULT_CHART_WHY,
       how,
       axes,
+      sources,
+      dots: chart.data_dots ?? [],
     }
   }
   if (widget.walkthrough) {
@@ -65,7 +65,18 @@ export function resolveWidgetWalkthrough(widget: DashboardWidget): ResolvedWalkt
       why: widget.walkthrough.why,
       how: widget.walkthrough.how,
       axes: widget.walkthrough.axes ?? null,
+      sources: [],
+      dots: [],
     }
+  }
+  return null
+}
+
+/** Resolve a catalyst/dilemma id to its localised label for the info popup's Marks list. */
+export function resolveEventTitle(ref: string): LS | null {
+  for (const era of Object.values(gameData.timeline.eras)) {
+    if (era.catalyst_events[ref]) return era.catalyst_events[ref].title
+    if (era.dilemmas[ref]) return era.dilemmas[ref].topic   // dilemmas carry `topic`, catalysts `title`
   }
   return null
 }

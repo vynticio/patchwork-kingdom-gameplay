@@ -236,6 +236,16 @@ const translations = {
     widget_why: 'Why it appeared',
     widget_how: 'How to read it',
     widget_axes: 'What it measures',
+    widget_sources: 'Sources',
+    widget_marks_label: 'Marks on this chart',
+    mark_era_band_desc: 'The tinted band marks the era you are in now — the game moves era by era, so "now" is a whole period, not a single year.',
+    mark_event_dot_desc: 'Each amber dot ringed in white marks a decision or event that changed this line\'s direction.',
+    mark_event_tooltip: 'changed this line\'s direction',
+    // Source-tier MEANINGS — the A–D letters are internal to authoring and never shown to players.
+    tier_meaning_A: 'Official source',
+    tier_meaning_B: 'Established compiler',
+    tier_meaning_C: 'Reputable estimate',
+    tier_meaning_D: 'Weak source',
     widget_reopen_walkthrough: 'Explain this widget',
 
     // Party flow
@@ -541,6 +551,16 @@ const translations = {
     widget_why: 'למה זה הופיע',
     widget_how: 'איך לקרוא את זה',
     widget_axes: 'מה זה מודד',
+    widget_sources: 'מקורות',
+    widget_marks_label: 'סימונים על התרשים',
+    mark_era_band_desc: 'הרצועה הצבועה מסמנת את העידן שבו אתם נמצאים כעת — המשחק מתקדם עידן אחר עידן, ולכן ה"עכשיו" הוא תקופה שלמה, לא שנה בודדת.',
+    mark_event_dot_desc: 'כל נקודה כתומה מוקפת בלבן מסמנת החלטה או אירוע ששינו את כיוון הקו.',
+    mark_event_tooltip: 'שינה את כיוון הקו',
+    // משמעות דרגות המקור — האותיות A–D פנימיות לכתיבה ואינן מוצגות לשחקן.
+    tier_meaning_A: 'מקור רשמי',
+    tier_meaning_B: 'מקור משני מבוסס',
+    tier_meaning_C: 'הערכה אמינה',
+    tier_meaning_D: 'מקור חלש',
     widget_reopen_walkthrough: 'הסבר על הווידג׳ט הזה',
 
     // Party flow

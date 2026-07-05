@@ -48,6 +48,9 @@ export function StatChartWidget({ widget }: { widget: DashboardWidget }) {
   // Catalyst dots — only those inside the revealed horizon
   const catalystRefs = selectAllCatalystRefs().filter(c => c.year <= horizonYear)
 
+  // Inflection years this chart explicitly names — a matching catalyst dot says the line changed direction.
+  const inflectionYears = new Set((chartMeta.data_dots ?? []).map(d => d.year))
+
   return (
     <div className="h-full flex flex-col gap-1">
       <ResponsiveContainer width="100%" height="80%">
@@ -57,13 +60,16 @@ export function StatChartWidget({ widget }: { widget: DashboardWidget }) {
           <Tooltip
             contentStyle={{ background: '#0c0a09', border: '1px solid #374151', fontFamily: 'monospace', fontSize: 11 }}
           />
-          {/* Current-era band */}
+          {/* Current-era band — a PERIOD highlight in the era's accent colour, kept subtle. The game
+              moves era by era, so "now" is a whole period → a band, never a dot. A band is a shaded
+              span; the event dots are solid points — shape is what tells them apart. Explained in the
+              info popup. */}
           {eraStart && eraEnd && (
             <ReferenceArea
               x1={eraStart}
               x2={eraEnd}
               fill={accentColor}
-              fillOpacity={0.08}
+              fillOpacity={0.05}
               ifOverflow="visible"
             />
           )}
@@ -88,7 +94,9 @@ export function StatChartWidget({ widget }: { widget: DashboardWidget }) {
                 ifOverflow="visible"
                 isFront
               >
-                <title>{loc(c.title)}</title>
+                <title>
+                  {loc(c.title)} ({c.year}){inflectionYears.has(c.year) ? ` — ${t('mark_event_tooltip')}` : ''}
+                </title>
               </ReferenceDot>
             )
           })}
@@ -98,23 +106,6 @@ export function StatChartWidget({ widget }: { widget: DashboardWidget }) {
         <span className="font-mono text-xs text-amber-500">— {t('us_data')}</span>
         {hasGlobal && <span className="font-mono text-xs text-ink-500">— {t('global_avg')}</span>}
       </div>
-      {chartMeta.data_source && (
-        chartMeta.data_source.url ? (
-          <a
-            href={chartMeta.data_source.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-mono text-[10px] text-ink-600 hover:text-amber-400 truncate underline decoration-dotted"
-            title={loc(chartMeta.data_source.citation)}
-          >
-            {t('chart_source_label')}: {loc(chartMeta.data_source.citation)}
-          </a>
-        ) : (
-          <div className="font-mono text-[10px] text-ink-600 truncate" title={loc(chartMeta.data_source.citation)}>
-            {t('chart_source_label')}: {loc(chartMeta.data_source.citation)}
-          </div>
-        )
-      )}
     </div>
   )
 }
