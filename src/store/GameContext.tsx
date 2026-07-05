@@ -71,6 +71,8 @@ interface GameContextValue {
     toggleGlossaryPanel: () => void;
     /** Advance a term up the Lexicon ladder for one player; forward-only, awards points on transition. */
     advanceTerm: (playerId: string, termId: string, to: 'understood' | 'mastered', points: number) => void;
+    /** Durably flag that a player answered a term's inference quiz wrong (kills the first-try reward across modal close/reopen). */
+    recordLexiconWrong: (playerId: string, termId: string) => void;
     closeGlossary: () => void;
     toggleMiniDashboard: () => void;
   };
@@ -101,6 +103,9 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
     },
     advanceTerm(playerId: string, termId: string, to: 'understood' | 'mastered', points: number) {
       dispatch({ type: 'ADVANCE_TERM', playerId, termId, to, points });
+    },
+    recordLexiconWrong(playerId: string, termId: string) {
+      dispatch({ type: 'RECORD_LEXICON_WRONG', playerId, termId });
     },
     closeGlossary() {
       dispatch({ type: 'CLOSE_GLOSSARY' });

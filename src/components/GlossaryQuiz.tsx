@@ -58,12 +58,23 @@ export function GlossaryQuiz() {
     setView('gloss')
   }
 
+  // A wrong attempt kills the first-try reward. Local state alone is not enough: closing and
+  // reopening the modal remounts this component and resets `hadWrongAttempt`, while a wrong
+  // answer never advances `termStates` (the term stays 'understood'), so the reducer's
+  // forward-only guard would still pay out +10 on the later correct answer. We therefore treat
+  // the term as "already attempted wrong" if EITHER the local flag is set OR it was durably
+  // recorded in a prior modal session.
+  const wrongBefore = hadWrongAttempt || (player.lexiconWrongTermIds?.includes(termId) ?? false)
+
   const submitInference = () => {
     if (quizIdx === null || quizResult) return
     const correct = term.quiz.options[quizIdx]?.is_correct === true
     setQuizResult(correct ? 'correct' : 'wrong')
-    if (!correct) setHadWrongAttempt(true)
-    if (correct) actions.advanceTerm(player.id, termId, 'mastered', hadWrongAttempt ? 0 : INFERENCE_POINTS)
+    if (!correct) {
+      setHadWrongAttempt(true)
+      actions.recordLexiconWrong(player.id, termId)   // durable — survives close/reopen
+    }
+    if (correct) actions.advanceTerm(player.id, termId, 'mastered', wrongBefore ? 0 : INFERENCE_POINTS)
   }
 
   const close = () => actions.closeGlossary()
@@ -194,7 +205,7 @@ export function GlossaryQuiz() {
 
             {quizResult && (
               <div className={`font-mono text-sm font-bold text-center py-2 mb-3 ${quizResult === 'correct' ? 'text-emerald-400' : 'text-rose-400'}`}>
-                {quizResult === 'correct' ? t(hadWrongAttempt ? 'lexicon_mastered_no_points' : 'glossary_correct') : t('glossary_wrong')}
+                {quizResult === 'correct' ? t(wrongBefore ? 'lexicon_mastered_no_points' : 'glossary_correct') : t('glossary_wrong')}
               </div>
             )}
 

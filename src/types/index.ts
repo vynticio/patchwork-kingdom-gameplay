@@ -25,6 +25,14 @@ export interface Player {
   color: string;
   /** Lexicon ladder state per glossary term. Forward-only; points award on transition. */
   termStates: Record<string, TermState>;
+  /**
+   * Glossary terms whose structural-inference quiz this player has ever answered
+   * incorrectly. Durable (survives closing/reopening the modal), so the first-try
+   * inference reward is never re-earnable after a wrong answer — see scoreLexicon
+   * guard in GlossaryQuiz. A wrong answer never advances `termStates` (the term
+   * stays 'understood'), so this is the only record that a wrong attempt happened.
+   */
+  lexiconWrongTermIds: string[];
 }
 
 // ─── Metrics ──────────────────────────────────────────────────────────────────

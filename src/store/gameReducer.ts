@@ -69,7 +69,7 @@ function snapshotCheckpoint(s: GameState): Checkpoint {
     activePatchIds: [...s.activePatchIds],
     dashboardWidgets: [...s.dashboardWidgets],
     chartData: Object.fromEntries(Object.entries(s.chartData).map(([k, v]) => [k, [...v]])),
-    players: s.players.map(p => ({ ...p, termStates: { ...p.termStates } })),
+    players: s.players.map(p => ({ ...p, termStates: { ...p.termStates }, lexiconWrongTermIds: [...p.lexiconWrongTermIds] })),
     walkthroughSeenIds: [...s.walkthroughSeenIds],
   };
 }
@@ -100,6 +100,8 @@ export type GameAction =
   | { type: 'TOGGLE_GLOSSARY_PANEL' }
   /** Advance a term up the Lexicon ladder for one player. Forward-only; awards `points` only on a real transition. */
   | { type: 'ADVANCE_TERM'; playerId: string; termId: string; to: 'understood' | 'mastered'; points: number }
+  /** Durably record that a player answered a term's structural-inference quiz incorrectly (kills the first-try reward, survives modal close/reopen). */
+  | { type: 'RECORD_LEXICON_WRONG'; playerId: string; termId: string }
   | { type: 'TOGGLE_MINI_DASHBOARD' }
   | { type: 'JUMP_TO_ERA_REVIEW'; eraIndex: number }
   | { type: 'EXIT_ERA_REVIEW' }
@@ -132,6 +134,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         score: 0,
         color: playerColors[i],
         termStates: {} as Record<string, 'understood' | 'mastered'>,
+        lexiconWrongTermIds: [] as string[],
       }));
       return { ...state, players, defaultPlayerCount: action.playerCount, phase: 'ERA_INTRO' };
     }
@@ -368,6 +371,14 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
           score: p.score + action.points,
           termStates: { ...p.termStates, [action.termId]: action.to },
         };
+      });
+      return { ...state, players };
+    }
+
+    case 'RECORD_LEXICON_WRONG': {
+      const players = state.players.map(p => {
+        if (p.id !== action.playerId || p.lexiconWrongTermIds.includes(action.termId)) return p;
+        return { ...p, lexiconWrongTermIds: [...p.lexiconWrongTermIds, action.termId] };
       });
       return { ...state, players };
     }
