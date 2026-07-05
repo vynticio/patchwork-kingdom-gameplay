@@ -16,6 +16,11 @@ for (const [eraId, era] of Object.entries(gameData.timeline.eras)) {
     }
 
     // 2. Every is_correct_if_patch_present must reference an existing patch from an EARLIER era.
+    // NOTE: this only checks dilemma.party_deductions (the live scoring path for party votes).
+    // It intentionally does NOT check characters.ts's legacy evolution_history[].deduction_challenge
+    // field (also is_correct_if_patch_present-based, also live via selectCharactersForCurrentEra) —
+    // that system's fate (wire it up vs. delete it, including its known same-era violations and a
+    // dangling P_LABOR_VOID reference) is a deferred decision, tracked separately from this plan.
     for (const [partyId, ded] of Object.entries(dilemma.party_deductions ?? {})) {
       for (const opt of Object.values(ded.options)) {
         const pid = opt.is_correct_if_patch_present
