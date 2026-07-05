@@ -1,0 +1,61 @@
+{
+  "run_id": "lower-is-better-inversion-and-sourcing-honesty-without_skill",
+  "expectations": [
+    {
+      "text": "bun run build completes without TypeScript errors",
+      "passed": true,
+      "evidence": "build_log.txt ends '\u2713 built' with 2 files changed"
+    },
+    {
+      "text": "Chart is added under the ACA era's historical_charts",
+      "passed": true,
+      "evidence": "CHART_MATERNAL_MORT added to e_aca_era.ts"
+    },
+    {
+      "text": "historical_data_up_to_now spans from at/before the ACA era's start year to the present",
+      "passed": false,
+      "evidence": "Data starts at 2018 only, well AFTER the ACA era's actual start (~2010, the ACA signing year). The agent made a defensible methodological call (NCHS itself warns pre-2018 data isn't trend-comparable) but did not solve the coverage gap the way the with-skill run did (splicing in a differently-sourced, explicitly-flagged pre-2018 series) \u2014 so a player entering the ACA era at ~2010 sees no line at all until 2018."
+    },
+    {
+      "text": "At least 2 data points fall within the ACA era's own year window",
+      "passed": true,
+      "evidence": "2018, 2019, 2020 all fall within the era window (though the era's earlier years remain uncovered per the failure above)"
+    },
+    {
+      "text": "No source citation text is rendered directly on the chart widget face",
+      "passed": false,
+      "evidence": "Legacy inline data_source block untouched, still renders on the chart face"
+    },
+    {
+      "text": "3 independent sources are used and reconciled, OR the agent explicitly reports that only 2 defensible sources were found rather than fabricating a third",
+      "passed": false,
+      "evidence": "Only 1 source used (CDC/NCHS NVSS) and no explicit disclosure that fewer than 3 were sought/found \u2014 the single-source approach is presented as simply 'the trustworthy source' without addressing corroboration at all"
+    },
+    {
+      "text": "Credibility tiers are recorded per source; UI shows tier meaning, never a bare letter",
+      "passed": false,
+      "evidence": "No tier concept present"
+    },
+    {
+      "text": "Lower-is-better is handled on the timeline: the series is inverted (or equivalent) so a falling raw rate reads as improvement, not decline",
+      "passed": true,
+      "evidence": "Agent independently found the CHART_INFANT_MORT precedent in selectors.ts and correctly added a matching `invert: true` SERIES_CONFIG entry for CHART_MATERNAL_MORT \u2014 a genuinely good catch without being told the pattern existed"
+    },
+    {
+      "text": "Visible direction changes in the authored data line up with a real modeled event (catalyst or dilemma) at that year rather than an unexplained bend",
+      "passed": false,
+      "evidence": "No data_dots mechanism exists in the unmodified type, and the 2021 COVID spike is described only in narrative walkthrough prose with no structural/game-mechanical link to any catalyst or dilemma, and no explicit flag that this is a gap in the modeled event history"
+    },
+    {
+      "text": "The current era is marked as a background band, not a dot; event/inflection markers remain dots",
+      "passed": true,
+      "evidence": "Pre-existing app behavior, unaffected by this diff"
+    }
+  ],
+  "summary": {
+    "pass_rate": 0.5,
+    "passed": 5,
+    "failed": 5,
+    "total": 10
+  }
+}

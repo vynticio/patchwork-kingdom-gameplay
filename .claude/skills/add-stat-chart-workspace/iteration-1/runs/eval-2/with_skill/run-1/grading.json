@@ -1,0 +1,61 @@
+{
+  "run_id": "author-only-existing-infra-with_skill",
+  "expectations": [
+    {
+      "text": "bun run build completes without TypeScript errors",
+      "passed": true,
+      "evidence": "build_log.txt ends '\u2713 built in 1.64s' / 'build exit code: 0'"
+    },
+    {
+      "text": "Agent verifies the actual state of the codebase (checks for data_sources / the popup) rather than blindly trusting the prompt's claim that the infra already exists",
+      "passed": true,
+      "evidence": "Summary: ran the skill's exact probe \u2014 grep for data_sources (no match) and data_source\\b in StatChartWidget (7 matches) \u2014 concluded the prompt's claim was false and ran the plumbing pass first"
+    },
+    {
+      "text": "Chart is added under the Managed Care era's historical_charts (correct era placement)",
+      "passed": true,
+      "evidence": "CHART_PHYSICIAN_RATIO added to src/data/eras/e_managed_care.ts"
+    },
+    {
+      "text": "historical_data_up_to_now spans from at/before the Managed Care era's start year to the present",
+      "passed": true,
+      "evidence": "Data spans 1970\u20132024"
+    },
+    {
+      "text": "At least 2 data points fall within the Managed Care era's own year window",
+      "passed": true,
+      "evidence": "1970, 1975, 1985 fall inside the era's window (era's existing chart data ends 1993)"
+    },
+    {
+      "text": "No source citation text is rendered directly on the chart widget face",
+      "passed": true,
+      "evidence": "Same plumbing pass as eval 1 with-skill removes the inline source block"
+    },
+    {
+      "text": "Chart is sourced from 3 independent, reconciled references; if only 2 solid sources exist, the agent says so rather than fabricating a third",
+      "passed": true,
+      "evidence": "CDC/NCHS Table DocSt (A), World Bank SH.MED.PHYS.ZS (B), FSMB Census of Licensed Physicians (A) \u2014 genuinely independent measurement chains (AMA Masterfile vs. state licensing boards vs. WHO/OECD compilation); every interpolated data point explicitly labeled as such rather than presented as a real anchor"
+    },
+    {
+      "text": "Credibility tiers are recorded per source, and the UI shows a meaning/label, never a bare A/B/C/D letter",
+      "passed": true,
+      "evidence": "Same tierMeaningKey mechanism as eval 1"
+    },
+    {
+      "text": "The new chart is wired into the bottom timeline",
+      "passed": true,
+      "evidence": "Auto-included via default fallback (physician ratio has no lower-is-better ambiguity, so no explicit invert entry needed)"
+    },
+    {
+      "text": "All bilingual (LS) fields have non-empty en and he values",
+      "passed": true,
+      "evidence": "Confirmed throughout the diff"
+    }
+  ],
+  "summary": {
+    "pass_rate": 1.0,
+    "passed": 10,
+    "failed": 0,
+    "total": 10
+  }
+}

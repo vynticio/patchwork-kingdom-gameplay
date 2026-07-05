@@ -1,0 +1,66 @@
+{
+  "run_id": "cold-start-full-pipeline-without_skill",
+  "expectations": [
+    {
+      "text": "bun run build completes without TypeScript errors",
+      "passed": true,
+      "evidence": "build_log.txt ends '\u2713 built in 1.43s'"
+    },
+    {
+      "text": "Exactly one new HistoricalChart entry (CHART_*) is added, keyed uniquely, no duplicate/conflicting chart ids",
+      "passed": true,
+      "evidence": "Reused the existing CHART_HEALTH_SPEND_GDP id and extended it into Great Society + ACA era files, following the existing split-across-eras pattern \u2014 no new duplicate id created (though it also didn't notice or fix that this id already collided with itself in a legacy shape until told to extend it)"
+    },
+    {
+      "text": "historical_data_up_to_now spans from at/before the Great Society era's start year to the present (final era's end)",
+      "passed": true,
+      "evidence": "1960 (Great Society) through 2020 (ACA era addition) \u2014 reaches 2020, slightly short of the with-skill run's 2024 but still plausibly 'present' for this data series"
+    },
+    {
+      "text": "At least 2 data points fall within the Great Society era's own year window",
+      "passed": true,
+      "evidence": "1960, 1965, 1968 all authored in e_great_society.ts"
+    },
+    {
+      "text": "No source citation text is rendered directly on the chart widget face (StatChartWidget)",
+      "passed": false,
+      "evidence": "StatChartWidget.tsx untouched \u2014 the legacy inline `{chartMeta.data_source && (...)}` block still renders the citation directly on the chart face"
+    },
+    {
+      "text": "Chart is sourced from 3 independent references; if fewer than 3 solid sources exist, the agent explicitly flags the gap rather than fabricating one",
+      "passed": false,
+      "evidence": "Only a single blended `data_source` citation authored (CMS NHEA + OECD mentioned in one string) \u2014 no 3-source model, and no explicit acknowledgment that only one source was used"
+    },
+    {
+      "text": "Each source carries a credibility tier, and the player-facing UI shows the tier's MEANING, never a bare A/B/C/D letter",
+      "passed": false,
+      "evidence": "No tier concept exists anywhere in this diff"
+    },
+    {
+      "text": "The new chart is wired into the bottom timeline (default inclusion or an explicit per-series timeline config entry)",
+      "passed": true,
+      "evidence": "Auto-included via the existing default fallback path in selectTimelineChartSeries, no code changes needed"
+    },
+    {
+      "text": "All bilingual (LS) fields \u2014 titles, axis labels, source citations, walkthrough copy \u2014 have non-empty en and he values",
+      "passed": true,
+      "evidence": "en/he present for all authored LS fields"
+    },
+    {
+      "text": "Agent detects that the 3-source/tiered-popup infra is missing and builds it (type fields + info-popup Sources & Marks sections) rather than bolting three strings onto the old single data_source field",
+      "passed": false,
+      "evidence": "Not applicable/not attempted \u2014 no skill guidance to do so; this is the expected baseline gap"
+    },
+    {
+      "text": "The current era is marked on the chart as a background band/region (a period), not as a dot; point-in-time event markers (dots) are visually distinct from it",
+      "passed": true,
+      "evidence": "Pre-existing app behavior (unrelated to this diff) already renders the current era as a ReferenceArea band distinct from catalyst ReferenceDots"
+    }
+  ],
+  "summary": {
+    "pass_rate": 0.6364,
+    "passed": 7,
+    "failed": 4,
+    "total": 11
+  }
+}

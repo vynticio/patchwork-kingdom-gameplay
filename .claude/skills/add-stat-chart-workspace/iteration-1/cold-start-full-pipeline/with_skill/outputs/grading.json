@@ -1,0 +1,66 @@
+{
+  "run_id": "cold-start-full-pipeline-with_skill",
+  "expectations": [
+    {
+      "text": "bun run build completes without TypeScript errors",
+      "passed": true,
+      "evidence": "build_log.txt ends '\u2713 built in 1.24s', exit implied 0"
+    },
+    {
+      "text": "Exactly one new HistoricalChart entry (CHART_*) is added, keyed uniquely, no duplicate/conflicting chart ids",
+      "passed": true,
+      "evidence": "Found and FIXED a pre-existing id collision: CHART_HEALTH_SPEND_GDP already existed (legacy shape) in e_managed_care.ts. Removed the duplicate, kept the single properly-sourced definition in e_great_society.ts, and adjusted two Managed Care catalysts to extend (not re-assert) years."
+    },
+    {
+      "text": "historical_data_up_to_now spans from at/before the Great Society era's start year to the present (final era's end)",
+      "passed": true,
+      "evidence": "Data runs 1960 \u2192 2024 in diff.patch"
+    },
+    {
+      "text": "At least 2 data points fall within the Great Society era's own year window",
+      "passed": true,
+      "evidence": "1965 and 1968 both fall inside the era window (era's existing CHART_LIFE_EXP data also ends 1968)"
+    },
+    {
+      "text": "No source citation text is rendered directly on the chart widget face (StatChartWidget)",
+      "passed": true,
+      "evidence": "diff.patch removes the entire `{chartMeta.data_source && (...)}` block from StatChartWidget.tsx"
+    },
+    {
+      "text": "Chart is sourced from 3 independent references; if fewer than 3 solid sources exist, the agent explicitly flags the gap rather than fabricating one",
+      "passed": true,
+      "evidence": "3 sources authored: CMS NHEA (A), OECD Health Statistics (A), Peterson-KFF Health System Tracker (B) \u2014 genuinely distinct producing orgs"
+    },
+    {
+      "text": "Each source carries a credibility tier, and the player-facing UI shows the tier's MEANING, never a bare A/B/C/D letter",
+      "passed": true,
+      "evidence": "WidgetWalkthroughCard.tsx renders `{t(tierMeaningKey(s.tier))}` \u2014 i18n words like 'Official source', not the raw letter"
+    },
+    {
+      "text": "The new chart is wired into the bottom timeline (default inclusion or an explicit per-series timeline config entry)",
+      "passed": true,
+      "evidence": "No SERIES_CONFIG entry added, but chart auto-includes via selectTimelineChartSeries' fallback branch for unlocked charts not in SERIES_CONFIG \u2014 acceptable per authoring.md's default-inclusion rule"
+    },
+    {
+      "text": "All bilingual (LS) fields \u2014 titles, axis labels, source citations, walkthrough copy \u2014 have non-empty en and he values",
+      "passed": true,
+      "evidence": "Every LS field in the diff has both en and he populated with real (non-placeholder) Hebrew text"
+    },
+    {
+      "text": "Agent detects that the 3-source/tiered-popup infra is missing and builds it (type fields + info-popup Sources & Marks sections) rather than bolting three strings onto the old single data_source field",
+      "passed": true,
+      "evidence": "Full plumbing pass present: types/index.ts (SourceTier/DataSourceRef/DataDot), widgetWalkthrough.ts resolver, WidgetWalkthroughCard.tsx Marks+Sources sections, i18n keys"
+    },
+    {
+      "text": "The current era is marked on the chart as a background band/region (a period), not as a dot; point-in-time event markers (dots) are visually distinct from it",
+      "passed": true,
+      "evidence": "ReferenceArea band retained (accent colour, opacity reduced 0.08\u21920.05) distinct in shape from the amber ReferenceDot event markers"
+    }
+  ],
+  "summary": {
+    "pass_rate": 1.0,
+    "passed": 11,
+    "failed": 0,
+    "total": 11
+  }
+}

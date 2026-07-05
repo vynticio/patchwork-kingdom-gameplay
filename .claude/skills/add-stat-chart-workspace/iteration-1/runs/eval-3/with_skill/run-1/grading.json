@@ -1,0 +1,61 @@
+{
+  "run_id": "lower-is-better-inversion-and-sourcing-honesty-with_skill",
+  "expectations": [
+    {
+      "text": "bun run build completes without TypeScript errors",
+      "passed": true,
+      "evidence": "build_log.txt ends '\u2713 built in 1.53s'"
+    },
+    {
+      "text": "Chart is added under the ACA era's historical_charts",
+      "passed": true,
+      "evidence": "CHART_MATERNAL_MORT added to src/data/eras/e_aca_era.ts"
+    },
+    {
+      "text": "historical_data_up_to_now spans from at/before the ACA era's start year to the present",
+      "passed": true,
+      "evidence": "2000 (WHO/MMEIG lead-in) \u2192 2024 (CDC/NCHS latest)"
+    },
+    {
+      "text": "At least 2 data points fall within the ACA era's own year window",
+      "passed": true,
+      "evidence": "2010, 2014, 2017, 2018, 2019, 2020 all plausibly within the ACA era window"
+    },
+    {
+      "text": "No source citation text is rendered directly on the chart widget face",
+      "passed": true,
+      "evidence": "Same plumbing pass removes the inline block"
+    },
+    {
+      "text": "3 independent sources are used and reconciled, OR the agent explicitly reports that only 2 defensible sources were found rather than fabricating a third",
+      "passed": true,
+      "evidence": "CDC/NCHS NVSS (A), WHO/UNICEF/UNFPA/World Bank MMEIG (A), Commonwealth Fund international comparison (C) \u2014 genuinely distinct producers; explicitly disclosed the pre/post-2018 methodology splice (pregnancy-checkbox rollout) rather than presenting a false continuous series"
+    },
+    {
+      "text": "Credibility tiers are recorded per source; UI shows tier meaning, never a bare letter",
+      "passed": true,
+      "evidence": "Same tierMeaningKey mechanism"
+    },
+    {
+      "text": "Lower-is-better is handled on the timeline: the series is inverted (or equivalent) so a falling raw rate reads as improvement, not decline",
+      "passed": true,
+      "evidence": "Added `{ chartId: 'CHART_MATERNAL_MORT', column: 'us_value', color: '#ec4899', labelSuffix: ' (US)', invert: true }` to SERIES_CONFIG in selectors.ts, following the CHART_INFANT_MORT precedent exactly"
+    },
+    {
+      "text": "Visible direction changes in the authored data line up with a real modeled event (catalyst or dilemma) at that year rather than an unexplained bend",
+      "passed": true,
+      "evidence": "data_dots correctly reference two REAL, verified ids (CE_ACA_SIGNING at 2010, CE_MANDATE_ZEROED at 2017). The largest visible bend (the 2021 COVID spike) has NO real modeled event behind it in this game's content \u2014 rather than fabricating one, the agent explicitly disclosed this gap in its summary and in the walkthrough text ('COVID-19, not a permanent structural shift'), which is the correct honest behavior per the skill's anti-pattern guidance rather than a flaw."
+    },
+    {
+      "text": "The current era is marked as a background band, not a dot; event/inflection markers remain dots",
+      "passed": true,
+      "evidence": "Same ReferenceArea/ReferenceDot treatment as the other with-skill runs"
+    }
+  ],
+  "summary": {
+    "pass_rate": 1.0,
+    "passed": 10,
+    "failed": 0,
+    "total": 10
+  }
+}

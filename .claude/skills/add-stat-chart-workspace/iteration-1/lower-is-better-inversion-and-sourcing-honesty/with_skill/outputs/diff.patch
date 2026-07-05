@@ -1,0 +1,388 @@
+diff --git a/src/components/WidgetWalkthroughCard.tsx b/src/components/WidgetWalkthroughCard.tsx
+index b3174dd..293e1f3 100644
+--- a/src/components/WidgetWalkthroughCard.tsx
++++ b/src/components/WidgetWalkthroughCard.tsx
+@@ -1,7 +1,8 @@
+ import type { ReactNode } from 'react'
+ import type { DashboardWidget } from '../types'
++import type { TranslationKey } from '../i18n'
+ import { useGame } from '../store/GameContext'
+-import { resolveWidgetWalkthrough } from '../utils/widgetWalkthrough'
++import { resolveWidgetWalkthrough, resolveEventTitle } from '../utils/widgetWalkthrough'
+ 
+ /** The explanatory card body shared by the auto-walkthrough modal and the reopenable overlay.
+  *  Renders why the widget appeared, how to read it for structural analysis, and what its
+@@ -28,6 +29,52 @@ export function WidgetWalkthroughCard({
+       <Section heading={t('widget_how')} body={loc(content.how)} />
+       {content.axes && <Section heading={t('widget_axes')} body={loc(content.axes)} />}
+ 
++      {/* Marks explanation — the current-era band (a period) + the amber event dots
++          (points where a decision bent the line). Each dot resolves to its event's
++          real title via resolveEventTitle. */}
++      {widget.type === 'stat_chart' && (
++        <div className="mb-3">
++          <div className="font-mono text-xs text-amber-400/80 uppercase tracking-widest mb-1">
++            {t('widget_marks_label')}
++          </div>
++          <div className="font-mono text-sm text-ink-300 leading-relaxed">{t('mark_era_band_desc')}</div>
++          <div className="font-mono text-sm text-ink-300 leading-relaxed mt-1">{t('mark_event_dot_desc')}</div>
++          {content.dots.length > 0 && (
++            <ul className="mt-1 space-y-0.5">
++              {content.dots.map(d => {
++                const title = resolveEventTitle(d.ref)
++                return (
++                  <li key={d.year} className="font-mono text-xs text-ink-400">
++                    • {d.year} — {title ? loc(title) : d.ref}
++                  </li>
++                )
++              })}
++            </ul>
++          )}
++        </div>
++      )}
++
++      {/* Sources — three sources, ONLY here. Show the tier's MEANING, not the letter. */}
++      {content.sources.length > 0 && (
++        <div className="mb-1">
++          <div className="font-mono text-xs text-amber-400/80 uppercase tracking-widest mb-1">
++            {t('widget_sources')}
++          </div>
++          <ul className="space-y-1">
++            {content.sources.map((s, i) => (
++              <li key={i} className="font-mono text-xs text-ink-300 flex items-start gap-2">
++                <span className={`px-1 border text-[10px] leading-tight whitespace-nowrap ${tierClass(s.tier)}`}>
++                  {t(tierMeaningKey(s.tier))}
++                </span>
++                {s.url
++                  ? <a href={s.url} target="_blank" rel="noopener noreferrer" className="hover:text-amber-400 underline decoration-dotted">{loc(s.citation)}</a>
++                  : <span>{loc(s.citation)}</span>}
++              </li>
++            ))}
++          </ul>
++        </div>
++      )}
++
+       {footer && <div className="mt-5">{footer}</div>}
+     </div>
+   )
+@@ -43,3 +90,17 @@ function Section({ heading, body }: { heading: string; body: string }) {
+     </div>
+   )
+ }
++
++function tierMeaningKey(tier: string) {
++  return ({ A: 'tier_meaning_A', B: 'tier_meaning_B', C: 'tier_meaning_C', D: 'tier_meaning_D' }[tier]
++    ?? 'tier_meaning_D') as TranslationKey
++}
++
++function tierClass(tier: string) {
++  return {
++    A: 'border-emerald-600 text-emerald-400',
++    B: 'border-amber-600 text-amber-400',
++    C: 'border-orange-700 text-orange-400',
++    D: 'border-rose-700 text-rose-400',
++  }[tier] ?? 'border-ink-600 text-ink-400'
++}
+diff --git a/src/components/widgets/StatChartWidget.tsx b/src/components/widgets/StatChartWidget.tsx
+index d10c96c..b91be18 100644
+--- a/src/components/widgets/StatChartWidget.tsx
++++ b/src/components/widgets/StatChartWidget.tsx
+@@ -48,6 +48,9 @@ export function StatChartWidget({ widget }: { widget: DashboardWidget }) {
+   // Catalyst dots — only those inside the revealed horizon
+   const catalystRefs = selectAllCatalystRefs().filter(c => c.year <= horizonYear)
+ 
++  // Years this chart names as inflections (data_dots) — enrich their dot tooltip.
++  const inflectionYears = new Set((chartMeta.data_dots ?? []).map(d => d.year))
++
+   return (
+     <div className="h-full flex flex-col gap-1">
+       <ResponsiveContainer width="100%" height="80%">
+@@ -57,13 +60,15 @@ export function StatChartWidget({ widget }: { widget: DashboardWidget }) {
+           <Tooltip
+             contentStyle={{ background: '#0c0a09', border: '1px solid #374151', fontFamily: 'monospace', fontSize: 11 }}
+           />
+-          {/* Current-era band */}
++          {/* Current-era band — a PERIOD highlight in the era's accent colour, kept subtle. The
++              game moves era by era, so "now" is a whole period → a band, never a dot. A band is
++              a shaded span; the event dots are solid points — shape is what tells them apart. */}
+           {eraStart && eraEnd && (
+             <ReferenceArea
+               x1={eraStart}
+               x2={eraEnd}
+               fill={accentColor}
+-              fillOpacity={0.08}
++              fillOpacity={0.05}
+               ifOverflow="visible"
+             />
+           )}
+@@ -88,7 +93,9 @@ export function StatChartWidget({ widget }: { widget: DashboardWidget }) {
+                 ifOverflow="visible"
+                 isFront
+               >
+-                <title>{loc(c.title)}</title>
++                <title>
++                  {loc(c.title)} ({c.year}){inflectionYears.has(c.year) ? ` — ${t('mark_event_tooltip')}` : ''}
++                </title>
+               </ReferenceDot>
+             )
+           })}
+@@ -98,23 +105,6 @@ export function StatChartWidget({ widget }: { widget: DashboardWidget }) {
+         <span className="font-mono text-xs text-amber-500">— {t('us_data')}</span>
+         {hasGlobal && <span className="font-mono text-xs text-ink-500">— {t('global_avg')}</span>}
+       </div>
+-      {chartMeta.data_source && (
+-        chartMeta.data_source.url ? (
+-          <a
+-            href={chartMeta.data_source.url}
+-            target="_blank"
+-            rel="noopener noreferrer"
+-            className="font-mono text-[10px] text-ink-600 hover:text-amber-400 truncate underline decoration-dotted"
+-            title={loc(chartMeta.data_source.citation)}
+-          >
+-            {t('chart_source_label')}: {loc(chartMeta.data_source.citation)}
+-          </a>
+-        ) : (
+-          <div className="font-mono text-[10px] text-ink-600 truncate" title={loc(chartMeta.data_source.citation)}>
+-            {t('chart_source_label')}: {loc(chartMeta.data_source.citation)}
+-          </div>
+-        )
+-      )}
+     </div>
+   )
+ }
+diff --git a/src/data/eras/e_aca_era.ts b/src/data/eras/e_aca_era.ts
+index 8b28344..d2b7614 100644
+--- a/src/data/eras/e_aca_era.ts
++++ b/src/data/eras/e_aca_era.ts
+@@ -67,6 +67,72 @@ export const E_ACA_ERA: Era = {
+           2020: { us_value: 8.6, global_value: 0 },
+         },
+       },
++      CHART_MATERNAL_MORT: {
++        chart_title: { en: 'US Maternal Mortality Rate (Deaths per 100,000 Live Births)', he: 'שיעור תמותת יולדות בארה"ב (מקרי מוות לכל 100,000 לידות חי)' },
++        axis_x_label: { en: 'Year', he: 'שנה' },
++        axis_y_label: { en: 'Deaths per 100,000 Live Births', he: 'מקרי מוות לכל 100,000 לידות חי' },
++        walkthrough: {
++          why: {
++            en: "Maternal mortality is the structural stress test the ACA era's coverage gaps show up in most directly: a pregnant patient's outcome depends on continuous prenatal and postpartum coverage, exactly the kind of coverage the Medicaid gap and narrow post-ACA insurance markets fail to guarantee. Lower is better on this line — read it against the uninsured-rate and Medicaid-expansion lines on the same dashboard.",
++            he: "תמותת יולדות היא מבחן הלחץ המבני שבו פערי הכיסוי של עידן חוק הטיפול הסביר באים לידי ביטוי הכי ישירות: התוצאה עבור מטופלת בהריון תלויה בכיסוי מתמשך לפני ואחרי הלידה — בדיוק סוג הכיסוי שפער מדיקייד ושווקי הביטוח הצרים שלאחר חוק הטיפול הסביר לא מבטיחים. ככל שהקו נמוך יותר — כך טוב יותר. קראו אותו לצד קווי שיעור חסרי הביטוח והרחבת מדיקייד באותו לוח בקרה.",
++          },
++          how: {
++            en: "Watch the slope, not any single year: a small number of deaths nationally makes year-to-year swings noisy, so read the multi-year direction. Note the sharp 2019→2021 spike overlaps the COVID-19 pandemic (COVID was a documented cause in over a third of 2021 maternal deaths) before the 2022–2024 decline. The pre-2018 segment uses a different (internationally modeled) methodology than the 2018+ segment — the info panel explains why they aren't perfectly continuous.",
++            he: "עקבו אחר השיפוע, לא אחר שנה בודדת: מספר קטן של מקרי מוות ברמה הלאומית הופך תנודות משנה לשנה לרועשות, כך שיש לקרוא את הכיוון הרב-שנתי. שימו לב שהזינוק החד בין 2019 ל-2021 חופף למגפת COVID-19 (COVID תועד כגורם ביותר משליש ממקרי המוות של יולדות ב-2021) לפני הירידה בין 2022-2024. הקטע שלפני 2018 משתמש בשיטת מדידה שונה (מודל בינלאומי) מהקטע שמ-2018 ואילך — פאנל המידע מסביר מדוע הם אינם רציפים לחלוטין.",
++          },
++        },
++        data_sources: [
++          {
++            citation: {
++              en: 'CDC/NCHS National Vital Statistics System (NVSS), "Maternal Mortality Rates in the United States" annual reports (final data, 2018–2024)',
++              he: 'CDC/NCHS, מערכת הסטטיסטיקה החיונית הלאומית (NVSS), דוחות שנתיים "שיעורי תמותת יולדות בארצות הברית" (נתונים סופיים, 2018–2024)',
++            },
++            url: 'https://www.cdc.gov/nchs/maternal-mortality/index.htm',
++            tier: 'A',
++          },
++          {
++            citation: {
++              en: 'WHO, UNICEF, UNFPA, World Bank Group & UNDESA (UN Maternal Mortality Estimation Inter-Agency Group), "Trends in Maternal Mortality" modeled estimates, US series via World Bank Open Data',
++              he: 'WHO, UNICEF, UNFPA, קבוצת הבנק העולמי ו-UNDESA (קבוצת האו"ם הבין-סוכנותית להערכת תמותת יולדות), אומדנים מתוארכים "מגמות בתמותת יולדות", סדרת ארה"ב דרך נתוני הבנק העולמי הפתוחים',
++            },
++            url: 'https://data.worldbank.org/indicator/SH.STA.MMRT?locations=US',
++            tier: 'A',
++          },
++          {
++            citation: {
++              en: 'Commonwealth Fund, "Insights into the U.S. Maternal Mortality Crisis: An International Comparison" (2024) — independent cross-national compilation corroborating CDC figures',
++              he: 'קרן העושר המשותף (Commonwealth Fund), "תובנות למשבר תמותת היולדות בארה"ב: השוואה בינלאומית" (2024) — קיבוץ חוצה-מדינות עצמאי המאמת את נתוני ה-CDC',
++            },
++            url: 'https://www.commonwealthfund.org/publications/issue-briefs/2024/jun/insights-us-maternal-mortality-crisis-international-comparison',
++            tier: 'C',
++          },
++        ],
++        // Pre-2018: WHO/UNICEF/UNFPA/World Bank Group (MMEIG) modeled estimate — a consistent
++        // international methodology, used for lead-in context. CDC/NCHS itself warns its own
++        // pre-2018 national series is not comparable to 2018+ due to the staggered 2003–2017
++        // state-by-state rollout of the death-certificate "pregnancy checkbox" (a measurement
++        // change, not a real mortality change) — see walkthrough.how and the source note above.
++        // 2018 onward: CDC/NCHS NVSS official annual rate (first "final," fully-comparable year).
++        historical_data_up_to_now: {
++          2000: { us_value: 12, global_value: 0, note: 'WHO/MMEIG modeled estimate (pre-checkbox-rollout methodology)' },
++          2005: { us_value: 13, global_value: 0, note: 'WHO/MMEIG modeled estimate' },
++          2009: { us_value: 15, global_value: 0, note: 'WHO/MMEIG modeled estimate' },
++          2010: { us_value: 15, global_value: 0, note: 'ACA signed — WHO/MMEIG modeled estimate' },
++          2014: { us_value: 17, global_value: 0, note: 'WHO/MMEIG modeled estimate; ACA exchanges + Medicaid expansion active' },
++          2017: { us_value: 18, global_value: 0, note: 'WHO/MMEIG modeled estimate; mandate penalty zeroed same year' },
++          2018: { us_value: 17.4, global_value: 0, note: 'CDC/NCHS NVSS — first fully comparable national rate (all states report the pregnancy checkbox)' },
++          2019: { us_value: 20.1, global_value: 0 },
++          2020: { us_value: 23.8, global_value: 0, note: 'COVID-19 begins contributing to maternal deaths' },
++          2021: { us_value: 32.9, global_value: 0, note: 'Peak year — COVID-19 was a documented cause in 36% of maternal deaths' },
++          2022: { us_value: 22.3, global_value: 0, note: 'Sharp decline as COVID-19 mortality recedes' },
++          2023: { us_value: 18.6, global_value: 0 },
++          2024: { us_value: 17.9, global_value: 0 },
++        },
++        data_dots: [
++          { year: 2010, kind: 'catalyst', ref: 'CE_ACA_SIGNING' },
++          { year: 2017, kind: 'catalyst', ref: 'CE_MANDATE_ZEROED' },
++        ],
++      },
+     },
+     geo_distribution: {
+       state_political_geography: {
+diff --git a/src/engine/selectors.ts b/src/engine/selectors.ts
+index a5fc5c6..1267d35 100644
+--- a/src/engine/selectors.ts
++++ b/src/engine/selectors.ts
+@@ -452,9 +452,10 @@ export function selectTimelineChartSeries(state: GameState): TimelineChartSeries
+     labelSuffix: string
+     invert?: boolean
+   }> = [
+-    { chartId: 'CHART_LIFE_EXP',    column: 'us_value',     color: '#f59e0b', labelSuffix: ' (US)' },
+-    { chartId: 'CHART_LIFE_EXP',    column: 'global_value', color: '#6b7280', labelSuffix: ' (Global)' },
+-    { chartId: 'CHART_INFANT_MORT', column: 'us_value',     color: '#f43f5e', labelSuffix: ' (US)', invert: true },
++    { chartId: 'CHART_LIFE_EXP',      column: 'us_value',     color: '#f59e0b', labelSuffix: ' (US)' },
++    { chartId: 'CHART_LIFE_EXP',      column: 'global_value', color: '#6b7280', labelSuffix: ' (Global)' },
++    { chartId: 'CHART_INFANT_MORT',   column: 'us_value',     color: '#f43f5e', labelSuffix: ' (US)', invert: true },
++    { chartId: 'CHART_MATERNAL_MORT', column: 'us_value',     color: '#ec4899', labelSuffix: ' (US)', invert: true },
+   ]
+ 
+   const results: TimelineChartSeries[] = []
+diff --git a/src/i18n/index.ts b/src/i18n/index.ts
+index 8003fe0..e320174 100644
+--- a/src/i18n/index.ts
++++ b/src/i18n/index.ts
+@@ -236,6 +236,15 @@ const translations = {
+     widget_how: 'How to read it',
+     widget_axes: 'What it measures',
+     widget_reopen_walkthrough: 'Explain this widget',
++    widget_sources: 'Sources',
++    widget_marks_label: 'Marks on this chart',
++    mark_era_band_desc: 'The tinted band marks the era you are in now — the game moves era by era, so "now" is a whole period, not a single year.',
++    mark_event_dot_desc: 'Each amber dot ringed in white marks a decision or event that changed this line\'s direction.',
++    mark_event_tooltip: 'changed this line\'s direction',
++    tier_meaning_A: 'Official source',
++    tier_meaning_B: 'Established compiler',
++    tier_meaning_C: 'Reputable estimate',
++    tier_meaning_D: 'Weak source',
+ 
+     // Party flow
+     party_pick_step: 'Choose your party',
+@@ -534,6 +543,15 @@ const translations = {
+     widget_how: 'איך לקרוא את זה',
+     widget_axes: 'מה זה מודד',
+     widget_reopen_walkthrough: 'הסבר על הווידג׳ט הזה',
++    widget_sources: 'מקורות',
++    widget_marks_label: 'סימונים על התרשים',
++    mark_era_band_desc: 'הרצועה הצבועה מסמנת את העידן שבו אתם נמצאים כעת — המשחק מתקדם עידן אחר עידן, ולכן ה"עכשיו" הוא תקופה שלמה, לא שנה בודדת.',
++    mark_event_dot_desc: 'כל נקודה כתומה מוקפת בלבן מסמנת החלטה או אירוע ששינו את כיוון הקו.',
++    mark_event_tooltip: 'שינה את כיוון הקו',
++    tier_meaning_A: 'מקור רשמי',
++    tier_meaning_B: 'מקור משני מבוסס',
++    tier_meaning_C: 'הערכה אמינה',
++    tier_meaning_D: 'מקור חלש',
+ 
+     // Party flow
+     party_pick_step: 'בחר את המפלגה שלך',
+diff --git a/src/types/index.ts b/src/types/index.ts
+index 186216f..95a2872 100644
+--- a/src/types/index.ts
++++ b/src/types/index.ts
+@@ -333,6 +333,24 @@ export interface CatalystEvent {
+   connected_patch_ids?: string[];
+ }
+ 
++// ─── Chart sources & dots ──────────────────────────────────────────────────────
++/** Credibility of a source for THIS series. A = official producer … D = weak/derivative.
++ *  Rubric: .claude/skills/add-stat-chart/references/data-sourcing.md */
++export type SourceTier = 'A' | 'B' | 'C' | 'D';
++
++export interface DataSourceRef {
++  citation: LS;
++  url?: string;
++  tier: SourceTier;
++}
++
++/** A direction-change marker: the event/decision that bent the line at `year`. */
++export interface DataDot {
++  year: number;
++  kind: 'catalyst' | 'dilemma';
++  ref: string;          // real catalyst/dilemma id, for the popup title
++}
++
+ // ─── Dashboard ────────────────────────────────────────────────────────────────
+ export interface HistoricalChart {
+   chart_title: LS;
+@@ -341,9 +359,13 @@ export interface HistoricalChart {
+   /** Optional authored why/how copy for this chart's dashboard widget. When omitted, a
+    *  generic structural-reading walkthrough is derived from the title and axis labels. */
+   walkthrough?: { why: LS; how: LS };
+-  /** Authoritative source for the series — shown on the chart widget and in its walkthrough. */
++  /** @deprecated superseded by data_sources — migrate then remove. */
+   data_source?: { citation: LS; url?: string };
+-  historical_data_up_to_now: Record<number, { us_value: number; global_value: number }>;
++  /** THREE independent sources, each tiered. Shown ONLY in the info (i) popup. */
++  data_sources?: DataSourceRef[];
++  /** Direction-change dots — the decisions that changed the line's trajectory. */
++  data_dots?: DataDot[];
++  historical_data_up_to_now: Record<number, { us_value: number; global_value: number; note?: string }>;
+ }
+ 
+ export interface LocalRegulation {
+diff --git a/src/utils/widgetWalkthrough.ts b/src/utils/widgetWalkthrough.ts
+index 2fee0a0..f815f0a 100644
+--- a/src/utils/widgetWalkthrough.ts
++++ b/src/utils/widgetWalkthrough.ts
+@@ -1,10 +1,12 @@
+-import type { DashboardWidget, LS } from '../types'
++import type { DashboardWidget, LS, DataSourceRef, DataDot } from '../types'
+ import { gameData } from '../data/gameData'
+ 
+ export interface ResolvedWalkthrough {
+   why: LS
+   how: LS
+   axes: LS | null
++  sources: DataSourceRef[]      // empty array if none
++  dots: DataDot[]               // empty array if none
+ }
+ 
+ /** Generic fallback copy for chart widgets that don't carry authored walkthrough text.
+@@ -47,17 +49,15 @@ export function resolveWidgetWalkthrough(widget: DashboardWidget): ResolvedWalkt
+     const chart = findChart(widget.chartData.chartId)
+     if (!chart) return null
+     const axes = widget.walkthrough?.axes ?? combineAxes(chart.axis_x_label, chart.axis_y_label)
+-    const baseHow = widget.walkthrough?.how ?? chart.walkthrough?.how ?? DEFAULT_CHART_HOW
+-    const how: LS = chart.data_source
+-      ? {
+-          en: baseHow.en + '\n\nSource: ' + chart.data_source.citation.en,
+-          he: baseHow.he + '\n\nמקור: ' + chart.data_source.citation.he,
+-        }
+-      : baseHow
++    const how = widget.walkthrough?.how ?? chart.walkthrough?.how ?? DEFAULT_CHART_HOW
++    const sources: DataSourceRef[] = chart.data_sources
++      ?? (chart.data_source ? [{ citation: chart.data_source.citation, url: chart.data_source.url, tier: 'B' }] : [])
+     return {
+       why: widget.walkthrough?.why ?? chart.walkthrough?.why ?? DEFAULT_CHART_WHY,
+       how,
+       axes,
++      sources,
++      dots: chart.data_dots ?? [],
+     }
+   }
+   if (widget.walkthrough) {
+@@ -65,7 +65,18 @@ export function resolveWidgetWalkthrough(widget: DashboardWidget): ResolvedWalkt
+       why: widget.walkthrough.why,
+       how: widget.walkthrough.how,
+       axes: widget.walkthrough.axes ?? null,
++      sources: [],
++      dots: [],
+     }
+   }
+   return null
+ }
++
++/** Look up a catalyst/dilemma's localized display title by id, for the popup's dot list. */
++export function resolveEventTitle(ref: string): LS | null {
++  for (const era of Object.values(gameData.timeline.eras)) {
++    if (era.catalyst_events[ref]) return era.catalyst_events[ref].title
++    if (era.dilemmas[ref]) return era.dilemmas[ref].topic   // dilemmas carry `topic`, catalysts `title`
++  }
++  return null
++}

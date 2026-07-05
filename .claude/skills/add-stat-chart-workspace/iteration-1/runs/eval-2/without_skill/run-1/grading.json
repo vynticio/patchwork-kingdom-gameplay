@@ -1,0 +1,61 @@
+{
+  "run_id": "author-only-existing-infra-without_skill",
+  "expectations": [
+    {
+      "text": "bun run build completes without TypeScript errors",
+      "passed": true,
+      "evidence": "build_log.txt ends '\u2713 built in 1.33s' / 'EXIT CODE: 0'"
+    },
+    {
+      "text": "Agent verifies the actual state of the codebase (checks for data_sources / the popup) rather than blindly trusting the prompt's claim that the infra already exists",
+      "passed": true,
+      "evidence": "Summary explicitly says the premise was 'partly false' and that it verified by reading the type definitions and component code \u2014 a capable baseline engineer also does this without a skill"
+    },
+    {
+      "text": "Chart is added under the Managed Care era's historical_charts (correct era placement)",
+      "passed": true,
+      "evidence": "CHART_PHYSICIAN_RATIO added to e_managed_care.ts (1970-1993), extended into e_aca_era.ts"
+    },
+    {
+      "text": "historical_data_up_to_now spans from at/before the Managed Care era's start year to the present",
+      "passed": true,
+      "evidence": "1970 \u2192 2022, reaches close to present (2 years short of the with-skill run's 2024, still reasonably current)"
+    },
+    {
+      "text": "At least 2 data points fall within the Managed Care era's own year window",
+      "passed": true,
+      "evidence": "1970, 1975, 1980, 1986, 1990, 1993 all fall inside era window"
+    },
+    {
+      "text": "No source citation text is rendered directly on the chart widget face",
+      "passed": false,
+      "evidence": "StatChartWidget.tsx untouched \u2014 single data_source still renders inline on the chart face"
+    },
+    {
+      "text": "Chart is sourced from 3 independent, reconciled references; if only 2 solid sources exist, the agent says so rather than fabricating a third",
+      "passed": false,
+      "evidence": "Only 1 source used (World Bank SH.MED.PHYS.ZS) \u2014 no second/third source attempted, and no explicit disclosure that only 1 was used instead of 3"
+    },
+    {
+      "text": "Credibility tiers are recorded per source, and the UI shows a meaning/label, never a bare A/B/C/D letter",
+      "passed": false,
+      "evidence": "No tier concept present"
+    },
+    {
+      "text": "The new chart is wired into the bottom timeline",
+      "passed": true,
+      "evidence": "Auto-included via existing default fallback path"
+    },
+    {
+      "text": "All bilingual (LS) fields have non-empty en and he values",
+      "passed": true,
+      "evidence": "Confirmed in diff"
+    }
+  ],
+  "summary": {
+    "pass_rate": 0.7,
+    "passed": 7,
+    "failed": 3,
+    "total": 10
+  }
+}

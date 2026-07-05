@@ -1,0 +1,66 @@
+diff --git a/src/data/eras/e_aca_era.ts b/src/data/eras/e_aca_era.ts
+index 8b28344..1d3a505 100644
+--- a/src/data/eras/e_aca_era.ts
++++ b/src/data/eras/e_aca_era.ts
+@@ -45,6 +45,37 @@ export const E_ACA_ERA: Era = {
+           2019: { us_value: 5.6, global_value: 21 },
+         },
+       },
++      CHART_MATERNAL_MORT: {
++        chart_title: { en: 'US Maternal Mortality Rate (per 100,000 live births)', he: 'שיעור תמותת אימהות בארה"ב (לכל 100,000 לידות חי)' },
++        axis_x_label: { en: 'Year', he: 'שנה' },
++        axis_y_label: { en: 'Maternal Deaths per 100,000', he: 'מקרי מוות אימהיים לכל 100,000' },
++        walkthrough: {
++          why: {
++            en: "NCHS resumed publishing a national maternal mortality rate in 2018 after suspending it in 2007 — every US state had finally adopted a standardized 'pregnancy checkbox' on death certificates, making state-to-state and year-to-year counts comparable again for the first time in over a decade.",
++            he: "NCHS חידש את פרסום שיעור תמותת האימהות הלאומי ב-2018 לאחר שהשעה אותו ב-2007 — כל מדינה בארה\"ב אימצה לבסוף 'תיבת סימון הריון' סטנדרטית בתעודות פטירה, מה שהפך את הספירה בין מדינות ובין שנים להשוואה שוב לראשונה מזה יותר מעשור.",
++          },
++          how: {
++            en: "Lower is better on this chart. Because the reporting method changed in 2018, this chart deliberately starts there rather than splicing in pre-2018 figures that NCHS itself warns are not trend-comparable. Watch the 2021 spike — it is COVID-19, not a permanent structural shift.",
++            he: "נמוך יותר עדיף בגרף זה. מכיוון ששיטת הדיווח השתנתה ב-2018, גרף זה מתחיל בכוונה שם במקום לשלב נתונים מלפני 2018 ש-NCHS עצמו מזהיר שאינם ניתנים להשוואת מגמה. שימו לב לזינוק ב-2021 — זהו COVID-19, לא שינוי מבני קבוע.",
++          },
++        },
++        data_source: {
++          citation: {
++            en: 'CDC/NCHS National Vital Statistics System (NVSS), "Maternal Mortality Rates in the United States" annual Health E-Stat series (2018–2024 editions). NCHS explicitly advises against comparing rates from before and after the 2018 methodology change — see NVSS "Maternal Mortality: Evaluation of Changes."',
++            he: 'CDC/NCHS, מערכת הסטטיסטיקה החיונית הלאומית (NVSS), סדרת "שיעורי תמותת אימהות בארה"ב" (מהדורות 2018–2024). NCHS ממליץ במפורש לא להשוות שיעורים מלפני ואחרי שינוי המתודולוגיה של 2018.',
++          },
++          url: 'https://www.cdc.gov/nchs/maternal-mortality/index.htm',
++        },
++        historical_data_up_to_now: {
++          2018: { us_value: 17.4, global_value: 0 },
++          2019: { us_value: 20.1, global_value: 0 },
++          2020: { us_value: 23.8, global_value: 0 },
++          2021: { us_value: 32.9, global_value: 0 },
++          2022: { us_value: 22.3, global_value: 0 },
++          2023: { us_value: 18.6, global_value: 0 },
++          2024: { us_value: 17.9, global_value: 0 },
++        },
++      },
+       CHART_UNINSURED: {
+         chart_title: { en: 'Share of Americans Without Health Insurance (%)', he: 'חלק האמריקאים ללא ביטוח בריאות (%)' },
+         axis_x_label: { en: 'Year', he: 'שנה' },
+diff --git a/src/engine/selectors.ts b/src/engine/selectors.ts
+index a5fc5c6..1d0b301 100644
+--- a/src/engine/selectors.ts
++++ b/src/engine/selectors.ts
+@@ -431,8 +431,9 @@ export interface TimelineChartSeries {
+  * Returns every chart series currently in state.chartData, normalised to
+  * a shared 0–100 Y scale so they all render on one axis in the timeline.
+  *
+- * Infant mortality is INVERTED before normalisation so that the
+- * "healthier = higher" visual convention holds for every series.
++ * "Lower is better" series (infant mortality, maternal mortality) are INVERTED
++ * before normalisation — via each SERIES_CONFIG entry's `invert` flag — so the
++ * "healthier = higher" visual convention holds for every series on the shared axis.
+  *
+  * Only series that have ≥ 2 data points are included.
+  */
+@@ -455,6 +456,7 @@ export function selectTimelineChartSeries(state: GameState): TimelineChartSeries
+     { chartId: 'CHART_LIFE_EXP',    column: 'us_value',     color: '#f59e0b', labelSuffix: ' (US)' },
+     { chartId: 'CHART_LIFE_EXP',    column: 'global_value', color: '#6b7280', labelSuffix: ' (Global)' },
+     { chartId: 'CHART_INFANT_MORT', column: 'us_value',     color: '#f43f5e', labelSuffix: ' (US)', invert: true },
++    { chartId: 'CHART_MATERNAL_MORT', column: 'us_value',   color: '#ec4899', labelSuffix: ' (US)', invert: true },
+   ]
+ 
+   const results: TimelineChartSeries[] = []

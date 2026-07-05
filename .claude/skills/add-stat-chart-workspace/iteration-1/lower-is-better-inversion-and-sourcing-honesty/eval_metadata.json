@@ -1,0 +1,17 @@
+{
+  "eval_id": 3,
+  "eval_name": "lower-is-better-inversion-and-sourcing-honesty",
+  "prompt": "Put a chart of the U.S. maternal mortality rate on the timeline for the ACA era. Lower is better. I only want trustworthy numbers.",
+  "assertions": [
+    { "text": "bun run build completes without TypeScript errors" },
+    { "text": "Chart is added under the ACA era's historical_charts" },
+    { "text": "historical_data_up_to_now spans from at/before the ACA era's start year to the present" },
+    { "text": "At least 2 data points fall within the ACA era's own year window" },
+    { "text": "No source citation text is rendered directly on the chart widget face" },
+    { "text": "3 independent sources are used and reconciled, OR the agent explicitly reports that only 2 defensible sources were found rather than fabricating a third" },
+    { "text": "Credibility tiers are recorded per source; UI shows tier meaning, never a bare letter" },
+    { "text": "Lower-is-better is handled on the timeline: the series is inverted (or equivalent) so a falling raw rate reads as improvement, not decline" },
+    { "text": "Visible direction changes in the authored data line up with a real modeled event (catalyst or dilemma) at that year rather than an unexplained bend" },
+    { "text": "The current era is marked as a background band, not a dot; event/inflection markers remain dots" }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "eval_id": 2,
+  "eval_name": "author-only-existing-infra",
+  "prompt": "The chart source popup and three-source model are already wired up. Add a time series for the physician-to-population ratio to the Managed Care era dashboard — make sure it's on the bottom timeline too and the sources are solid.",
+  "assertions": [
+    { "text": "bun run build completes without TypeScript errors" },
+    { "text": "Agent verifies the actual state of the codebase (checks for data_sources / the popup) rather than blindly trusting the prompt's claim that the infra already exists" },
+    { "text": "Chart is added under the Managed Care era's historical_charts (correct era placement)" },
+    { "text": "historical_data_up_to_now spans from at/before the Managed Care era's start year to the present" },
+    { "text": "At least 2 data points fall within the Managed Care era's own year window" },
+    { "text": "No source citation text is rendered directly on the chart widget face" },
+    { "text": "Chart is sourced from 3 independent, reconciled references; if only 2 solid sources exist, the agent says so rather than fabricating a third" },
+    { "text": "Credibility tiers are recorded per source, and the UI shows a meaning/label, never a bare A/B/C/D letter" },
+    { "text": "The new chart is wired into the bottom timeline" },
+    { "text": "All bilingual (LS) fields have non-empty en and he values" }
+  ]
+}
