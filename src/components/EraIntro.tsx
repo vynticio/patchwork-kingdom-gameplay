@@ -89,6 +89,16 @@ export function EraIntro() {
       </button>
 
       <div className="w-full max-w-2xl">
+        {meta.media.heroImagePath && (
+          <div className="mb-4 border overflow-hidden aspect-[16/9]" style={{ borderColor: 'var(--era-accent)' }}>
+            <img
+              src={meta.media.heroImagePath}
+              alt={loc(meta.media.heroImageAlt)}
+              className="w-full h-full object-cover"
+              onError={(e) => { (e.target as HTMLImageElement).closest('div')!.style.display = 'none' }}
+            />
+          </div>
+        )}
         <div className="flex items-center gap-3 mb-6">
           <div className="font-mono text-xs text-ink-500 border border-ink-700 px-3 py-1">
             {t('era_label')} {state.currentEraIndex + 1} / {state.eraOrder.length}
