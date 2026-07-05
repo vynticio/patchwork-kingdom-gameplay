@@ -47,7 +47,7 @@ export const eraMeta: Record<string, EraDisplayMeta> = {
       gradientTo: '#0c0a09',
     },
     media: {
-      heroImagePath: null,
+      heroImagePath: '/images/eras/e_gilded_hero.jpg',
       heroImageAlt: { en: 'A Gilded Age factory floor, circa 1885', he: 'רצפת מפעל מהעידן המוזהב, בערך 1885' },
       ambientPlaylistUrl: null,
       keyFigureImages: [],
@@ -76,7 +76,7 @@ export const eraMeta: Record<string, EraDisplayMeta> = {
       gradientTo: '#09090b',
     },
     media: {
-      heroImagePath: null,
+      heroImagePath: '/images/eras/e_progressive_hero.jpg',
       heroImageAlt: { en: 'Progressive Era reformers meeting, circa 1910', he: "מפגש רפורמטורים מהעידן הפרוגרסיבי, בערך 1910" },
       ambientPlaylistUrl: null,
       keyFigureImages: [],
@@ -105,7 +105,7 @@ export const eraMeta: Record<string, EraDisplayMeta> = {
       gradientTo: '#09090b',
     },
     media: {
-      heroImagePath: null,
+      heroImagePath: '/images/eras/e_new_deal_hero.jpg',
       heroImageAlt: { en: 'New Deal-era public works project, 1935', he: 'פרויקט עבודות ציבוריות מתקופת הניו דיל, 1935' },
       ambientPlaylistUrl: null,
       keyFigureImages: [],
@@ -134,7 +134,7 @@ export const eraMeta: Record<string, EraDisplayMeta> = {
       gradientTo: '#09090b',
     },
     media: {
-      heroImagePath: null,
+      heroImagePath: '/images/eras/e_great_society_hero.jpg',
       heroImageAlt: { en: 'President Johnson signing Medicare legislation, 1965', he: "הנשיא ג'ונסון חותם על חקיקת מדיקר, 1965" },
       ambientPlaylistUrl: null,
       keyFigureImages: [],
@@ -163,7 +163,7 @@ export const eraMeta: Record<string, EraDisplayMeta> = {
       gradientTo: '#09090b',
     },
     media: {
-      heroImagePath: null,
+      heroImagePath: '/images/eras/e_managed_care_hero.jpg',
       heroImageAlt: { en: 'HMO brochure design, circa 1985', he: 'עיצוב חוברת HMO, בערך 1985' },
       ambientPlaylistUrl: null,
       keyFigureImages: [],
@@ -192,7 +192,7 @@ export const eraMeta: Record<string, EraDisplayMeta> = {
       gradientTo: '#09090b',
     },
     media: {
-      heroImagePath: null,
+      heroImagePath: '/images/eras/e_aca_era_hero.jpg',
       heroImageAlt: { en: 'Affordable Care Act signing ceremony, 2010', he: 'טקס חתימת חוק הטיפול הסביר, 2010' },
       ambientPlaylistUrl: null,
       keyFigureImages: [],
