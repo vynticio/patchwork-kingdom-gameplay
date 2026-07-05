@@ -77,11 +77,8 @@ export function Dashboard() {
           )}
         </div>
 
-        {/* Widget grid */}
-        <div
-          className="grid gap-3 auto-rows-[160px]"
-          style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))' }}
-        >
+        {/* Widget grid — one card per row on phones, auto-filled multi-column from sm up. */}
+        <div className="grid gap-3 auto-rows-[160px] grid-cols-1 sm:[grid-template-columns:repeat(auto-fill,minmax(280px,1fr))]">
           {metricWidget && (
             <MetricPanelWithPatches metricWidget={metricWidget} patchWidgets={patchWidgets} />
           )}

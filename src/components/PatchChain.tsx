@@ -128,13 +128,11 @@ export function PatchChain() {
   const svgH = Math.max(...colHeights, PAD * 2 + 44 + BOX_H)
   const svgW = PAD * 2 + ERA_ORDER_ALL.length * COL_W
 
-  // patchId → human label, for the mobile "leads to" chips
-  const patchLabel = (id: string): string => PATCH_DEPENDENCIES[id]?.label ?? id
-
   return (
     <div>
-      {/* Desktop / tablet: the evidence-board SVG (unchanged), hidden on phones */}
-      <div className="hidden md:block pk-corkboard overflow-x-auto p-3">
+      {/* The evidence-board SVG — shown at every size. On phones it overflows its container and
+          scrolls horizontally (drag sideways through the eras); on desktop it fits. */}
+      <div className="pk-corkboard overflow-x-auto p-3" style={{ WebkitOverflowScrolling: 'touch' }}>
         <svg
           width={svgW}
           height={svgH}
@@ -209,7 +207,11 @@ export function PatchChain() {
             })
           })}
 
-          {/* Patch → patch string (red yarn when confirmed, faint pencil-thread when only potential) */}
+          {/* Patch → patch string — investigation-board yarn strung pin-to-pin. Both ends anchor
+              at the pushpin on each box's CENTER-TOP, and the yarn sags downward between them like
+              real string hung between two pins. Red when the chain is confirmed (both files active),
+              faint pencil-thread when only potential. Boxes render AFTER this, so the pushpins sit
+              on top of the yarn ends — the string visibly goes in and out of the pins. */}
           {Object.entries(PATCH_DEPENDENCIES).map(([patchId, node]) => {
             if (!node.enables) return null
             const from = patchPositions[patchId]
@@ -217,28 +219,28 @@ export function PatchChain() {
             return node.enables.map(targetId => {
               const to = patchPositions[targetId]
               if (!to) return null
-              const x1 = from.x + BOX_W
-              const y1 = from.y + BOX_H / 2
-              const x2 = to.x
-              const y2 = to.y + BOX_H / 2
+              // Anchor at the center-top pin of each box.
+              const x1 = from.x + BOX_W / 2
+              const y1 = from.y
+              const x2 = to.x + BOX_W / 2
+              const y2 = to.y
               const isActive = activePatchIds.has(patchId) && activePatchIds.has(targetId)
-              const mx = (x1 + x2) / 2
-              const my = (y1 + y2) / 2 + stringJitter(patchId + targetId, 10)
+              // Gravity sag: the yarn dips below the two pins, deeper for longer spans.
+              const mx = (x1 + x2) / 2 + stringJitter(patchId + targetId, 6)
+              const sag = 20 + Math.abs(x2 - x1) * 0.05
+              const my = Math.max(y1, y2) + sag
               const color = isActive ? '#f43f5e' : '#9c8266'
               return (
-                <g key={`${patchId}-${targetId}`}>
-                  <path
-                    d={`M${x1},${y1} Q${mx},${my} ${x2},${y2}`}
-                    fill="none"
-                    stroke={color}
-                    strokeWidth={isActive ? 2 : 1.3}
-                    strokeDasharray={isActive ? undefined : '1 5'}
-                    strokeLinecap="round"
-                    opacity={isActive ? 0.9 : 0.75}
-                  />
-                  <circle cx={x1} cy={y1} r={2} fill={color} opacity={isActive ? 1 : 0.7} />
-                  <circle cx={x2} cy={y2} r={2} fill={color} opacity={isActive ? 1 : 0.7} />
-                </g>
+                <path
+                  key={`${patchId}-${targetId}`}
+                  d={`M${x1},${y1} Q${mx},${my} ${x2},${y2}`}
+                  fill="none"
+                  stroke={color}
+                  strokeWidth={isActive ? 2.4 : 1.4}
+                  strokeDasharray={isActive ? undefined : '1 5'}
+                  strokeLinecap="round"
+                  opacity={isActive ? 0.92 : 0.7}
+                />
               )
             })
           })}
@@ -356,111 +358,6 @@ export function PatchChain() {
             )
           })}
         </svg>
-      </div>
-
-      {/* Phones: vertical stacked chain — eras top-to-bottom */}
-      <div className="md:hidden pk-corkboard p-3 space-y-5">
-        {ERA_ORDER_ALL.map(eraId => {
-          const patches = byEra[eraId] ?? []
-          if (patches.length === 0) return null
-          const meta = eraMeta[eraId]
-          const accent = meta?.visualIdentity.accentColor ?? '#94a3b8'
-          return (
-            <section key={eraId}>
-              {/* Era header — washi-tape style */}
-              <div
-                className="inline-flex items-center gap-1.5 px-2 py-1 mb-2 font-mono text-[11px] font-bold tracking-wide"
-                style={{ backgroundColor: accent + '2b', border: `1px solid ${accent}cc`, color: accent }}
-              >
-                {meta?.icon ? <span>{meta.icon}</span> : null}
-                <span>{ERA_LABELS[eraId] ?? eraId}</span>
-              </div>
-
-              <div className="space-y-2">
-                {patches.map(pid => {
-                  const node = PATCH_DEPENDENCIES[pid]
-                  const isActive = activePatchIds.has(pid)
-                  const anchoredCats = catalystsByAnchorPatch[pid] ?? []
-                  return (
-                    <div key={pid} className="space-y-2">
-                      {/* Catalyst pills anchored above this patch */}
-                      {anchoredCats.map(cat => {
-                        const isEncountered = state.dashboardWidgets.some(
-                          w => w.id === `widget_catalyst_${cat.id}`,
-                        )
-                        const catActive = cat.connectedPatchIds.some(p => activePatchIds.has(p))
-                        return (
-                          <button
-                            key={cat.id}
-                            type="button"
-                            aria-label={`Open catalyst dossier: ${shortCatalystLabel(cat.titleEn)}`}
-                            disabled={!isEncountered}
-                            onClick={() =>
-                              isEncountered &&
-                              setSelectedCatalystId(selectedCatalystId === cat.id ? null : cat.id)
-                            }
-                            className={`w-full text-start flex items-center gap-2 px-2.5 py-1.5 border transition-colors ${
-                              catActive
-                                ? 'border-violet-400 bg-violet-950/40'
-                                : 'border-violet-700/60 bg-violet-950/20'
-                            } ${isEncountered ? 'hover:border-violet-300 cursor-pointer' : 'opacity-70 cursor-default'}`}
-                          >
-                            <span className="text-violet-300" aria-hidden="true">⚡</span>
-                            <span className="font-mono text-[10px] text-violet-300 flex-shrink-0">{cat.year}</span>
-                            <span className="font-mono text-[11px] font-bold text-violet-100 leading-tight">
-                              {shortCatalystLabel(cat.titleEn)}
-                            </span>
-                          </button>
-                        )
-                      })}
-
-                      {/* Patch card */}
-                      <div
-                        className={`flex border ${
-                          isActive
-                            ? 'border-rose-700 bg-rose-950/20'
-                            : 'border-dashed border-ink-700 bg-ink-900'
-                        }`}
-                      >
-                        <div
-                          className="w-1 flex-shrink-0"
-                          style={{ backgroundColor: isActive ? '#f43f5e' : accent }}
-                        />
-                        <div className="flex-1 min-w-0 p-2.5">
-                          <div className={`font-mono text-[9px] tracking-wide ${isActive ? 'text-rose-300' : 'text-ink-500'}`}>
-                            {pid}
-                          </div>
-                          <div className={`font-mono text-xs font-bold leading-tight ${isActive ? 'text-white' : 'text-ink-200'}`}>
-                            {node?.label}
-                          </div>
-                          {node?.enables && node.enables.length > 0 && (
-                            <div className="mt-1.5 flex flex-wrap gap-1">
-                              {node.enables.map(targetId => {
-                                const chainActive = isActive && activePatchIds.has(targetId)
-                                return (
-                                  <span
-                                    key={targetId}
-                                    className={`font-mono text-[9px] px-1.5 py-0.5 border ${
-                                      chainActive
-                                        ? 'border-rose-700 text-rose-300'
-                                        : 'border-ink-700 text-ink-500'
-                                    }`}
-                                  >
-                                    → {patchLabel(targetId)}
-                                  </span>
-                                )
-                              })}
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-                  )
-                })}
-              </div>
-            </section>
-          )
-        })}
       </div>
 
       {/* Legend */}

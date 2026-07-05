@@ -12,7 +12,8 @@ import { widgetHasWalkthrough } from '../../utils/widgetWalkthrough'
 const sizeClasses: Record<string, string> = {
   small: 'col-span-1 row-span-1',
   medium: 'col-span-1 row-span-2',
-  large: 'col-span-2 row-span-2',
+  // One column on phones (each card its own row); two columns from sm up.
+  large: 'col-span-1 sm:col-span-2 row-span-2',
 }
 
 const sourceColors: Record<string, string> = {
