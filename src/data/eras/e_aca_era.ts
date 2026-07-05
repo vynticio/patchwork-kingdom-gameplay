@@ -305,6 +305,7 @@ export const E_ACA_ERA: Era = {
                 he: "P_ERISA_PREEMPTION פיצל את האינטרסים הבריאותיים של העבודה — איגודים בתוכניות מעסיקים גדולים כבר היו מבודדים משוק הבורסה, מה שהפחית את תמריצם להילחם על אפשרות ציבורית שעיקרה עזרה לעובדים לא-מאוגדים.",
               },
               is_correct: true,
+              is_correct_if_patch_present: 'P_ERISA_PREEMPTION',
             },
             {
               thesis_id: 'lc_po_b',
@@ -338,6 +339,7 @@ export const E_ACA_ERA: Era = {
                 he: "P_FEE_FOR_SERVICE נעל את הכנסת הרופאים לתעריפים מסחריים לפי פרוצדורה — אפשרות ציבורית המשלמת תעריפי מדיקר (80 סנט לדולר) הייתה מכווצת ישירות את הכנסות הרופאים דרך אותה לוגיקת חיוב שהפכה שכר-לשירות כל כך משתלם.",
               },
               is_correct: true,
+              is_correct_if_patch_present: 'P_FEE_FOR_SERVICE',
             },
             {
               thesis_id: 'mp_po_b',
@@ -379,6 +381,7 @@ export const E_ACA_ERA: Era = {
                 he: "P_ERISA_PREEMPTION בנה את הדומיננטיות של מבטחים פרטיים בכיסוי הממומן על ידי המעסיק לתוך החוק הפדרלי — אפשרות ציבורית שמאיימת על שוק זה הייתה פוגעת בחפיר הרגולטורי שארי'סא יצרה סביב מגזר הביטוח הרווחי ביותר.",
               },
               is_correct: true,
+              is_correct_if_patch_present: 'P_ERISA_PREEMPTION',
             },
             {
               thesis_id: 'pi_po_c',
@@ -404,6 +407,7 @@ export const E_ACA_ERA: Era = {
                 he: "P_DUAL_SYSTEM נתן למדינות שליטה על זכאות מדיקייד — מדינות שהשאירו את מדיקייד צר השאירו מאגרים גדולים של תושבים עניים-כמעט ללא ביטוח, מה שיצר שווקי בורסה דקים שבהם מבטחים פרטיים לא יכלו לתמחר פרמיות אקטוארית.",
               },
               is_correct: true,
+              is_correct_if_patch_present: 'P_DUAL_SYSTEM',
             },
             {
               thesis_id: 'ph_po_b',
@@ -570,6 +574,7 @@ export const E_ACA_ERA: Era = {
                 he: "P_FEE_FOR_SERVICE מבנה את הכנסות בית החולים סביב נפח מטופלים מבוטחים — מודל תשלום שהפך טיפול ללא פיצוי להפסד ישיר במאזן ולא לעלות חברתית משותפת, ומיקסם את החשיפה כאשר פער הכיסוי התרחב.",
               },
               is_correct: true,
+              is_correct_if_patch_present: 'P_FEE_FOR_SERVICE',
             },
             {
               thesis_id: 'mp_mo_b',
@@ -603,6 +608,7 @@ export const E_ACA_ERA: Era = {
                 he: "P_DUAL_SYSTEM — החלטת 1965 לבנות מדיקייד כשותפות פדרלית-ממלכתית עם זכאות שנקבעת על ידי המדינה — הייתה יסוד הנשיאה החוקתי שפסיקת רוברטס חיזקה: הקונגרס תמיד חלק שליטת מדיקייד עם המדינות, אז לכפות אותן עכשיו חרגה מסמכותו.",
               },
               is_correct: true,
+              is_correct_if_patch_present: 'P_DUAL_SYSTEM',
             },
             {
               thesis_id: 'pi_mo_b',
@@ -636,6 +642,7 @@ export const E_ACA_ERA: Era = {
                 he: "P_DUAL_SYSTEM שיבץ את שיקול דעת המדינה על זכאות מדיקייד לתוך המבנה המייסד של התוכנית — 45 שנים של מדינות שקובעות סף הכנסה משלהן הפכו מבחינה מבנית לצפוי שמדינות עם תמריצים פוליטיים לשמור את מדיקייד צר ינצלו את האפשרות הזו כאשר ההרחבה תהפוך לוולונטרית.",
               },
               is_correct: true,
+              is_correct_if_patch_present: 'P_DUAL_SYSTEM',
             },
             {
               thesis_id: 'ph_mo_b',
@@ -742,6 +749,7 @@ export const E_ACA_ERA: Era = {
                 he: "P_ERISA_PREEMPTION נעל כיסוי מבוסס-מעסיק למסגרת פדרלית שהעדיפה יחסי העסקה גדולים ויציבים — עובדי ג'יג ועצמאיים, שהוצאו מהגנות ERISA, לא היו ניתנים מבחינה מבנית לאירגון ולכן לא היו מוגנים על ידי מיקוח איגודי.",
               },
               is_correct: true,
+              is_correct_if_patch_present: 'P_ERISA_PREEMPTION',
             },
             {
               thesis_id: 'lc_mn_b',
@@ -775,6 +783,7 @@ export const E_ACA_ERA: Era = {
                 he: "P_ERISA_PREEMPTION שמר על עובדים בריאים בקופות מעסיק יציבות — שוק הבורסה ירש רק את אלה שנשארו מחוץ לכיסוי המעסיק, קופה חולה ופחות יציבה באופן שיטתי שדרשה את המנדט להישאר בת-קיימא אקטוארית.",
               },
               is_correct: true,
+              is_correct_if_patch_present: 'P_ERISA_PREEMPTION',
             },
             {
               thesis_id: 'mp_mn_b',

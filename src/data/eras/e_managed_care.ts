@@ -303,6 +303,7 @@ export const E_MANAGED_CARE: Era = {
                 he: 'טלאי WAGE_FREEZE_TAX נעל הטבות בריאות לתוך קשר התעסוקה — כך שמי ששלט במבנה ה-HMO שלט במה שהטבות המשא ומתן של העובדים יכלו לרכוש בפועל.',
               },
               is_correct: true,
+              is_correct_if_patch_present: 'P_WAGE_FREEZE_TAX',
             },
             {
               thesis_id: 'lc_hmo_b',
@@ -336,6 +337,7 @@ export const E_MANAGED_CARE: Era = {
                 he: 'טלאי FEE_FOR_SERVICE הפך את הכנסת הרופא לבלתי נפרדת מנפח ההליכים — HMOs רווחיים איימו על זרם הכנסה זה על ידי החלפת בדיקת ניצול בשיקול דעת קליני.',
               },
               is_correct: true,
+              is_correct_if_patch_present: 'P_FEE_FOR_SERVICE',
             },
             {
               thesis_id: 'mp_hmo_b',
@@ -369,6 +371,7 @@ export const E_MANAGED_CARE: Era = {
                 he: 'טלאי EMPLOYER_TIE יצר שוק שבוי של קבוצות מעסיקים — HMOs רווחיים יכלו להתחרות על אותן קבוצות באמצעות הון של וול סטריט כדי להוריד את תעריפי הפרמיה הלא רווחיים לפני בניית שליטה בשוק.',
               },
               is_correct: true,
+              is_correct_if_patch_present: 'P_EMPLOYER_TIE',
             },
             {
               thesis_id: 'pi_hmo_b',
@@ -402,6 +405,7 @@ export const E_MANAGED_CARE: Era = {
                 he: 'טלאי DUAL_SYSTEM כבר ביסס את העיקרון שהשווקים הפרטיים, לא ראיות ציבוריות, קובעים את תנאי ארגון שירותי הבריאות האמריקאי.',
               },
               is_correct: true,
+              is_correct_if_patch_present: 'P_DUAL_SYSTEM',
             },
             {
               thesis_id: 'ph_hmo_b',
@@ -508,6 +512,7 @@ export const E_MANAGED_CARE: Era = {
                 he: 'טלאי WAGE_FREEZE_TAX הפך הטבות בריאות למעסיק לצורת פיצוי מרכזית — הגנות פנסיה מ-ERISA נחשבו לדחופות באותה מידה, ולכן האיגודים קיבלו פטור בריאות כמחיר להבטחת זכויות הבשלת פנסיה.',
               },
               is_correct: true,
+              is_correct_if_patch_present: 'P_WAGE_FREEZE_TAX',
             },
             {
               thesis_id: 'lc_erisa_b',
@@ -541,6 +546,7 @@ export const E_MANAGED_CARE: Era = {
                 he: 'טלאי EMPLOYER_TIE העביר את רוב הכיסוי הפרטי לתוכניות בחסות מעסיק — ברגע שאותן תוכניות ביטחו עצמן והפעילו פטור ERISA, מנדטים ממלכתיים שרופאים לובבו להם הפכו לבלתי אכיפים מבחינה משפטית כנגד סוג התוכנית הדומיננטי.',
               },
               is_correct: true,
+              is_correct_if_patch_present: 'P_EMPLOYER_TIE',
             },
             {
               thesis_id: 'mp_erisa_b',
@@ -574,6 +580,7 @@ export const E_MANAGED_CARE: Era = {
                 he: 'טלאי EMPLOYER_TIE יצר כוחות עבודה לאומיים המועסקים על ידי חברות רב-ממלכתיות — שמירה על 50 מבני הטבות שונים לכוח עבודה אחד הייתה בלתי אפשרית מבחינה ניהולית, מה שהפך פטור פדרלי אחיד לבעל ערך רב יותר מכל ניצחון ממלכתי בודד.',
               },
               is_correct: true,
+              is_correct_if_patch_present: 'P_EMPLOYER_TIE',
             },
             {
               thesis_id: 'pi_erisa_b',
@@ -607,6 +614,7 @@ export const E_MANAGED_CARE: Era = {
                 he: 'טלאי EMPLOYER_TIE ו-WAGE_FREEZE_TAX יחד הפכו תוכניות בחסות מעסיק לכלי הכיסוי הדומיננטי עבור מבוגרים בגיל עבודה — פטור הסמכות הממלכתית על אותן תוכניות פירושו אובדן טווח רגולטורי על רוב האוכלוסייה המבוטחת.',
               },
               is_correct: true,
+              is_correct_if_patch_present: 'P_EMPLOYER_TIE',
             },
             {
               thesis_id: 'ph_erisa_b',
@@ -741,6 +749,7 @@ export const E_MANAGED_CARE: Era = {
                 he: 'טלאי EMPLOYER_TIE קשר את כיסוי הבריאות לתעסוקה עצמה — כלומר עובדים שעשו שביתה, פוטרו או שינו עבודות איבדו כיסוי, מה שנתן למעסיקים מנוף מבני על פעולת העבודה שהאיגודים היו צריכים לשבור.',
               },
               is_correct: true,
+              is_correct_if_patch_present: 'P_EMPLOYER_TIE',
             },
             {
               thesis_id: 'lc_cc_b',
@@ -774,6 +783,7 @@ export const E_MANAGED_CARE: Era = {
                 he: 'טלאי FEE_FOR_SERVICE הגן על הכנסת הרופא תחת Medicare — הבריתות האזוריות בחוק ביטחון הבריאות היו מחליפות את משא ומתן העמלות האינדיבידואלי בכוח רכישה קולקטיבי שרופאים לא יכלו לנהל סביבו משא ומתן.',
               },
               is_correct: true,
+              is_correct_if_patch_present: 'P_FEE_FOR_SERVICE',
             },
             {
               thesis_id: 'mp_cc_b',
@@ -840,6 +850,7 @@ export const E_MANAGED_CARE: Era = {
                 he: 'טלאי DUAL_SYSTEM ביסס שתשלום יחיד בלתי אפשרי פוליטית בארה"ב — כיסוי אוניברסלי דרך כל כלי היה ניתן להשגה יותר מהמערכת הציבורית המושלמת, וכמעט 40 מיליון ללא ביטוח היה משבר מיידי שלא יכול היה לחכות לתנאים אידיאליים.',
               },
               is_correct: true,
+              is_correct_if_patch_present: 'P_DUAL_SYSTEM',
             },
             {
               thesis_id: 'ph_cc_b',

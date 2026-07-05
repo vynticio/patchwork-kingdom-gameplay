@@ -307,6 +307,7 @@ export const E_GREAT_SOCIETY: Era = {
                 he: "מערכת הביטוח מבוסס-המעסיק כבר לימדה את האיגודים שעלויות רפואיות אינן ניתנות לשליטה ללא מגבלות מבניות — עשורים של משא ומתן על הטבות בריאות הראו שתמחור הספקים קובע את התקרה שלו עצמו.",
               },
               is_correct: true,
+              is_correct_if_patch_present: 'P_WAGE_FREEZE_TAX',
             },
             {
               thesis_id: 'lc_pc_b',
@@ -340,6 +341,7 @@ export const E_GREAT_SOCIETY: Era = {
                 he: "הרופאים ארגנו את עצמם למונופול מקצועי דרך חוקי רישוי ממלכתיים — לא היה מאגר עבודה חלופי, ולכן חרם רופאים על מדיקר היה הופך את התוכנית לחסרת משמעות.",
               },
               is_correct: true,
+              is_correct_if_patch_present: 'P_FLEXNER_MONOPOLY',
             },
             {
               thesis_id: 'mp_pc_b',
@@ -406,6 +408,7 @@ export const E_GREAT_SOCIETY: Era = {
                 he: "טלאי הביטוח מבוסס-המעסיק כבר יצר עשור של נתונים על אינפלציית עלויות שכר-לשירות בלתי מבוקרת — כלכלני HEW יכלו לדמות את המסלול מכיוון שכבר קרה בשווקים פרטיים.",
               },
               is_correct: true,
+              is_correct_if_patch_present: 'P_WAGE_FREEZE_TAX',
             },
             {
               thesis_id: 'ph_pc_b',
