@@ -167,9 +167,8 @@ export function EraIntro() {
           </p>
 
           <div
-            className="font-mono text-xs uppercase"
+            className="pk-flick font-mono text-xs uppercase"
             style={{
-              animation: 'pkFlick 2.4s ease-in-out .8s infinite',
               marginTop: 50,
               letterSpacing: '.4em',
               color: accent,

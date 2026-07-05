@@ -128,17 +128,21 @@ body { background-color: #08182d; margin: 0; }
   pointer-events: none;
 }
 
-/* Use .pk-ken-burns / .pk-ken-burns-alt classes instead of inline animation strings, so prefers-reduced-motion works. */
+/* Use .pk-ken-burns / .pk-ken-burns-alt / .pk-flick classes instead of inline animation strings, so prefers-reduced-motion works. */
 .pk-ken-burns {
   animation: pkKen 22s ease-in-out infinite alternate;
 }
 .pk-ken-burns-alt {
   animation: pkKen2 24s ease-in-out infinite alternate;
 }
+.pk-flick {
+  animation: pkFlick 2.4s ease-in-out .8s infinite;
+}
 
 @media (prefers-reduced-motion: reduce) {
   .pk-ken-burns,
   .pk-ken-burns-alt,
+  .pk-flick,
   .pk-grain {
     animation: none;
   }
