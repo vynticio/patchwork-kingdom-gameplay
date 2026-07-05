@@ -24,7 +24,7 @@ export function EraIntro() {
     return (
       <div
         dir={dir}
-        className="relative min-h-screen overflow-hidden cursor-pointer select-none"
+        className="relative min-h-screen overflow-hidden cursor-pointer select-none pk-scene-frame"
         onClick={() => setCinematicDone(true)}
         style={{ backgroundColor: hasScene ? 'transparent' : sceneCfg.skyColor }}
       >
@@ -75,11 +75,16 @@ export function EraIntro() {
             className="font-mono text-[10px]"
             style={{ letterSpacing: '.28em', color: '#9c8f76' }}
           >
-            {filmYear} / 24fps · LIVE
+            <span dir="ltr" style={{ unicodeBidi: 'isolate' }}>
+              {filmYear} / 24fps · LIVE
+            </span>
           </span>
         </div>
 
-        {/* Corner ticks */}
+        {/* Corner ticks — viewfinder-style decorative framing, intentionally fixed
+            to the visual (LTR) corners regardless of `dir`. Like a camera/film
+            HUD overlay, this is not text-flow content, so it does not mirror
+            with reading direction. */}
         <div
           style={{
             position: 'absolute', top: 14, left: 14, width: 16, height: 16, opacity: 0.5,
