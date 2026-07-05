@@ -3,6 +3,7 @@ import { useGame } from '../store/GameContext';
 import { eraMeta } from '../data/eraMeta';
 import { SCENE_DATA } from '../remotion/sceneData';
 import { SCENE_CONFIGS } from '../remotion/sceneConfig';
+import { hideImageContainerOnError } from '../utils/assetPaths';
 
 export function EraIntro() {
   const { state, dispatch, t, loc, currentEra, actions } = useGame();
@@ -95,7 +96,7 @@ export function EraIntro() {
               src={meta.media.heroImagePath}
               alt={loc(meta.media.heroImageAlt)}
               className="w-full h-full object-cover"
-              onError={(e) => { (e.target as HTMLImageElement).closest('div')!.style.display = 'none' }}
+              onError={hideImageContainerOnError}
             />
           </div>
         )}

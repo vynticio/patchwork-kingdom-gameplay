@@ -3,7 +3,7 @@ import { useGame } from '../store/GameContext'
 import { GlossaryText } from '../utils/glossary'
 import { parties } from '../data/playerConfig'
 import type { PartyId } from '../types'
-import { getDilemmaImagePath } from '../utils/assetPaths'
+import { getDilemmaImagePath, hideImageContainerOnError } from '../utils/assetPaths'
 
 export function PartyPick() {
   const { state, currentDilemma, dispatch, t, loc } = useGame()
@@ -49,7 +49,7 @@ export function PartyPick() {
             src={getDilemmaImagePath(currentDilemma.id)}
             alt=""
             className="w-full h-full object-cover"
-            onError={(e) => { (e.target as HTMLImageElement).closest('div')!.style.display = 'none' }}
+            onError={hideImageContainerOnError}
           />
         </div>
         <div className="font-mono text-xs text-ink-500 uppercase tracking-widest mb-2">
