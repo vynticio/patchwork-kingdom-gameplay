@@ -90,7 +90,6 @@ export interface CharacterEvolution {
   meta_vibe: LS;
   symptom_hint: LS;
   avatar_emoji: string;
-  deduction_challenge: DeductionChallenge;
 }
 
 export interface Character {

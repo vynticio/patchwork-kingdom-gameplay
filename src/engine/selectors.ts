@@ -1,11 +1,10 @@
 import type { GameState, LS, EntityNode, EntityEdge, EraEventRef, InstitutionalEntity, RelationType, PartyId, PartyPosition } from '../types';
-import type { Era, Dilemma, Player, Character, CharacterEvolution, CatalystEvent } from '../types';
+import type { Era, Dilemma, Player, CatalystEvent } from '../types';
 import { gameData } from '../data/gameData';
 import { institutionalEntities } from '../data/orgs';
 import { parties } from '../data/playerConfig';
 import { glossaryTermUnlockEra } from '../data/glossary';
 import { PATCH_DEPENDENCIES } from '../data/patches';
-import { scoreDeduction } from './scoring';
 import { parseEraYears } from '../utils/eraYears';
 
 /**
@@ -111,41 +110,6 @@ export function selectActivePatchDetails(state: GameState): PatchDetail[] {
     }
   }
   return details;
-}
-
-export interface CharacterWithEvolution {
-  character: Character;
-  evolution: CharacterEvolution;
-  hasAnswered: boolean;
-  answeredCorrectly: boolean | null;
-}
-
-export function selectCharactersForCurrentEra(state: GameState): CharacterWithEvolution[] {
-  const era = selectCurrentEra(state);
-  const eraId = selectCurrentEraId(state);
-
-  // Characters are scoped to the current dilemma, not all era dilemmas
-  const currentDilemma = selectCurrentDilemma(state);
-  const involvedIds = currentDilemma
-    ? [...new Set(currentDilemma.characters_involved)]
-    : [];
-
-  return involvedIds.flatMap(charId => {
-    const character = gameData.registry.characters[charId];
-    const evolution = character?.evolution_history[eraId];
-    if (!character || !evolution) return [];
-
-    const answeredOptionId = state.characterAnswers[charId];
-    let answeredCorrectly: boolean | null = null;
-    if (answeredOptionId) {
-      const option = evolution.deduction_challenge.options.find(
-        o => o.thesis_id === answeredOptionId
-      );
-      answeredCorrectly = scoreDeduction(option, state.activePatchIds);
-    }
-
-    return [{ character, evolution, hasAnswered: !!answeredOptionId, answeredCorrectly }];
-  });
 }
 
 export function selectIsLastDilemma(state: GameState): boolean {

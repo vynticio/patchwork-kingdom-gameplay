@@ -14,7 +14,6 @@ import {
   selectNextVoter,
   selectSortedPlayers,
   selectActivePatchDetails,
-  selectCharactersForCurrentEra,
   selectIsLastDilemma,
   selectIsLastEra,
   selectViewingEra,
@@ -27,7 +26,6 @@ import {
   selectCatalystChainNodes,
   selectPatchNameById,
   type PatchDetail,
-  type CharacterWithEvolution,
   type EraListItem,
   type TimelineEvent,
   type TimelineChartSeries,
@@ -51,7 +49,6 @@ interface GameContextValue {
   nextVoter: Player | null;
   sortedPlayers: Player[];
   activePatchDetails: PatchDetail[];
-  charactersForEra: CharacterWithEvolution[];
   isLastDilemma: boolean;
   isLastEra: boolean;
   activeGlossaryTermData: GlossaryTerm | null;
@@ -125,7 +122,6 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
     nextVoter: selectNextVoter(state),
     sortedPlayers: selectSortedPlayers(state),
     activePatchDetails: selectActivePatchDetails(state),
-    charactersForEra: selectCharactersForCurrentEra(state),
     isLastDilemma: selectIsLastDilemma(state),
     isLastEra: selectIsLastEra(state),
     activeGlossaryTermData: state.activeGlossaryTerm
