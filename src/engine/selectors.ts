@@ -1,7 +1,8 @@
-import type { GameState, LS, EntityNode, EntityEdge, EraEventRef, InstitutionalEntity, RelationType } from '../types';
+import type { GameState, LS, EntityNode, EntityEdge, EraEventRef, InstitutionalEntity, RelationType, PartyId, PartyPosition } from '../types';
 import type { Era, Dilemma, Player, Character, CharacterEvolution, CatalystEvent } from '../types';
 import { gameData } from '../data/gameData';
 import { institutionalEntities } from '../data/orgs';
+import { parties } from '../data/playerConfig';
 import { glossaryTermUnlockEra } from '../data/glossary';
 import { PATCH_DEPENDENCIES } from '../data/patches';
 import { scoreDeduction } from './scoring';
@@ -252,112 +253,65 @@ export function selectPatchNameById(): Record<string, LS> {
   return map;
 }
 
-// ─── Entity Graph ─────────────────────────────────────────────────────────────
-const nodeColors: Record<string, string> = {
-  era:          '#374151',
-  patch:        '#f43f5e',
-  character:    '#f59e0b',
-  organization: '#3b82f6',
-  catalyst:     '#8b5cf6',
+export interface PartyDossierEntry {
+  eraId: string
+  dilemmaId: string
+  topic: LS
+  chosenOptionId: string
+  ownOptionId: string
+  won: boolean
+  allies: PartyId[]
+  opponents: PartyId[]
 }
 
-export function selectEntityGraph(state: GameState): { nodes: EntityNode[]; edges: EntityEdge[] } {
-  const nodes: EntityNode[] = []
-  const edges: EntityEdge[] = []
-  const nodeSet = new Set<string>()
-
-  const addNode = (node: EntityNode) => {
-    if (!nodeSet.has(node.id)) {
-      nodes.push(node)
-      nodeSet.add(node.id)
-    }
+/**
+ * Per-party track record across every resolved dilemma with `party_positions` — who this
+ * party allied with or opposed, dilemma by dilemma. This is where "evolution across eras"
+ * lives; the main graph stays cumulative and does not carry these as permanent edges.
+ */
+export function selectAllPartyDossiers(state: GameState): Record<PartyId, PartyDossierEntry[]> {
+  const result: Record<PartyId, PartyDossierEntry[]> = {
+    labor_consumer: [],
+    medical_profession: [],
+    private_industry: [],
+    public_health: [],
   }
+  const active = new Set(state.activePatchIds)
 
-  // Era nodes — one per completed/current era
   for (let i = 0; i <= state.currentEraIndex; i++) {
     const eraId = state.eraOrder[i]
     const era = gameData.timeline.eras[eraId]
     if (!era) continue
-    addNode({
-      id: `era_${eraId}`,
-      type: 'era',
-      label: era.name,
-      color: nodeColors.era,
-      eraIndex: i,
-    })
-  }
 
-  // Widget-derived nodes (patches, characters, catalysts)
-  for (const widget of state.dashboardWidgets) {
-    const eraIndex = widget.unlockedAtEraIndex
+    for (const dilemma of Object.values(era.dilemmas)) {
+      if (!active.has(dilemma.historical_truth_node.structural_debt_generated.patch_id)) continue
+      if (!dilemma.party_positions) continue
 
-    if (widget.type === 'patch_card' && widget.patchData) {
-      addNode({
-        id: `patch_${widget.patchData.patch_id}`,
-        type: 'patch',
-        label: widget.title,
-        color: nodeColors.patch,
-        eraIndex,
-      })
-      edges.push({
-        id: `edge_patch_era_${widget.patchData.patch_id}`,
-        source: `patch_${widget.patchData.patch_id}`,
-        target: `era_${state.eraOrder[eraIndex]}`,
-        type: 'patch_enables_patch',
-        weight: 2,
-      })
-    }
+      const chosenId = dilemma.historical_truth_node.historical_choice_id
+      const entries = Object.entries(dilemma.party_positions) as [PartyId, PartyPosition][]
 
-    if (widget.type === 'catalyst_card') {
-      addNode({
-        id: `catalyst_${widget.sourceId}`,
-        type: 'catalyst',
-        label: widget.title,
-        color: nodeColors.catalyst,
-        eraIndex,
-      })
-      edges.push({
-        id: `edge_catalyst_era_${widget.sourceId}`,
-        source: `catalyst_${widget.sourceId}`,
-        target: `era_${state.eraOrder[eraIndex]}`,
-        type: 'catalyst_in_era',
-        weight: 1,
-      })
-    }
-  }
-
-  // Patch-enables-patch edges from deduction challenge prerequisites
-  for (const eraData of Object.values(gameData.timeline.eras)) {
-    for (const dilemma of Object.values(eraData.dilemmas)) {
-      const debt = dilemma.historical_truth_node.structural_debt_generated
-      for (const charId of dilemma.characters_involved) {
-        const character = gameData.registry.characters[charId]
-        if (!character) continue
-        for (const evolution of Object.values(character.evolution_history)) {
-          for (const option of evolution.deduction_challenge.options) {
-            if (option.is_correct_if_patch_present) {
-              const depPatch = `patch_${option.is_correct_if_patch_present}`
-              const thisPatch = `patch_${debt.patch_id}`
-              if (nodeSet.has(depPatch) && nodeSet.has(thisPatch)) {
-                const edgeId = `edge_chain_${option.is_correct_if_patch_present}_${debt.patch_id}`
-                if (!edges.some(e => e.id === edgeId)) {
-                  edges.push({
-                    id: edgeId,
-                    source: depPatch,
-                    target: thisPatch,
-                    type: 'patch_enables_patch',
-                    weight: 3,
-                  })
-                }
-              }
-            }
-          }
-        }
+      for (const [partyId, pos] of entries) {
+        const allies = entries
+          .filter(([pid, p]) => pid !== partyId && p.advocated_option_id === pos.advocated_option_id)
+          .map(([pid]) => pid)
+        const opponents = entries
+          .filter(([pid, p]) => pid !== partyId && p.advocated_option_id !== pos.advocated_option_id)
+          .map(([pid]) => pid)
+        result[partyId].push({
+          eraId,
+          dilemmaId: dilemma.id,
+          topic: dilemma.topic,
+          chosenOptionId: chosenId,
+          ownOptionId: pos.advocated_option_id,
+          won: pos.advocated_option_id === chosenId,
+          allies,
+          opponents,
+        })
       }
     }
   }
 
-  return { nodes, edges }
+  return result
 }
 
 // ─── Timeline Events ──────────────────────────────────────────────────────────
@@ -554,6 +508,9 @@ export const RELATION_COLORS: Record<RelationType, string> = {
 }
 
 function resolveEntityNode(id: string, eraId: string, eraIndex: number): EntityNode | null {
+  if (id.startsWith('PARTY_')) {
+    return buildPartyNode(id.slice('PARTY_'.length).toLowerCase() as PartyId)
+  }
   if (id.startsWith('C_')) {
     const char = gameData.registry.characters[id]
     if (!char) return null
@@ -563,6 +520,7 @@ function resolveEntityNode(id: string, eraId: string, eraIndex: number): EntityN
       id: `char_${id}`,
       type: isOrg ? 'organization' : 'character',
       label: evo?.displayed_name ?? { en: id, he: id },
+      sublabel: evo?.meta_vibe,
       emoji: evo?.avatar_emoji,
       color: isOrg ? '#3b82f6' : '#f59e0b',
       eraIndex,
@@ -575,10 +533,34 @@ function resolveEntityNode(id: string, eraId: string, eraIndex: number): EntityN
     id: `org_${id}`,
     type: 'organization',
     label: ent.name,
+    sublabel: ent.interest,
     emoji: ent.emoji,
     color,
     eraIndex,
   }
+}
+
+function buildPartyNode(partyId: PartyId): EntityNode {
+  const party = parties.find(p => p.id === partyId)!
+  return {
+    id: `party_${partyId}`,
+    type: 'party',
+    label: party.name,
+    sublabel: party.description,
+    emoji: party.icon,
+    color: party.color,
+    eraIndex: 0,
+  }
+}
+
+/** Finds the law node (if any) revealed alongside a dilemma's relationships — the "what
+ *  actually got enacted" anchor for deriving party support/opposition edges. */
+function findLawNodeId(rels: { from: string; to: string }[]): string | null {
+  for (const r of rels) {
+    if (r.from.startsWith('LAW_')) return `org_${r.from}`
+    if (r.to.startsWith('LAW_')) return `org_${r.to}`
+  }
+  return null
 }
 
 /**
@@ -594,6 +576,7 @@ export function selectOrgEntityGraph(state: GameState): { nodes: EntityNode[]; e
   const nodeSet = new Set<string>()
   const edgeSet = new Set<string>()
   const active = new Set(state.activePatchIds)
+  let partiesAdded = false
 
   const add = (n: EntityNode | null) => {
     if (n && !nodeSet.has(n.id)) { nodes.push(n); nodeSet.add(n.id) }
@@ -607,7 +590,8 @@ export function selectOrgEntityGraph(state: GameState): { nodes: EntityNode[]; e
     for (const dilemma of Object.values(era.dilemmas)) {
       if (!active.has(dilemma.historical_truth_node.structural_debt_generated.patch_id)) continue
 
-      for (const rel of dilemma.revealed_relationships ?? []) {
+      const revealedRels = dilemma.revealed_relationships ?? []
+      for (const rel of revealedRels) {
         const a = resolveEntityNode(rel.from, eraId, i)
         const b = resolveEntityNode(rel.to, eraId, i)
         if (!a || !b) continue
@@ -623,6 +607,38 @@ export function selectOrgEntityGraph(state: GameState): { nodes: EntityNode[]; e
           relationType: rel.type,
           weight: 1.5,
         })
+      }
+
+      // Party spine: the 4 parties are always-present once any dilemma has taken a position —
+      // not edge-driven like the org/law satellites. See the "spine vs satellite" appearance
+      // rule in docs/plans/2026-07-01-entity-graph-recap-intent.md.
+      if (dilemma.party_positions && !partiesAdded) {
+        for (const p of parties) add(buildPartyNode(p.id))
+        partiesAdded = true
+      }
+
+      // Derived party -> law edges: which parties backed the option that actually became law.
+      // Only fires for dilemmas that reveal a LAW_* relationship this same pass.
+      if (dilemma.party_positions) {
+        const lawNodeId = findLawNodeId(revealedRels)
+        if (lawNodeId && nodeSet.has(lawNodeId)) {
+          const chosenId = dilemma.historical_truth_node.historical_choice_id
+          for (const [partyId, pos] of Object.entries(dilemma.party_positions) as [PartyId, PartyPosition][]) {
+            const relType: RelationType = pos.advocated_option_id === chosenId ? 'supported' : 'opposed'
+            const partyNodeId = `party_${partyId}`
+            const edgeId = `partylaw_${partyId}_${lawNodeId}`
+            if (edgeSet.has(edgeId)) continue
+            edgeSet.add(edgeId)
+            edges.push({
+              id: edgeId,
+              source: partyNodeId,
+              target: lawNodeId,
+              type: 'entity_relationship',
+              relationType: relType,
+              weight: 1.5,
+            })
+          }
+        }
       }
     }
   }

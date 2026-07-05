@@ -4,12 +4,13 @@ import { useForceSimulation } from '../../hooks/useForceSimulation'
 import { useElementWidth } from '../../hooks/useElementWidth'
 import { clamp } from '../../utils/responsive'
 import { RELATION_COLORS } from '../../engine/selectors'
-import type { DashboardWidget, EntityNode, RelationType } from '../../types'
+import { parties } from '../../data/playerConfig'
+import type { DashboardWidget, EntityNode, RelationType, PartyId } from '../../types'
 
 const NODE_RADIUS = 18
 
 export function EntityGraphWidget({ widget: _widget }: { widget: DashboardWidget }) {
-  const { orgEntityGraph, loc, t } = useGame()
+  const { orgEntityGraph, partyDossiers, loc, t } = useGame()
   const { nodes, edges } = orgEntityGraph
   const [selectedNode, setSelectedNode] = useState<EntityNode | null>(null)
 
@@ -182,6 +183,42 @@ export function EntityGraphWidget({ widget: _widget }: { widget: DashboardWidget
                   </div>
                 </div>
               )}
+              {selectedNode.type === 'party' && (() => {
+                const partyId = selectedNode.id.replace('party_', '') as PartyId
+                const timeline = partyDossiers[partyId] ?? []
+                if (timeline.length === 0) return null
+                const partyLabel = (pid: PartyId) => {
+                  const p = parties.find(x => x.id === pid)
+                  return p ? loc(p.name) : pid
+                }
+                return (
+                  <div className="mt-1 border-t border-ink-800 pt-1">
+                    <div className="font-mono text-[10px] text-ink-500 uppercase tracking-widest mb-0.5">
+                      {t('entity_dossier_label')}
+                    </div>
+                    <div className="flex flex-col gap-1 max-h-32 overflow-y-auto">
+                      {timeline.map(entry => (
+                        <div key={entry.dilemmaId} className="font-mono text-[10px]">
+                          <div className="text-ink-300 truncate">{loc(entry.topic)}</div>
+                          <div className="text-ink-500 truncate">
+                            {entry.allies.length > 0 && (
+                              <span className="text-emerald-500">
+                                {t('entity_dossier_with')} {entry.allies.map(partyLabel).join(', ')}
+                              </span>
+                            )}
+                            {entry.allies.length > 0 && entry.opponents.length > 0 && ' · '}
+                            {entry.opponents.length > 0 && (
+                              <span className="text-rose-400">
+                                {t('entity_dossier_against')} {entry.opponents.map(partyLabel).join(', ')}
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )
+              })()}
             </div>
             <button
               className="ms-auto font-mono text-xs text-ink-600 hover:text-ink-400 flex-shrink-0"

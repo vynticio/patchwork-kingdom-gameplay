@@ -224,6 +224,7 @@ export const E_PROGRESSIVE: Era = {
       characters_involved: [],
       revealed_relationships: [
         { from: 'ORG_AMA', to: 'IG_BUSINESS', type: 'affiliated' },
+        { from: 'PARTY_MEDICAL_PROFESSION', to: 'ORG_AMA', type: 'affiliated' },
       ],
       the_historical_dilemma: {
         en: "Year: 1916. The American Association for Labor Legislation proposes a model bill for compulsory health insurance — covering all workers earning under $1,200/year. Germany has had it since 1883. Britain since 1911. The AMA initially supports it, then reverses. The insurance industry calls it \"un-American.\" World War I begins, and anything German becomes politically toxic. State legislatures in New York, Massachusetts, and California consider the bill. What happened in real history?",

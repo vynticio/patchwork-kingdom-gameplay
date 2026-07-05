@@ -298,6 +298,9 @@ const translations = {
     relation_profited_from: 'profited from',
     relation_blocked: 'blocked',
     entity_relationships_label: 'Relationships',
+    entity_dossier_label: 'Track record',
+    entity_dossier_with: 'with',
+    entity_dossier_against: 'against',
   },
   he: {
     // App
@@ -596,6 +599,9 @@ const translations = {
     relation_profited_from: 'הרוויח/ה מ',
     relation_blocked: 'חסם/ה',
     entity_relationships_label: 'קשרים',
+    entity_dossier_label: 'רקורד',
+    entity_dossier_with: 'עם',
+    entity_dossier_against: 'נגד',
   },
 } as const;
 

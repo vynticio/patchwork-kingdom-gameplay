@@ -488,6 +488,7 @@ export const E_NEW_DEAL: Era = {
       characters_involved: [],
       revealed_relationships: [
         { from: 'IG_LABOR', to: 'ORG_BLUE_CROSS', type: 'supported' },
+        { from: 'PARTY_LABOR_CONSUMER', to: 'IG_LABOR', type: 'affiliated' },
       ],
       the_historical_dilemma: {
         en: "Year: 1943. The War Labor Board has frozen wages to control wartime inflation. But health benefits were excluded from the freeze definition. The IRS now must rule: are employer-paid health premiums taxable income for employees? If yes, the wartime benefit boom slows. If no, employer insurance becomes permanently advantaged over cash wages. What did the IRS rule?",

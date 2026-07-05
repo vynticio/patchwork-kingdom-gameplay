@@ -191,6 +191,9 @@ export interface InstitutionalEntity {
   kind: InstitutionalEntityKind;
   name: LS;
   emoji: string;
+  /** One-line constant structural interest — what this entity's position is served by,
+   *  independent of era. Shown as the entity-graph node's sublabel. */
+  interest: LS;
   /** Eras in which this entity is shown on the dashboard, with a short era-specific blurb. */
   presence: Record<string, { role: LS; blurb: LS }>;   // keyed by eraId
   /** For laws: the patch this statute produced, to link cards to the structural-debt chain. */
@@ -258,7 +261,7 @@ export interface DashboardWidget {
 }
 
 // ─── Entity Graph ─────────────────────────────────────────────────────────────
-export type EntityNodeType = 'character' | 'organization' | 'patch' | 'catalyst' | 'era'
+export type EntityNodeType = 'character' | 'organization' | 'patch' | 'catalyst' | 'era' | 'party'
 
 export interface EntityNode {
   id: string
@@ -281,7 +284,7 @@ export type RelationType =
   | 'affiliated' | 'profited_from' | 'blocked';
 
 export interface EntityRelationship {
-  from: string;   // 'C_*' (registry character) | 'ORG_*|IG_*|POL_*|LAW_*' (orgs.ts)
+  from: string;   // 'C_*' (registry character) | 'ORG_*|IG_*|POL_*|LAW_*' (orgs.ts) | 'PARTY_*' (PartyId, uppercased)
   to: string;
   type: RelationType;
   label?: LS;      // optional override; else the type's i18n label is used
