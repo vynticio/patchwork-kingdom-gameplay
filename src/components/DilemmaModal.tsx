@@ -5,12 +5,14 @@ import { WorldComparison } from './WorldComparison'
 import { parties } from '../data/playerConfig'
 import { getMetricConfig } from '../data/metrics'
 import { scoreVote, scorePartyVote } from '../engine/scoring'
+import { getDilemmaImagePath } from '../utils/assetPaths'
+import { eraMeta } from '../data/eraMeta'
 import type { StakeLevel } from '../types'
 
 const STAKE_BADGE: Record<StakeLevel, string> = { hedge: 'HEDGE', commit: 'COMMIT', allin: 'ALL-IN' }
 
 function RevealScreen() {
-  const { state, dispatch, actions, t, loc, currentDilemma, isLastDilemma } = useGame()
+  const { state, dispatch, actions, t, loc, currentEra, currentDilemma, isLastDilemma } = useGame()
 
   if (!currentDilemma) return null
   const truth = currentDilemma.historical_truth_node
@@ -20,6 +22,47 @@ function RevealScreen() {
   return (
     <Layout>
       <div className="max-w-2xl mx-auto px-4 py-8 pb-24">
+
+        {/* ── Photo band / seal / headline ─────────────────────────── */}
+        {(() => {
+          const meta = eraMeta[currentEra.id] ?? eraMeta['E_GILDED']
+          const winningOption = currentDilemma.options[truth.historical_choice_id]
+          return (
+            <div className="relative h-[240px] sm:h-[310px] overflow-hidden mb-6">
+              <div
+                className="pk-ken-burns absolute inset-0"
+                style={{
+                  backgroundImage: `url(${getDilemmaImagePath(currentDilemma.id)})`,
+                  backgroundSize: 'cover',
+                  backgroundPosition: 'center 28%',
+                  filter: 'saturate(.4) contrast(1.06) brightness(.58)',
+                }}
+              />
+              <div className="absolute inset-0" style={{ background: meta.visualIdentity.accentColor, mixBlendMode: 'color', opacity: 0.4 }} />
+              <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(5,3,1,.5) 0%, rgba(5,3,1,.15) 34%, rgba(6,4,2,.8) 78%, #0c0a09 100%)' }} />
+              <div className="absolute inset-0 pk-grain" />
+
+              <div
+                className="absolute top-4 right-4 sm:top-6 sm:right-8 w-20 h-20 sm:w-[100px] sm:h-[100px] rounded-full flex flex-col items-center justify-center text-center"
+                style={{ border: `2px solid ${meta.visualIdentity.accentColor}88`, color: meta.visualIdentity.accentColor, boxShadow: 'inset 0 0 24px rgba(0,0,0,.5)' }}
+              >
+                <div className="absolute inset-1.5 rounded-full" style={{ border: `1px solid ${meta.visualIdentity.accentColor}88` }} />
+                <div className="font-mono text-[8px] tracking-[0.24em]">HISTORICAL</div>
+                <div className="font-bold text-sm my-0.5" style={{ fontFamily: "'Playfair Display', serif" }}>RECORD</div>
+                <div className="font-mono text-[8px] tracking-[0.24em]">{currentDilemma.year}</div>
+              </div>
+
+              <div className="absolute left-4 right-4 sm:left-8 sm:right-8 bottom-4">
+                <div className="font-mono text-[10px] sm:text-[11px] tracking-[0.34em] uppercase" style={{ color: meta.visualIdentity.accentColor }}>
+                  ✦ {hasPartyPositions ? t('reveal_what_won') : t('what_happened')}
+                </div>
+                <h2 className="font-bold leading-tight text-white mt-2" style={{ fontFamily: "'Playfair Display', serif", fontSize: 30, textShadow: '0 2px 16px rgba(0,0,0,.9)' }}>
+                  {loc(winningOption.title)}
+                </h2>
+              </div>
+            </div>
+          )
+        })()}
 
         {/* ── Party positions ─────────────────────────────────────── */}
         {hasPartyPositions && (
