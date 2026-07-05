@@ -657,13 +657,13 @@ export const characters: Record<string, Character> = {
         avatar_emoji: '🏥',
         meta_vibe: { en: 'Hospital Corporatizer', he: 'מאגד בתי חולים' },
         symptom_hint: {
-          en: 'He was a heart surgeon who noticed Medicare paid better than private insurance. In 1968 he took the Hospital Corporation of America public on the NYSE.',
-          he: 'הוא היה מנתח לב שהבחין שמדיקר שילם טוב יותר מביטוח פרטי. ב-1968 הוא העביר את תאגיד בתי החולים של אמריקה להנפקה ציבורית בבורסת ניו יורק.',
+          en: 'He was a heart surgeon who noticed Medicare paid better than private insurance. He founded the Hospital Corporation of America in 1968 and took it public the next year.',
+          he: 'הוא היה מנתח לב שהבחין שמדיקר שילם טוב יותר מביטוח פרטי. הוא ייסד את תאגיד בתי החולים של אמריקה ב-1968 והעביר אותו להנפקה ציבורית בשנה שלאחר מכן.',
         },
         deduction_challenge: {
           question: {
-            en: 'HCA was founded 3 years after Medicare and went public on the NYSE in 1968. Which New Deal era patch best explains why Medicare created an extraordinary profit opportunity for investor-owned hospital chains?',
-            he: 'HCA נוסדה 3 שנים לאחר מדיקר ועברה להנפקה ציבורית ב-1968. איזה טלאי מעידן הניו דיל מסביר מדוע מדיקר יצר הזדמנות רווח יוצאת דופן לרשתות בתי חולים בבעלות משקיעים?',
+            en: 'HCA was founded 3 years after Medicare and went public on the NYSE in 1969. Which New Deal era patch best explains why Medicare created an extraordinary profit opportunity for investor-owned hospital chains?',
+            he: 'HCA נוסדה 3 שנים לאחר מדיקר ועברה להנפקה ציבורית ב-1969. איזה טלאי מעידן הניו דיל מסביר מדוע מדיקר יצר הזדמנות רווח יוצאת דופן לרשתות בתי חולים בבעלות משקיעים?',
           },
           options: [
             {

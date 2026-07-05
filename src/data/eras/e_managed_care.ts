@@ -94,8 +94,8 @@ export const E_MANAGED_CARE: Era = {
               reg_id: 'TN_COLUMBIA_HCA',
               title: { en: 'Columbia/HCA — 343 Hospitals at Peak', he: 'Columbia/HCA — 343 בתי חולים בשיא' },
               impact_description: {
-                en: "Columbia Healthcare and HCA merge in 1994 to form Columbia/HCA — at its peak the largest private employer in the US. CEO Rick Scott resigns in 1997 amid a $1.7 billion Medicare fraud investigation — the largest healthcare fraud settlement in US history at the time.",
-                he: "קולומביה הלת'קר ו-HCA מתמזגות ב-1994 ליצירת Columbia/HCA — בשיאה המעסיק הפרטי הגדול ביותר בארה\"ב. המנכ\"ל ריק סקוט מתפטר ב-1997 בעיצומה של חקירת הונאת מדיקר בשווי 1.7 מיליארד דולר — הסדר הונאת שירותי הבריאות הגדול ביותר בהיסטוריה האמריקאית באותה עת.",
+                en: "Columbia Healthcare and HCA merge in 1994 to form Columbia/HCA — at its peak one of the largest hospital operators in the country. CEO Rick Scott resigns in 1997 amid a $1.7 billion Medicare fraud investigation — the largest healthcare fraud settlement in US history at the time.",
+                he: "קולומביה הלת'קר ו-HCA מתמזגות ב-1994 ליצירת Columbia/HCA — בשיאה אחת מרשתות בתי החולים הגדולות במדינה. המנכ\"ל ריק סקוט מתפטר ב-1997 בעיצומה של חקירת הונאת מדיקר בשווי 1.7 מיליארד דולר — הסדר הונאת שירותי הבריאות הגדול ביותר בהיסטוריה האמריקאית באותה עת.",
               },
             },
           ],
@@ -124,8 +124,8 @@ export const E_MANAGED_CARE: Era = {
               reg_id: 'WA_CLINTONCARE_LAUNCH',
               title: { en: "Clinton Health Security Act — First Presentation (1993)", he: 'חוק ביטחון הבריאות של קלינטון — מצגת ראשונה (1993)' },
               impact_description: {
-                en: "Hillary Clinton presents the 1,342-page Health Security Act to Congress. The bill uses 'managed competition' — private insurance competing within regulated health alliances. The Heritage Foundation proposed a nearly identical framework in 1989. It will receive zero Republican votes.",
-                he: "הילרי קלינטון מציגה לקונגרס את חוק ביטחון הבריאות בן 1,342 העמודים. הצעת החוק משתמשת ב'תחרות מנוהלת' — ביטוח פרטי המתחרה בתוך ברית בריאות מוסדרת. קרן הריטג' הציעה מסגרת כמעט זהה ב-1989. היא לא תקבל שום קולות רפובליקניים.",
+                en: "Hillary Clinton presents the 1,342-page Health Security Act to Congress. The bill uses 'managed competition' — private insurance competing within regulated health alliances. The Heritage Foundation had proposed its own mandate-based framework in 1989 — different in structure, but built on the same individual-mandate idea. The bill will die without ever reaching a floor vote.",
+                he: "הילרי קלינטון מציגה לקונגרס את חוק ביטחון הבריאות בן 1,342 העמודים. הצעת החוק משתמשת ב'תחרות מנוהלת' — ביטוח פרטי המתחרה בתוך ברית בריאות מוסדרת. קרן הריטג' הציעה מסגרת מבוססת-מנדט משלה ב-1989 — שונה במבנה, אך בנויה על אותו רעיון של מנדט יחיד. הצעת החוק תמות מבלי להגיע אי פעם להצבעה במליאה.",
               },
             },
           ],
@@ -192,8 +192,8 @@ export const E_MANAGED_CARE: Era = {
       title: { en: 'BULLETIN: Nixon Signs the HMO Act', he: 'עדכון: ניקסון חותם על חוק ה-HMO' },
       year: 1973,
       narrative_context: {
-        en: "February 1971: Nixon aide John Ehrlichman briefs the president on a new idea — 'Health Maintenance Organizations.' The key feature, Ehrlichman explains on tape: they profit by keeping people healthy and providing less care. 'That's the right kind of incentive,' Nixon responds. December 29, 1973: Nixon signs the HMO Act, requiring employers with 25+ workers to offer an HMO option. The Act provides federal grants and overrides state laws restricting HMOs. Within the bill lies a critical structural choice: it allows for-profit HMOs to compete alongside non-profits. The Kaiser Permanente model — 30 years old, non-profit, with a demonstrated track record — is the template. But the Act's standards were written so strictly that Kaiser itself initially doesn't qualify. The structural irony: the legislation named after the non-profit model accidentally advantages the for-profit version.",
-        he: "פברואר 1971: הסייע של ניקסון ג'ון ארליכמן מבריף את הנשיא על רעיון חדש — 'ארגוני שמירת בריאות.' התכונה המרכזית, ארליכמן מסביר על קלטת: הם מרוויחים על ידי שמירה על בריאות אנשים ומתן פחות טיפול. 'זה הסוג הנכון של תמריץ,' ניקסון משיב. 29 בדצמבר 1973: ניקסון חותם על חוק ה-HMO, המחייב מעסיקים עם 25+ עובדים להציע אפשרות HMO. החוק מספק מענקים פדרליים ומבטל חוקי מדינה המגבילים HMOs. בתוך הצעת החוק טמונה בחירה מבנית קריטית: היא מאפשרת ל-HMOs למטרות-רווח להתחרות לצד ארגונים לא-למטרות-רווח. מודל קייזר פרמננטה — בן 30, לא-למטרות-רווח, עם רקורד מוכח — הוא התבנית. אבל תקני החוק נכתבו בצורה כה קפדנית עד שקייזר עצמה אינה עומדת בתחילה בתנאי. האירוניה המבנית: החקיקה הנקראת על שם המודל הלא-למטרות-רווח מעדיפה בטעות את הגרסה למטרות-רווח.",
+        en: "February 1971: Nixon aide John Ehrlichman briefs the president on a new idea — 'Health Maintenance Organizations.' The key feature, Ehrlichman explains on tape: they profit by keeping people healthy and providing less care. 'Fine,' Nixon responds — 'not bad.' It's Ehrlichman who names the logic: 'the incentives run the right way.' December 29, 1973: Nixon signs the HMO Act, requiring employers with 25+ workers to offer an HMO option. The Act provides federal grants and overrides state laws restricting HMOs. Within the bill lies a critical structural choice: it allows for-profit HMOs to compete alongside non-profits. The Kaiser Permanente model — 30 years old, non-profit, with a demonstrated track record — is the template. But the Act's standards were written so strictly that Kaiser itself initially doesn't qualify. The structural irony: the legislation named after the non-profit model accidentally advantages the for-profit version.",
+        he: "פברואר 1971: הסייע של ניקסון ג'ון ארליכמן מבריף את הנשיא על רעיון חדש — 'ארגוני שמירת בריאות.' התכונה המרכזית, ארליכמן מסביר על קלטת: הם מרוויחים על ידי שמירה על בריאות אנשים ומתן פחות טיפול. 'בסדר,' ניקסון משיב — 'לא רע.' ארליכמן הוא זה שמנסח את ההיגיון: 'התמריצים פועלים בכיוון הנכון.' 29 בדצמבר 1973: ניקסון חותם על חוק ה-HMO, המחייב מעסיקים עם 25+ עובדים להציע אפשרות HMO. החוק מספק מענקים פדרליים ומבטל חוקי מדינה המגבילים HMOs. בתוך הצעת החוק טמונה בחירה מבנית קריטית: היא מאפשרת ל-HMOs למטרות-רווח להתחרות לצד ארגונים לא-למטרות-רווח. מודל קייזר פרמננטה — בן 30, לא-למטרות-רווח, עם רקורד מוכח — הוא התבנית. אבל תקני החוק נכתבו בצורה כה קפדנית עד שקייזר עצמה אינה עומדת בתחילה בתנאי. האירוניה המבנית: החקיקה הנקראת על שם המודל הלא-למטרות-רווח מעדיפה בטעות את הגרסה למטרות-רווח.",
       },
       widget_unlock: {
         widget_id: 'WIDGET_HEALTH_GDP',
@@ -684,8 +684,8 @@ export const E_MANAGED_CARE: Era = {
         { from: 'ORG_AMA', to: 'IG_LABOR', type: 'opposed' },
       ],
       the_historical_dilemma: {
-        en: "Year: 1993. The Clinton Health Security Act proposes universal coverage through 'managed competition' — everyone joins regional health alliances that purchase from competing private insurers; individual mandate; employer mandate. The Heritage Foundation proposed nearly the same framework in 1989. Every major interest group initially signals openness. Then the industry coalitions mobilize. What actually happened?",
-        he: 'שנה: 1993. חוק ביטחון הבריאות של קלינטון מציע כיסוי אוניברסלי דרך "תחרות מנוהלת" — כולם מצטרפים לברית בריאות אזורית שרוכשת ממבטחים פרטיים מתחרים; מנדט יחיד; מנדט מעסיק. קרן הריטג\' הציעה כמעט אותה מסגרת ב-1989. כל קבוצת אינטרס ראשית מסמנת פתיחות תחילה. ואחר כך קואליציות התעשייה מגייסות. מה קרה בפועל?',
+        en: "Year: 1993. The Clinton Health Security Act proposes universal coverage through 'managed competition' — everyone joins regional health alliances that purchase from competing private insurers; individual mandate; employer mandate. The Heritage Foundation had floated an individual-mandate framework of its own in 1989. Every major interest group initially signals openness. Then the industry coalitions mobilize. What actually happened?",
+        he: 'שנה: 1993. חוק ביטחון הבריאות של קלינטון מציע כיסוי אוניברסלי דרך "תחרות מנוהלת" — כולם מצטרפים לברית בריאות אזורית שרוכשת ממבטחים פרטיים מתחרים; מנדט יחיד; מנדט מעסיק. קרן הריטג\' הציעה מסגרת מבוססת-מנדט יחיד משלה כבר ב-1989. כל קבוצת אינטרס ראשית מסמנת פתיחות תחילה. ואחר כך קואליציות התעשייה מגייסות. מה קרה בפועל?',
       },
       options: {
         O_PASS_CLINTONCARE: {
@@ -722,8 +722,8 @@ export const E_MANAGED_CARE: Era = {
         public_health: {
           advocated_option_id: 'O_PASS_CLINTONCARE',
           rationale: {
-            en: 'Forty-six million uninsured Americans by 1993 constituted a public health emergency the AIDS crisis had made undeniable. The Health Security Act\'s prevention provisions, community health center funding, and mandated mental health and substance abuse coverage addressed longstanding public health priorities. Surgeon General Joycelyn Elders championed the bill openly. The public health community saw defeat of the bill as a catastrophic missed opportunity.',
-            he: '46 מיליון אמריקאים ללא ביטוח עד 1993 היוו מצב חירום של בריאות הציבור שמשבר האיידס הפך לבלתי ניתן להכחשה. הוראות המניעה של חוק ביטחון הבריאות, מימון מרכזי הבריאות הקהילתיים וכיסוי בריאות נפש ושימוש בסמים המנודה טיפלו בסדרי עדיפויות ארוכי שנים של בריאות הציבור. מנכ"ל שירותי הבריאות Joycelyn Elders אמצה את הצעת החוק בגלוי. קהילת בריאות הציבור ראתה בתבוסת הצעת החוק הזדמנות שהוחמצה באופן קטסטרופלי.',
+            en: 'Nearly forty million uninsured Americans by 1993 — over 15% of the country — constituted a public health emergency the AIDS crisis had made undeniable. The Health Security Act\'s prevention provisions, community health center funding, and mandated mental health and substance abuse coverage addressed longstanding public health priorities. Surgeon General Joycelyn Elders championed the bill openly. The public health community saw defeat of the bill as a catastrophic missed opportunity.',
+            he: 'כמעט 40 מיליון אמריקאים ללא ביטוח עד 1993 — למעלה מ-15% מהמדינה — היוו מצב חירום של בריאות הציבור שמשבר האיידס הפך לבלתי ניתן להכחשה. הוראות המניעה של חוק ביטחון הבריאות, מימון מרכזי הבריאות הקהילתיים וכיסוי בריאות נפש ושימוש בסמים המנודה טיפלו בסדרי עדיפויות ארוכי שנים של בריאות הציבור. מנכ"ל שירותי הבריאות Joycelyn Elders אמצה את הצעת החוק בגלוי. קהילת בריאות הציבור ראתה בתבוסת הצעת החוק הזדמנות שהוחמצה באופן קטסטרופלי.',
           },
         },
       },
@@ -836,8 +836,8 @@ export const E_MANAGED_CARE: Era = {
             {
               thesis_id: 'ph_cc_a',
               text: {
-                en: 'The DUAL_SYSTEM patch had established that single-payer was politically impossible in the US — universal coverage through any vehicle was more achievable than the perfect public system, and 46 million uninsured was an immediate crisis that could not wait for ideal conditions.',
-                he: 'טלאי DUAL_SYSTEM ביסס שתשלום יחיד בלתי אפשרי פוליטית בארה"ב — כיסוי אוניברסלי דרך כל כלי היה ניתן להשגה יותר מהמערכת הציבורית המושלמת, ו-46 מיליון ללא ביטוח היה משבר מיידי שלא יכול היה לחכות לתנאים אידיאליים.',
+                en: 'The DUAL_SYSTEM patch had established that single-payer was politically impossible in the US — universal coverage through any vehicle was more achievable than the perfect public system, and nearly 40 million uninsured was an immediate crisis that could not wait for ideal conditions.',
+                he: 'טלאי DUAL_SYSTEM ביסס שתשלום יחיד בלתי אפשרי פוליטית בארה"ב — כיסוי אוניברסלי דרך כל כלי היה ניתן להשגה יותר מהמערכת הציבורית המושלמת, וכמעט 40 מיליון ללא ביטוח היה משבר מיידי שלא יכול היה לחכות לתנאים אידיאליים.',
               },
               is_correct: true,
             },

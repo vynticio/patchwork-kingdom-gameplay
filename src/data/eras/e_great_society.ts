@@ -5,8 +5,8 @@ export const E_GREAT_SOCIETY: Era = {
   name: { en: 'The Great Society', he: 'החברה הגדולה' },
   years: '1960 – 1968',
   theme_description: {
-    en: "JFK is assassinated. LBJ weaponizes grief and his extraordinary Senate mastery to pass Medicare and Medicaid — the first public insurance programs in American history. But the price of AMA acquiescence is no price controls. Medicare costs 300% of projections within five years. The structural debt compounds silently.",
-    he: "קנדי נרצח. ג'ונסון ממנף אבל ושליטה יוצאת דופן בסנאט להעביר מדיקר ומדיקייד — תוכניות הביטוח הציבוריות הראשונות בהיסטוריה האמריקאית. אבל המחיר לקבלת ה-AMA הוא ללא פיקוח מחירים. מדיקר עולה 300% מהתחזיות תוך חמש שנים. החוב המבני מצטבר בשקט.",
+    en: "JFK is assassinated. LBJ weaponizes grief and his extraordinary Senate mastery to pass Medicare and Medicaid — the first public insurance programs in American history. But the price of AMA acquiescence is no price controls. Hospital spending runs far past every projection — by 1990, Medicare hospital costs reach $67 billion against the $9 billion forecast made in 1965. The structural debt compounds silently.",
+    he: "קנדי נרצח. ג'ונסון ממנף אבל ושליטה יוצאת דופן בסנאט להעביר מדיקר ומדיקייד — תוכניות הביטוח הציבוריות הראשונות בהיסטוריה האמריקאית. אבל המחיר לקבלת ה-AMA הוא ללא פיקוח מחירים. הוצאות בתי החולים חורגות הרחק מכל תחזית — עד 1990, עלויות האשפוז של מדיקר מגיעות ל-67 מיליארד דולר לעומת התחזית של 9 מיליארד דולר שנקבעה ב-1965. החוב המבני מצטבר בשקט.",
   },
 
   era_dashboard: {
@@ -57,8 +57,8 @@ export const E_GREAT_SOCIETY: Era = {
         },
         walkthrough: {
           why: {
-            en: 'The gap between actual cost (blue line) and original projection (gray line) is the structural debt made visible. Medicare costs 300% of projections within 5 years — because the fee-for-service compromise gave physicians a blank check.',
-            he: 'הפער בין העלות בפועל (קו כחול) לתחזית המקורית (קו אפור) הוא החוב המבני שנעשה גלוי. מדיקר עולה 300% מהתחזיות תוך 5 שנים — מכיוון שפשרת שכר-לשירות נתנה לרופאים צ\'ק ריק.',
+            en: 'The gap between actual cost (blue line) and original projection (gray line) is the structural debt made visible. By 1990, Medicare hospital costs reach $67 billion against the $9 billion forecast made in 1965 — because the fee-for-service compromise gave physicians a blank check.',
+            he: 'הפער בין העלות בפועל (קו כחול) לתחזית המקורית (קו אפור) הוא החוב המבני שנעשה גלוי. עד 1990, עלויות האשפוז של מדיקר מגיעות ל-67 מיליארד דולר לעומת התחזית של 9 מיליארד דולר שנקבעה ב-1965 — מכיוון שפשרת שכר-לשירות נתנה לרופאים צ\'ק ריק.',
           },
           how: {
             en: 'Watch the gap widen each year. The notes show Medicare\'s share of the entire federal budget: from 0.4% in 1966 to over 1% by 1968. By 1980 it will be 4.5% of the budget; by 2000, 11%. The UCR decision made in 1965 is still compounding.',
@@ -128,8 +128,8 @@ export const E_GREAT_SOCIETY: Era = {
               reg_id: 'TN_HCA_FOUNDED',
               title: { en: 'HCA Founded in Nashville (1968)', he: 'HCA נוסדה בנאשוויל (1968)' },
               impact_description: {
-                en: 'Hospital Corporation of America, the first investor-owned hospital chain, is founded in Nashville by Dr. Thomas Frist Sr. and Jack Massey. It goes public on the NYSE in 1968 — three years after Medicare created the fee-for-service revenue stream that makes the business model viable.',
-                he: 'תאגיד בתי החולים של אמריקה, רשת בתי החולים הראשונה בבעלות משקיעים, נוסדה בנאשוויל על ידי ד"ר תומאס פריסט בכיר וג\'ק מאסי. עוברת להנפקה ציבורית בבורסת ניו יורק ב-1968 — שלוש שנים לאחר שמדיקר יצר זרם הכנסות שכר-לשירות שהופך את מודל העסק לכדאי.',
+                en: 'Hospital Corporation of America, the first investor-owned hospital chain, is founded in Nashville by Dr. Thomas Frist Sr. and Jack Massey. Founded in 1968, it goes public on the NYSE the following year — riding the fee-for-service revenue stream Medicare created.',
+                he: 'תאגיד בתי החולים של אמריקה, רשת בתי החולים הראשונה בבעלות משקיעים, נוסדה בנאשוויל על ידי ד"ר תומאס פריסט בכיר וג\'ק מאסי. הוקמה ב-1968, ועברה להנפקה ציבורית בבורסת ניו יורק בשנה שלאחר מכן — רוכבת על זרם הכנסות שכר-לשירות שמדיקר יצר.',
               },
             },
           ],
@@ -172,15 +172,15 @@ export const E_GREAT_SOCIETY: Era = {
           marker_type: 'legislation',
           title: { en: "Medicare & Medicaid Signing Ceremony (July 30, 1965)", he: 'טקס חתימת מדיקר ומדיקייד (30 ביולי 1965)' },
           description: {
-            en: "LBJ signs Medicare at the Harry S. Truman Library. Truman receives the first Medicare card. 19 million Americans enroll in year one. The fee-for-service compromise — 'usual, customary, reasonable' — means Medicare costs 300% of projections within 5 years.",
-            he: "ג'ונסון חותם על מדיקר בספריית הארי טרומן. טרומן מקבל את כרטיס מדיקר הראשון. 19 מיליון אמריקאים נרשמים בשנה הראשונה. הפשרה בשכר-לשירות — 'רגיל, מנהגי, סביר' — פירושה שמדיקר עולה 300% מהתחזיות תוך 5 שנים.",
+            en: "LBJ signs Medicare at the Harry S. Truman Library. Truman receives the first Medicare card. 19 million Americans enroll in year one. The fee-for-service compromise — 'usual, customary, reasonable' — means Medicare hospital costs will reach $67 billion by 1990 against the $9 billion forecast made in 1965.",
+            he: "ג'ונסון חותם על מדיקר בספריית הארי טרומן. טרומן מקבל את כרטיס מדיקר הראשון. 19 מיליון אמריקאים נרשמים בשנה הראשונה. הפשרה בשכר-לשירות — 'רגיל, מנהגי, סביר' — פירושה שעלויות האשפוז של מדיקר יגיעו ל-67 מיליארד דולר עד 1990, לעומת התחזית של 9 מיליארד דולר שנקבעה ב-1965.",
           },
         },
         {
           marker_id: 'M_HCA_NYSE',
           location_name: { en: 'Nashville, TN', he: 'נאשוויל, טנסי' },
           marker_type: 'institution',
-          title: { en: 'HCA Goes Public on the NYSE (1968)', he: 'HCA עוברת להנפקה ציבורית בבורסת ניו יורק (1968)' },
+          title: { en: 'HCA Goes Public on the NYSE (1969)', he: 'HCA עוברת להנפקה ציבורית בבורסת ניו יורק (1969)' },
           description: {
             en: "The first investor-owned hospital chain. Medicare's open-ended reimbursement, enacted just three years earlier, makes building and running hospitals a guaranteed-revenue business. Wall Street discovers healthcare.",
             he: "רשת בתי החולים הראשונה בבעלות משקיעים. החזר מדיקר הפתוח, שנחקק רק שלוש שנים קודם לכן, הופך בניית ניהול בתי חולים לעסק עם הכנסה מובטחת. וול סטריט מגלה את שירותי הבריאות.",
@@ -218,8 +218,8 @@ export const E_GREAT_SOCIETY: Era = {
       title: { en: 'BULLETIN: Medicare & Medicaid Enacted', he: 'עדכון: מדיקר ומדיקייד נחקקו' },
       year: 1965,
       narrative_context: {
-        en: "July 30, 1965. LBJ signs Medicare at the Truman Library in Independence, Missouri. The two-bill structure is a political masterpiece: Medicare (Title XVIII) for everyone over 65, Medicaid (Title XIX) for the poor — with states setting their own eligibility rules. The fee-for-service compromise is the structural time bomb: physicians will be paid their 'usual, customary, reasonable' fees with no government price schedule. The AMA accepts Medicare in exchange for this concession. Within five years, Medicare costs will run 300% over original projections. The government has written a blank check to the medical profession — and the profession will cash it.",
-        he: "30 ביולי 1965. ג'ונסון חותם על מדיקר בספריית טרומן בעיר העצמאות, מיזורי. מבנה שתי הצעות החוק הוא מופת פוליטי: מדיקר (כותרת XVIII) לכולם מעל גיל 65, מדיקייד (כותרת XIX) לעניים — כאשר המדינות קובעות את כללי הזכאות שלהן. הפשרה בשכר-לשירות היא פצצת הזמן המבנית: לרופאים ישולם שכר 'רגיל, מנהגי, סביר' ללא לוח מחירים ממשלתי. ה-AMA מקבל מדיקר בתמורה לוויתור זה. תוך חמש שנים, עלויות מדיקר יעלו 300% על התחזיות המקוריות. הממשלה כתבה צ'ק בלתי מוגבל לאנשי המקצוע הרפואי — ואנשי המקצוע יממשו אותו.",
+        en: "July 30, 1965. LBJ signs Medicare at the Truman Library in Independence, Missouri. The two-bill structure is a political masterpiece: Medicare (Title XVIII) for everyone over 65, Medicaid (Title XIX) for the poor — with states setting their own eligibility rules. The fee-for-service compromise is the structural time bomb: physicians will be paid their 'usual, customary, reasonable' fees with no government price schedule. The AMA accepts Medicare in exchange for this concession. By 1990, Medicare hospital costs will reach $67 billion against the $9 billion forecast made in 1965. The government has written a blank check to the medical profession — and the profession will cash it.",
+        he: "30 ביולי 1965. ג'ונסון חותם על מדיקר בספריית טרומן בעיר העצמאות, מיזורי. מבנה שתי הצעות החוק הוא מופת פוליטי: מדיקר (כותרת XVIII) לכולם מעל גיל 65, מדיקייד (כותרת XIX) לעניים — כאשר המדינות קובעות את כללי הזכאות שלהן. הפשרה בשכר-לשירות היא פצצת הזמן המבנית: לרופאים ישולם שכר 'רגיל, מנהגי, סביר' ללא לוח מחירים ממשלתי. ה-AMA מקבל מדיקר בתמורה לוויתור זה. עד 1990, עלויות האשפוז של מדיקר יגיעו ל-67 מיליארד דולר, לעומת התחזית של 9 מיליארד דולר שנקבעה ב-1965. הממשלה כתבה צ'ק בלתי מוגבל לאנשי המקצוע הרפואי — ואנשי המקצוע יממשו אותו.",
       },
       widget_unlock: {
         widget_id: 'WIDGET_MEDICARE_COST',
@@ -288,8 +288,8 @@ export const E_GREAT_SOCIETY: Era = {
         public_health: {
           advocated_option_id: 'O_FEE_SCHEDULE',
           rationale: {
-            en: "HEW economists and health planners modeled the cost trajectory of UCR and warned Congress: without a fee schedule, Medicare spending would far exceed projections within years. Their analysis was technically correct and politically ignored. The open-ended cost commitment they predicted materialized precisely — Medicare costs ran 300% over projection by 1969.",
-            he: 'כלכלנים ומתכנני בריאות של HEW מודלו את מסלול העלויות של UCR והזהירו את הקונגרס: ללא לוח שכר, הוצאות מדיקר יעלו בהרבה על התחזיות תוך שנים. הניתוח שלהם היה נכון טכנית ומתעלם ממנו פוליטית. התחייבות העלות הפתוחה שחזו התממשה במדויק — עלויות מדיקר עלו 300% על התחזית עד 1969.',
+            en: "HEW economists and health planners modeled the cost trajectory of UCR and warned Congress: without a fee schedule, Medicare spending would far exceed projections within years. Their analysis was technically correct and politically ignored. The open-ended cost commitment they predicted materialized precisely — by 1990, Medicare hospital costs reached $67 billion against the $9 billion forecast made in 1965.",
+            he: 'כלכלנים ומתכנני בריאות של HEW מודלו את מסלול העלויות של UCR והזהירו את הקונגרס: ללא לוח שכר, הוצאות מדיקר יעלו בהרבה על התחזיות תוך שנים. הניתוח שלהם היה נכון טכנית ומתעלם ממנו פוליטית. התחייבות העלות הפתוחה שחזו התממשה במדויק — עד 1990, עלויות האשפוז של מדיקר הגיעו ל-67 מיליארד דולר לעומת התחזית של 9 מיליארד דולר שנקבעה ב-1965.',
           },
         },
       },
@@ -430,8 +430,8 @@ export const E_GREAT_SOCIETY: Era = {
       historical_truth_node: {
         historical_choice_id: 'O_UCR',
         narrative_reveal: {
-          en: "Congress chose 'usual, customary, reasonable.' The AMA's threat of physician non-participation was credible — a Medicare with no doctors was politically unacceptable. But the structural consequence was an open-ended cost commitment: physicians set the 'customary' baseline, and it can only go up. The rate of increase in doctors' fees doubled in the first years of Medicare. By 1969, Medicare spending was already 300% over the original projection. This blank-check model enabled hospital corporatization (P_HOSPITAL_CORP coming) and eventually drove the HMO experiment of the 1970s.",
-          he: "הקונגרס בחר ב'רגיל, מנהגי, סביר.' האיום של ה-AMA על אי-השתתפות רופאים היה אמין — מדיקר ללא רופאים היה בלתי מקובל פוליטית. אבל התוצאה המבנית הייתה התחייבות עלות פתוחה: רופאים קובעים את הבסיס 'המנהגי', וזה יכול רק לעלות. קצב עליית שכר הרופאים הוכפל בשנים הראשונות של מדיקר. עד 1969, הוצאות מדיקר כבר עלו 300% על התחזית המקורית. מודל הצ'ק הפתוח זה איפשר את אגד בתי החולים (P_HOSPITAL_CORP שמגיע) ובסופו של דבר הניע את ניסוי ה-HMO של שנות ה-70.",
+          en: "Congress chose 'usual, customary, reasonable.' The AMA's threat of physician non-participation was credible — a Medicare with no doctors was politically unacceptable. But the structural consequence was an open-ended cost commitment: physicians set the 'customary' baseline, and it can only go up. The rate of increase in doctors' fees doubled in the first years of Medicare. By 1990, Medicare hospital costs reached $67 billion against the $9 billion forecast made in 1965. This blank-check model enabled hospital corporatization (P_HOSPITAL_CORP coming) and eventually drove the HMO experiment of the 1970s.",
+          he: "הקונגרס בחר ב'רגיל, מנהגי, סביר.' האיום של ה-AMA על אי-השתתפות רופאים היה אמין — מדיקר ללא רופאים היה בלתי מקובל פוליטית. אבל התוצאה המבנית הייתה התחייבות עלות פתוחה: רופאים קובעים את הבסיס 'המנהגי', וזה יכול רק לעלות. קצב עליית שכר הרופאים הוכפל בשנים הראשונות של מדיקר. עד 1990, עלויות האשפוז של מדיקר הגיעו ל-67 מיליארד דולר לעומת התחזית של 9 מיליארד דולר שנקבעה ב-1965. מודל הצ'ק הפתוח זה איפשר את אגד בתי החולים (P_HOSPITAL_CORP שמגיע) ובסופו של דבר הניע את ניסוי ה-HMO של שנות ה-70.",
         },
         structural_debt_generated: {
           patch_id: 'P_FEE_FOR_SERVICE',
