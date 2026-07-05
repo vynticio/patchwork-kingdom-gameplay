@@ -10,7 +10,7 @@ describe('skyLayer', () => {
       .flatMap(n => (n.props?.children ?? []))
       .flat()
       .filter((c: any) => c?.type === 'stop')
-      .map((c: any) => c.props['stop-color'])
+      .map((c: any) => c.props.stopColor)
     expect(stopColors).toContain('#02080c')  // E_ACA_ERA sky[0]
     expect(stopColors).toContain('#0e3440')  // E_ACA_ERA sky[2]
   })

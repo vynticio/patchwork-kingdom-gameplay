@@ -21,13 +21,13 @@ const MID_SPECS: [number, number, number][] = [
 export function skyLayer(w: number, h: number, p: EraParallaxPalette, uid: string): React.ReactElement[] {
   const nodes: React.ReactElement[] = [
     <linearGradient key="lg" id={`sk${uid}`} x1="0" y1="0" x2="0" y2="1">
-      <stop key="s0" offset="0%" stop-color={p.sky[0]} />
-      <stop key="s1" offset="55%" stop-color={p.sky[1]} />
-      <stop key="s2" offset="100%" stop-color={p.sky[2]} />
+      <stop key="s0" offset="0%" stopColor={p.sky[0]} />
+      <stop key="s1" offset="55%" stopColor={p.sky[1]} />
+      <stop key="s2" offset="100%" stopColor={p.sky[2]} />
     </linearGradient>,
     <radialGradient key="rg" id={`gl${uid}`} cx="50%" cy="100%" r="55%">
-      <stop key="g0" offset="0%" stop-color={p.glow} stop-opacity="0.75" />
-      <stop key="g1" offset="100%" stop-color={p.glow} stop-opacity="0" />
+      <stop key="g0" offset="0%" stopColor={p.glow} stopOpacity="0.75" />
+      <stop key="g1" offset="100%" stopColor={p.glow} stopOpacity="0" />
     </radialGradient>,
     <rect key="sky-fill" width={w} height={h} fill={`url(#sk${uid})`} />,
     <rect key="glow-fill" width={w} height={h} fill={`url(#gl${uid})`} />,
