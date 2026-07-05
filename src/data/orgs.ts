@@ -151,6 +151,26 @@ export const institutionalEntities: Record<string, InstitutionalEntity> = {
     },
   },
 
+  ORG_RAILROADS: {
+    id: 'ORG_RAILROADS',
+    kind: 'organization',
+    name: { en: 'Railroad Corporations', he: 'תאגידי הרכבות' },
+    emoji: '🚂',
+    interest: {
+      en: 'Keep injury costs off the balance sheet — company-controlled medicine beats courts, unions, and federal law.',
+      he: 'להרחיק עלויות פציעה מהמאזן — רפואה בשליטת החברה עדיפה על בתי משפט, איגודים וחוק פדרלי.',
+    },
+    presence: {
+      E_GILDED: {
+        role: { en: 'Employer of company doctors, opponent of federal liability law', he: 'מעסיק רופאי חברה, מתנגד לחוק אחריות פדרלי' },
+        blurb: {
+          en: 'Railroads employ company physicians on retainer to certify workers fit for return — keeping injury costs internal and insulated from courts, unions, and any federal compensation mandate.',
+          he: 'הרכבות מעסיקות רופאי חברה בריטיינר כדי לאשר עובדים כשירים לחזור לעבודה — ומשאירות את עלויות הפציעה פנימיות ומבודדות מבתי משפט, איגודים וכל חובת פיצוי פדרלית.',
+        },
+      },
+    },
+  },
+
   // ─── Interest Groups ─────────────────────────────────────────────────────────
 
   IG_LABOR: {
