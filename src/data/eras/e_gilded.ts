@@ -238,7 +238,7 @@ export const E_GILDED: Era = {
         widget_id: 'WIDGET_RAILROAD_DEATHS',
         type: 'BAR_CHART',
         title: { en: 'Railroad Worker Casualty Rate (% of workforce killed or injured)', he: 'שיעור נפגעי עובדי רכבות (% מכוח העבודה שנהרג או נפצע)' },
-        description: { en: 'In 1887: 0.28% of railroad workers killed, 2.7% injured — fewer than 1 in 10 received any compensation under common law', he: 'ב-1887: 0.28% מעובדי הרכבות נהרגו, 2.7% נפצעו — פחות מאחד מכל עשרה קיבל פיצוי כלשהו לפי המשפט המקובל' },
+        description: { en: 'In 1889: 0.28% of railroad workers killed, 2.9% injured — fewer than 1 in 10 received any compensation under common law', he: 'ב-1889: 0.28% מעובדי הרכבות נהרגו, 2.9% נפצעו — פחות מאחד מכל עשרה קיבל פיצוי כלשהו לפי המשפט המקובל' },
       },
       graph_progression_update: {
         target_chart_id: 'CHART_RAILROAD_DEATHS',
@@ -252,7 +252,7 @@ export const E_GILDED: Era = {
     CE_PATENT_MED_BOOM: {
       id: 'CE_PATENT_MED_BOOM',
       title: { en: 'BULLETIN: Patent Medicine Industry Reaches $75 Million/Year', he: 'עדכון: תעשיית תרופות הפטנט מגיעה ל-75 מיליון דולר לשנה' },
-      year: 1880,
+      year: 1905,
       narrative_context: {
         en: 'By the early 1900s the US patent medicine industry generates $75 million annually. Soothing Syrup for teething babies contains morphine. Cocaine Toothache Drops are sold at every pharmacy. Lydia Pinkham\'s Vegetable Compound — 18% alcohol — is marketed to women for "female complaints." None require ingredient disclosure. Newspapers depend on patent medicine advertising revenue, making investigative coverage financially impossible. This market failure is what will eventually produce the FDA.',
         he: 'עד תחילת שנות ה-1900, תעשיית תרופות הפטנט האמריקאית מייצרת 75 מיליון דולר בשנה. סירופ מרגיע לתינוקות מכיל מורפיין. טיפות קוקאין לכאב שיניים נמכרות בכל בית מרקחת. תרכובת הירק של לידיה פינקהאם — 18% אלכוהול — משווקת לנשים ל"תלונות נשיות". אף אחת מהן אינה דורשת גילוי רכיבים. עיתונים תלויים בהכנסות פרסום תרופות פטנט, מה שהופך סיקור חקירתי לבלתי אפשרי. כשל שוק זה הוא מה שיפיק בסופו של דבר את ה-FDA.',
@@ -296,15 +296,15 @@ export const E_GILDED: Era = {
         medical_profession: {
           advocated_option_id: 'O_MANDATE',
           rationale: {
-            en: 'Physicians backed compulsory vaccination on scientific grounds — Jenner\'s method was proven effective. Crucially, a mandate also distinguished licensed physicians from patent medicine sellers who profited from bogus "smallpox cures," helping establish medical expertise as the legitimate authority.',
-            he: 'רופאים תמכו בחיסון חובה על בסיס מדעי — שיטת ג\'נר הוכחה כיעילה. בנוסף, מנדט הבחין בין רופאים מורשים ומוכרי תרופות פטנט שהרוויחו מ"תרופות לאבעבועות" בוגוסות, מה שעזר לביסוס הסמכות הרפואית.',
+            en: "Physicians backed compulsory vaccination on scientific grounds — Jenner's method was proven effective. Crucially, a mandate also distinguished licensed physicians from irregular practitioners and patent medicine sellers whose competing remedies depended on the disease staying untreated, helping establish medical expertise as the legitimate authority.",
+            he: "רופאים תמכו בחיסון חובה על בסיס מדעי — שיטת ג'נר הוכחה כיעילה. בנוסף, מנדט הבחין בין רופאים מורשים ובין מרפאים בלתי מוסמכים ומוכרי תרופות פטנט שתרופותיהם המתחרות היו תלויות בהישארות המחלה ללא טיפול, מה שעזר לביסוס הסמכות הרפואית.",
           },
         },
         private_industry: {
           advocated_option_id: 'O_VOLUNTARY',
           rationale: {
-            en: 'Patent medicine manufacturers opposed any mandate that would eliminate demand for their "smallpox cure" products — a multi-million dollar market. Factory owners invoked individual liberty to avoid liability for mandating injections on their workforce. Newspapers dependent on patent medicine advertising also suppressed pro-vaccine coverage.',
-            he: 'יצרני תרופות פטנט התנגדו לכל מנדט שיבטל את הביקוש למוצרי "תרופת האבעבועות" שלהם. בעלי מפעלים הפעילו חירות אישית כדי להימנע מאחריות על מנדט זריקות לעובדיהם.',
+            en: "Patent medicine manufacturers and irregular practitioners opposed any mandate that strengthened the licensed profession's claim to sole authority over prevention — enforced vaccination sidelined their competing remedies. Factory owners invoked individual liberty to avoid liability for mandating injections on their workforce. Newspapers dependent on patent medicine advertising also suppressed pro-vaccine coverage.",
+            he: "יצרני תרופות פטנט ומרפאים בלתי מוסמכים התנגדו לכל מנדט שחיזק את טענת המקצוע המורשה לסמכות בלעדית על מניעת המחלה — חיסון נאכף דחק הצידה את תרופותיהם המתחרות. בעלי מפעלים הפעילו חירות אישית כדי להימנע מאחריות על מנדט זריקות לעובדיהם.",
           },
         },
         public_health: {
