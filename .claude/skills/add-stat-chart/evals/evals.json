@@ -1,0 +1,26 @@
+{
+  "skill_name": "add-stat-chart",
+  "evals": [
+    {
+      "id": 1,
+      "name": "cold-start-full-pipeline",
+      "prompt": "Add a new stat chart to the game for U.S. national health expenditure as a share of GDP, starting in the Great Society era and running to today. It should show up on the dashboard and the bottom timeline.",
+      "expected_output": "Detects that data_sources infra is missing, runs the plumbing pass (type change, ? popup, playhead dot, inline-source removal, i18n), then authors CHART_ into E_GREAT_SOCIETY with 3 tiered sources, data from ~1965 to present, timeline normalization, and inflection dots aligned to events. bun run build passes.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "author-only-existing-infra",
+      "prompt": "The chart source popup and three-source model are already wired up. Add a time series for the physician-to-population ratio to the Managed Care era dashboard — make sure it's on the bottom timeline too and the sources are solid.",
+      "expected_output": "Skips plumbing (infra present), authors a new HistoricalChart in E_MANAGED_CARE with exactly 3 independent tiered sources that reconcile, data spanning the era to present with >=2 visible points, and correct timeline series handling. bun run build passes.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "lower-is-better-inversion-and-sourcing-honesty",
+      "prompt": "Put a chart of the U.S. maternal mortality rate on the timeline for the ACA era. Lower is better. I only want trustworthy numbers.",
+      "expected_output": "Authors CHART_ in E_ACA_ERA, recognizes lower-is-better and adds an inverted SERIES_CONFIG entry so improvement reads as up on the timeline, sources 3 independent references with tiers (or honestly reports if only 2 are defensible rather than fabricating), aligns inflection dots to decisions. bun run build passes.",
+      "files": []
+    }
+  ]
+}
