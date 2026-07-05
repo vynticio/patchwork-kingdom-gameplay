@@ -172,8 +172,8 @@ export const E_PROGRESSIVE: Era = {
       title: { en: 'BULLETIN: The Flexner Report Is Published', he: 'עדכון: דוח פלקסנר מתפרסם' },
       year: 1910,
       narrative_context: {
-        en: 'Abraham Flexner, a non-physician hired by the Carnegie Foundation, has spent 18 months visiting every medical school in America. His verdict is devastating: most are diploma mills. His 346-page report recommends closing 124 of 155 schools. The AMA — which secretly commissioned the study — immediately moves to enforce it. Within a decade, the number of medical schools will halve. Doctors\' incomes will double. Access to medicine will become stratified by class and race.',
-        he: 'אברהם פלקסנר, לא-רופא שהועסק על ידי קרן קרנגי, בילה 18 חודשים בביקור בכל בית ספר לרפואה באמריקה. פסיקתו מסוכנת: רובם הם מפעלי תארים. דוחו בן 346 עמוד ממליץ לסגור 124 מתוך 155 בתי ספר. ה-AMA — שהזמין בסוד את המחקר — עובר מיידית לאכיפתו. תוך עשור, מספר בתי הספר לרפואה יחצה. הכנסות הרופאים יוכפלו. הגישה לרפואה תהיה מרובדת לפי מעמד וגזע.',
+        en: 'Abraham Flexner, a non-physician hired by the Carnegie Foundation, has spent 18 months visiting every medical school in America. His verdict is devastating: most are diploma mills. His 346-page report recommends closing 124 of 155 schools. The AMA — which secretly commissioned the study — immediately moves to enforce it. Within a decade, the number of medical schools will be cut nearly in half, and per-capita physician supply will fall. Doctors\' incomes will rise. Access to medicine will become stratified by class and race.',
+        he: 'אברהם פלקסנר, לא-רופא שהועסק על ידי קרן קרנגי, בילה 18 חודשים בביקור בכל בית ספר לרפואה באמריקה. פסיקתו מסוכנת: רובם הם מפעלי תארים. דוחו בן 346 עמוד ממליץ לסגור 124 מתוך 155 בתי ספר. ה-AMA — שהזמין בסוד את המחקר — עובר מיידית לאכיפתו. תוך עשור, מספר בתי הספר לרפואה ייחתך כמעט בחצי, והיצע הרופאים לנפש ילך ויירד. הכנסות הרופאים יעלו. הגישה לרפואה תהיה מרובדת לפי מעמד וגזע.',
       },
       widget_unlock: {
         widget_id: 'WIDGET_MED_SCHOOLS',
