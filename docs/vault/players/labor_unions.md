@@ -14,7 +14,7 @@ Maximum health coverage for workers at minimum wage cost.
 
 | Era | Organization/Figure | Position | What They Won / Lost |
 |-----|--------------------|-----------|-----------------------|
-| E_PROGRESSIVE | AALL (Rubinow, Hoffman) | Push for national health insurance | Lost — AMA + business coalition kills it |
+| E_PROGRESSIVE | AALL (Rubinow) | Push for national health insurance | Lost — AMA + business coalition kills it (Frederick Hoffman, a Prudential statistician, resigned from the AALL committee and led the opposition) |
 | E_NEW_DEAL | CIO (Reuther, Murray) | Bargain for employer benefits | Won benefits; abandoned universal goal |
 | E_GREAT_SOCIETY | AFL-CIO (Biemiller, Cruikshank) | Push Medicare for elderly | Won Medicare but not universal coverage |
 | E_MANAGED_CARE | UAW, AFL-CIO (Kirkland) | Support Clintoncare (weakly) | Lost — couldn't deliver enough political support |

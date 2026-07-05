@@ -43,7 +43,7 @@ FDR's Committee on Economic Security included health insurance in early drafts. 
 
 **Key actors:**
 - *For inclusion:* Dr. Edgar Sydenstricker (Public Health Service), Isidore Falk (Social Security Board), Sen. Robert Wagner (NY)
-- *Against:* AMA (Morris Fishbein), Treasury Secretary Morgenthau (cost concerns), Southern Democrats
+- *Against / cautious:* AMA (Morris Fishbein), Southern Democrats. The specific warning that *including health would sink the entire Social Security bill* came from Edwin Witte (CES executive director) and the legislative leadership — not from Treasury Secretary Morgenthau. Morgenthau's own 1935 intervention concerned old-age pension **financing** and the exclusion of farm and domestic workers, not health.
 
 **Source:** [Social Security History — SSA.gov](https://www.ssa.gov/history/corningchap2.html) | [Quizlet explanation](https://quizlet.com/explanations/questions/why-did-roosevelt-drop-a-provision-for-national-health-insurance-from-the-social-security-act-in-1935-1516e97b-ff280e6a-c1fa-402e-8e01-f6e8ad94f9a5)
 
@@ -90,8 +90,8 @@ October 2, 1942: Congress passed the Stabilization Act, authorizing wage freezes
 
 ## Character Behavior This Era
 
-**C_PATENT_DOC (AMA President Morris Fishbein):**
-Coins the phrase "socialized medicine." Charges AMA members $25 each to fund anti-reform lobbying. Maintains AMA opposition to all government health proposals while simultaneously using AMA licensing power (from `P_FLEXNER_MONOPOLY`) to restrict physician supply and maintain fee levels.
+**C_PATENT_DOC (AMA Journal editor Morris Fishbein):**
+Weaponizes the "socialized medicine" label (the term predates him — he popularized and militarized it) to brand government health insurance as un-American. Maintains AMA opposition to all government health proposals while simultaneously using AMA licensing power (from `P_FLEXNER_MONOPOLY`) to restrict physician supply and maintain fee levels. (The AMA's $25-per-member special assessment for anti-reform lobbying came later — in the 1949 campaign against Truman's plan — not in the New Deal era.)
 
 **C_LABOR_LEADER (Walter Reuther/CIO):**
 Initially supports Wagner-Murray-Dingell universal health bills (1943–1947). After each failure, pivots: "If the government won't provide health insurance, we'll bargain for it from employers." By 1948 NLRB ruling, employers must bargain over health benefits — labor has won, but transformed itself into a *defender* of the employer-based system.

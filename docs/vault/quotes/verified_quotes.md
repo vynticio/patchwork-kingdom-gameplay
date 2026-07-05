@@ -112,14 +112,14 @@ All quotes below are historically documented and sourced.
 ### Paul Starr on Path Dependency (1982)
 > "The decisions made in the past constrain the choices available in the present. The United States did not simply fail to adopt national health insurance — it created a set of institutions that made national health insurance progressively more difficult to achieve."
 
-*Paul Starr, The Social Transformation of American Medicine (1982)*
+*Synthesis of Paul Starr's argument in The Social Transformation of American Medicine (1982) — paraphrase capturing his thesis, not a verbatim passage.*
 
 ---
 
 ### Theda Skocpol on the Clinton Defeat (1996)
 > "The Health Security effort failed not because Americans don't want health reform, but because the existing institutional structure of American healthcare made it nearly impossible to design a reform that wouldn't threaten someone's current arrangements."
 
-*Theda Skocpol, Boomerang: Health Care Reform and the Turn Against Government (1996)*
+*Synthesis of Theda Skocpol's argument in Boomerang: Health Care Reform and the Turn Against Government (1996) — paraphrase capturing her thesis, not a verbatim passage.*
 
 ---
 

@@ -97,19 +97,24 @@ GAME_OVER
 
 **Event cursor:** `state.currentEraEvents` is an `EraEventRef[]` built at era start, sorted by `year`. `state.currentEraEventIndex` advances after each `DISMISS_CATALYST` or `APPLY_DILEMMA_OUTCOME`.
 
+**Checkpoint / rewind:** entering a catalyst gate snapshots a checkpoint into `state.checkpoints[catalystId]` (first encounter only); `REWIND_TO_CATALYST` restores that snapshot so a player can re-run the events from that gate.
+
 **Replay:** from `DILEMMA_REVEAL`, any player can re-enter `PARTY_DEDUCTION → PARTY_VOTE` as a different party (unscored — no `currentVotes` write, result goes to `replayHistory`).
 
 ---
 
 ## Scoring
 
-- **Correct party vote** (player predicted their party's historical position): `+20 pts`
-- **Wrong party vote**: `-debt.penalty_points` (varies per dilemma, usually 10–15)
-- **Skip vote** (`__SKIP__`): `0 pts` (available when `defaultPlayerCount >= 2`)
-- **Correct deduction**: `+challenge.points_value` (usually 20 pts)
-- **Replay** (unscored): no score change; result written to `state.replayHistory`
+Predictions are staked bets (Engagement Layer · Instrument 1), scaled by an era mastery curve (Instrument 2). Constants live in `src/engine/scoring.ts`.
 
-Scoring is in `src/engine/scoring.ts`. `scorePartyVote()` compares `vote.choiceId` against `party_positions[partyId].advocated_option_id`. Historical truth is **never** asked of players — it is only revealed in `DILEMMA_REVEAL`. Only `state.players.slice(0, state.defaultPlayerCount)` participate; all players play every dilemma (no per-dilemma player-count UI).
+- **Correct party vote**: `+round(BASE_VOTE_REWARD × stake × mastery)`, where `BASE_VOTE_REWARD = 20`, `stake` ∈ {hedge `0.5`, commit `1.0`, all-in `1.75`}, and `mastery = 1 + 0.2 × eraIndex` (0-based: era 0 → ×1.0, era 5 → ×2.0). Net range ≈ +10 to +70.
+- **Wrong party vote**: `-round(debt.penalty_points × stake)` (stake multiplier applies to the penalty too; **no** mastery relief — being confidently wrong is the costly event). `penalty_points` varies per dilemma, usually 10–15.
+- **Skip vote** (`__SKIP__`): `0 pts` (available when `defaultPlayerCount >= 2`).
+- **Correct deduction**: `+challenge.points_value` (usually 20 pts). Deduction correctness can be gated on a prior-era structural patch via `is_correct_if_patch_present` (see `scoreDeduction`) — the patch chain is now mechanically load-bearing.
+- **Glossary / Lexicon**: `+2` for a context "Read the Room" guess (flat, comprehension), and `+10` for a correct structural-inference answer **on the first attempt only** — a correct answer after a prior wrong attempt still marks the term "Mastered" but awards 0.
+- **Replay** (unscored): no score change; result written to `state.replayHistory`.
+
+Scoring is in `src/engine/scoring.ts`. `scorePartyVote()` compares `vote.choiceId` against `party_positions[partyId].advocated_option_id`. Historical truth is **never** asked of players — it is only revealed in `DILEMMA_REVEAL`. Only `state.players.slice(0, state.defaultPlayerCount)` participate; all players play every dilemma (no per-dilemma player-count UI). Scores may go **negative** — the old `Math.max(0, …)` floor in `addPoints` was removed so high-stake bets carry real downside (UI progress-bar widths clamp at 0 for display, but the numeric score shown can be negative).
 
 ---
 
@@ -221,13 +226,11 @@ font-mono           used for ALL text in this project (no sans-serif)
 
 ## Known Issues
 
-1. **Eras 1–5 gated** — `E_PROGRESSIVE`, `E_NEW_DEAL`, `E_GREAT_SOCIETY`, `E_MANAGED_CARE`, `E_ACA_ERA` dilemmas have no `party_positions` and show a "coming soon" card. Players can Skip through them. Full migration is in `docs/todo.md`.
+1. **`CharacterEvolution.deduction_challenge`** — still referenced in `selectCharactersForCurrentEra` (unrelated to the entity graph, which no longer references it as of the recap redesign — see `docs/plans/2026-07-01-entity-graph-recap-intent.md`). Once all eras migrate to `party_deductions`, this field and that selector reference can be removed.
 
-2. **`CharacterEvolution.deduction_challenge`** — still referenced in `selectCharactersForCurrentEra` (unrelated to the entity graph, which no longer references it as of the recap redesign — see `docs/plans/2026-07-01-entity-graph-recap-intent.md`). Once all eras migrate to `party_deductions`, this field and that selector reference can be removed.
+2. **Glossary quiz has no score feedback** — `CLOSE_GLOSSARY` awards points silently. A brief "+10 pts" toast would close the loop.
 
-3. **Glossary quiz has no score feedback** — `CLOSE_GLOSSARY` awards points silently. A brief "+10 pts" toast would close the loop.
-
-4. **Party SVGs not yet created** — `public/assets/parties/` directory is seeded but empty. `PartyPick` falls back to emoji icons. SVG generation is in `docs/todo.md`.
+3. **Party SVGs not yet created** — `public/assets/parties/` directory is seeded but empty. `PartyPick` falls back to emoji icons. SVG generation is in `docs/todo.md`.
 
 ---
 
@@ -240,7 +243,8 @@ See `docs/plans/2026-05-19-03-track-b-data-extension.md` for the full research p
 3. Add `eraMeta[eraId]` in `src/data/eraMeta.ts` (icon + accentColor).
 4. For characters appearing in the new era: add `evolution_history[eraId]`. Deduction options must only reference patches from **prior** eras.
 5. **Reflect the change in the entity graph.** The graph is a *derived view of content* — any new era, dilemma, or actor must show up in it: complete `party_positions` for all four parties (drives derived alignment + the party dossier), author `revealed_relationships` for new stances, and add any new actor to `orgs.ts` with an `interest` line. Run `bun scripts/verify-entity-graph.ts` after any content change — it fails loudly on missing interests, dangling edges, or absent party nodes. This content⇄graph parity is a standing invariant — see `docs/plans/2026-07-01-entity-graph-recap-intent.md`.
-6. Run `bun run build` — TypeScript will surface any shape mismatches.
+6. **Run the content-invariant verifier.** `bun scripts/verify-content.ts` enforces: every dilemma has non-empty `revealed_relationships`; every `is_correct_if_patch_present` references a strictly-earlier-era patch; no chart-year value conflicts; and patch-graph `requires`/`enables` integrity. Run it alongside `verify-entity-graph.ts` after any content change.
+7. Run `bun run build` — TypeScript will surface any shape mismatches.
 
 Statistical data for charts goes in `src/data/stats/` (currently empty; import into `gameData.ts` chart definitions). Do not start statistical research before the era's patch graph is fully designed — see the parent `CLAUDE.md` for why.
 

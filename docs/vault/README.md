@@ -16,32 +16,11 @@ vault/
 ├── players/               ← שחקנים מוסדיים — מסמך לכל שחקן
 │   ├── AMA.md
 │   ├── labor_unions.md
-│   ├── insurance_industry.md
-│   ├── employers.md
-│   └── pharma.md
-├── dilemmas/              ← דילמות — תיעוד כל דילמה היסטורית
-│   ├── dilemma_social_security_1935.md
-│   ├── dilemma_wage_freeze_1942.md
-│   ├── dilemma_medicare_price_controls_1965.md
-│   ├── dilemma_medicaid_federal_state_1965.md
-│   ├── dilemma_hmo_act_1973.md
-│   ├── dilemma_clintoncare_1993.md
-│   ├── dilemma_aca_public_option_2009.md
-│   └── dilemma_medicaid_expansion_2012.md
-├── patches/               ← טלאים — מסמך לכל טלא מוסדי
-│   ├── P_SOCIAL_SEC_NO_HEALTH.md
-│   ├── P_BLUECROSS_BIRTH.md
-│   ├── P_WAGE_FREEZE_TAX.md
-│   ├── P_MEDICARE_MEDICAID.md
-│   ├── P_FEE_FOR_SERVICE.md
-│   ├── P_DUAL_SYSTEM.md
-│   ├── P_HMO_ACT.md
-│   ├── P_ERISA_PREEMPTION.md
-│   ├── P_HOSPITAL_CORP.md
-│   ├── P_CLINTONCARE_FAIL.md
-│   ├── P_ACA_PASSED.md
-│   ├── P_MANDATE_GUTTED.md
-│   └── P_MEDICAID_GAP.md
+│   └── insurance_industry.md
+├── dilemmas/              ← דילמות — אינדקס מרוכז של כל הדילמות
+│   └── dilemma_index.md
+├── patches/               ← טלאים — אינדקס מרוכז של שרשרת הטלאים
+│   └── patch_index.md
 ├── quotes/                ← ציטוטים מאומתים לשימוש כטקסט במשחק
 │   └── verified_quotes.md
 └── sources/               ← מקורות מלאים עם URLs ותיאור

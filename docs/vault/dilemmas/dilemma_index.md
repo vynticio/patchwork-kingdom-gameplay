@@ -12,7 +12,7 @@ Each dilemma below was a real historical fork — where multiple options were se
 
 | Option | Advocates | Core Argument |
 |--------|-----------|---------------|
-| A — Exclude health (historical winner) | FDR, Morgenthau, Pat Harrison | Save the pension bill; AMA will sink everything if we include health |
+| A — Exclude health (historical winner) | FDR, Edwin Witte (CES exec. director), legislative leadership (Pat Harrison) | Save the pension bill; the "including health will sink everything" warning was Witte's and the leadership's — not Morgenthau's (his 1935 concern was pension financing and farm/domestic exclusion) |
 | B — Include health (historical loser) | Wagner, Sydenstricker, Falk | This is the only window in a generation; if we don't do it now, the AMA will capture the system |
 
 **What B got right:** The AMA did capture the next 30 years. The window did not reopen.

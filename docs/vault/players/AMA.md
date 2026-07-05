@@ -15,7 +15,7 @@ Maximize physician income and professional autonomy. Prevent any external actor 
 | Era | Representative Figure | Strategy | What They Protected |
 |-----|----------------------|----------|---------------------|
 | E_PROGRESSIVE | George Simmons (AMA editor) | Kill AALL national insurance bills | Physician fee autonomy |
-| E_NEW_DEAL | Morris Fishbein | Coin "socialized medicine"; charge members $25 for lobbying | Block government entry into medicine |
+| E_NEW_DEAL | Morris Fishbein | Weaponize "socialized medicine" rhetoric; mobilize physicians against government insurance | Block government entry into medicine |
 | E_GREAT_SOCIETY | AMA leadership + Ronald Reagan | Operation Coffee Cup; fight Medicare | Fee-for-service billing rights |
 | E_MANAGED_CARE | Gerald Mossinghoff (PhRMA) | Separate from AMA; oppose drug budget caps | Patent pricing freedom (pharma diverges) |
 | E_ACA_ERA | AMA lobbying arm | Support ACA in exchange for "doc fix" | Medicare payment rates |
