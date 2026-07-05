@@ -42,6 +42,12 @@ export const PATCH_DEPENDENCIES: Record<string, PatchNode> = {
     requires: ['P_EMPLOYER_TIE', 'P_FLEXNER_MONOPOLY'],
     enables: ['P_SOCIAL_SEC_NO_HEALTH', 'P_CLINTONCARE_FAIL'],
   },
+  P_SHEPPARD_TOWNER_KILLED: {
+    label: 'Maternal Health Infrastructure Dismantled (1929)',
+    era: 'E_PROGRESSIVE',
+    requires: ['P_NHI_DEFEAT'],
+    enables: ['P_SOCIAL_SEC_NO_HEALTH'],
+  },
   P_SOCIAL_SEC_NO_HEALTH: {
     label: 'Health Excluded from Social Security (1935)',
     era: 'E_NEW_DEAL',

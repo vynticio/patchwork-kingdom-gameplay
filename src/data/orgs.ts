@@ -108,6 +108,7 @@ export const institutionalEntities: Record<string, InstitutionalEntity> = {
     kind: 'organization',
     name: { en: 'Legitimate Medical Market', he: 'השוק הרפואי הלגיטימי' },
     emoji: '⚕️',
+    interest: { en: 'Secure a regulatory floor that separates credentialed medicine from fraudulent competitors.', he: 'להבטיח רצפה רגולטורית המפרידה בין רפואה מוסמכת למתחרים מזויפים.' },
     presence: {
       E_GILDED: {
         role: { en: 'Competing for credibility without regulatory backing', he: 'מתחרה על אמינות ללא גיבוי רגולטורי' },
@@ -288,6 +289,24 @@ export const institutionalEntities: Record<string, InstitutionalEntity> = {
       },
     },
     related_patch_id: 'P_PATENT_MED_VOID',
+  },
+
+  LAW_SHEPPARD_TOWNER: {
+    id: 'LAW_SHEPPARD_TOWNER',
+    kind: 'law',
+    name: { en: 'Sheppard-Towner Act (1921)', he: 'חוק שפרד-טאונר (1921)' },
+    emoji: '⚖️',
+    interest: { en: 'Prove that federal grants can deliver preventive maternal and infant care directly.', he: 'להוכיח שמענקים פדרליים יכולים לספק טיפול מונע לאמהות ולתינוקות באופן ישיר.' },
+    presence: {
+      E_PROGRESSIVE: {
+        role: { en: 'First federal foray into direct health service delivery', he: 'הכניסה הפדרלית הראשונה לאספקת שירותי בריאות ישירה' },
+        blurb: {
+          en: 'The 1921 Act funds public health nurses, prenatal clinics, and maternal health education through federal grants to states — the first federal program delivering health services directly. The AMA brands it "state medicine" and campaigns against renewal until funding lapses in 1929, dismantling the clinics and establishing that organized medicine can kill a federal health program even after it becomes law.',
+          he: 'חוק 1921 מממן אחיות בריאות הציבור, מרפאות טרום-לידה וחינוך לבריאות אמהות באמצעות מענקים פדרליים למדינות — התוכנית הפדרלית הראשונה המספקת שירותי בריאות ישירות. ה-AMA מתייג אותה כ"רפואת מדינה" ומנהל קמפיין נגד חידושה עד שהמימון פוקע ב-1929, מפרק את המרפאות וקובע שהרפואה המאורגנת יכולה לחסל תוכנית בריאות פדרלית גם לאחר שהפכה לחוק.',
+        },
+      },
+    },
+    related_patch_id: 'P_SHEPPARD_TOWNER_KILLED',
   },
 
   LAW_SSA: {

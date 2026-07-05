@@ -346,7 +346,7 @@ export interface HistoricalChart {
   walkthrough?: { why: LS; how: LS };
   /** Authoritative source for the series — shown on the chart widget and in its walkthrough. */
   data_source?: { citation: LS; url?: string };
-  historical_data_up_to_now: Record<number, { us_value: number; global_value: number }>;
+  historical_data_up_to_now: Record<number, { us_value: number; global_value: number; note?: string }>;
 }
 
 export interface LocalRegulation {
