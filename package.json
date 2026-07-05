@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "generate-prompts": "bun scripts/generate-asset-prompts.ts"
+    "generate-prompts": "bun scripts/generate-asset-prompts.ts",
+    "generate-assets": "bun scripts/generate-assets-gemini.ts"
   },
   "dependencies": {
     "@remotion/player": "^4.0.463",

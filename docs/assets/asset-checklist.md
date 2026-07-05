@@ -1,13 +1,13 @@
 # Asset Checklist
 
-Generated: 2026-05-20T09:58:26.411Z
+Generated: 2026-07-01T12:49:40.569Z
 
-**0/79 assets present**
+**0/87 assets present**
 
-## Missing (79)
+## Missing (87)
 
 - [ ] `public/images/eras/e_gilded_hero.jpg` — Era Hero: The Gilded Age (1875 – 1891)
-- [ ] `public/images/eras/e_progressive_hero.jpg` — Era Hero: The Progressive Era (1910 – 1920)
+- [ ] `public/images/eras/e_progressive_hero.jpg` — Era Hero: The Progressive Era (1910 – 1921)
 - [ ] `public/images/eras/e_new_deal_hero.jpg` — Era Hero: The New Deal Era (1929 – 1945)
 - [ ] `public/images/eras/e_great_society_hero.jpg` — Era Hero: The Great Society (1960 – 1968)
 - [ ] `public/images/eras/e_managed_care_hero.jpg` — Era Hero: The Managed Care Era (1973 – 1993)
@@ -33,9 +33,10 @@ Generated: 2026-05-20T09:58:26.411Z
 - [ ] `public/images/orgs/c_railroad_corp_logo.png` — Org Logo: The Railroad Barons
 - [ ] `public/images/patches/p_vax_mandate.png` — Patch Icon: Compulsory Vaccination Precedent (1882)
 - [ ] `public/images/patches/p_employer_tie.png` — Patch Icon: Employment-Tied Healthcare Template (1887)
-- [ ] `public/images/patches/p_patent_med_void.png` — Patch Icon: Patent Medicine Regulatory Void (1891)
+- [ ] `public/images/patches/p_patent_med_void.png` — Patch Icon: Drug Disclosure Without Safety Approval (1906)
 - [ ] `public/images/patches/p_nhi_defeat.png` — Patch Icon: National Health Insurance Defeat (1917)
 - [ ] `public/images/patches/p_flexner_monopoly.png` — Patch Icon: AMA Licensing Monopoly (1912)
+- [ ] `public/images/patches/p_sheppard_towner_killed.png` — Patch Icon: Maternal Health Infrastructure Dismantled (1929)
 - [ ] `public/images/patches/p_social_sec_no_health.png` — Patch Icon: Social Security Health Void (1935)
 - [ ] `public/images/patches/p_wage_freeze_tax.png` — Patch Icon: Employer Benefits Tax Exclusion (1943 / codified 1954)
 - [ ] `public/images/patches/p_fee_for_service.png` — Patch Icon: Medicare Fee-for-Service Reimbursement (1965)
@@ -48,9 +49,10 @@ Generated: 2026-05-20T09:58:26.411Z
 - [ ] `public/images/patches/p_mandate_gutted.png` — Patch Icon: Individual Mandate Zeroed — ACA Structural Fragility (2017)
 - [ ] `public/images/dilemmas/d_e0_vax.jpg` — Dilemma Scene: Mandatory Smallpox Vaccination
 - [ ] `public/images/dilemmas/d_e0_railroad.jpg` — Dilemma Scene: Railroad Worker Compensation
-- [ ] `public/images/dilemmas/d_e0_patent_med.jpg` — Dilemma Scene: Regulation of Patent Medicines
+- [ ] `public/images/dilemmas/d_e0_patent_med.jpg` — Dilemma Scene: How Far Should Federal Drug Regulation Go?
 - [ ] `public/images/dilemmas/d_e1_nhi.jpg` — Dilemma Scene: National Compulsory Health Insurance
 - [ ] `public/images/dilemmas/d_e1_flexner_monopoly.jpg` — Dilemma Scene: Who Controls Medical Licensing?
+- [ ] `public/images/dilemmas/d_e1_sheppard_towner.jpg` — Dilemma Scene: Federal Maternal-Infant Health Grants
 - [ ] `public/images/dilemmas/d_e2_ss_health.jpg` — Dilemma Scene: Health Insurance in the Social Security Act
 - [ ] `public/images/dilemmas/d_e2_tax_exempt.jpg` — Dilemma Scene: Should Employer Health Benefits Be Tax-Exempt?
 - [ ] `public/images/dilemmas/d_e3_price_controls.jpg` — Dilemma Scene: Should Medicare Control Physician Fees?
@@ -61,26 +63,32 @@ Generated: 2026-05-20T09:58:26.411Z
 - [ ] `public/images/dilemmas/d_e5_public_option.jpg` — Dilemma Scene: Should the ACA Include a Public Option?
 - [ ] `public/images/dilemmas/d_e5_medicaid_optional.jpg` — Dilemma Scene: Should Medicaid Expansion Be Mandatory or Optional?
 - [ ] `public/images/dilemmas/d_e5_mandate.jpg` — Dilemma Scene: Should the Individual Mandate Have Real Teeth?
+- [ ] `public/images/parallax/e_gilded_scene.jpg` — Cinematic Parallax Scene: E_GILDED
 - [ ] `public/images/parallax/e_gilded_sky.png` — Parallax: E_GILDED — sky
 - [ ] `public/images/parallax/e_gilded_farBg.png` — Parallax: E_GILDED — farBg
 - [ ] `public/images/parallax/e_gilded_midGround.png` — Parallax: E_GILDED — midGround
 - [ ] `public/images/parallax/e_gilded_foreground.png` — Parallax: E_GILDED — foreground
+- [ ] `public/images/parallax/e_progressive_scene.jpg` — Cinematic Parallax Scene: E_PROGRESSIVE
 - [ ] `public/images/parallax/e_progressive_sky.png` — Parallax: E_PROGRESSIVE — sky
 - [ ] `public/images/parallax/e_progressive_farBg.png` — Parallax: E_PROGRESSIVE — farBg
 - [ ] `public/images/parallax/e_progressive_midGround.png` — Parallax: E_PROGRESSIVE — midGround
 - [ ] `public/images/parallax/e_progressive_foreground.png` — Parallax: E_PROGRESSIVE — foreground
+- [ ] `public/images/parallax/e_new_deal_scene.jpg` — Cinematic Parallax Scene: E_NEW_DEAL
 - [ ] `public/images/parallax/e_new_deal_sky.png` — Parallax: E_NEW_DEAL — sky
 - [ ] `public/images/parallax/e_new_deal_farBg.png` — Parallax: E_NEW_DEAL — farBg
 - [ ] `public/images/parallax/e_new_deal_midGround.png` — Parallax: E_NEW_DEAL — midGround
 - [ ] `public/images/parallax/e_new_deal_foreground.png` — Parallax: E_NEW_DEAL — foreground
+- [ ] `public/images/parallax/e_great_society_scene.jpg` — Cinematic Parallax Scene: E_GREAT_SOCIETY
 - [ ] `public/images/parallax/e_great_society_sky.png` — Parallax: E_GREAT_SOCIETY — sky
 - [ ] `public/images/parallax/e_great_society_farBg.png` — Parallax: E_GREAT_SOCIETY — farBg
 - [ ] `public/images/parallax/e_great_society_midGround.png` — Parallax: E_GREAT_SOCIETY — midGround
 - [ ] `public/images/parallax/e_great_society_foreground.png` — Parallax: E_GREAT_SOCIETY — foreground
+- [ ] `public/images/parallax/e_managed_care_scene.jpg` — Cinematic Parallax Scene: E_MANAGED_CARE
 - [ ] `public/images/parallax/e_managed_care_sky.png` — Parallax: E_MANAGED_CARE — sky
 - [ ] `public/images/parallax/e_managed_care_farBg.png` — Parallax: E_MANAGED_CARE — farBg
 - [ ] `public/images/parallax/e_managed_care_midGround.png` — Parallax: E_MANAGED_CARE — midGround
 - [ ] `public/images/parallax/e_managed_care_foreground.png` — Parallax: E_MANAGED_CARE — foreground
+- [ ] `public/images/parallax/e_aca_era_scene.jpg` — Cinematic Parallax Scene: E_ACA_ERA
 - [ ] `public/images/parallax/e_aca_era_sky.png` — Parallax: E_ACA_ERA — sky
 - [ ] `public/images/parallax/e_aca_era_farBg.png` — Parallax: E_ACA_ERA — farBg
 - [ ] `public/images/parallax/e_aca_era_midGround.png` — Parallax: E_ACA_ERA — midGround

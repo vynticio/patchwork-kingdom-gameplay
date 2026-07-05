@@ -1,7 +1,7 @@
 # Asset Prompt Manifest
 
-Generated: 2026-05-20T09:58:26.411Z
-Total assets: 79
+Generated: 2026-07-01T12:49:40.568Z
+Total assets: 87
 
 > Copy each prompt verbatim into your image generation tool. Negative prompts are listed separately.
 
@@ -25,7 +25,7 @@ text, watermark, modern elements, cartoonish, anime
 
 ---
 
-### ⬜ MISSING — Era Hero: The Progressive Era (1910 – 1920)
+### ⬜ MISSING — Era Hero: The Progressive Era (1910 – 1921)
 **Path:** `public/images/eras/e_progressive_hero.jpg`  
 **Ratio:** 16:9  
 
@@ -129,7 +129,7 @@ modern clothing, anachronistic elements, text, watermark, full body (bust only)
 
 **Prompt:**
 ```
-halftone newspaper illustration, sepia-toned, documentary realism portrait of individual occupying the role of Dr. E. Ward, AMA Standards Committee Member in 1910 – 1920 America. Regulatory Gatekeeper. Edwardian formal, high collar, wire-rim glasses, civic gravitas. No background clutter. Square composition.
+halftone newspaper illustration, sepia-toned, documentary realism portrait of individual occupying the role of Dr. E. Ward, AMA Standards Committee Member in 1910 – 1921 America. Regulatory Gatekeeper. Edwardian formal, high collar, wire-rim glasses, civic gravitas. No background clutter. Square composition.
 ```
 
 **Negative prompt:**
@@ -225,7 +225,7 @@ modern clothing, anachronistic elements, text, watermark, full body (bust only)
 
 **Prompt:**
 ```
-halftone newspaper illustration, sepia-toned, documentary realism portrait of individual occupying the role of Samuel Greaves Jr., AALL Health Insurance Advocate in 1910 – 1920 America. Progressive Pragmatist. Edwardian formal, high collar, wire-rim glasses, civic gravitas. No background clutter. Square composition.
+halftone newspaper illustration, sepia-toned, documentary realism portrait of individual occupying the role of Samuel Greaves Jr., AALL Health Insurance Advocate in 1910 – 1921 America. Progressive Pragmatist. Edwardian formal, high collar, wire-rim glasses, civic gravitas. No background clutter. Square composition.
 ```
 
 **Negative prompt:**
@@ -321,7 +321,7 @@ modern clothing, anachronistic elements, text, watermark, full body (bust only)
 
 **Prompt:**
 ```
-halftone newspaper illustration, sepia-toned, documentary realism portrait of institutional representative of National Manufacturers Association in 1910 – 1920 America. Anti-Regulation Lobby. Edwardian formal, high collar, wire-rim glasses, civic gravitas. No background clutter. Square composition.
+halftone newspaper illustration, sepia-toned, documentary realism portrait of institutional representative of National Manufacturers Association in 1910 – 1921 America. Anti-Regulation Lobby. Edwardian formal, high collar, wire-rim glasses, civic gravitas. No background clutter. Square composition.
 ```
 
 **Negative prompt:**
@@ -413,7 +413,7 @@ photographs, realistic faces, modern design, watermark, text other than stylized
 
 ---
 
-## Patch Icons (15)
+## Patch Icons (16)
 
 ### ⬜ MISSING — Patch Icon: Compulsory Vaccination Precedent (1882)
 **Path:** `public/images/patches/p_vax_mandate.png`  
@@ -447,13 +447,13 @@ realistic, photographic, text, watermark, faces
 
 ---
 
-### ⬜ MISSING — Patch Icon: Patent Medicine Regulatory Void (1891)
+### ⬜ MISSING — Patch Icon: Drug Disclosure Without Safety Approval (1906)
 **Path:** `public/images/patches/p_patent_med_void.png`  
 **Ratio:** 1:1  
 
 **Prompt:**
 ```
-steel engraving, cross-hatching, monochrome with amber highlights symbolic icon representing "Patent Medicine Regulatory Void (1891)" in American healthcare policy, 1875 – 1891. Abstract to semi-representational. Monochromatic with #f59e0b highlight. Square format.
+steel engraving, cross-hatching, monochrome with amber highlights symbolic icon representing "Drug Disclosure Without Safety Approval (1906)" in American healthcare policy, 1875 – 1891. Abstract to semi-representational. Monochromatic with #f59e0b highlight. Square format.
 ```
 
 **Negative prompt:**
@@ -469,7 +469,7 @@ realistic, photographic, text, watermark, faces
 
 **Prompt:**
 ```
-halftone newspaper illustration, sepia-toned, documentary realism symbolic icon representing "National Health Insurance Defeat (1917)" in American healthcare policy, 1910 – 1920. Abstract to semi-representational. Monochromatic with #3b82f6 highlight. Square format.
+halftone newspaper illustration, sepia-toned, documentary realism symbolic icon representing "National Health Insurance Defeat (1917)" in American healthcare policy, 1910 – 1921. Abstract to semi-representational. Monochromatic with #3b82f6 highlight. Square format.
 ```
 
 **Negative prompt:**
@@ -485,7 +485,23 @@ realistic, photographic, text, watermark, faces
 
 **Prompt:**
 ```
-halftone newspaper illustration, sepia-toned, documentary realism symbolic icon representing "AMA Licensing Monopoly (1912)" in American healthcare policy, 1910 – 1920. Abstract to semi-representational. Monochromatic with #3b82f6 highlight. Square format.
+halftone newspaper illustration, sepia-toned, documentary realism symbolic icon representing "AMA Licensing Monopoly (1912)" in American healthcare policy, 1910 – 1921. Abstract to semi-representational. Monochromatic with #3b82f6 highlight. Square format.
+```
+
+**Negative prompt:**
+```
+realistic, photographic, text, watermark, faces
+```
+
+---
+
+### ⬜ MISSING — Patch Icon: Maternal Health Infrastructure Dismantled (1929)
+**Path:** `public/images/patches/p_sheppard_towner_killed.png`  
+**Ratio:** 1:1  
+
+**Prompt:**
+```
+halftone newspaper illustration, sepia-toned, documentary realism symbolic icon representing "Maternal Health Infrastructure Dismantled (1929)" in American healthcare policy, 1910 – 1921. Abstract to semi-representational. Monochromatic with #3b82f6 highlight. Square format.
 ```
 
 **Negative prompt:**
@@ -655,7 +671,7 @@ realistic, photographic, text, watermark, faces
 
 ---
 
-## Dilemma Scene Images (15)
+## Dilemma Scene Images (16)
 
 ### ⬜ MISSING — Dilemma Scene: Mandatory Smallpox Vaccination
 **Path:** `public/images/dilemmas/d_e0_vax.jpg`  
@@ -689,13 +705,13 @@ text, watermark, anachronistic elements, cartoonish
 
 ---
 
-### ⬜ MISSING — Dilemma Scene: Regulation of Patent Medicines
+### ⬜ MISSING — Dilemma Scene: How Far Should Federal Drug Regulation Go?
 **Path:** `public/images/dilemmas/d_e0_patent_med.jpg`  
 **Ratio:** 16:9  
 
 **Prompt:**
 ```
-steel engraving, cross-hatching, monochrome with amber highlights — historical scene depicting the debate over "Regulation of Patent Medicines", 1875 – 1891 America. gritty, smoky, industrial optimism shadowed by exploitation. Two or more figures representing opposing institutional interests. No text overlays.
+steel engraving, cross-hatching, monochrome with amber highlights — historical scene depicting the debate over "How Far Should Federal Drug Regulation Go?", 1875 – 1891 America. gritty, smoky, industrial optimism shadowed by exploitation. Two or more figures representing opposing institutional interests. No text overlays.
 ```
 
 **Negative prompt:**
@@ -711,7 +727,7 @@ text, watermark, anachronistic elements, cartoonish
 
 **Prompt:**
 ```
-halftone newspaper illustration, sepia-toned, documentary realism — historical scene depicting the debate over "National Compulsory Health Insurance", 1910 – 1920 America. earnest, institutional, urgent but hopeful. Two or more figures representing opposing institutional interests. No text overlays.
+halftone newspaper illustration, sepia-toned, documentary realism — historical scene depicting the debate over "National Compulsory Health Insurance", 1910 – 1921 America. earnest, institutional, urgent but hopeful. Two or more figures representing opposing institutional interests. No text overlays.
 ```
 
 **Negative prompt:**
@@ -727,7 +743,23 @@ text, watermark, anachronistic elements, cartoonish
 
 **Prompt:**
 ```
-halftone newspaper illustration, sepia-toned, documentary realism — historical scene depicting the debate over "Who Controls Medical Licensing?", 1910 – 1920 America. earnest, institutional, urgent but hopeful. Two or more figures representing opposing institutional interests. No text overlays.
+halftone newspaper illustration, sepia-toned, documentary realism — historical scene depicting the debate over "Who Controls Medical Licensing?", 1910 – 1921 America. earnest, institutional, urgent but hopeful. Two or more figures representing opposing institutional interests. No text overlays.
+```
+
+**Negative prompt:**
+```
+text, watermark, anachronistic elements, cartoonish
+```
+
+---
+
+### ⬜ MISSING — Dilemma Scene: Federal Maternal-Infant Health Grants
+**Path:** `public/images/dilemmas/d_e1_sheppard_towner.jpg`  
+**Ratio:** 16:9  
+
+**Prompt:**
+```
+halftone newspaper illustration, sepia-toned, documentary realism — historical scene depicting the debate over "Federal Maternal-Infant Health Grants", 1910 – 1921 America. earnest, institutional, urgent but hopeful. Two or more figures representing opposing institutional interests. No text overlays.
 ```
 
 **Negative prompt:**
@@ -897,7 +929,105 @@ text, watermark, anachronistic elements, cartoonish
 
 ---
 
-## Parallax Layer Art (replaces SVG placeholders) (24)
+## Cinematic Parallax Scenes (composed six-element master brief) (6)
+
+### ⬜ MISSING — Cinematic Parallax Scene: E_GILDED
+**Path:** `public/images/parallax/e_gilded_scene.jpg`  
+**Ratio:** 32:9  
+
+**Prompt:**
+```
+An ultra-wide, highly detailed 19th-century steel engraving with dense cross-hatching, monochrome tonal print warmed by amber gaslight highlights, depicting an American industrial mill district at dusk, 1882 — gritty industrial optimism shadowed by exploitation. The deep distant background layer shows a hazy skyline of brick factory smokestacks belching coal smoke over a river, tenement rooftops and church spires receding into soot. A prominent midground lateral asset on the LEFT: a five-storey brick textile mill facade with arched iron-framed windows glowing from within, an external fire-escape ladder and a timber loading dock, workers visible as silhouettes at the glass. On the RIGHT: an ornate cast-iron druggist and patent-medicine emporium beside a fraternal "sick-benefit society" lodge hall with a columned entrance. Poster and text panels are rendered as separate, legible engraved broadside panels distinct from the buildings — a patent-medicine bill reading "DR. KILMER'S SWAMP-ROOT · CURES ALL ILLS", a poster "RADAM'S MICROBE KILLER", and a lodge placard "ODD FELLOWS MUTUAL AID — SICK BENEFITS 5¢/WK". The wide foreground layer, spanning the full frame: a rugged cobblestone street spanning the full width with a horse-drawn delivery cart, stacked wooden crates and barrels, a gaslit iron lamppost and gutter puddles catching the light. Multiple active character sprites in motion are placed in the deep perspective space between the midground assets and the foreground — mill workers in flat caps trudging toward the gate (left), a top-hatted factory owner conferring with a frock-coated physician outside the druggist (right/midground), and a newsboy hawking papers beside a shawled woman carrying a sick child (foreground) — every figure rendered as a distinct, active sprite separate from the buildings. Atmospherics and lighting: drifting coal smoke and steam, pooled amber gaslight, dusty shafts of light cutting between the buildings, soot-heavy air. Broad, deep, ultra-wide cinematic long-shot explicitly composed for multi-layer parallax, each depth plane and lateral asset separable; no watermarks, no modern logos.
+```
+
+**Negative prompt:**
+```
+watermark, real brand logos, flat single-plane composition, cropped square, blurry mush, text outside the designated panels
+```
+
+---
+
+### ⬜ MISSING — Cinematic Parallax Scene: E_PROGRESSIVE
+**Path:** `public/images/parallax/e_progressive_scene.jpg`  
+**Ratio:** 32:9  
+
+**Prompt:**
+```
+An ultra-wide halftone newspaper-illustration in muted sepia and blue-grey ink-dot texture, documentary realism, depicting a Progressive-Era civic street at pre-dawn, 1912 — earnest, urgent but hopeful. The deep distant background layer shows a receding city skyline crowned by a great iron-and-glass railway trainshed and a domed state capitol, mist and engine steam rising between them. A prominent midground lateral asset on the LEFT: a settlement-house public-health tenement clinic with a stone stoop and a signboard, sanitary inspectors gathered on the steps. On the RIGHT: a grand insurance-company headquarters flanked by a state-legislature portico with Corinthian columns and ledger-grid windows. Poster and text panels are rendered as separate, legible easel-and-kiosk panels distinct from the buildings — a reform broadsheet "COMPULSORY HEALTH INSURANCE — A.A.L.L. STANDARD BILL", a mortality chart "TYPHOID DEATHS PER 1,000", and a newspaper headline board "DOCTORS SPLIT ON STATE PLAN". The wide foreground layer, spanning the full frame: a wet cobbled boulevard with streetcar tracks spanning the width, a public drinking fountain, bundled newspaper stacks and an upturned soapbox. Multiple active character sprites in motion are placed in the deep perspective space between the midground assets and the foreground — a woman reformer in a long coat addressing a small crowd from the soapbox (midground), physicians in bowler hats arguing over a pamphlet (right), and a labor organizer handing out leaflets beside a visiting nurse with a black medical bag (foreground) — every figure rendered as a distinct, active sprite separate from the buildings. Atmospherics and lighting: cold diffuse pre-dawn mist, drifting steam, fine halftone grain, thin low-angle sunbeams. Broad, deep, ultra-wide cinematic long-shot explicitly composed for multi-layer parallax, each depth plane and lateral asset separable; no watermarks, no modern logos.
+```
+
+**Negative prompt:**
+```
+watermark, real brand logos, flat single-plane composition, cropped square, blurry mush, text outside the designated panels
+```
+
+---
+
+### ⬜ MISSING — Cinematic Parallax Scene: E_NEW_DEAL
+**Path:** `public/images/parallax/e_new_deal_scene.jpg`  
+**Ratio:** 32:9  
+
+**Prompt:**
+```
+An ultra-wide WPA poster illustration with flat bold color blocks, geometric heroic forms and a silkscreen texture, depicting a New Deal public-works and public-health scene, 1938 — monumental collective determination and cautious optimism. The deep distant background layer shows a river valley with a monumental concrete dam and power-line towers marching to the horizon under the breaking sky. A prominent midground lateral asset on the LEFT: an unfinished federal county-hospital facade with raw-stone classical columns wrapped in scaffolding, a crane arm swinging a beam. On the RIGHT: a red-brick union hall beside a Social Security field office with bold geometric signage and a queue at the door. Poster and text panels are rendered as separate, legible WPA-style poster panels distinct from the buildings — "WORK · SECURITY — SOCIAL SECURITY ACT 1935", "GROUP HOSPITALIZATION 3¢ A DAY — BLUE CROSS", and a mural banner "HEALTH IS A PUBLIC TRUST". The wide foreground layer, spanning the full frame: a gravel-and-plank construction floor spanning the width with wheelbarrows, stacked steel beams, a surveyor's tripod and coiled cable. Multiple active character sprites in motion are placed in the deep perspective space between the midground assets and the foreground — hard-hatted workers carrying a steel beam in heroic silhouette (left), a federal administrator and a labor leader shaking hands over unrolled blueprints (midground), and a Depression-era family queuing at the field office beside a WPA public-health nurse (foreground) — every figure rendered as a distinct, active sprite separate from the buildings. Atmospherics and lighting: dramatic god-rays through breaking cloud, flat poster-graphic shadows, drifting construction dust and haze. Broad, deep, ultra-wide cinematic long-shot explicitly composed for multi-layer parallax, each depth plane and lateral asset separable; no watermarks, no modern logos.
+```
+
+**Negative prompt:**
+```
+watermark, real brand logos, flat single-plane composition, cropped square, blurry mush, text outside the designated panels
+```
+
+---
+
+### ⬜ MISSING — Cinematic Parallax Scene: E_GREAT_SOCIETY
+**Path:** `public/images/parallax/e_great_society_scene.jpg`  
+**Ratio:** 32:9  
+
+**Prompt:**
+```
+An ultra-wide mid-century-modern editorial illustration with clean lines, flat optimistic color and a subtle print texture, depicting a Great Society civic ceremony on the Capitol grounds, 1965 — triumphant but visibly incomplete. The deep distant background layer shows the US Capitol dome and flanking white-marble wings against the blue, a distant modernist hospital tower on the skyline. A prominent midground lateral asset on the LEFT: a white-marble government portico where a signing ceremony proceeds under the colonnade, television news cameras on tripods. On the RIGHT: a modernist community hospital and a newly-integrated waiting-room wing with a "MEDICARE ENROLLMENT" storefront office. Poster and text panels are rendered as separate, legible banner and placard assets distinct from the buildings — "MEDICARE · MEDICAID — 1965", a civil-rights placard "HEALTH CARE IS A RIGHT", and a clinic sign "NOW SERVING ALL PATIENTS". The wide foreground layer, spanning the full frame: wide white-marble steps spanning the width with a microphone-clustered podium, scattered enrollment leaflets and rows of folding chairs. Multiple active character sprites in motion are placed in the deep perspective space between the midground assets and the foreground — a president-figure signing at a desk with elderly citizens looking on beneath the portico (mid-left), civil-rights leaders and a nurse escorting an elderly couple (mid-right), and a young volunteer with enrollment clipboards crossing the steps (foreground) — every figure rendered as a distinct, active sprite separate from the buildings. Atmospherics and lighting: crisp bright civic daylight, clean modernist shadows, faint flashbulb glints from the press. Broad, deep, ultra-wide cinematic long-shot explicitly composed for multi-layer parallax, each depth plane and lateral asset separable; no watermarks, no modern logos.
+```
+
+**Negative prompt:**
+```
+watermark, real brand logos, flat single-plane composition, cropped square, blurry mush, text outside the designated panels
+```
+
+---
+
+### ⬜ MISSING — Cinematic Parallax Scene: E_MANAGED_CARE
+**Path:** `public/images/parallax/e_managed_care_scene.jpg`  
+**Ratio:** 32:9  
+
+**Prompt:**
+```
+An ultra-wide 1980s corporate graphic-design render in teal and burgundy with sans-serif precision, a glossy airbrush finish over a faint grid texture, depicting a finance-district hospital-and-insurance plaza at blue hour, 1985 — clinical efficiency masking human cost. The deep distant background layer shows a night skyline of glass-and-steel towers reflecting one another in cold blue-black, sign-light haze along the horizon. A prominent midground lateral asset on the LEFT: a mirrored-glass HMO corporate tower with a lit lobby, a revolving door and an abstract logo wall (no real brand). On the RIGHT: a hospital admitting wing under an illuminated "EMERGENCY" canopy beside a billing-office window with actuarial charts glowing inside. Poster and text panels are rendered as separate, legible backlit brochure and billboard panels distinct from the buildings — "MANAGED CARE — MORE CARE, LESS COST", "CHOOSE YOUR NETWORK PROVIDER", and a spreadsheet screen "COST PER MEMBER PER MONTH". The wide foreground layer, spanning the full frame: a polished granite plaza floor in deep perspective spanning the width with a chrome brochure rack, bollards, a bus-stop bench and a rain sheen. Multiple active character sprites in motion are placed in the deep perspective space between the midground assets and the foreground — suited executives with briefcases striding across the plaza (left), a physician and an insurance actuary reviewing a clipboard under the ER canopy (right), and a worried patient at the billing window beside a hurrying courier (foreground) — every figure rendered as a distinct, active sprite separate from the buildings. Atmospherics and lighting: cold neon and fluorescent glow pooling on wet reflective surfaces, blue-hour haze, sign-light casting colored pools between the planes. Broad, deep, ultra-wide cinematic long-shot explicitly composed for multi-layer parallax, each depth plane and lateral asset separable; no watermarks, no modern logos.
+```
+
+**Negative prompt:**
+```
+watermark, real brand logos, flat single-plane composition, cropped square, blurry mush, text outside the designated panels
+```
+
+---
+
+### ⬜ MISSING — Cinematic Parallax Scene: E_ACA_ERA
+**Path:** `public/images/parallax/e_aca_era_scene.jpg`  
+**Ratio:** 32:9  
+
+**Prompt:**
+```
+An ultra-wide contemporary flat digital illustration with clean icon-style shapes and a muted modern palette accented in cyan, subtle gradient grain, depicting a present-day healthcare enrollment plaza, 2014 — fragmented optimism, bureaucratic complexity barely contained. The deep distant background layer shows an overcast suburban skyline of medical office parks and a data-server building, a small capitol dome on the far horizon. A prominent midground lateral asset on the LEFT: a modern glass clinic and navigator enrollment storefront with digital signage and an accessibility ramp. On the RIGHT: a hospital finance office beside a pharmacy and an oversized smartphone kiosk displaying an enrollment app. Poster and text panels are rendered as separate, legible screen-and-sign assets distinct from the buildings — "HEALTHCARE.GOV — ENROLL NOW", a protest placard "COVERAGE FOR ALL", and a hospital statement "AMOUNT DUE: $4,812.00 — OUT OF NETWORK". The wide foreground layer, spanning the full frame: a wide sidewalk plaza spanning the width with a bus shelter carrying an insurance ad, a laptop on a folding enrollment table, bollards and a bike rack. Multiple active character sprites in motion are placed in the deep perspective space between the midground assets and the foreground — a navigator helping an applicant at the enrollment table (midground), a small cluster of sign-carrying protesters (left), and a family reading a hospital bill beside a delivery courier (foreground) — every figure rendered as a distinct, active sprite separate from the buildings. Atmospherics and lighting: flat diffuse overcast daylight, soft glowing screen light, thin gradient haze, cyan UI accents. Broad, deep, ultra-wide cinematic long-shot explicitly composed for multi-layer parallax, each depth plane and lateral asset separable; no watermarks, no modern logos.
+```
+
+**Negative prompt:**
+```
+watermark, real brand logos, flat single-plane composition, cropped square, blurry mush, text outside the designated panels
+```
+
+---
+
+## Parallax Layer Art (spec-consistent production layers) (24)
 
 ### ⬜ MISSING — Parallax: E_GILDED — sky
 **Path:** `public/images/parallax/e_gilded_sky.png`  
@@ -905,12 +1035,12 @@ text, watermark, anachronistic elements, cartoonish
 
 **Prompt:**
 ```
-Overcast industrial sky, orange-grey smog and coal smoke drifting, amber-tinged darkness, 1882 America. Ultra-wide panoramic banner (2560×720px), seamlessly tileable horizontally. Dark silhouette-friendly tones with mid-dark colour palette — must allow bright text overlay to be legible. Style: flat vector illustration with painterly depth, no photorealism. No text or logos embedded in image.
+An ultra-wide, highly detailed 19th-century steel engraving with dense cross-hatching, monochrome tonal print warmed by amber gaslight highlights, depicting an American industrial mill district at dusk, 1882 — gritty industrial optimism shadowed by exploitation. Sky / atmosphere plane only: Overcast industrial sky, orange-grey coal smoke and steam drifting upward across an amber-tinged darkness, low sooty sun. drifting coal smoke and steam, pooled amber gaslight, dusty shafts of light cutting between the buildings, soot-heavy air. Ultra-wide panoramic banner (2560×720px), seamlessly tileable horizontally. Silhouette-friendly mid-to-dark palette that keeps bright UI text overlaid on top legible. Isolated depth plane on a transparent or flat background for parallax compositing. No text or logos embedded except the legible panels noted above.
 ```
 
 **Negative prompt:**
 ```
-text, watermarks, logos, photorealistic, bright background, white sky, light-coloured ground
+unwanted watermarks, real brand logos, photorealistic, bright washed-out background, white sky, light-coloured ground
 ```
 
 ---
@@ -921,12 +1051,12 @@ text, watermarks, logos, photorealistic, bright background, white sky, light-col
 
 **Prompt:**
 ```
-Distant silhouette of brick factory skyline, multiple smokestacks, dark amber tones, 1880s industrial America. Ultra-wide panoramic banner (2560×720px), seamlessly tileable horizontally. Dark silhouette-friendly tones with mid-dark colour palette — must allow bright text overlay to be legible. Style: flat vector illustration with painterly depth, no photorealism. No text or logos embedded in image.
+An ultra-wide, highly detailed 19th-century steel engraving with dense cross-hatching, monochrome tonal print warmed by amber gaslight highlights, depicting an American industrial mill district at dusk, 1882 — gritty industrial optimism shadowed by exploitation. Distant background plane only: a hazy skyline of brick factory smokestacks belching coal smoke over a river, tenement rooftops and church spires receding into soot. Ultra-wide panoramic banner (2560×720px), seamlessly tileable horizontally. Silhouette-friendly mid-to-dark palette that keeps bright UI text overlaid on top legible. Isolated depth plane on a transparent or flat background for parallax compositing. No text or logos embedded except the legible panels noted above.
 ```
 
 **Negative prompt:**
 ```
-text, watermarks, logos, photorealistic, bright background, white sky, light-coloured ground
+unwanted watermarks, real brand logos, photorealistic, bright washed-out background, white sky, light-coloured ground
 ```
 
 ---
@@ -937,12 +1067,12 @@ text, watermarks, logos, photorealistic, bright background, white sky, light-col
 
 **Prompt:**
 ```
-Row of 4-storey brick tenement factory facades, arched windows with glow, workers visible in windows, 1882. Ultra-wide panoramic banner (2560×720px), seamlessly tileable horizontally. Dark silhouette-friendly tones with mid-dark colour palette — must allow bright text overlay to be legible. Style: flat vector illustration with painterly depth, no photorealism. No text or logos embedded in image.
+An ultra-wide, highly detailed 19th-century steel engraving with dense cross-hatching, monochrome tonal print warmed by amber gaslight highlights, depicting an American industrial mill district at dusk, 1882 — gritty industrial optimism shadowed by exploitation. Midground plane: on the left, a five-storey brick textile mill facade with arched iron-framed windows glowing from within, an external fire-escape ladder and a timber loading dock, workers visible as silhouettes at the glass; on the right, an ornate cast-iron druggist and patent-medicine emporium beside a fraternal "sick-benefit society" lodge hall with a columned entrance; with separate legible text panels as separate, legible engraved broadside panels distinct from the buildings — a patent-medicine bill reading "DR. KILMER'S SWAMP-ROOT · CURES ALL ILLS", a poster "RADAM'S MICROBE KILLER", and a lodge placard "ODD FELLOWS MUTUAL AID — SICK BENEFITS 5¢/WK" — panels drawn as their own distinct elements. Ultra-wide panoramic banner (2560×720px), seamlessly tileable horizontally. Silhouette-friendly mid-to-dark palette that keeps bright UI text overlaid on top legible. Isolated depth plane on a transparent or flat background for parallax compositing. No text or logos embedded except the legible panels noted above.
 ```
 
 **Negative prompt:**
 ```
-text, watermarks, logos, photorealistic, bright background, white sky, light-coloured ground
+unwanted watermarks, real brand logos, photorealistic, bright washed-out background, white sky, light-coloured ground
 ```
 
 ---
@@ -953,12 +1083,12 @@ text, watermarks, logos, photorealistic, bright background, white sky, light-col
 
 **Prompt:**
 ```
-Cobblestone street foreground with horse-drawn cart and wooden crates, factory gate arch, gaslit, Gilded Age. Ultra-wide panoramic banner (2560×720px), seamlessly tileable horizontally. Dark silhouette-friendly tones with mid-dark colour palette — must allow bright text overlay to be legible. Style: flat vector illustration with painterly depth, no photorealism. No text or logos embedded in image.
+An ultra-wide, highly detailed 19th-century steel engraving with dense cross-hatching, monochrome tonal print warmed by amber gaslight highlights, depicting an American industrial mill district at dusk, 1882 — gritty industrial optimism shadowed by exploitation. Foreground plane: a rugged cobblestone street spanning the full width with a horse-drawn delivery cart, stacked wooden crates and barrels, a gaslit iron lamppost and gutter puddles catching the light. Distinct active character sprites in the near space, each a separable element: mill workers in flat caps trudging toward the gate (left), a top-hatted factory owner conferring with a frock-coated physician outside the druggist (right/midground), and a newsboy hawking papers beside a shawled woman carrying a sick child (foreground). Ultra-wide panoramic banner (2560×720px), seamlessly tileable horizontally. Silhouette-friendly mid-to-dark palette that keeps bright UI text overlaid on top legible. Isolated depth plane on a transparent or flat background for parallax compositing. No text or logos embedded except the legible panels noted above.
 ```
 
 **Negative prompt:**
 ```
-text, watermarks, logos, photorealistic, bright background, white sky, light-coloured ground
+unwanted watermarks, real brand logos, photorealistic, bright washed-out background, white sky, light-coloured ground
 ```
 
 ---
@@ -969,12 +1099,12 @@ text, watermarks, logos, photorealistic, bright background, white sky, light-col
 
 **Prompt:**
 ```
-Pre-dawn steel-grey sky with mist and steam clouds diffusing upward, train station exterior, 1912. Ultra-wide panoramic banner (2560×720px), seamlessly tileable horizontally. Dark silhouette-friendly tones with mid-dark colour palette — must allow bright text overlay to be legible. Style: flat vector illustration with painterly depth, no photorealism. No text or logos embedded in image.
+An ultra-wide halftone newspaper-illustration in muted sepia and blue-grey ink-dot texture, documentary realism, depicting a Progressive-Era civic street at pre-dawn, 1912 — earnest, urgent but hopeful. Sky / atmosphere plane only: A cold pre-dawn steel-grey sky with mist and locomotive steam diffusing upward, first thin shafts of early sun. cold diffuse pre-dawn mist, drifting steam, fine halftone grain, thin low-angle sunbeams. Ultra-wide panoramic banner (2560×720px), seamlessly tileable horizontally. Silhouette-friendly mid-to-dark palette that keeps bright UI text overlaid on top legible. Isolated depth plane on a transparent or flat background for parallax compositing. No text or logos embedded except the legible panels noted above.
 ```
 
 **Negative prompt:**
 ```
-text, watermarks, logos, photorealistic, bright background, white sky, light-coloured ground
+unwanted watermarks, real brand logos, photorealistic, bright washed-out background, white sky, light-coloured ground
 ```
 
 ---
@@ -985,12 +1115,12 @@ text, watermarks, logos, photorealistic, bright background, white sky, light-col
 
 **Prompt:**
 ```
-Grand iron-and-glass arched train station roof silhouette, Chicago or New York 1912, rivet detail. Ultra-wide panoramic banner (2560×720px), seamlessly tileable horizontally. Dark silhouette-friendly tones with mid-dark colour palette — must allow bright text overlay to be legible. Style: flat vector illustration with painterly depth, no photorealism. No text or logos embedded in image.
+An ultra-wide halftone newspaper-illustration in muted sepia and blue-grey ink-dot texture, documentary realism, depicting a Progressive-Era civic street at pre-dawn, 1912 — earnest, urgent but hopeful. Distant background plane only: a receding city skyline crowned by a great iron-and-glass railway trainshed and a domed state capitol, mist and engine steam rising between them. Ultra-wide panoramic banner (2560×720px), seamlessly tileable horizontally. Silhouette-friendly mid-to-dark palette that keeps bright UI text overlaid on top legible. Isolated depth plane on a transparent or flat background for parallax compositing. No text or logos embedded except the legible panels noted above.
 ```
 
 **Negative prompt:**
 ```
-text, watermarks, logos, photorealistic, bright background, white sky, light-coloured ground
+unwanted watermarks, real brand logos, photorealistic, bright washed-out background, white sky, light-coloured ground
 ```
 
 ---
@@ -1001,12 +1131,12 @@ text, watermarks, logos, photorealistic, bright background, white sky, light-col
 
 **Prompt:**
 ```
-Train platform crowd of men in top hats and women in long coats, steamer trunks, steam wisps, 1915. Ultra-wide panoramic banner (2560×720px), seamlessly tileable horizontally. Dark silhouette-friendly tones with mid-dark colour palette — must allow bright text overlay to be legible. Style: flat vector illustration with painterly depth, no photorealism. No text or logos embedded in image.
+An ultra-wide halftone newspaper-illustration in muted sepia and blue-grey ink-dot texture, documentary realism, depicting a Progressive-Era civic street at pre-dawn, 1912 — earnest, urgent but hopeful. Midground plane: on the left, a settlement-house public-health tenement clinic with a stone stoop and a signboard, sanitary inspectors gathered on the steps; on the right, a grand insurance-company headquarters flanked by a state-legislature portico with Corinthian columns and ledger-grid windows; with separate legible text panels as separate, legible easel-and-kiosk panels distinct from the buildings — a reform broadsheet "COMPULSORY HEALTH INSURANCE — A.A.L.L. STANDARD BILL", a mortality chart "TYPHOID DEATHS PER 1,000", and a newspaper headline board "DOCTORS SPLIT ON STATE PLAN" — panels drawn as their own distinct elements. Ultra-wide panoramic banner (2560×720px), seamlessly tileable horizontally. Silhouette-friendly mid-to-dark palette that keeps bright UI text overlaid on top legible. Isolated depth plane on a transparent or flat background for parallax compositing. No text or logos embedded except the legible panels noted above.
 ```
 
 **Negative prompt:**
 ```
-text, watermarks, logos, photorealistic, bright background, white sky, light-coloured ground
+unwanted watermarks, real brand logos, photorealistic, bright washed-out background, white sky, light-coloured ground
 ```
 
 ---
@@ -1017,12 +1147,12 @@ text, watermarks, logos, photorealistic, bright background, white sky, light-col
 
 **Prompt:**
 ```
-Railroad track foreground with platform edge, steam at ground level, station signage, 1912. Ultra-wide panoramic banner (2560×720px), seamlessly tileable horizontally. Dark silhouette-friendly tones with mid-dark colour palette — must allow bright text overlay to be legible. Style: flat vector illustration with painterly depth, no photorealism. No text or logos embedded in image.
+An ultra-wide halftone newspaper-illustration in muted sepia and blue-grey ink-dot texture, documentary realism, depicting a Progressive-Era civic street at pre-dawn, 1912 — earnest, urgent but hopeful. Foreground plane: a wet cobbled boulevard with streetcar tracks spanning the width, a public drinking fountain, bundled newspaper stacks and an upturned soapbox. Distinct active character sprites in the near space, each a separable element: a woman reformer in a long coat addressing a small crowd from the soapbox (midground), physicians in bowler hats arguing over a pamphlet (right), and a labor organizer handing out leaflets beside a visiting nurse with a black medical bag (foreground). Ultra-wide panoramic banner (2560×720px), seamlessly tileable horizontally. Silhouette-friendly mid-to-dark palette that keeps bright UI text overlaid on top legible. Isolated depth plane on a transparent or flat background for parallax compositing. No text or logos embedded except the legible panels noted above.
 ```
 
 **Negative prompt:**
 ```
-text, watermarks, logos, photorealistic, bright background, white sky, light-coloured ground
+unwanted watermarks, real brand logos, photorealistic, bright washed-out background, white sky, light-coloured ground
 ```
 
 ---
@@ -1033,12 +1163,12 @@ text, watermarks, logos, photorealistic, bright background, white sky, light-col
 
 **Prompt:**
 ```
-Heavy WPA-style dramatic storm clouds breaking with a shaft of light, dark greens and browns, 1935. Ultra-wide panoramic banner (2560×720px), seamlessly tileable horizontally. Dark silhouette-friendly tones with mid-dark colour palette — must allow bright text overlay to be legible. Style: flat vector illustration with painterly depth, no photorealism. No text or logos embedded in image.
+An ultra-wide WPA poster illustration with flat bold color blocks, geometric heroic forms and a silkscreen texture, depicting a New Deal public-works and public-health scene, 1938 — monumental collective determination and cautious optimism. Sky / atmosphere plane only: Heroic storm clouds breaking to release a dramatic shaft of light, deep greens and ochres, god-rays fanning down. dramatic god-rays through breaking cloud, flat poster-graphic shadows, drifting construction dust and haze. Ultra-wide panoramic banner (2560×720px), seamlessly tileable horizontally. Silhouette-friendly mid-to-dark palette that keeps bright UI text overlaid on top legible. Isolated depth plane on a transparent or flat background for parallax compositing. No text or logos embedded except the legible panels noted above.
 ```
 
 **Negative prompt:**
 ```
-text, watermarks, logos, photorealistic, bright background, white sky, light-coloured ground
+unwanted watermarks, real brand logos, photorealistic, bright washed-out background, white sky, light-coloured ground
 ```
 
 ---
@@ -1049,12 +1179,12 @@ text, watermarks, logos, photorealistic, bright background, white sky, light-col
 
 **Prompt:**
 ```
-Unfinished government building facade with classical columns and raw stone, scaffolded, 1935. Ultra-wide panoramic banner (2560×720px), seamlessly tileable horizontally. Dark silhouette-friendly tones with mid-dark colour palette — must allow bright text overlay to be legible. Style: flat vector illustration with painterly depth, no photorealism. No text or logos embedded in image.
+An ultra-wide WPA poster illustration with flat bold color blocks, geometric heroic forms and a silkscreen texture, depicting a New Deal public-works and public-health scene, 1938 — monumental collective determination and cautious optimism. Distant background plane only: a river valley with a monumental concrete dam and power-line towers marching to the horizon under the breaking sky. Ultra-wide panoramic banner (2560×720px), seamlessly tileable horizontally. Silhouette-friendly mid-to-dark palette that keeps bright UI text overlaid on top legible. Isolated depth plane on a transparent or flat background for parallax compositing. No text or logos embedded except the legible panels noted above.
 ```
 
 **Negative prompt:**
 ```
-text, watermarks, logos, photorealistic, bright background, white sky, light-coloured ground
+unwanted watermarks, real brand logos, photorealistic, bright washed-out background, white sky, light-coloured ground
 ```
 
 ---
@@ -1065,12 +1195,12 @@ text, watermarks, logos, photorealistic, bright background, white sky, light-col
 
 **Prompt:**
 ```
-Steel scaffolding with workers in hard hats carrying beams, New Deal construction site silhouette, 1938. Ultra-wide panoramic banner (2560×720px), seamlessly tileable horizontally. Dark silhouette-friendly tones with mid-dark colour palette — must allow bright text overlay to be legible. Style: flat vector illustration with painterly depth, no photorealism. No text or logos embedded in image.
+An ultra-wide WPA poster illustration with flat bold color blocks, geometric heroic forms and a silkscreen texture, depicting a New Deal public-works and public-health scene, 1938 — monumental collective determination and cautious optimism. Midground plane: on the left, an unfinished federal county-hospital facade with raw-stone classical columns wrapped in scaffolding, a crane arm swinging a beam; on the right, a red-brick union hall beside a Social Security field office with bold geometric signage and a queue at the door; with separate legible text panels as separate, legible WPA-style poster panels distinct from the buildings — "WORK · SECURITY — SOCIAL SECURITY ACT 1935", "GROUP HOSPITALIZATION 3¢ A DAY — BLUE CROSS", and a mural banner "HEALTH IS A PUBLIC TRUST" — panels drawn as their own distinct elements. Ultra-wide panoramic banner (2560×720px), seamlessly tileable horizontally. Silhouette-friendly mid-to-dark palette that keeps bright UI text overlaid on top legible. Isolated depth plane on a transparent or flat background for parallax compositing. No text or logos embedded except the legible panels noted above.
 ```
 
 **Negative prompt:**
 ```
-text, watermarks, logos, photorealistic, bright background, white sky, light-coloured ground
+unwanted watermarks, real brand logos, photorealistic, bright washed-out background, white sky, light-coloured ground
 ```
 
 ---
@@ -1081,12 +1211,12 @@ text, watermarks, logos, photorealistic, bright background, white sky, light-col
 
 **Prompt:**
 ```
-Dirt and gravel construction site floor with wooden planks, wheelbarrows and tools, WPA era 1938. Ultra-wide panoramic banner (2560×720px), seamlessly tileable horizontally. Dark silhouette-friendly tones with mid-dark colour palette — must allow bright text overlay to be legible. Style: flat vector illustration with painterly depth, no photorealism. No text or logos embedded in image.
+An ultra-wide WPA poster illustration with flat bold color blocks, geometric heroic forms and a silkscreen texture, depicting a New Deal public-works and public-health scene, 1938 — monumental collective determination and cautious optimism. Foreground plane: a gravel-and-plank construction floor spanning the width with wheelbarrows, stacked steel beams, a surveyor's tripod and coiled cable. Distinct active character sprites in the near space, each a separable element: hard-hatted workers carrying a steel beam in heroic silhouette (left), a federal administrator and a labor leader shaking hands over unrolled blueprints (midground), and a Depression-era family queuing at the field office beside a WPA public-health nurse (foreground). Ultra-wide panoramic banner (2560×720px), seamlessly tileable horizontally. Silhouette-friendly mid-to-dark palette that keeps bright UI text overlaid on top legible. Isolated depth plane on a transparent or flat background for parallax compositing. No text or logos embedded except the legible panels noted above.
 ```
 
 **Negative prompt:**
 ```
-text, watermarks, logos, photorealistic, bright background, white sky, light-coloured ground
+unwanted watermarks, real brand logos, photorealistic, bright washed-out background, white sky, light-coloured ground
 ```
 
 ---
@@ -1097,12 +1227,12 @@ text, watermarks, logos, photorealistic, bright background, white sky, light-col
 
 **Prompt:**
 ```
-Deep federal-blue sky with American flag at top of frame above government plaza, 1965. Ultra-wide panoramic banner (2560×720px), seamlessly tileable horizontally. Dark silhouette-friendly tones with mid-dark colour palette — must allow bright text overlay to be legible. Style: flat vector illustration with painterly depth, no photorealism. No text or logos embedded in image.
+An ultra-wide mid-century-modern editorial illustration with clean lines, flat optimistic color and a subtle print texture, depicting a Great Society civic ceremony on the Capitol grounds, 1965 — triumphant but visibly incomplete. Sky / atmosphere plane only: A deep clear federal-blue sky with an American flag rippling at the top of the frame, bright civic daylight. crisp bright civic daylight, clean modernist shadows, faint flashbulb glints from the press. Ultra-wide panoramic banner (2560×720px), seamlessly tileable horizontally. Silhouette-friendly mid-to-dark palette that keeps bright UI text overlaid on top legible. Isolated depth plane on a transparent or flat background for parallax compositing. No text or logos embedded except the legible panels noted above.
 ```
 
 **Negative prompt:**
 ```
-text, watermarks, logos, photorealistic, bright background, white sky, light-coloured ground
+unwanted watermarks, real brand logos, photorealistic, bright washed-out background, white sky, light-coloured ground
 ```
 
 ---
@@ -1113,12 +1243,12 @@ text, watermarks, logos, photorealistic, bright background, white sky, light-col
 
 **Prompt:**
 ```
-US Capitol dome and flanking white marble wings silhouette against blue sky, 1965. Ultra-wide panoramic banner (2560×720px), seamlessly tileable horizontally. Dark silhouette-friendly tones with mid-dark colour palette — must allow bright text overlay to be legible. Style: flat vector illustration with painterly depth, no photorealism. No text or logos embedded in image.
+An ultra-wide mid-century-modern editorial illustration with clean lines, flat optimistic color and a subtle print texture, depicting a Great Society civic ceremony on the Capitol grounds, 1965 — triumphant but visibly incomplete. Distant background plane only: the US Capitol dome and flanking white-marble wings against the blue, a distant modernist hospital tower on the skyline. Ultra-wide panoramic banner (2560×720px), seamlessly tileable horizontally. Silhouette-friendly mid-to-dark palette that keeps bright UI text overlaid on top legible. Isolated depth plane on a transparent or flat background for parallax compositing. No text or logos embedded except the legible panels noted above.
 ```
 
 **Negative prompt:**
 ```
-text, watermarks, logos, photorealistic, bright background, white sky, light-coloured ground
+unwanted watermarks, real brand logos, photorealistic, bright washed-out background, white sky, light-coloured ground
 ```
 
 ---
@@ -1129,12 +1259,12 @@ text, watermarks, logos, photorealistic, bright background, white sky, light-col
 
 **Prompt:**
 ```
-Row of classical Corinthian columns with crowd gathering, civil rights march aesthetic, 1965. Ultra-wide panoramic banner (2560×720px), seamlessly tileable horizontally. Dark silhouette-friendly tones with mid-dark colour palette — must allow bright text overlay to be legible. Style: flat vector illustration with painterly depth, no photorealism. No text or logos embedded in image.
+An ultra-wide mid-century-modern editorial illustration with clean lines, flat optimistic color and a subtle print texture, depicting a Great Society civic ceremony on the Capitol grounds, 1965 — triumphant but visibly incomplete. Midground plane: on the left, a white-marble government portico where a signing ceremony proceeds under the colonnade, television news cameras on tripods; on the right, a modernist community hospital and a newly-integrated waiting-room wing with a "MEDICARE ENROLLMENT" storefront office; with separate legible text panels as separate, legible banner and placard assets distinct from the buildings — "MEDICARE · MEDICAID — 1965", a civil-rights placard "HEALTH CARE IS A RIGHT", and a clinic sign "NOW SERVING ALL PATIENTS" — panels drawn as their own distinct elements. Ultra-wide panoramic banner (2560×720px), seamlessly tileable horizontally. Silhouette-friendly mid-to-dark palette that keeps bright UI text overlaid on top legible. Isolated depth plane on a transparent or flat background for parallax compositing. No text or logos embedded except the legible panels noted above.
 ```
 
 **Negative prompt:**
 ```
-text, watermarks, logos, photorealistic, bright background, white sky, light-coloured ground
+unwanted watermarks, real brand logos, photorealistic, bright washed-out background, white sky, light-coloured ground
 ```
 
 ---
@@ -1145,12 +1275,12 @@ text, watermarks, logos, photorealistic, bright background, white sky, light-col
 
 **Prompt:**
 ```
-Wide white marble steps with podium and microphone stand, scattered placards, 1965 civic rally. Ultra-wide panoramic banner (2560×720px), seamlessly tileable horizontally. Dark silhouette-friendly tones with mid-dark colour palette — must allow bright text overlay to be legible. Style: flat vector illustration with painterly depth, no photorealism. No text or logos embedded in image.
+An ultra-wide mid-century-modern editorial illustration with clean lines, flat optimistic color and a subtle print texture, depicting a Great Society civic ceremony on the Capitol grounds, 1965 — triumphant but visibly incomplete. Foreground plane: wide white-marble steps spanning the width with a microphone-clustered podium, scattered enrollment leaflets and rows of folding chairs. Distinct active character sprites in the near space, each a separable element: a president-figure signing at a desk with elderly citizens looking on beneath the portico (mid-left), civil-rights leaders and a nurse escorting an elderly couple (mid-right), and a young volunteer with enrollment clipboards crossing the steps (foreground). Ultra-wide panoramic banner (2560×720px), seamlessly tileable horizontally. Silhouette-friendly mid-to-dark palette that keeps bright UI text overlaid on top legible. Isolated depth plane on a transparent or flat background for parallax compositing. No text or logos embedded except the legible panels noted above.
 ```
 
 **Negative prompt:**
 ```
-text, watermarks, logos, photorealistic, bright background, white sky, light-coloured ground
+unwanted watermarks, real brand logos, photorealistic, bright washed-out background, white sky, light-coloured ground
 ```
 
 ---
@@ -1161,12 +1291,12 @@ text, watermarks, logos, photorealistic, bright background, white sky, light-col
 
 **Prompt:**
 ```
-Black night sky reflected in glass corporate tower facades, finance district 1985 at night. Ultra-wide panoramic banner (2560×720px), seamlessly tileable horizontally. Dark silhouette-friendly tones with mid-dark colour palette — must allow bright text overlay to be legible. Style: flat vector illustration with painterly depth, no photorealism. No text or logos embedded in image.
+An ultra-wide 1980s corporate graphic-design render in teal and burgundy with sans-serif precision, a glossy airbrush finish over a faint grid texture, depicting a finance-district hospital-and-insurance plaza at blue hour, 1985 — clinical efficiency masking human cost. Sky / atmosphere plane only: A cold blue-black night sky reflected across mirrored corporate-tower facades, a distant hospital sign glowing. cold neon and fluorescent glow pooling on wet reflective surfaces, blue-hour haze, sign-light casting colored pools between the planes. Ultra-wide panoramic banner (2560×720px), seamlessly tileable horizontally. Silhouette-friendly mid-to-dark palette that keeps bright UI text overlaid on top legible. Isolated depth plane on a transparent or flat background for parallax compositing. No text or logos embedded except the legible panels noted above.
 ```
 
 **Negative prompt:**
 ```
-text, watermarks, logos, photorealistic, bright background, white sky, light-coloured ground
+unwanted watermarks, real brand logos, photorealistic, bright washed-out background, white sky, light-coloured ground
 ```
 
 ---
@@ -1177,12 +1307,12 @@ text, watermarks, logos, photorealistic, bright background, white sky, light-col
 
 **Prompt:**
 ```
-Glass-and-steel skyscraper silhouettes reflecting each other, 1980s American city after dark. Ultra-wide panoramic banner (2560×720px), seamlessly tileable horizontally. Dark silhouette-friendly tones with mid-dark colour palette — must allow bright text overlay to be legible. Style: flat vector illustration with painterly depth, no photorealism. No text or logos embedded in image.
+An ultra-wide 1980s corporate graphic-design render in teal and burgundy with sans-serif precision, a glossy airbrush finish over a faint grid texture, depicting a finance-district hospital-and-insurance plaza at blue hour, 1985 — clinical efficiency masking human cost. Distant background plane only: a night skyline of glass-and-steel towers reflecting one another in cold blue-black, sign-light haze along the horizon. Ultra-wide panoramic banner (2560×720px), seamlessly tileable horizontally. Silhouette-friendly mid-to-dark palette that keeps bright UI text overlaid on top legible. Isolated depth plane on a transparent or flat background for parallax compositing. No text or logos embedded except the legible panels noted above.
 ```
 
 **Negative prompt:**
 ```
-text, watermarks, logos, photorealistic, bright background, white sky, light-coloured ground
+unwanted watermarks, real brand logos, photorealistic, bright washed-out background, white sky, light-coloured ground
 ```
 
 ---
@@ -1193,12 +1323,12 @@ text, watermarks, logos, photorealistic, bright background, white sky, light-col
 
 **Prompt:**
 ```
-Corporate lobby visible through glass walls — reception desk, potted ferns, fluorescent lighting 1985. Ultra-wide panoramic banner (2560×720px), seamlessly tileable horizontally. Dark silhouette-friendly tones with mid-dark colour palette — must allow bright text overlay to be legible. Style: flat vector illustration with painterly depth, no photorealism. No text or logos embedded in image.
+An ultra-wide 1980s corporate graphic-design render in teal and burgundy with sans-serif precision, a glossy airbrush finish over a faint grid texture, depicting a finance-district hospital-and-insurance plaza at blue hour, 1985 — clinical efficiency masking human cost. Midground plane: on the left, a mirrored-glass HMO corporate tower with a lit lobby, a revolving door and an abstract logo wall (no real brand); on the right, a hospital admitting wing under an illuminated "EMERGENCY" canopy beside a billing-office window with actuarial charts glowing inside; with separate legible text panels as separate, legible backlit brochure and billboard panels distinct from the buildings — "MANAGED CARE — MORE CARE, LESS COST", "CHOOSE YOUR NETWORK PROVIDER", and a spreadsheet screen "COST PER MEMBER PER MONTH" — panels drawn as their own distinct elements. Ultra-wide panoramic banner (2560×720px), seamlessly tileable horizontally. Silhouette-friendly mid-to-dark palette that keeps bright UI text overlaid on top legible. Isolated depth plane on a transparent or flat background for parallax compositing. No text or logos embedded except the legible panels noted above.
 ```
 
 **Negative prompt:**
 ```
-text, watermarks, logos, photorealistic, bright background, white sky, light-coloured ground
+unwanted watermarks, real brand logos, photorealistic, bright washed-out background, white sky, light-coloured ground
 ```
 
 ---
@@ -1209,12 +1339,12 @@ text, watermarks, logos, photorealistic, bright background, white sky, light-col
 
 **Prompt:**
 ```
-Polished granite lobby floor in perspective, HMO brochure rack, suited figures, chrome fixtures 1985. Ultra-wide panoramic banner (2560×720px), seamlessly tileable horizontally. Dark silhouette-friendly tones with mid-dark colour palette — must allow bright text overlay to be legible. Style: flat vector illustration with painterly depth, no photorealism. No text or logos embedded in image.
+An ultra-wide 1980s corporate graphic-design render in teal and burgundy with sans-serif precision, a glossy airbrush finish over a faint grid texture, depicting a finance-district hospital-and-insurance plaza at blue hour, 1985 — clinical efficiency masking human cost. Foreground plane: a polished granite plaza floor in deep perspective spanning the width with a chrome brochure rack, bollards, a bus-stop bench and a rain sheen. Distinct active character sprites in the near space, each a separable element: suited executives with briefcases striding across the plaza (left), a physician and an insurance actuary reviewing a clipboard under the ER canopy (right), and a worried patient at the billing window beside a hurrying courier (foreground). Ultra-wide panoramic banner (2560×720px), seamlessly tileable horizontally. Silhouette-friendly mid-to-dark palette that keeps bright UI text overlaid on top legible. Isolated depth plane on a transparent or flat background for parallax compositing. No text or logos embedded except the legible panels noted above.
 ```
 
 **Negative prompt:**
 ```
-text, watermarks, logos, photorealistic, bright background, white sky, light-coloured ground
+unwanted watermarks, real brand logos, photorealistic, bright washed-out background, white sky, light-coloured ground
 ```
 
 ---
@@ -1225,12 +1355,12 @@ text, watermarks, logos, photorealistic, bright background, white sky, light-col
 
 **Prompt:**
 ```
-Flat overcast sky outside medical office exterior, institutional suburban setting, contemporary 2014. Ultra-wide panoramic banner (2560×720px), seamlessly tileable horizontally. Dark silhouette-friendly tones with mid-dark colour palette — must allow bright text overlay to be legible. Style: flat vector illustration with painterly depth, no photorealism. No text or logos embedded in image.
+An ultra-wide contemporary flat digital illustration with clean icon-style shapes and a muted modern palette accented in cyan, subtle gradient grain, depicting a present-day healthcare enrollment plaza, 2014 — fragmented optimism, bureaucratic complexity barely contained. Sky / atmosphere plane only: A flat diffuse overcast sky with soft screen-glow accents, thin cyan gradient haze. flat diffuse overcast daylight, soft glowing screen light, thin gradient haze, cyan UI accents. Ultra-wide panoramic banner (2560×720px), seamlessly tileable horizontally. Silhouette-friendly mid-to-dark palette that keeps bright UI text overlaid on top legible. Isolated depth plane on a transparent or flat background for parallax compositing. No text or logos embedded except the legible panels noted above.
 ```
 
 **Negative prompt:**
 ```
-text, watermarks, logos, photorealistic, bright background, white sky, light-coloured ground
+unwanted watermarks, real brand logos, photorealistic, bright washed-out background, white sky, light-coloured ground
 ```
 
 ---
@@ -1241,12 +1371,12 @@ text, watermarks, logos, photorealistic, bright background, white sky, light-col
 
 **Prompt:**
 ```
-Modern medical office building exterior, parking lot, digital signage, 2012 aesthetic. Ultra-wide panoramic banner (2560×720px), seamlessly tileable horizontally. Dark silhouette-friendly tones with mid-dark colour palette — must allow bright text overlay to be legible. Style: flat vector illustration with painterly depth, no photorealism. No text or logos embedded in image.
+An ultra-wide contemporary flat digital illustration with clean icon-style shapes and a muted modern palette accented in cyan, subtle gradient grain, depicting a present-day healthcare enrollment plaza, 2014 — fragmented optimism, bureaucratic complexity barely contained. Distant background plane only: an overcast suburban skyline of medical office parks and a data-server building, a small capitol dome on the far horizon. Ultra-wide panoramic banner (2560×720px), seamlessly tileable horizontally. Silhouette-friendly mid-to-dark palette that keeps bright UI text overlaid on top legible. Isolated depth plane on a transparent or flat background for parallax compositing. No text or logos embedded except the legible panels noted above.
 ```
 
 **Negative prompt:**
 ```
-text, watermarks, logos, photorealistic, bright background, white sky, light-coloured ground
+unwanted watermarks, real brand logos, photorealistic, bright washed-out background, white sky, light-coloured ground
 ```
 
 ---
@@ -1257,12 +1387,12 @@ text, watermarks, logos, photorealistic, bright background, white sky, light-col
 
 **Prompt:**
 ```
-Healthcare clinic corridor with fluorescent ceiling tiles, blue chairs, posters on walls, 2014. Ultra-wide panoramic banner (2560×720px), seamlessly tileable horizontally. Dark silhouette-friendly tones with mid-dark colour palette — must allow bright text overlay to be legible. Style: flat vector illustration with painterly depth, no photorealism. No text or logos embedded in image.
+An ultra-wide contemporary flat digital illustration with clean icon-style shapes and a muted modern palette accented in cyan, subtle gradient grain, depicting a present-day healthcare enrollment plaza, 2014 — fragmented optimism, bureaucratic complexity barely contained. Midground plane: on the left, a modern glass clinic and navigator enrollment storefront with digital signage and an accessibility ramp; on the right, a hospital finance office beside a pharmacy and an oversized smartphone kiosk displaying an enrollment app; with separate legible text panels as separate, legible screen-and-sign assets distinct from the buildings — "HEALTHCARE.GOV — ENROLL NOW", a protest placard "COVERAGE FOR ALL", and a hospital statement "AMOUNT DUE: $4,812.00 — OUT OF NETWORK" — panels drawn as their own distinct elements. Ultra-wide panoramic banner (2560×720px), seamlessly tileable horizontally. Silhouette-friendly mid-to-dark palette that keeps bright UI text overlaid on top legible. Isolated depth plane on a transparent or flat background for parallax compositing. No text or logos embedded except the legible panels noted above.
 ```
 
 **Negative prompt:**
 ```
-text, watermarks, logos, photorealistic, bright background, white sky, light-coloured ground
+unwanted watermarks, real brand logos, photorealistic, bright washed-out background, white sky, light-coloured ground
 ```
 
 ---
@@ -1273,12 +1403,12 @@ text, watermarks, logos, photorealistic, bright background, white sky, light-col
 
 **Prompt:**
 ```
-Clinic intake counter foreground, healthcare.gov poster visible, computer monitor, linoleum floor 2014. Ultra-wide panoramic banner (2560×720px), seamlessly tileable horizontally. Dark silhouette-friendly tones with mid-dark colour palette — must allow bright text overlay to be legible. Style: flat vector illustration with painterly depth, no photorealism. No text or logos embedded in image.
+An ultra-wide contemporary flat digital illustration with clean icon-style shapes and a muted modern palette accented in cyan, subtle gradient grain, depicting a present-day healthcare enrollment plaza, 2014 — fragmented optimism, bureaucratic complexity barely contained. Foreground plane: a wide sidewalk plaza spanning the width with a bus shelter carrying an insurance ad, a laptop on a folding enrollment table, bollards and a bike rack. Distinct active character sprites in the near space, each a separable element: a navigator helping an applicant at the enrollment table (midground), a small cluster of sign-carrying protesters (left), and a family reading a hospital bill beside a delivery courier (foreground). Ultra-wide panoramic banner (2560×720px), seamlessly tileable horizontally. Silhouette-friendly mid-to-dark palette that keeps bright UI text overlaid on top legible. Isolated depth plane on a transparent or flat background for parallax compositing. No text or logos embedded except the legible panels noted above.
 ```
 
 **Negative prompt:**
 ```
-text, watermarks, logos, photorealistic, bright background, white sky, light-coloured ground
+unwanted watermarks, real brand logos, photorealistic, bright washed-out background, white sky, light-coloured ground
 ```
 
 ---

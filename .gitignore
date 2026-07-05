@@ -28,3 +28,4 @@ src/data/eras/*.json
 src/data/characters_extended.json
 
 # Example files ARE tracked (*.example.json is not excluded by the above patterns)
+.vercel
