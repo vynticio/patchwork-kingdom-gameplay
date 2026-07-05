@@ -265,8 +265,8 @@ export const E_ACA_ERA: Era = {
         labor_consumer: {
           advocated_option_id: 'O_WITH_PUBLIC_OPTION',
           rationale: {
-            en: "AFL-CIO and progressive unions backed the public option as a competitive alternative to employer-sponsored insurance. A government plan competing on the exchanges would drive down premiums through administrative efficiency — Medicare runs at 2% overhead versus 14% for private insurers. For workers without union-negotiated coverage, the public option was a lifeline that didn't depend on which employer you happened to have.",
-            he: "ה-AFL-CIO ואיגודים מתקדמים תמכו באפשרות הציבורית כחלופה תחרותית לביטוח המעסיק. תוכנית ממשלתית שמתחרה בבורסות הייתה מורידה פרמיות דרך יעילות ניהולית — מדיקר פועל עם 2% תקורה לעומת 14% במבטחים פרטיים. לעובדים ללא כיסוי שנשא-ומותן על ידי איגוד, האפשרות הציבורית הייתה חבל הצלה שלא תלוי בקביעת המעסיק.",
+            en: "AFL-CIO and progressive unions backed the public option as a competitive alternative to employer-sponsored insurance. A government plan competing on the exchanges would drive down premiums through administrative efficiency — Medicare runs at 2–3% overhead versus roughly 12–14% for private insurers. For workers without union-negotiated coverage, the public option was a lifeline that didn't depend on which employer you happened to have.",
+            he: "ה-AFL-CIO ואיגודים מתקדמים תמכו באפשרות הציבורית כחלופה תחרותית לביטוח המעסיק. תוכנית ממשלתית שמתחרה בבורסות הייתה מורידה פרמיות דרך יעילות ניהולית — מדיקר פועל עם 2–3% תקורה לעומת כ-12–14% במבטחים פרטיים. לעובדים ללא כיסוי שנשא-ומותן על ידי איגוד, האפשרות הציבורית הייתה חבל הצלה שלא תלוי בקביעת המעסיק.",
           },
         },
         medical_profession: {
@@ -286,8 +286,8 @@ export const E_ACA_ERA: Era = {
         public_health: {
           advocated_option_id: 'O_WITH_PUBLIC_OPTION',
           rationale: {
-            en: "Public health researchers demonstrated that a public option would reduce administrative waste — private insurers spent up to 15–20% of premiums on administration and profit before the ACA's medical-loss-ratio floor, versus 2% for Medicare — and serve rural markets private insurers avoided as unprofitable. Without a public option, exchanges would remain fragile in thin markets where no private insurer could offer actuarially sound coverage at affordable premiums. The public option was the mechanism that would have made universal coverage structurally stable.",
-            he: "חוקרי בריאות הציבור הדגימו שאפשרות ציבורית תפחית בזבוז ניהולי — מבטחים פרטיים הוציאו עד 15-20% מהפרמיות על ניהול ורווח לפני רצפת יחס-ההוצאה-הרפואית של החוק, לעומת 2% במדיקר — ותשרת שווקים כפריים שמבטחים פרטיים הימנעו מהם כבלתי רווחיים. ללא אפשרות ציבורית, הבורסות היו נשארות שבריריות בשווקים דקים שבהם אף מבטח פרטי לא יכול להציע כיסוי אקטוארי סביר בפרמיות נגישות.",
+            en: "Public health researchers demonstrated that a public option would reduce administrative waste — private insurers spent up to 15–20% of premiums on administration and profit before the ACA's medical-loss-ratio floor, versus 2–3% for Medicare — and serve rural markets private insurers avoided as unprofitable. Without a public option, exchanges would remain fragile in thin markets where no private insurer could offer actuarially sound coverage at affordable premiums. The public option was the mechanism that would have made universal coverage structurally stable.",
+            he: "חוקרי בריאות הציבור הדגימו שאפשרות ציבורית תפחית בזבוז ניהולי — מבטחים פרטיים הוציאו עד 15-20% מהפרמיות על ניהול ורווח לפני רצפת יחס-ההוצאה-הרפואית של החוק, לעומת 2–3% במדיקר — ותשרת שווקים כפריים שמבטחים פרטיים הימנעו מהם כבלתי רווחיים. ללא אפשרות ציבורית, הבורסות היו נשארות שבריריות בשווקים דקים שבהם אף מבטח פרטי לא יכול להציע כיסוי אקטוארי סביר בפרמיות נגישות.",
           },
         },
       },

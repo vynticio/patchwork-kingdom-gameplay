@@ -182,8 +182,8 @@ export const E_GREAT_SOCIETY: Era = {
           marker_type: 'institution',
           title: { en: 'HCA Goes Public on the NYSE (1969)', he: 'HCA עוברת להנפקה ציבורית בבורסת ניו יורק (1969)' },
           description: {
-            en: "The first investor-owned hospital chain. Medicare's open-ended reimbursement, enacted just three years earlier, makes building and running hospitals a guaranteed-revenue business. Wall Street discovers healthcare.",
-            he: "רשת בתי החולים הראשונה בבעלות משקיעים. החזר מדיקר הפתוח, שנחקק רק שלוש שנים קודם לכן, הופך בניית ניהול בתי חולים לעסק עם הכנסה מובטחת. וול סטריט מגלה את שירותי הבריאות.",
+            en: "The first investor-owned hospital chain. Medicare's open-ended reimbursement, enacted just four years earlier, makes building and running hospitals a guaranteed-revenue business. Wall Street discovers healthcare.",
+            he: "רשת בתי החולים הראשונה בבעלות משקיעים. החזר מדיקר הפתוח, שנחקק רק ארבע שנים קודם לכן, הופך בניית ניהול בתי חולים לעסק עם הכנסה מובטחת. וול סטריט מגלה את שירותי הבריאות.",
           },
         },
       ],

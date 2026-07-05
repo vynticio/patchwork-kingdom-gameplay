@@ -357,8 +357,8 @@ export const institutionalEntities: Record<string, InstitutionalEntity> = {
       E_GREAT_SOCIETY: {
         role: { en: 'Breakthrough public coverage — on AMA terms', he: 'כיסוי ציבורי פורץ דרך — בתנאי ה-AMA' },
         blurb: {
-          en: 'Medicare covers the elderly and Medicaid the categorically poor — partial public coverage after thirty years of structural exclusion. The AMA\'s fee-for-service payment demand is accepted as the price of passage. Medicare costs reach 300% of original projections by 1969, demonstrating how structural patches shape outcomes regardless of the enacting coalition\'s intent.',
-          he: 'מדיקייר מכסה את הקשישים ומדיקייד את העניים הקטגוריים — כיסוי ציבורי חלקי לאחר שלושים שנות הדרה מבנית. דרישת ה-AMA לתשלום שירות-עבור-שירות מתקבלת כמחיר האישור. עלויות מדיקייר מגיעות ל-300% מהתחזיות המקוריות עד 1969, ומדגימות כיצד תיקונים מבניים מעצבים תוצאות ללא קשר לכוונת הקואליציה המחוקקת.',
+          en: 'Medicare covers the elderly and Medicaid the categorically poor — partial public coverage after thirty years of structural exclusion. The AMA\'s fee-for-service payment demand is accepted as the price of passage. Hospital spending runs far past every projection: by 1990, Medicare hospital costs reach $67 billion against the $9 billion forecast made in 1965 — demonstrating how structural patches shape outcomes regardless of the enacting coalition\'s intent.',
+          he: 'מדיקייר מכסה את הקשישים ומדיקייד את העניים הקטגוריים — כיסוי ציבורי חלקי לאחר שלושים שנות הדרה מבנית. דרישת ה-AMA לתשלום שירות-עבור-שירות מתקבלת כמחיר האישור. הוצאות בתי החולים חורגות הרחק מכל תחזית: עד 1990, עלויות האשפוז של מדיקייר מגיעות ל-67 מיליארד דולר לעומת תחזית של 9 מיליארד דולר שנקבעה ב-1965 — ומדגימות כיצד תיקונים מבניים מעצבים תוצאות ללא קשר לכוונת הקואליציה המחוקקת.',
         },
       },
     },
