@@ -3,6 +3,7 @@ import { useGame } from '../store/GameContext'
 import { GlossaryText } from '../utils/glossary'
 import { parties } from '../data/playerConfig'
 import type { PartyId } from '../types'
+import { getDilemmaImagePath, hideImageContainerOnError } from '../utils/assetPaths'
 
 export function PartyPick() {
   const { state, currentDilemma, dispatch, t, loc } = useGame()
@@ -43,6 +44,14 @@ export function PartyPick() {
   return (
     <div dir={dir} className="min-h-screen bg-ink-950 flex items-center justify-center px-4 pb-24">
       <div className="w-full max-w-3xl">
+        <div className="mb-4 border border-ink-700 overflow-hidden aspect-[21/9]">
+          <img
+            src={getDilemmaImagePath(currentDilemma.id)}
+            alt=""
+            className="w-full h-full object-cover"
+            onError={hideImageContainerOnError}
+          />
+        </div>
         <div className="font-mono text-xs text-ink-500 uppercase tracking-widest mb-2">
           {t('party_pick_step')} — <span style={{ color: player.color }}>{player.name}</span>
         </div>
