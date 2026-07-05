@@ -5,12 +5,14 @@ import { WorldComparison } from './WorldComparison'
 import { parties } from '../data/playerConfig'
 import { getMetricConfig } from '../data/metrics'
 import { scoreVote, scorePartyVote } from '../engine/scoring'
+import { getDilemmaImagePath } from '../utils/assetPaths'
+import { eraMeta } from '../data/eraMeta'
 import type { StakeLevel } from '../types'
 
 const STAKE_BADGE: Record<StakeLevel, string> = { hedge: 'HEDGE', commit: 'COMMIT', allin: 'ALL-IN' }
 
 function RevealScreen() {
-  const { state, dispatch, actions, t, loc, currentDilemma, isLastDilemma } = useGame()
+  const { state, dispatch, actions, t, loc, currentEra, currentDilemma, isLastDilemma } = useGame()
 
   if (!currentDilemma) return null
   const truth = currentDilemma.historical_truth_node
@@ -21,11 +23,62 @@ function RevealScreen() {
     <Layout>
       <div className="max-w-2xl mx-auto px-4 py-8 pb-24">
 
+        {/* ── Photo band / seal / headline ─────────────────────────── */}
+        {(() => {
+          const meta = eraMeta[currentEra.id] ?? eraMeta['E_GILDED']
+          const winningOption = currentDilemma.options[truth.historical_choice_id]
+          return (
+            <div className="relative h-[240px] sm:h-[310px] overflow-hidden mb-6">
+              <div
+                className="pk-ken-burns absolute inset-0"
+                style={{
+                  backgroundImage: `url(${getDilemmaImagePath(currentDilemma.id)})`,
+                  backgroundSize: 'cover',
+                  backgroundPosition: 'center 28%',
+                  filter: 'saturate(.4) contrast(1.06) brightness(.58)',
+                }}
+              />
+              <div className="absolute inset-0" style={{ background: meta.visualIdentity.accentColor, mixBlendMode: 'color', opacity: 0.4 }} />
+              <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(5,3,1,.5) 0%, rgba(5,3,1,.15) 34%, rgba(6,4,2,.8) 78%, #0c0a09 100%)' }} />
+              <div className="absolute inset-0 pk-grain" />
+
+              <div
+                className="absolute top-4 end-4 sm:top-6 sm:end-8 w-20 h-20 sm:w-[100px] sm:h-[100px] rounded-full flex flex-col items-center justify-center text-center"
+                style={{ border: `2px solid ${meta.visualIdentity.accentColor}88`, color: meta.visualIdentity.accentColor, boxShadow: 'inset 0 0 24px rgba(0,0,0,.5)' }}
+              >
+                <div className="absolute inset-1.5 rounded-full" style={{ border: `1px solid ${meta.visualIdentity.accentColor}88` }} />
+                <div className="font-mono text-[8px] tracking-[0.24em]">{t('reveal_seal_historical')}</div>
+                <div className="font-bold text-sm my-0.5" style={{ fontFamily: "'Playfair Display', serif" }}>{t('reveal_seal_record')}</div>
+                <div className="font-mono text-[8px] tracking-[0.24em]">{currentDilemma.year}</div>
+              </div>
+
+              <div className="absolute start-4 end-4 sm:start-8 sm:end-8 bottom-4">
+                <div className="font-mono text-[10px] sm:text-[11px] tracking-[0.34em] uppercase" style={{ color: meta.visualIdentity.accentColor }}>
+                  ✦ {hasPartyPositions ? t('reveal_what_won') : t('what_happened')}
+                </div>
+                <h2 className="font-bold leading-tight text-white mt-2" style={{ fontFamily: "'Playfair Display', serif", fontSize: 30, textShadow: '0 2px 16px rgba(0,0,0,.9)' }}>
+                  {loc(winningOption.title)}
+                </h2>
+              </div>
+            </div>
+          )
+        })()}
+
         {/* ── Party positions ─────────────────────────────────────── */}
         {hasPartyPositions && (
-          <section className="mb-6">
-            <div className="font-mono text-xs text-ink-400 uppercase tracking-widest mb-3">
-              ◈ {t('reveal_party_positions')}
+          <section
+            className="mb-6 p-6 sm:p-8"
+            style={{
+              backgroundColor: '#130f09',
+              backgroundImage: 'radial-gradient(ellipse at 20% 12%, rgba(120,90,50,.16), transparent 55%), radial-gradient(ellipse at 85% 85%, rgba(80,40,30,.14), transparent 50%)',
+              boxShadow: 'inset 0 0 90px rgba(0,0,0,.6)',
+            }}
+          >
+            <div
+              className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.28em] pb-2.5 mb-4"
+              style={{ color: '#8a6a3a', borderBottom: '1px solid #b7a67e' }}
+            >
+              {t('reveal_party_positions')}
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {parties.map(party => {
@@ -36,21 +89,36 @@ function RevealScreen() {
                 return (
                   <div
                     key={party.id}
-                    className={`border p-4 ${isWinner ? 'border-emerald-600 bg-emerald-950/30' : 'border-ink-700 bg-ink-900'}`}
+                    className="border p-4"
+                    style={
+                      isWinner
+                        ? { borderColor: '#2a6e4f', backgroundColor: 'rgba(236,225,198,0.9)' }
+                        : { borderColor: 'rgba(138,115,74,0.4)', backgroundColor: 'rgba(29,22,12,0.6)' }
+                    }
                   >
                     <div className="flex items-center gap-2 mb-1">
                       <span>{party.icon}</span>
                       <span className="font-mono text-xs font-bold uppercase" style={{ color: party.color }}>
                         {loc(party.name)}
                       </span>
-                      {isWinner && <span className="font-mono text-xs text-emerald-400">✓ won</span>}
+                      {isWinner && (
+                        <span className="font-mono text-xs font-bold" style={{ color: '#155e3d' }}>
+                          ✓ {t('reveal_won')}
+                        </span>
+                      )}
                     </div>
                     {optionTitle && (
-                      <div className="font-mono text-sm font-bold text-white mb-1">
+                      <div
+                        className="font-mono text-sm font-bold mb-1"
+                        style={{ color: isWinner ? '#2a2016' : '#ddceac' }}
+                      >
                         {loc(optionTitle)}
                       </div>
                     )}
-                    <div className="font-mono text-xs text-ink-300 leading-relaxed">
+                    <div
+                      className="font-mono text-xs leading-relaxed"
+                      style={{ color: isWinner ? '#4a3f2e' : '#c7b48c' }}
+                    >
                       {loc(pos.rationale)}
                     </div>
                   </div>

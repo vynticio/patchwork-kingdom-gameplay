@@ -61,6 +61,13 @@ export interface SceneElementConfig {
     phase?: number      // 0–1 timing offset so elements don't sync
   }
   svgFallback: (w: number, h: number) => React.ReactNode
+  /** Defaults to 'fill' (today's behavior — correct for tiled engraving PNGs).
+   *  Use 'cover' for photographic panoramic plates so they crop instead of stretch.
+   *  Use 'contain' for standalone static-object layers (e.g. a worker group photo)
+   *  so the asset's own aspect ratio is preserved within its layout box. */
+  imageFit?: 'fill' | 'cover' | 'contain'
+  /** CSS object-position, meaningful when imageFit is 'cover' or 'contain'. Defaults to 'center'. */
+  imagePosition?: string
 }
 
 function easeOutCubic(t: number): number {
@@ -148,7 +155,13 @@ export function SceneElement({ config, frame, cameraX, sceneWidth, sceneHeight, 
       {config.pngPath ? (
         <img
           src={config.pngPath}
-          style={{ width: '100%', height: '100%', objectFit: 'fill', display: 'block' }}
+          style={{
+            width: '100%',
+            height: '100%',
+            objectFit: config.imageFit ?? 'fill',
+            objectPosition: config.imagePosition ?? 'center',
+            display: 'block',
+          }}
           alt=""
         />
       ) : (

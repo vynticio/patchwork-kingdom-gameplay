@@ -7,7 +7,7 @@ const FPS               = 30
 const TOTAL_FRAMES      = 1200
 const INTRO_FRAMES      = 125
 const AMBIENT_LOOP_FRAMES = 1075
-const MAX_CAMERA_PAN    = 380
+const MAX_PAN_RATIO     = 0.2   // design spec: 240px of drift at a 1200px-wide canvas → 240/1200
 
 const BG_COLORS: Record<string, string> = {
   E_GILDED:        '#0d0600',
@@ -21,6 +21,10 @@ const BG_COLORS: Record<string, string> = {
 interface Props {
   eraId: string
   introMode?: boolean
+}
+
+export function computeCameraX(loopedFrame: number, loopFrames: number, sceneWidth: number): number {
+  return (loopedFrame / loopFrames) * sceneWidth * MAX_PAN_RATIO
 }
 
 export function ParallaxScene({ eraId, introMode = false }: Props) {
@@ -53,7 +57,7 @@ export function ParallaxScene({ eraId, introMode = false }: Props) {
 
   const ambientFrame = introMode ? Math.max(0, frame - INTRO_FRAMES) : frame
   const loopedFrame  = ambientFrame % AMBIENT_LOOP_FRAMES
-  const cameraX      = (loopedFrame / AMBIENT_LOOP_FRAMES) * MAX_CAMERA_PAN
+  const cameraX      = computeCameraX(loopedFrame, AMBIENT_LOOP_FRAMES, dims.w)
 
   const sceneData = SCENE_DATA[eraId]
   if (!sceneData) return null

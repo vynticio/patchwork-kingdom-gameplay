@@ -1,6 +1,0 @@
-export { GildedScene }       from './GildedScene'
-export { ProgressiveScene }  from './ProgressiveScene'
-export { NewDealScene }      from './NewDealScene'
-export { GreatSocietyScene } from './GreatSocietyScene'
-export { ManagedCareScene }  from './ManagedCareScene'
-export { AcaEraScene }       from './AcaEraScene'
