@@ -3,6 +3,7 @@ import { useGame } from '../store/GameContext';
 import { eraMeta } from '../data/eraMeta';
 import { SCENE_DATA } from '../remotion/sceneData';
 import { SCENE_CONFIGS } from '../remotion/sceneConfig';
+import { toRoman } from '../utils/roman';
 
 export function EraIntro() {
   const { state, dispatch, t, loc, currentEra, actions } = useGame();
@@ -17,6 +18,9 @@ export function EraIntro() {
   // ParallaxScene is mounted in App.tsx as a fixed backdrop — this view is
   // transparent so the backdrop shows through.
   if (!cinematicDone) {
+    const accent = meta.visualIdentity.accentColor;
+    const filmYear = currentEra.years.match(/\d{4}/)?.[0] ?? '';
+
     return (
       <div
         dir={dir}
@@ -25,53 +29,147 @@ export function EraIntro() {
         style={{ backgroundColor: hasScene ? 'transparent' : sceneCfg.skyColor }}
       >
 
-        {/* Edge vignette + a dedicated scrim behind the text column.
-            The scene is busy art — text needs its own dark pocket to live in. */}
+        {/* Era color wash */}
         <div
           className="absolute inset-0"
           style={{
-            background: 'radial-gradient(ellipse at center, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.25) 40%, rgba(0,0,0,0.7) 100%)',
+            background: accent,
+            mixBlendMode: 'overlay',
+            opacity: 0.22,
             pointerEvents: 'none',
           }}
         />
 
-        {/* Text overlay */}
-        <div className="relative z-10 min-h-screen flex flex-col items-center justify-center px-6">
-          <div className="pk-animate-fade-in flex flex-col items-center gap-8 max-w-2xl w-full text-center">
-            <div
-              className="text-6xl sm:text-7xl"
-              style={{ filter: 'sepia(1) saturate(0.5) brightness(0.95)', opacity: 0.9 }}
-            >
-              {meta.icon}
-            </div>
+        {/* Edge vignette */}
+        <div className="pk-vignette" />
 
-            <div
-              className="font-mono text-xs tracking-[0.25em] uppercase"
-              style={{ color: '#e8e0cf', textShadow: '0 1px 6px rgba(0,0,0,0.9)' }}
-            >
-              {t('era_label')} {state.currentEraIndex + 1} · {currentEra.years}
-            </div>
+        {/* Letterbox bars */}
+        <div className="pk-letterbox" />
 
-            <h1
-              className="font-mono text-4xl sm:text-5xl font-bold leading-tight"
-              style={{ color: '#f5efe0', textShadow: '0 2px 12px rgba(0,0,0,0.95), 0 0 40px rgba(0,0,0,0.6)' }}
-            >
-              {loc(currentEra.name)}
-            </h1>
+        {/* Film grain */}
+        <div className="pk-grain" />
 
-            <p
-              className="font-mono text-lg sm:text-xl text-white/90 leading-relaxed italic"
-              style={{ textShadow: '0 1px 8px rgba(0,0,0,0.9)' }}
-            >
-              "{loc(meta.cinematicTagline)}"
-            </p>
+        {/* Top chrome bar */}
+        <div
+          style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            right: 0,
+            height: 52,
+            background: 'linear-gradient(180deg,#050403,transparent)',
+            display: 'flex',
+            alignItems: 'flex-start',
+            justifyContent: 'space-between',
+            padding: '16px 22px',
+            pointerEvents: 'none',
+          }}
+        >
+          <span
+            className="font-mono text-[10px]"
+            style={{ letterSpacing: '.34em', color: accent }}
+          >
+            ◈ PATCHWORK KINGDOM — REEL {toRoman(state.currentEraIndex + 1)}
+          </span>
+          <span
+            className="font-mono text-[10px]"
+            style={{ letterSpacing: '.28em', color: '#9c8f76' }}
+          >
+            {filmYear} / 24fps · LIVE
+          </span>
+        </div>
 
-            <div
-              className="font-mono text-xs tracking-widest mt-4 animate-pulse"
-              style={{ color: '#e8e0cf', opacity: 0.85, textShadow: '0 1px 6px rgba(0,0,0,0.9)' }}
-            >
-              {t('cinematic_tap_to_continue')}
-            </div>
+        {/* Corner ticks */}
+        <div
+          style={{
+            position: 'absolute', top: 14, left: 14, width: 16, height: 16, opacity: 0.5,
+            borderTop: `1px solid ${accent}`, borderLeft: `1px solid ${accent}`,
+          }}
+        />
+        <div
+          style={{
+            position: 'absolute', top: 14, right: 14, width: 16, height: 16, opacity: 0.5,
+            borderTop: `1px solid ${accent}`, borderRight: `1px solid ${accent}`,
+          }}
+        />
+        <div
+          style={{
+            position: 'absolute', bottom: 14, left: 14, width: 16, height: 16, opacity: 0.5,
+            borderBottom: `1px solid ${accent}`, borderLeft: `1px solid ${accent}`,
+          }}
+        />
+        <div
+          style={{
+            position: 'absolute', bottom: 14, right: 14, width: 16, height: 16, opacity: 0.5,
+            borderBottom: `1px solid ${accent}`, borderRight: `1px solid ${accent}`,
+          }}
+        />
+
+        {/* Title block */}
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            zIndex: 5,
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            textAlign: 'center',
+            padding: '0 80px',
+          }}
+        >
+          <div
+            className="font-mono text-xs uppercase"
+            style={{ letterSpacing: '.5em', color: accent }}
+          >
+            {t('era_label')} {toRoman(state.currentEraIndex + 1)}
+          </div>
+
+          <div className="flex items-center gap-3.5 my-5">
+            <span className="h-px w-[60px]" style={{ backgroundColor: accent, opacity: 0.7 }} />
+            <span style={{ color: accent, fontSize: '12px' }}>◆</span>
+            <span className="h-px w-[60px]" style={{ backgroundColor: accent, opacity: 0.7 }} />
+          </div>
+
+          <h1
+            style={{
+              fontFamily: "'Playfair Display', serif",
+              fontWeight: 900,
+              fontSize: 84,
+              lineHeight: 0.98,
+              color: '#f7f0e2',
+              textShadow: '0 3px 18px rgba(0,0,0,.95), 0 0 60px rgba(0,0,0,.6)',
+            }}
+          >
+            {loc(currentEra.name)}
+          </h1>
+
+          <p
+            style={{
+              fontFamily: "'Playfair Display', serif",
+              fontStyle: 'italic',
+              fontSize: 22,
+              lineHeight: 1.5,
+              maxWidth: 760,
+              margin: '30px auto 0',
+              color: '#eadcc0',
+              textShadow: '0 2px 10px rgba(0,0,0,.95)',
+            }}
+          >
+            "{loc(meta.cinematicTagline)}"
+          </p>
+
+          <div
+            className="font-mono text-xs uppercase"
+            style={{
+              animation: 'pkFlick 2.4s ease-in-out .8s infinite',
+              marginTop: 50,
+              letterSpacing: '.4em',
+              color: accent,
+            }}
+          >
+            ▸ {t('cinematic_tap_to_continue')}
           </div>
         </div>
       </div>
