@@ -165,7 +165,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
           sourceId: e.id,
           sourceType: 'character' as const,   // reuse amber accent colour
           unlockedAtEraIndex: state.currentEraIndex,
-          size: 'small' as const,
+          size: 'medium' as const,
           orgData: { entityId: e.id, eraId, kind: e.kind, emoji: e.emoji, role: e.presence[eraId].role },
         }))
         .filter(w => !state.dashboardWidgets.some(x => x.id === w.id));
@@ -208,7 +208,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
           sourceId: catalyst.id,
           sourceType: 'catalyst',
           unlockedAtEraIndex: state.currentEraIndex,
-          size: 'small',
+          size: 'medium',
           catalystData: { year: catalyst.year, catalystId: catalyst.id },
         }
         if (!newDashboardWidgets.some(w => w.id === catalystWidget.id)) {

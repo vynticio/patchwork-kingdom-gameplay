@@ -55,10 +55,20 @@ export const E_GREAT_SOCIETY: Era = {
           },
           url: 'https://www.ssa.gov/policy/docs/ssb/v32n1/v32n1p3.pdf',
         },
+        walkthrough: {
+          why: {
+            en: 'The gap between actual cost (blue line) and original projection (gray line) is the structural debt made visible. Medicare costs 300% of projections within 5 years — because the fee-for-service compromise gave physicians a blank check.',
+            he: 'הפער בין העלות בפועל (קו כחול) לתחזית המקורית (קו אפור) הוא החוב המבני שנעשה גלוי. מדיקר עולה 300% מהתחזיות תוך 5 שנים — מכיוון שפשרת שכר-לשירות נתנה לרופאים צ\'ק ריק.',
+          },
+          how: {
+            en: 'Watch the gap widen each year. The notes show Medicare\'s share of the entire federal budget: from 0.4% in 1966 to over 1% by 1968. By 1980 it will be 4.5% of the budget; by 2000, 11%. The UCR decision made in 1965 is still compounding.',
+            he: 'עקבו אחר הפער שמתרחב מדי שנה. ההערות מציגות את חלקו של מדיקר בתקציב הפדרלי כולו: מ-0.4% ב-1966 ליותר מ-1% עד 1968. עד 1980 זה יהיה 4.5% מהתקציב; עד 2000, 11%. החלטת UCR שהתקבלה ב-1965 עדיין מצטברת.',
+          },
+        },
         historical_data_up_to_now: {
-          1966: { us_value: 3.4, global_value: 3.1 },
-          1967: { us_value: 4.5, global_value: 3.5 },
-          1968: { us_value: 5.7, global_value: 3.8 },
+          1966: { us_value: 3.4, global_value: 3.1, note: '0.4% of federal budget (Year 1 — 10% above projection)' },
+          1967: { us_value: 4.5, global_value: 3.5, note: '0.7% of federal budget (29% above projection)' },
+          1968: { us_value: 5.7, global_value: 3.8, note: '1.0% of federal budget (50% above projection; fee-for-service unconstrained)' },
         },
       },
     },
@@ -234,12 +244,10 @@ export const E_GREAT_SOCIETY: Era = {
       id: 'D_E3_PRICE_CONTROLS',
       year: 1965,
       topic: { en: 'Should Medicare Control Physician Fees?', he: 'האם מדיקר צריך לשלוט בשכר הרופאים?' },
-      characters_involved: ['C_PATENT_DOC', 'C_RAILROAD_CORP'],
+      characters_involved: [],
       revealed_relationships: [
         { from: 'POL_LBJ', to: 'LAW_MEDICARE', type: 'enacted' },
         { from: 'ORG_AMA', to: 'LAW_MEDICARE', type: 'opposed' },
-        { from: 'C_PATENT_DOC', to: 'ORG_AMA', type: 'affiliated' },
-        { from: 'C_RAILROAD_CORP', to: 'LAW_MEDICARE', type: 'profited_from' },
       ],
       the_historical_dilemma: {
         en: "Year: 1965. Medicare is being designed. The critical question: how will physicians be paid? Option A: a government fee schedule (capitation or fixed rates) — the approach used in Britain and Canada. Option B: 'usual, customary, reasonable' fees — physicians are paid whatever they were already charging. The AMA makes clear that fee schedules mean non-participation. Wilbur Cohen (HEW) argues for cost controls. What actually happened?",
@@ -468,12 +476,10 @@ export const E_GREAT_SOCIETY: Era = {
       id: 'D_E3_MEDICAID_FEDERAL',
       year: 1965,
       topic: { en: 'Federal or State Control of Medicaid?', he: 'שליטה פדרלית או ממלכתית על מדיקייד?' },
-      characters_involved: ['C_LABOR_LEADER', 'C_RAILROAD_CORP'],
+      characters_involved: [],
       revealed_relationships: [
         { from: 'POL_LBJ', to: 'LAW_MEDICARE', type: 'enacted' },
         { from: 'IG_LABOR', to: 'LAW_MEDICARE', type: 'supported' },
-        { from: 'C_LABOR_LEADER', to: 'IG_LABOR', type: 'affiliated' },
-        { from: 'C_RAILROAD_CORP', to: 'LAW_MEDICARE', type: 'profited_from' },
       ],
       the_historical_dilemma: {
         en: "Year: 1965. Medicaid is being designed alongside Medicare. A key structural question: should Medicaid be a fully federal program like Medicare — identical eligibility nationwide — or a federal-state matching program where each state sets its own eligibility rules? Southern Democrats (who hold the committee chairmanships) insist on state control. Civil rights advocates warn that state control means racial exclusion. What happened?",

@@ -242,12 +242,10 @@ export const E_ACA_ERA: Era = {
       id: 'D_E5_PUBLIC_OPTION',
       year: 2009,
       topic: { en: 'Should the ACA Include a Public Option?', he: 'האם חוק הטיפול הסביר צריך לכלול אפשרות ציבורית?' },
-      characters_involved: ['C_PATENT_DOC', 'C_LABOR_LEADER'],
+      characters_involved: [],
       revealed_relationships: [
         { from: 'POL_OBAMA', to: 'LAW_ACA', type: 'enacted' },
-        { from: 'C_PATENT_DOC', to: 'ORG_PRIVATE_INSURERS', type: 'affiliated' },
         { from: 'ORG_PRIVATE_INSURERS', to: 'LAW_ACA', type: 'profited_from' },
-        { from: 'C_LABOR_LEADER', to: 'LAW_ACA', type: 'supported' },
       ],
       the_historical_dilemma: {
         en: "Year: 2009. The ACA is being drafted. Progressive Democrats — led by Senators Rockefeller, Sherrod Brown, and Bernie Sanders — push for a government-run insurance plan ('public option') to compete with private insurers on the exchanges. The insurance industry has already agreed to accept pre-existing conditions in exchange for an individual mandate. A public option would undermine their position by offering price competition they couldn't match. Conservative Democrats Ben Nelson (NE) and Joe Lieberman (CT) threaten to filibuster any bill with a public option. What happened?",
@@ -477,11 +475,9 @@ export const E_ACA_ERA: Era = {
       id: 'D_E5_MEDICAID_OPTIONAL',
       year: 2012,
       topic: { en: 'Should Medicaid Expansion Be Mandatory or Optional?', he: 'האם הרחבת מדיקייד צריכה להיות חובה או אופציונלית?' },
-      characters_involved: ['C_RAILROAD_CORP', 'C_LABOR_LEADER'],
+      characters_involved: [],
       revealed_relationships: [
         { from: 'POL_OBAMA', to: 'LAW_ACA', type: 'enacted' },
-        { from: 'C_LABOR_LEADER', to: 'LAW_ACA', type: 'supported' },
-        { from: 'C_RAILROAD_CORP', to: 'LAW_ACA', type: 'profited_from' },
       ],
       the_historical_dilemma: {
         en: "Year: 2012. The Supreme Court (NFIB v. Sebelius) must rule on the ACA's mandatory Medicaid expansion to 138% FPL. 26 states challenge it. Chief Justice Roberts must decide: can Congress use existing Medicaid funding as leverage to force states to expand? What did Roberts rule?",
@@ -684,9 +680,8 @@ export const E_ACA_ERA: Era = {
       id: 'D_E5_MANDATE',
       year: 2017,
       topic: { en: 'Should the Individual Mandate Have Real Teeth?', he: 'האם למנדט היחיד צריכות להיות שיניים אמיתיות?' },
-      characters_involved: ['C_PATENT_DOC', 'C_RAILROAD_CORP'],
+      characters_involved: [],
       revealed_relationships: [
-        { from: 'C_PATENT_DOC', to: 'ORG_PRIVATE_INSURERS', type: 'affiliated' },
         { from: 'ORG_PRIVATE_INSURERS', to: 'LAW_ACA', type: 'supported' },
       ],
       the_historical_dilemma: {

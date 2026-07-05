@@ -3,7 +3,7 @@ import type { Era } from '../../types'
 export const E_PROGRESSIVE: Era = {
   id: 'E_PROGRESSIVE',
   name: { en: 'The Progressive Era', he: 'העידן המתקדם' },
-  years: '1910 – 1920',
+  years: '1910 – 1921',
   theme_description: {
     en: "The Flexner Report demolishes half of America's medical schools in one document. A reformist coalition proposes compulsory national health insurance — modeled on Germany's 1883 system. The AMA, the insurance industry, and the specter of \"German socialism\" mobilize to stop it. The system's destiny is decided in committee rooms and newspaper editorials.",
     he: 'דוח פלקסנר מחריב מחצית מבתי הספר לרפואה באמריקה במסמך אחד. קואליציה רפורמיסטית מציעה ביטוח בריאות לאומי חובה — מבוסס על המערכת הגרמנית משנת 1883. ה-AMA, תעשיית הביטוח ורוח "הסוציאליזם הגרמני" מגייסים כוחות לעצור אותו. גורל המערכת נקבע בחדרי ועדות ובמאמרי עיתון.',
@@ -45,7 +45,7 @@ export const E_PROGRESSIVE: Era = {
         },
       },
       CHART_MED_SCHOOLS: {
-        chart_title: { en: 'US Medical Schools (Open vs. Accredited)', he: 'בתי ספר לרפואה בארה"ב (פתוחים לעומת מוסמכים)' },
+        chart_title: { en: 'Number of US Medical Schools Over Time', he: 'מספר בתי ספר לרפואה בארה"ב לאורך זמן' },
         axis_x_label: { en: 'Year', he: 'שנה' },
         axis_y_label: { en: 'Number of Schools', he: 'מספר בתי ספר' },
         data_source: {
@@ -206,10 +206,10 @@ export const E_PROGRESSIVE: Era = {
         description: { en: 'Which states debated the AALL model bill and why they all failed', he: 'אילו מדינות דנו בהצעת חוק מודל AALL ומדוע כולן נכשלו' },
       },
       graph_progression_update: {
-        target_chart_id: 'CHART_MED_SCHOOLS',
+        target_chart_id: 'CHART_LIFE_EXP',
         new_data_points: [
-          { year: 1916, us_value: 104, global_value: 0, note: 'AALL bills in 3 states — all defeated' },
-          { year: 1920, us_value: 85, global_value: 0, note: 'AMA reversal complete; NHI dead for a decade' },
+          { year: 1916, us_value: 51.7, global_value: 39, note: 'NHI campaign ongoing — voluntary coverage barely 1% of workforce' },
+          { year: 1920, us_value: 54.1, global_value: 40, note: 'AALL bills defeated; voluntary commercial insurance remains the only path' },
         ],
       },
       connected_patch_ids: ['P_NHI_DEFEAT'],
@@ -221,12 +221,9 @@ export const E_PROGRESSIVE: Era = {
       id: 'D_E1_NHI',
       year: 1915,
       topic: { en: 'National Compulsory Health Insurance', he: 'ביטוח בריאות לאומי חובה' },
-      characters_involved: ['C_PATENT_DOC', 'C_LABOR_LEADER', 'C_RAILROAD_CORP'],
+      characters_involved: [],
       revealed_relationships: [
-        { from: 'C_PATENT_DOC', to: 'ORG_AMA', type: 'affiliated' },
-        { from: 'ORG_AMA', to: 'C_LABOR_LEADER', type: 'opposed' },
-        { from: 'IG_BUSINESS', to: 'C_LABOR_LEADER', type: 'opposed' },
-        { from: 'C_RAILROAD_CORP', to: 'IG_BUSINESS', type: 'affiliated' },
+        { from: 'ORG_AMA', to: 'IG_BUSINESS', type: 'affiliated' },
       ],
       the_historical_dilemma: {
         en: "Year: 1916. The American Association for Labor Legislation proposes a model bill for compulsory health insurance — covering all workers earning under $1,200/year. Germany has had it since 1883. Britain since 1911. The AMA initially supports it, then reverses. The insurance industry calls it \"un-American.\" World War I begins, and anything German becomes politically toxic. State legislatures in New York, Massachusetts, and California consider the bill. What happened in real history?",
@@ -478,9 +475,8 @@ export const E_PROGRESSIVE: Era = {
       id: 'D_E1_FLEXNER_MONOPOLY',
       year: 1915,
       topic: { en: 'Who Controls Medical Licensing?', he: 'מי שולט ברישוי הרפואי?' },
-      characters_involved: ['C_PATENT_DOC', 'C_RAILROAD_CORP'],
+      characters_involved: [],
       revealed_relationships: [
-        { from: 'C_PATENT_DOC', to: 'ORG_AMA', type: 'affiliated' },
         { from: 'ORG_AMA', to: 'ORG_PATENT_MED', type: 'opposed' },
       ],
       the_historical_dilemma: {
@@ -677,6 +673,237 @@ export const E_PROGRESSIVE: Era = {
             royal_treasury_or_federal_power: -5,
             institutional_debt_index: +15,
           },
+        },
+      },
+    },
+
+    D_E1_SHEPPARD_TOWNER: {
+      id: 'D_E1_SHEPPARD_TOWNER',
+      year: 1921,
+      topic: { en: 'Federal Maternal-Infant Health Grants', he: 'מענקים פדרליים לבריאות אמהות ותינוקות' },
+      characters_involved: [],
+      revealed_relationships: [
+        { from: 'ORG_AMA', to: 'LAW_SHEPPARD_TOWNER', type: 'opposed' },
+      ],
+      the_historical_dilemma: {
+        en: "Year: 1921. America has a maternal mortality crisis. One woman dies for every 154 live births. Infant mortality is 100 per 1,000. Congress debates the Sheppard-Towner Act: a federal grant program funding public health nurses, prenatal clinics, and maternal health education — the first federal foray into direct health service delivery. The AMA calls it 'state medicine' and the first step toward government control of physicians. Women's groups argue it will save tens of thousands of lives. What did Congress do?",
+        he: 'שנה: 1921. לאמריקה יש משבר תמותת אמהות. אישה אחת מתה לכל 154 לידות חי. תמותת תינוקות היא 100 ל-1,000. הקונגרס דן בחוק שפרד-טאונר: תוכנית מענקים פדרלית המממנת אחיות בריאות הציבור, מרפאות טרום-לידה וחינוך לבריאות אמהות — הכניסה הפדרלית הראשונה לאספקת שירותי בריאות ישירה. ה-AMA מכנה זאת "רפואת מדינה" והצעד הראשון לקראת שליטה ממשלתית על רופאים. קבוצות נשים טוענות שתציל עשרות אלפי חיים. מה הקונגרס עשה?',
+      },
+      options: {
+        O_PASS_ST: {
+          title: { en: 'Pass the Sheppard-Towner Act — Federal Maternal-Infant Health Grants', he: 'העבר את חוק שפרד-טאונר — מענקים פדרליים לבריאות אמהות ותינוקות' },
+          represented_interest: { en: "Women's Bureau, National Consumers League, Progressive Republicans", he: 'לשכת הנשים, הליגה הלאומית לצרכנים, רפובליקנים מתקדמים' },
+        },
+        O_REJECT_ST: {
+          title: { en: "Reject Federal Health Grants — Leave Maternal Care to States, Private Charity, and Physicians", he: 'דחה מענקי בריאות פדרליים — השאר טיפול לאמהות למדינות, לצדקה פרטית ולרופאים' },
+          represented_interest: { en: 'AMA, Sentinels of the Republic (anti-federal lobbying group)', he: 'AMA, שומרי הרפובליקה (קבוצת לובינג אנטי-פדרלית)' },
+        },
+      },
+      party_positions: {
+        labor_consumer: {
+          advocated_option_id: 'O_PASS_ST',
+          rationale: {
+            en: "Working-class women had no prenatal care and no access to hospital births — they delivered at home without trained assistance, often dying from hemorrhage or infection. The Sheppard-Towner nurses would reach precisely the populations that private physicians did not serve: rural, poor, Black, and immigrant mothers. For labor women's auxiliaries and the National Consumers League, this was the minimal federal intervention that could save lives without displacing private medicine.",
+            he: "נשים מהמעמד הפועל לא היה להן טיפול טרום-לידה וגישה ללידות בבית חולים — הן ילדו בבית ללא עזרה מקצועית, ולעתים קרובות מתו מדימום או זיהום. אחיות שפרד-טאונר היו מגיעות בדיוק לאוכלוסיות שהרופאים הפרטיים לא שירתו: אמהות כפריות, עניות, שחורות ומהגרות. עבור ארגוני הנשים של העבודה והליגה הלאומית לצרכנים, זו הייתה ההתערבות הפדרלית המינימלית שיכולה להציל חיים מבלי לעקור את הרפואה הפרטית.",
+          },
+        },
+        medical_profession: {
+          advocated_option_id: 'O_REJECT_ST',
+          rationale: {
+            en: "The AMA saw Sheppard-Towner as the entering wedge of government medicine — a federal agency distributing nurses and medical advice was tantamount to practicing medicine. The program also threatened physician market share: prenatal clinics staffed by public health nurses were delivering services physicians charged fees for. The AMA's 1921 House of Delegates formally condemned the bill as a 'federal interference in a medical matter.'",
+            he: "ה-AMA ראה בשפרד-טאונר את הטריז המקדים של הרפואה הממשלתית — סוכנות פדרלית שמחלקת אחיות ועצות רפואיות הייתה כמו עיסוק ברפואה. התוכנית גם איימה על נתח השוק של הרופאים: מרפאות טרום-לידה המאוישות על ידי אחיות בריאות הציבור סיפקו שירותים שרופאים גבו עבורם שכר טרחה. ועידת הנציגים של ה-AMA ב-1921 גינתה רשמית את הצעת החוק כ'התערבות פדרלית בעניין רפואי.'",
+          },
+        },
+        private_industry: {
+          advocated_option_id: 'O_REJECT_ST',
+          rationale: {
+            en: "Conservative business and political interests opposed the Sheppard-Towner Act on grounds that it established a dangerous precedent: federal government directly providing health services. The Sentinels of the Republic — a well-funded conservative lobbying group — argued that any federal health program was a step toward socialism. The Chamber of Commerce feared that federal health grants would be followed by federal health insurance mandates.",
+            he: "האינטרסים העסקיים והפוליטיים השמרניים התנגדו לחוק שפרד-טאונר בטענה שהוא מבסס תקדים מסוכן: ממשלה פדרלית המספקת ישירות שירותי בריאות. שומרי הרפובליקה — קבוצת לובינג שמרנית ממומנת היטב — טענו שכל תוכנית בריאות פדרלית היא צעד לכיוון הסוציאליזם. הלשכה לבחינה חששה שמענקי בריאות פדרליים יבואו אחריהם מנדטי ביטוח בריאות פדרליים.",
+          },
+        },
+        public_health: {
+          advocated_option_id: 'O_PASS_ST',
+          rationale: {
+            en: "The Children's Bureau had documented that America's maternal and infant mortality was among the worst in the industrialized world — worse than France, Italy, Australia, and Canada. Public health officials knew why: no prenatal infrastructure, no trained midwives, no rural outreach. The Sheppard-Towner model was already proven in European countries: state-deployed nurses reduced maternal mortality wherever they operated. For public health, this was the obvious first step toward the preventive care infrastructure the US had never built.",
+            he: "לשכת הילדים תיעדה שתמותת האמהות והתינוקות בארה\"ב הייתה מהגרועות בעולם המתועש — גרוע מצרפת, איטליה, אוסטרליה וקנדה. פקידי בריאות הציבור ידעו למה: אין תשתית טרום-לידה, אין מיילדות מוכשרות, אין הגעה כפרית. מודל שפרד-טאונר כבר הוכח במדינות אירופאיות: אחיות שנפרסו על ידי המדינה הפחיתו תמותת אמהות בכל מקום שפעלו. עבור בריאות הציבור, זה היה הצעד הראשון הברור לעבר תשתית הטיפול המונע שארה\"ב מעולם לא בנתה.",
+          },
+        },
+      },
+      party_deductions: {
+        labor_consumer: {
+          question: {
+            en: "The Sheppard-Towner program was specifically designed to serve populations that private physicians were NOT reaching. What structural feature of American medicine in 1921 created this coverage gap?",
+            he: "תוכנית שפרד-טאונר תוכננה ספציפית לשרת אוכלוסיות שרופאים פרטיים לא הגיעו אליהן. אילו תכונה מבנית של הרפואה האמריקאית ב-1921 יצרה את פער הכיסוי הזה?",
+          },
+          options: [
+            {
+              thesis_id: 'lc_st_a',
+              text: {
+                en: "The AMA Flexner monopoly had halved the physician supply — there simply were not enough licensed doctors to serve rural, poor, and Black communities, making a nurse-based public health program the only scalable alternative.",
+                he: "מונופול פלקסנר של ה-AMA חצה את היצע הרופאים — פשוט לא היו מספיק רופאים מורשים לשרת קהילות כפריות, עניות ושחורות, מה שהפך תוכנית בריאות הציבור מבוססת-אחיות לחלופה ניתנת-לשינוי בקנה מידה היחידה.",
+              },
+              is_correct: true,
+            },
+            {
+              thesis_id: 'lc_st_b',
+              text: {
+                en: "Blue Cross hospital plans (launched in 1929) had not yet reached rural communities — the coverage gap was created by private insurance's failure to expand beyond urban industrial workers.",
+                he: "תוכניות בית החולים של Blue Cross (שהושקו ב-1929) טרם הגיעו לקהילות כפריות — פער הכיסוי נוצר על ידי כישלון הביטוח הפרטי להתרחב מעבר לעובדים תעשייתיים עירוניים.",
+              },
+              is_correct: false,
+            },
+            {
+              thesis_id: 'lc_st_c',
+              text: {
+                en: "Federal law at the time prohibited physicians from treating patients who could not immediately pay — Sheppard-Towner's public health nurses were exempt from this restriction because they were government employees.",
+                he: "החוק הפדרלי באותה תקופה אסר על רופאים לטפל במטופלים שלא יכלו לשלם מיידית — אחיות בריאות הציבור של שפרד-טאונר היו פטורות מהגבלה זו מכיוון שהיו עובדות ממשלה.",
+              },
+              is_correct: false,
+            },
+          ],
+          points_value: 20,
+        },
+        medical_profession: {
+          question: {
+            en: "The AMA killed Sheppard-Towner in 1929 by lobbying Congress to let the funding expire. What structural condition in 1929 made the AMA's influence powerful enough to defeat a popular program with proven health outcomes?",
+            he: "ה-AMA הרג את שפרד-טאונר ב-1929 על ידי לחץ על הקונגרס לאפשר לתמון להפוג. איזה מצב מבני ב-1929 הפך את השפעת ה-AMA לחזקה מספיק כדי לנצח תוכנית פופולרית עם תוצאות בריאות מוכחות?",
+          },
+          options: [
+            {
+              thesis_id: 'mp_st_a',
+              text: {
+                en: "The Flexner monopoly was now complete — physicians controlled their own supply, set their own fees, and had state licensing boards as enforcement arms. The AMA represented a profession with no political countervailing force. There was no insured public to mobilize in defense of public health spending.",
+                he: "מונופול פלקסנר הושלם כעת — הרופאים שלטו בהיצע שלהם, קבעו את שכרם שלהם, והיו להם לוחות רישוי ממלכתיים כזרועות אכיפה. ה-AMA ייצג מקצוע ללא כוח מאזן פוליטי. לא היה ציבור מבוטח לגייס להגנת הוצאות בריאות הציבור.",
+              },
+              is_correct: true,
+            },
+            {
+              thesis_id: 'mp_st_b',
+              text: {
+                en: "The AMA had successfully elected a majority of friendly legislators in the 1928 Congressional elections, giving them direct legislative control over the Sheppard-Towner renewal vote.",
+                he: "ה-AMA הצליח לבחור רוב של מחוקקים ידידותיים בבחירות לקונגרס של 1928, ומעניק להם שליטה חקיקתית ישירה על הצבעת חידוש שפרד-טאונר.",
+              },
+              is_correct: false,
+            },
+            {
+              thesis_id: 'mp_st_c',
+              text: {
+                en: "Sheppard-Towner was politically vulnerable because it had only ever passed on a temporary basis — Congress never gave it permanent authorization, making defunding by inaction structurally easy.",
+                he: "שפרד-טאונר היה פגיע פוליטית מכיוון שמעולם לא עבר אלא על בסיס זמני — הקונגרס מעולם לא נתן לו אישור קבוע, מה שהפך מימון ביטול על ידי חוסר פעולה לקל מבנית.",
+              },
+              is_correct: false,
+            },
+          ],
+          points_value: 20,
+        },
+        private_industry: {
+          question: {
+            en: "Conservative opposition framed Sheppard-Towner as a socialist threat. What was the specific structural fear that made the program politically threatening to private interests — beyond ideology?",
+            he: "ההתנגדות השמרנית תיארה את שפרד-טאונר כאיום סוציאליסטי. מה היה הפחד המבני הספציפי שהפך את התוכנית לאיום פוליטי לאינטרסים פרטיים — מעבר לאידיאולוגיה?",
+          },
+          options: [
+            {
+              thesis_id: 'pi_st_a',
+              text: {
+                en: "A federal program that successfully delivered health services to mothers and infants would create a constituency that demanded its expansion — establishing the political precedent that the federal government, not the market, was responsible for preventive health.",
+                he: "תוכנית פדרלית שהצליחה לספק שירותי בריאות לאמהות ותינוקות הייתה יוצרת קהל בוחרים שדורש את הרחבתה — ומבססת את התקדים הפוליטי שהממשלה הפדרלית, לא השוק, אחראית לבריאות מונעת.",
+              },
+              is_correct: true,
+            },
+            {
+              thesis_id: 'pi_st_b',
+              text: {
+                en: "Sheppard-Towner required matching state funds — which meant state tax increases. Business lobbies opposed it primarily because of the tax burden it imposed on state treasuries, which would eventually fall on business through property taxes.",
+                he: "שפרד-טאונר דרש כספי מדינה תואמים — מה שאומר העלאות מס ממלכתיות. לוביי עסקים התנגדו לזה בעיקר בגלל נטל המס שהטיל על קופות המדינה, שיפלו בסופו של דבר על העסקים דרך מסי נכס.",
+              },
+              is_correct: false,
+            },
+            {
+              thesis_id: 'pi_st_c',
+              text: {
+                en: "Insurance companies feared that Sheppard-Towner's nurse programs would substitute for insurance-covered physician visits, reducing premiums paid and narrowing their commercial market.",
+                he: "חברות ביטוח חששו שתוכניות האחיות של שפרד-טאונר יחליפו ביקורי רופאים המכוסים על ידי ביטוח, יפחיתו פרמיות ששולמו ויצמצמו את שוקן המסחרי.",
+              },
+              is_correct: false,
+            },
+          ],
+          points_value: 20,
+        },
+        public_health: {
+          question: {
+            en: "Sheppard-Towner reduced infant mortality by ~30% and maternal mortality by ~12% in 8 years. When Congress killed it in 1929, what was the measurable structural consequence for public health?",
+            he: "שפרד-טאונר הפחית את תמותת התינוקות ב-~30% ותמותת האמהות ב-~12% ב-8 שנים. כאשר הקונגרס הרגו ב-1929, מה הייתה ההשלכה המבנית הניתנת למדידה לבריאות הציבור?",
+          },
+          options: [
+            {
+              thesis_id: 'ph_st_a',
+              text: {
+                en: "The program ended exactly as the Great Depression began — the combination of AMA lobbying and economic collapse meant maternal-infant mortality did not resume its downward trend until federal programs were eventually created under the Social Security Act's maternal health titles in 1935.",
+                he: "התוכנית הסתיימה בדיוק כאשר השפל הגדול התחיל — השילוב של לובי ה-AMA וקריסה כלכלית אומר שתמותת האמהות-תינוקות לא חידשה את המגמה היורדת שלה עד שתוכניות פדרליות נוצרו בסופו של דבר תחת כותרות בריאות האמהות של חוק הביטוח הסוציאלי ב-1935.",
+              },
+              is_correct: true,
+            },
+            {
+              thesis_id: 'ph_st_b',
+              text: {
+                en: "State governments immediately substituted their own funding for the federal grants — so while Sheppard-Towner ended nationally, the infrastructure it built survived at the state level and continued reducing mortality.",
+                he: "ממשלות המדינה מיד החליפו את מימון המדינה שלהן במענקים הפדרליים — כך שאמנם שפרד-טאונר הסתיים לאומית, התשתית שבנה שרדה ברמת המדינה והמשיכה להפחית תמותה.",
+              },
+              is_correct: false,
+            },
+            {
+              thesis_id: 'ph_st_c',
+              text: {
+                en: "The AMA replaced the government nurse program with a private physician outreach initiative that maintained the same level of prenatal care coverage at similar cost — proving that private markets could deliver what government programs provided.",
+                he: "ה-AMA החליפה את תוכנית האחיות הממשלתית ביוזמת הגעה לרופאים פרטיים ששמרה על אותה רמת כיסוי טרום-לידה בעלות דומה — מוכיחה ששווקים פרטיים יכולים לספק את מה שתוכניות ממשלתיות סיפקו.",
+              },
+              is_correct: false,
+            },
+          ],
+          points_value: 20,
+        },
+      },
+      historical_truth_node: {
+        historical_choice_id: 'O_PASS_ST',
+        narrative_reveal: {
+          en: "Congress passed the Sheppard-Towner Act in November 1921. All 48 states plus Washington DC participated. Over 8 years, the program deployed public health nurses to rural and poor communities — reaching an estimated 700,000 pregnant women and infants annually. Infant mortality fell 30% (from 100 to 70 per 1,000). Maternal mortality fell 12%. Then the AMA lobbied Congress to let the authorization expire in June 1929 — exactly as the Great Depression began. The program died without renewal. Maternal and infant mortality stagnated through the 1930s. The infrastructure it had built was dismantled. The United States would not have a comparable maternal-infant health program again until the Medicaid maternal health provisions of 1965 — 36 years later.",
+          he: "הקונגרס העביר את חוק שפרד-טאונר בנובמבר 1921. כל 48 המדינות ועיר וושינגטון ד.ס. השתתפו. במשך 8 שנים, התוכנית פרסה אחיות בריאות הציבור לקהילות כפריות ועניות — הגיעה לאומדן של 700,000 נשים הרות ותינוקות מדי שנה. תמותת התינוקות ירדה ב-30% (מ-100 ל-70 ל-1,000). תמותת האמהות ירדה ב-12%. ואז ה-AMA לחצה על הקונגרס לאפשר לאישור לפוג ביוני 1929 — בדיוק כאשר השפל הגדול החל. התוכנית מתה ללא חידוש. תמותת האמהות והתינוקות נעצרה לאורך שנות השלושים. התשתית שבנתה פורקה. לארצות הברית לא תהיה תוכנית בריאות אמהות-תינוקות דומה שוב עד להוראות בריאות האמהות של מדיקייד ב-1965 — 36 שנה מאוחר יותר.",
+        },
+        structural_debt_generated: {
+          patch_id: 'P_SHEPPARD_TOWNER_KILLED',
+          patch_name: { en: 'Maternal Health Infrastructure Dismantled (1929)', he: 'תשתית בריאות האמהות פורקה (1929)' },
+          penalty_points: 15,
+          metrics_modifiers: {
+            royal_treasury_or_federal_power: -8,
+            social_cohesion_or_labor_protection: -12,
+            institutional_debt_index: +12,
+          },
+        },
+        world_comparison: {
+          framing: {
+            en: 'While the US dismantled its maternal health program in 1929, peer nations were building theirs:',
+            he: 'בעוד ארה"ב פרקה את תוכנית בריאות האמהות שלה ב-1929, מדינות שוות-מעמד בנו את שלהן:',
+          },
+          entries: [
+            {
+              country_name: { en: 'United Kingdom', he: 'הממלכה המאוחדת' },
+              country_flag: '🇬🇧',
+              years: '1918',
+              structural_choice: {
+                en: "The UK's 1918 Maternal and Child Welfare Act created a permanent national framework for local authority maternal health services — midwives, clinics, and home visiting nurses as a statutory right.",
+                he: "חוק רווחת האמהות והילדים הבריטי של 1918 יצר מסגרת לאומית קבועה לשירותי בריאות אמהות של רשות מקומית — מיילדות, מרפאות ואחיות ביקור ביתי כזכות חוקית.",
+              },
+              outcome_summary: {
+                en: 'UK maternal mortality: fell from 440 per 100,000 in 1918 to 280 by 1929 — a 36% reduction while the US program was running, maintained afterward through the permanent infrastructure. US maternal mortality: stagnated after 1929.',
+                he: "תמותת האמהות בבריטניה: ירדה מ-440 ל-100,000 ב-1918 ל-280 עד 1929 — ירידה של 36% בעוד התוכנית האמריקאית פעלה, נשמרה לאחר מכן דרך התשתית הקבועה. תמותת האמהות בארה\"ב: נעצרה לאחר 1929.",
+              },
+              key_metric: {
+                label: { en: 'Maternal mortality per 100,000 live births (1929)', he: 'תמותת אמהות ל-100,000 לידות חי (1929)' },
+                us_value: '600',
+                their_value: '280',
+              },
+            },
+          ],
         },
       },
     },

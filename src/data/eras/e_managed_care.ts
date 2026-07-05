@@ -213,7 +213,7 @@ export const E_MANAGED_CARE: Era = {
     },
     CE_HARRY_LOUISE: {
       id: 'CE_HARRY_LOUISE',
-      title: { en: 'BULLETIN: "Harry and Louise" Airs — Clintoncare in Peril', he: 'עדכון: "הארי ולואיז" משודר — תוכנית קלינטון בסכנה' },
+      title: { en: 'BULLETIN: Insurance Industry Launches $14M TV Campaign Against Healthcare Reform', he: 'עדכון: תעשיית הביטוח משיקה קמפיין טלוויזיה של 14 מיליון דולר נגד רפורמת הבריאות' },
       year: 1993,
       narrative_context: {
         en: "September 1993. The Health Insurance Association of America (HIAA) launches the 'Harry and Louise' advertising campaign — a fictional middle-class couple poring over the Clinton health plan with increasing despair. 'This is the part where they choose.' 'They choose.' 'We lose.' The tagline: 'There's got to be a better way.' Over 14 months, HIAA spends $14-20 million running the ads. The campaign generates enormous public uncertainty and galvanizes opposition. What the ads don't mention: the Clinton plan preserved private insurance. HIAA's member companies faced a future as regulated utilities under managed competition — and they knew it. September 26, 1994: Senate Majority Leader George Mitchell declares the bill dead. Health reform disappears from the legislative agenda for 15 years.",
@@ -222,8 +222,8 @@ export const E_MANAGED_CARE: Era = {
       widget_unlock: {
         widget_id: 'WIDGET_CLINTONCARE',
         type: 'catalyst_card',
-        title: { en: 'The Clintoncare Defeat — 15 Years of Reform Paralysis', he: 'תבוסת תוכנית קלינטון — 15 שנות שיתוק רפורמה' },
-        description: { en: "The Health Security Act's defeat locks in 'comprehensive reform is impossible' as Washington orthodoxy until 2009", he: "תבוסת חוק ביטחון הבריאות נועלת 'רפורמה מקיפה בלתי אפשרית' כאורתודוקסיה בוושינגטון עד 2009" },
+        title: { en: "The 'Harry and Louise' Campaign — $14M to Shape Public Opinion", he: "קמפיין 'הארי ולואיז' — 14 מיליון דולר לעיצוב דעת הקהל" },
+        description: { en: 'The Health Insurance Association of America runs 30-second ads in swing districts — a template for defeating federal health reform through targeted media', he: 'האגודה האמריקאית לביטוח בריאות משדרת מודעות של 30 שניות ב-districts תנודתיים — תבנית לתבוסת רפורמת בריאות פדרלית דרך מדיה ממוקדת' },
       },
       graph_progression_update: {
         target_chart_id: 'CHART_HEALTH_SPEND_GDP',
@@ -240,12 +240,10 @@ export const E_MANAGED_CARE: Era = {
       id: 'D_E4_HMO_FORPROFIT',
       year: 1973,
       topic: { en: 'Should the HMO Act Allow For-Profit HMOs?', he: 'האם חוק ה-HMO צריך לאפשר HMOs למטרות-רווח?' },
-      characters_involved: ['C_PATENT_DOC', 'C_RAILROAD_CORP'],
+      characters_involved: [],
       revealed_relationships: [
         { from: 'POL_NIXON', to: 'LAW_HMO_ACT', type: 'enacted' },
-        { from: 'C_RAILROAD_CORP', to: 'LAW_HMO_ACT', type: 'profited_from' },
         { from: 'ORG_AMA', to: 'LAW_HMO_ACT', type: 'opposed' },
-        { from: 'C_PATENT_DOC', to: 'ORG_AMA', type: 'affiliated' },
       ],
       the_historical_dilemma: {
         en: "Year: 1973. The HMO Act is being drafted. Senator Ted Kennedy, the bill's main Senate sponsor, wants only non-profit HMOs to qualify for federal support — citing Kaiser Permanente's 30-year non-profit track record. The Nixon administration wants for-profit HMOs to compete freely. The structural question: does investor ownership create incentives to deny care? What did Congress decide?",
@@ -448,11 +446,9 @@ export const E_MANAGED_CARE: Era = {
       id: 'D_E4_ERISA',
       year: 1974,
       topic: { en: 'Should ERISA Preempt State Regulation of Self-Insured Plans?', he: 'האם ERISA צריך לבטל רגולציה ממלכתית על תוכניות שמבטחות-עצמן?' },
-      characters_involved: ['C_RAILROAD_CORP', 'C_LABOR_LEADER'],
+      characters_involved: [],
       revealed_relationships: [
-        { from: 'C_RAILROAD_CORP', to: 'ORG_PRIVATE_INSURERS', type: 'affiliated' },
         { from: 'IG_LABOR', to: 'ORG_PRIVATE_INSURERS', type: 'opposed' },
-        { from: 'C_LABOR_LEADER', to: 'IG_LABOR', type: 'affiliated' },
       ],
       the_historical_dilemma: {
         en: "Year: 1974. The Employee Retirement Income Security Act (ERISA) is primarily a pension protection law — triggered by the Studebaker auto company pension collapse. But Section 514 contains a sweeping preemption of state laws for employer benefit plans. The question nobody voted on explicitly: should this preemption extend to employer health plans, shielding self-insured employers from state insurance regulations? What happened?",
@@ -682,12 +678,10 @@ export const E_MANAGED_CARE: Era = {
       id: 'D_E4_CLINTONCARE',
       year: 1993,
       topic: { en: 'Should the Health Security Act Pass?', he: 'האם חוק ביטחון הבריאות צריך לעבור?' },
-      characters_involved: ['C_PATENT_DOC', 'C_LABOR_LEADER', 'C_RAILROAD_CORP'],
+      characters_involved: [],
       revealed_relationships: [
         { from: 'ORG_PRIVATE_INSURERS', to: 'IG_LABOR', type: 'opposed' },
         { from: 'ORG_AMA', to: 'IG_LABOR', type: 'opposed' },
-        { from: 'C_PATENT_DOC', to: 'ORG_AMA', type: 'affiliated' },
-        { from: 'C_LABOR_LEADER', to: 'IG_LABOR', type: 'affiliated' },
       ],
       the_historical_dilemma: {
         en: "Year: 1993. The Clinton Health Security Act proposes universal coverage through 'managed competition' — everyone joins regional health alliances that purchase from competing private insurers; individual mandate; employer mandate. The Heritage Foundation proposed nearly the same framework in 1989. Every major interest group initially signals openness. Then the industry coalitions mobilize. What actually happened?",

@@ -208,8 +208,8 @@ export const E_NEW_DEAL: Era = {
     },
     CE_SS_HEALTH_DROPPED: {
       id: 'CE_SS_HEALTH_DROPPED',
-      title: { en: 'BULLETIN: Health Insurance Cut from Social Security Bill', he: 'עדכון: ביטוח בריאות הוצא מהצעת חוק הביטוח הסוציאלי' },
-      year: 1935,
+      title: { en: 'BULLETIN: AMA Mobilizes — Social Security Health Debate Reaches Breaking Point', he: 'עדכון: AMA מגייס כוחות — ויכוח הבריאות בביטוח הסוציאלי מגיע לנקודת שבירה' },
+      year: 1934,
       narrative_context: {
         en: "August 1935. The Social Security Act is two weeks from a presidential signature. The Committee on Economic Security's draft included compulsory health insurance. The AMA has mobilized every physician in the country. Roosevelt makes his decision: the health provisions come out. Secretary Perkins is told he wants 'no action in Congress the next year.' Old-age pensions and unemployment insurance will pass. Health insurance will wait — for what turns out to be 30 years. The committee member who drafted the health provisions, Dr. Edgar Sydenstricker, will die before seeing a national health program enacted. The structural void he identified in 1935 — that every other reform would have to work around — will still be visible in the architecture of the ACA in 2010.",
         he: "אוגוסט 1935. חוק הביטוח הסוציאלי שבועיים מחתימת הנשיאה. טיוטת הוועדה לביטחון כלכלי כללה ביטוח בריאות חובה. ה-AMA גייס כל רופא במדינה. רוזוולט מקבל את החלטתו: הוראות הבריאות יוצאות. המזכירה פרקינס נאמר לה שהוא רוצה 'שום פעולה בקונגרס בשנה הבאה.' פנסיות גיל זקנה וביטוח אבטלה יאושרו. ביטוח בריאות ימתין — למה שמתברר כ-30 שנה. חבר הוועדה שניסח הוראות הבריאות, ד\"ר אדגר סידנסטריקר, ימות לפני שיראה תוכנית בריאות לאומית שנחקקה. החלל המבני שזיהה ב-1935 — שכל רפורמה אחרת תצטרך לעבוד מסביבו — עדיין יהיה נראה בארכיטקטורה של חוק הטיפול הסביר ב-2010.",
@@ -217,8 +217,8 @@ export const E_NEW_DEAL: Era = {
       widget_unlock: {
         widget_id: 'WIDGET_SS_VOID',
         type: 'patch_card',
-        title: { en: 'The Missing Provision: Social Security Without Health', he: 'ההוראה החסרה: ביטוח סוציאלי ללא בריאות' },
-        description: { en: 'The structural void created when health was excluded from the 1935 Social Security Act', he: 'החלל המבני שנוצר כאשר בריאות הוחרגה מחוק הביטוח הסוציאלי 1935' },
+        title: { en: 'The Missing Provision: Will Social Security Include Health?', he: 'ההוראה הנעדרת: האם הביטוח הסוציאלי יכלול בריאות?' },
+        description: { en: 'The AMA has mobilized against the health provisions in the CES draft — FDR must decide whether to include compulsory health insurance in the landmark bill', he: 'ה-AMA גייסה כוחות נגד הוראות הבריאות בטיוטת ה-CES — רוזוולט חייב להחליט אם לכלול ביטוח בריאות חובה בחוק ההיסטורי' },
       },
       graph_progression_update: {
         target_chart_id: 'CHART_INSURED_RATE',
@@ -235,12 +235,10 @@ export const E_NEW_DEAL: Era = {
       id: 'D_E2_SS_HEALTH',
       year: 1935,
       topic: { en: 'Health Insurance in the Social Security Act', he: 'ביטוח בריאות בחוק הביטוח הסוציאלי' },
-      characters_involved: ['C_PATENT_DOC', 'C_LABOR_LEADER', 'C_RAILROAD_CORP'],
+      characters_involved: [],
       revealed_relationships: [
         { from: 'POL_FDR', to: 'LAW_SSA', type: 'enacted' },
         { from: 'ORG_AMA', to: 'LAW_SSA', type: 'blocked' },
-        { from: 'C_PATENT_DOC', to: 'ORG_AMA', type: 'affiliated' },
-        { from: 'C_LABOR_LEADER', to: 'IG_LABOR', type: 'affiliated' },
       ],
       the_historical_dilemma: {
         en: "Year: 1935. The Social Security Act is being drafted. The Committee on Economic Security has included compulsory health insurance in the bill. The AMA immediately mobilizes, calling it a 'German-style takeover.' Treasury Secretary Morgenthau warns that adding health will sink the entire bill — including pensions and unemployment insurance. FDR must decide. What actually happened?",
@@ -487,11 +485,9 @@ export const E_NEW_DEAL: Era = {
       id: 'D_E2_TAX_EXEMPT',
       year: 1942,
       topic: { en: 'Should Employer Health Benefits Be Tax-Exempt?', he: 'האם הטבות בריאות של מעסיק צריכות להיות פטורות ממס?' },
-      characters_involved: ['C_RAILROAD_CORP', 'C_LABOR_LEADER'],
+      characters_involved: [],
       revealed_relationships: [
-        { from: 'C_RAILROAD_CORP', to: 'ORG_BLUE_CROSS', type: 'supported' },
         { from: 'IG_LABOR', to: 'ORG_BLUE_CROSS', type: 'supported' },
-        { from: 'C_LABOR_LEADER', to: 'IG_LABOR', type: 'affiliated' },
       ],
       the_historical_dilemma: {
         en: "Year: 1943. The War Labor Board has frozen wages to control wartime inflation. But health benefits were excluded from the freeze definition. The IRS now must rule: are employer-paid health premiums taxable income for employees? If yes, the wartime benefit boom slows. If no, employer insurance becomes permanently advantaged over cash wages. What did the IRS rule?",

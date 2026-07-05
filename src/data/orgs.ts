@@ -100,6 +100,29 @@ export const institutionalEntities: Record<string, InstitutionalEntity> = {
     },
   },
 
+  ORG_LEGITIMATE_MED: {
+    id: 'ORG_LEGITIMATE_MED',
+    kind: 'organization',
+    name: { en: 'Legitimate Medical Market', he: 'השוק הרפואי הלגיטימי' },
+    emoji: '⚕️',
+    presence: {
+      E_GILDED: {
+        role: { en: 'Competing for credibility without regulatory backing', he: 'מתחרה על אמינות ללא גיבוי רגולטורי' },
+        blurb: {
+          en: 'Trained physicians and early pharmaceutical manufacturers operate alongside patent-medicine peddlers with no federal standard separating them. Without labeling requirements or pre-market review, legitimate products cannot distinguish themselves from fraudulent ones — creating the regulatory vacuum the 1906 Pure Food and Drug Act will partially fill.',
+          he: 'רופאים מוסמכים ויצרני תרופות מוקדמים פועלים לצד מוכרי תרופות פטנט ללא תקן פדרלי המפריד ביניהם. ללא דרישות תיוג או סקירה לפני השוק, מוצרים לגיטימיים אינם יכולים להבדיל את עצמם מכוזבים — ויוצרים את הוואקום הרגולטורי שחוק המזון והתרופות הטהורות (1906) ימלא חלקית.',
+        },
+      },
+      E_PROGRESSIVE: {
+        role: { en: 'Beneficiary of the 1906 regulatory floor', he: 'נהנה מרצפת הרגולציה של 1906' },
+        blurb: {
+          en: 'The Pure Food and Drug Act (1906) creates a federal baseline that legitimate manufacturers can clear while patent-medicine producers cannot. The regulatory floor concentrates pharmaceutical production and empowers AMA-licensed physicians as the gatekeepers of prescribing authority — converting market competition into professional monopoly.',
+          he: 'חוק המזון והתרופות הטהורות (1906) יוצר רצפת בסיס פדרלית שיצרנים לגיטימיים יכולים לעמוד בה בעוד יצרני תרופות פטנט אינם יכולים. הרצפת רגולציה מרכזת ייצור תרופות ומעצימה רופאים מורשי AMA כשוערים של סמכות המרשם — ומהפכת תחרות בשוק למונופול מקצועי.',
+        },
+      },
+    },
+  },
+
   ORG_PATENT_MED: {
     id: 'ORG_PATENT_MED',
     kind: 'organization',

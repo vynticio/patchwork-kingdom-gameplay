@@ -237,14 +237,14 @@ export const E_GILDED: Era = {
       widget_unlock: {
         widget_id: 'WIDGET_RAILROAD_DEATHS',
         type: 'BAR_CHART',
-        title: { en: 'Railroad Worker Deaths Per Year', he: 'מקרי מוות של עובדי רכבות לשנה' },
-        description: { en: 'Annual fatalities in US railroad industry 1880–1910', he: 'תמותה שנתית בתעשיית הרכבות האמריקאית 1880–1910' },
+        title: { en: 'Railroad Worker Casualty Rate (% of workforce killed or injured)', he: 'שיעור נפגעי עובדי רכבות (% מכוח העבודה שנהרג או נפצע)' },
+        description: { en: 'In 1887: 0.28% of railroad workers killed, 2.7% injured — fewer than 1 in 10 received any compensation under common law', he: 'ב-1887: 0.28% מעובדי הרכבות נהרגו, 2.7% נפצעו — פחות מאחד מכל עשרה קיבל פיצוי כלשהו לפי המשפט המקובל' },
       },
       graph_progression_update: {
-        target_chart_id: 'CHART_LIFE_EXP',
+        target_chart_id: 'CHART_RAILROAD_DEATHS',
         new_data_points: [
-          { year: 1880, us_value: 39.4, global_value: 0, note: 'No worker compensation system' },
-          { year: 1887, us_value: 39.8, global_value: 0, note: '2,070 railroad deaths — no recourse' },
+          { year: 1887, us_value: 3.05, global_value: 0, note: '2,070 killed, 20,028 injured — fewer than 1 in 10 received any compensation' },
+          { year: 1890, us_value: 3.0, global_value: 0, note: 'No federal compensation law — voluntary company funds dominant' },
         ],
       },
       connected_patch_ids: ['P_EMPLOYER_TIE'],
@@ -266,8 +266,8 @@ export const E_GILDED: Era = {
       graph_progression_update: {
         target_chart_id: 'CHART_LIFE_EXP',
         new_data_points: [
-          { year: 1875, us_value: 39.1, global_value: 0, note: 'Patent medicine market at $50M/yr' },
-          { year: 1885, us_value: 39.5, global_value: 0, note: 'Market reaches $75M; no regulation' },
+          { year: 1875, us_value: 39.1, global_value: 30.8, note: 'No federal drug regulation — life expectancy stagnant vs. global average' },
+          { year: 1885, us_value: 39.5, global_value: 31.3, note: 'Wealthy country, thin health margin — unregulated market era' },
         ],
       },
       connected_patch_ids: ['P_PATENT_MED_VOID'],
@@ -279,11 +279,8 @@ export const E_GILDED: Era = {
       id: 'D_E0_VAX',
       year: 1882,
       topic: { en: 'Mandatory Smallpox Vaccination', he: 'חיסון אבעבועות שחורות חובה' },
-      characters_involved: ['C_PATENT_DOC', 'C_LABOR_LEADER'],
-      revealed_relationships: [
-        { from: 'C_PATENT_DOC', to: 'ORG_PATENT_MED', type: 'affiliated' },
-        { from: 'C_LABOR_LEADER', to: 'ORG_PATENT_MED', type: 'opposed' },
-      ],
+      characters_involved: [],
+      revealed_relationships: [],
       party_positions: {
         labor_consumer: {
           advocated_option_id: 'O_MANDATE',
@@ -525,10 +522,8 @@ export const E_GILDED: Era = {
       id: 'D_E0_RAILROAD',
       year: 1887,
       topic: { en: 'Railroad Worker Compensation', he: 'פיצוי לפועלי רכבות' },
-      characters_involved: ['C_RAILROAD_CORP', 'C_LABOR_LEADER'],
-      revealed_relationships: [
-        { from: 'C_RAILROAD_CORP', to: 'C_LABOR_LEADER', type: 'opposed' },
-      ],
+      characters_involved: [],
+      revealed_relationships: [],
       party_positions: {
         labor_consumer: {
           advocated_option_id: 'O_FEDERAL_COMP',
@@ -768,197 +763,231 @@ export const E_GILDED: Era = {
 
     D_E0_PATENT_MED: {
       id: 'D_E0_PATENT_MED',
-      year: 1891,
-      topic: { en: 'Regulation of Patent Medicines', he: 'רגולציה על תרופות פטנט' },
-      characters_involved: ['C_PATENT_DOC'],
+      year: 1906,
+      topic: { en: 'How Far Should Federal Drug Regulation Go?', he: 'עד כמה צריכה להגיע הרגולציה הפדרלית על תרופות?' },
+      characters_involved: [],
       revealed_relationships: [
-        { from: 'C_PATENT_DOC', to: 'ORG_PATENT_MED', type: 'affiliated' },
+        { from: 'ORG_LEGITIMATE_MED', to: 'ORG_PATENT_MED', type: 'opposed' },
       ],
+      the_historical_dilemma: {
+        en: "Year: 1906. The jungle of American drug commerce has been exposed. Muckraker Samuel Hopkins Adams documents 264 patent medicine frauds in Collier's Weekly. Upton Sinclair's 'The Jungle' has turned public opinion. Congress is finally ready to act. Two camps form: one wants ingredient disclosure labels (truthful labeling — you can sell poison if you say so). The other demands pre-market safety approval — no drug on the shelf until proven safe. The difference is enormous. What did Congress actually do?",
+        he: 'שנה: 1906. הג\'ונגל של מסחר התרופות האמריקאי נחשף. העיתונאי סמואל הופקינס אדמס תיעד 264 הונאות תרופות פטנט ב-Collier\'s Weekly. ה"ג\'ונגל" של אפטון סינקלייר הפך את דעת הקהל. הקונגרס מוכן סוף סוף לפעול. שני מחנות מתגבשים: האחד רוצה תוויות גילוי רכיבים (תיוג אמיתי — אפשר למכור רעל אם אתה אומר זאת). השני דורש אישור בטיחות לפני השוק — אין תרופה על המדף עד שהוכחה בטוחה. ההבדל עצום. מה הקונגרס עשה בפועל?',
+      },
+      options: {
+        O_DISCLOSURE_ONLY: {
+          title: { en: 'Disclosure Labels — Honest Ingredients Required, Safety Not Tested', he: 'תוויות גילוי — רכיבים אמיתיים נדרשים, בטיחות לא נבדקת' },
+          represented_interest: { en: "Drug industry, 'Pure Food' compromise coalition", he: "תעשיית התרופות, קואליציית הפשרה של 'מזון טהור'" },
+        },
+        O_PRE_MARKET_SAFETY: {
+          title: { en: 'Pre-Market Safety Approval — No Drug Sold Without Proven Safety', he: 'אישור בטיחות מוקדם — לא מוכרים תרופות ללא הוכחת בטיחות' },
+          represented_interest: { en: 'Harvey Wiley (Bureau of Chemistry), public health reformers', he: 'הרווי ווילי (לשכת הכימיה), מתקני בריאות הציבור' },
+        },
+      },
       party_positions: {
         labor_consumer: {
-          advocated_option_id: 'O_LABEL_LAW',
+          advocated_option_id: 'O_PRE_MARKET_SAFETY',
           rationale: {
-            en: 'Working-class families were the primary market for patent medicines — unable to afford physicians, they relied on these products for everything from infant teething to chronic pain. Morphine-laced "soothing syrups" created addiction in both mothers and babies. Ingredient disclosure would allow at least minimal consumer protection.',
-            he: 'משפחות מהמעמד הפועל היו השוק העיקרי לתרופות פטנט — לא מסוגלים להרשות רופאים, הם הסתמכו על מוצרים אלה לכל דבר. גילוי רכיבים יאפשר לפחות הגנת צרכן מינימלית.',
+            en: "Working-class families — the primary buyers of patent medicines — were the main victims of adulterated and dangerous products. They had no time or means to evaluate ingredient lists. What they needed was a guarantee that anything sold as medicine had been tested and found safe. Disclosure labels meant nothing to an illiterate immigrant who just wanted to know if this syrup was safe for her baby.",
+            he: "משפחות מהמעמד הפועל — הקונים העיקריים של תרופות פטנט — היו הקורבנות העיקריים של מוצרים מזויפים ומסוכנים. לא היה להם זמן או אמצעים להעריך רשימות רכיבים. מה שהם היו צריכים היה ערובה שכל מה שנמכר כרפואה נבדק ונמצא בטוח. תוויות גילוי לא אמרו דבר לאזרח מהגר אנאלפביתי שרצה רק לדעת אם הסירופ בטוח לתינוקה.",
           },
         },
         medical_profession: {
-          advocated_option_id: 'O_LABEL_LAW',
+          advocated_option_id: 'O_PRE_MARKET_SAFETY',
           rationale: {
-            en: 'Physicians were in direct competition with patent medicine sellers for patient fees. A labeling law would establish that medical treatment required professional diagnosis — not a drugstore shelf. The AMA had begun campaigns against "quack remedies" as part of its professional legitimation strategy.',
-            he: 'רופאים היו בתחרות ישירה עם מוכרי תרופות פטנט על שכר טרחת המטופל. חוק תיוג יקבע שטיפול רפואי דורש אבחון מקצועי — לא מדף בית מרקחת. AMA החלה קמפיינים נגד "תרופות רמאות".',
+            en: "Harvey Wiley, the Bureau of Chemistry's chief and the main author of the Pure Food and Drug Act, fought for pre-market approval. Physicians supported him — their professional authority depended on a sharp line between medicine-proven-safe and poison-still-for-sale. Disclosure alone meant quacks could keep selling as long as they listed their cocaine content honestly.",
+            he: "הרווי ווילי, ראש לשכת הכימיה ומחבר העיקרי של חוק המזון והתרופות הטהורים, נלחם לאישור לפני השוק. רופאים תמכו בו — הסמכות המקצועית שלהם הייתה תלויה בקו חד בין רפואה-מוכחת-בטוחה לרעל-עדיין-למכירה. גילוי לבד אומר שרמאים יכלו להמשיך למכור כל עוד הם מפרטים בכנות את תוכן הקוקאין שלהם.",
           },
         },
         private_industry: {
-          advocated_option_id: 'O_NO_REGULATION',
+          advocated_option_id: 'O_DISCLOSURE_ONLY',
           rationale: {
-            en: 'Patent medicine manufacturers had built a $75 million/year industry on undisclosed ingredients. Newspapers depending on their advertising revenue killed investigative coverage. Industry invoked "freedom of commerce" — any federal labeling requirement was the first step toward prohibition of their most profitable products.',
-            he: 'יצרני תרופות פטנט בנו תעשייה של 75 מיליון דולר בשנה על רכיבים שלא נחשפו. התעשייה הפעילה "חופש מסחר" — כל דרישת תיוג פדרלית הייתה הצעד הראשון לעבר איסור מוצריהם הרווחיים ביותר.',
+            en: "Patent medicine manufacturers accepted disclosure labels as a survival compromise — they could continue selling alcohol-and-opium tonics as long as the label was honest. Pre-market safety testing would require clinical evidence they did not have and could not afford to produce. The industry preferred the minimal intervention: tell the truth on the label, but let the market decide if people want to buy it.",
+            he: "יצרני תרופות פטנט קיבלו תוויות גילוי כפשרת הישרדות — הם יכלו להמשיך למכור טוניקים אלכוהוליים ואופיומיים כל עוד התווית כנה. בדיקות בטיחות לפני השוק היו דורשות ראיות קליניות שלא היו להם ולא יכלו להרשות לעצמם לייצר. התעשייה העדיפה את ההתערבות המינימלית: אמור אמת על התווית, אבל תן לשוק להחליט אם אנשים רוצים לקנות.",
           },
         },
         public_health: {
-          advocated_option_id: 'O_LABEL_LAW',
+          advocated_option_id: 'O_PRE_MARKET_SAFETY',
           rationale: {
-            en: 'Public health reformers documented the morphine addiction epidemic created by patent medicines — particularly among women and infants. Without disclosure requirements, there was no mechanism to track or limit the spread of dependency. Labeling was seen as the minimal intervention that a captured Congress might accept.',
-            he: 'מתקני בריאות הציבור תיעדו את מגפת ההתמכרות למורפין שנוצרה על ידי תרופות פטנט — במיוחד בקרב נשים ותינוקות. ללא דרישות גילוי, לא הייתה מנגנון למעקב או הגבלת התפשטות התלות.',
+            en: "Public health reformers understood the asymmetry: a sick person cannot evaluate whether a cure is safe. The information problem cannot be solved by labeling alone — you need an expert institution to evaluate safety before sale, not after harm. Harvey Wiley's poison squad experiments (1902–1907, where volunteers ate questionable preservatives) were proof-of-concept that government testing of food safety was possible and necessary.",
+            he: "מתקני בריאות הציבור הבינו את האסימטריה: אדם חולה לא יכול להעריך אם תרופה בטוחה. לא ניתן לפתור את בעיית המידע רק על ידי תיוג — צריך מוסד מומחה להעריך בטיחות לפני מכירה, לא אחרי נזק. ניסויי 'כנופיית הרעל' של הרווי ווילי (1902–1907, שבהם התנדבו אנשים לאכול חומרים משמרים מפוקפקים) היו הוכחת-מושג שבדיקות ממשלתיות של בטיחות מזון אפשריות ונחוצות.",
           },
         },
       },
       party_deductions: {
         labor_consumer: {
           question: {
-            en: 'Why were working-class consumers the most harmed by unregulated patent medicines in the 1880s?',
-            he: 'מדוע היו הצרכנים מהמעמד הפועל הנפגעים ביותר מתרופות פטנט בלתי מוסדרות בשנות ה-1880?',
+            en: "Why was ingredient disclosure labeling an inadequate protection for working-class consumers in 1906 — even if all labels were completely honest?",
+            he: "מדוע תיוג גילוי רכיבים היה הגנה לא מספקת לצרכנים מהמעמד הפועל ב-1906 — אפילו אם כל התוויות היו כנות לחלוטין?",
           },
           options: [
             {
-              thesis_id: 'lc_pm_a',
+              thesis_id: 'lc_pm06_a',
               text: {
-                en: 'Unable to afford licensed physicians, they depended on patent medicines as primary care — meaning they received morphine for infant colic, alcohol for "female complaints," and cocaine for toothaches with no medical oversight.',
-                he: 'לא מסוגלים להרשות רופאים מורשים, הם הסתמכו על תרופות פטנט כטיפול ראשוני — כלומר קיבלו מורפין לקוליק של תינוקות, אלכוהול ל"תלונות נשיות" וקוקאין לכאבי שיניים ללא פיקוח רפואי.',
+                en: "The primary buyers of patent medicines — immigrant and poor working families — were often functionally illiterate in English; even honest labels in a language they couldn't read offered no protection.",
+                he: "הקונים העיקריים של תרופות פטנט — משפחות מהגרות ועניות — היו לעתים קרובות אנאלפביתיים בפועל באנגלית; אפילו תוויות כנות בשפה שלא יכלו לקרוא לא הציעו הגנה.",
               },
               is_correct: true,
             },
             {
-              thesis_id: 'lc_pm_b',
+              thesis_id: 'lc_pm06_b',
               text: {
-                en: 'Working-class neighborhoods were specifically targeted by patent medicine companies with misleading door-to-door sales tactics not used in wealthier areas.',
-                he: 'שכונות מהמעמד הפועל היו ממוקדות ספציפית על ידי חברות תרופות פטנט עם טקטיקות מכירה מפתיחת דלת לדלת מטעות שלא שימשו באזורים עשירים יותר.',
+                en: "Disclosure labels would have driven patent medicine prices up, since manufacturers would pass the labeling compliance costs onto consumers who couldn't afford the increases.",
+                he: "תוויות גילוי היו מעלות את מחירי תרופות הפטנט, מכיוון שהיצרנים היו מגלגלים את עלויות הציות לתיוג על צרכנים שלא יכלו להרשות לעצמם את העליות.",
               },
+              is_correct: false,
             },
             {
-              thesis_id: 'lc_pm_c',
+              thesis_id: 'lc_pm06_c',
               text: {
-                en: 'Patent medicines were imported and only available in working-class ethnic neighborhoods, creating geographic segregation in access to these products.',
-                he: 'תרופות פטנט יובאו והיו זמינות רק בשכונות אתניות של המעמד הפועל, ויצרו הפרדה גיאוגרפית בגישה למוצרים אלה.',
+                en: "Labor unions opposed disclosure labels because they wanted manufacturers to be required to purchase liability insurance before selling, which would have been more financially protective for injured workers.",
+                he: "איגודי עבודה התנגדו לתוויות גילוי מכיוון שרצו שיצרנים יידרשו לרכוש ביטוח אחריות לפני המכירה, שהיה מגן כלכלית יותר לעובדים שנפגעו.",
               },
+              is_correct: false,
             },
           ],
           points_value: 20,
         },
         medical_profession: {
           question: {
-            en: 'What professional strategy was behind the medical profession\'s support for patent medicine labeling laws in 1891?',
-            he: 'מהי האסטרטגיה המקצועית מאחורי תמיכת המקצוע הרפואי בחוקי תיוג תרופות פטנט ב-1891?',
+            en: "Harvey Wiley's 'poison squad' experiments (1902–1907) were controversial — volunteers ate questionable preservatives under controlled conditions. What was the strategic purpose of these experiments beyond the data they produced?",
+            he: "ניסויי 'כנופיית הרעל' של הרווי ווילי (1902–1907) היו שנויים במחלוקת — מתנדבים אכלו חומרים משמרים מפוקפקים בתנאים מבוקרים. מה היה המטרה האסטרטגית של הניסויים הללו מעבר לנתונים שייצרו?",
           },
           options: [
             {
-              thesis_id: 'mp_pm_a',
+              thesis_id: 'mp_pm06_a',
               text: {
-                en: 'Exposing patent medicines as containing addictive drugs would establish that real treatment required a licensed physician\'s diagnosis — not a drugstore shelf product, creating a professional monopoly on medical care.',
-                he: 'חשיפת תרופות פטנט כמכילות סמים ממכרים תקבע שטיפול אמיתי דורש אבחון רופא מורשה — לא מוצר מדף בית מרקחת, ויצור מונופול מקצועי על טיפול רפואי.',
+                en: "The experiments demonstrated that government institutions had the technical capacity to test food and drug safety — establishing the proof-of-concept that a regulatory agency could do what the market wasn't doing.",
+                he: "הניסויים הוכיחו שלמוסדות ממשלתיים יש את הכושר הטכני לבדוק בטיחות מזון ותרופות — ביסוס הוכחת-מושג שסוכנות רגולטורית יכולה לעשות את מה שהשוק לא עשה.",
               },
               is_correct: true,
             },
             {
-              thesis_id: 'mp_pm_b',
+              thesis_id: 'mp_pm06_b',
               text: {
-                en: 'Physicians supported labeling because they had personal financial investments in the companies that would benefit from displacing patent medicines.',
-                he: 'רופאים תמכו בתיוג כי היו להם השקעות פיננסיות אישיות בחברות שירוויחו מעקירת תרופות פטנט.',
+                en: "Wiley designed the experiments to produce publicizable scandals — photographs of sick volunteers that newspapers would publish, building the public pressure needed to pass reform legislation.",
+                he: "ווילי תכנן את הניסויים כדי לייצר שערוריות שניתן לפרסם — תצלומים של מתנדבים חולים שעיתונים יפרסמו, בונה את הלחץ הציבורי הדרוש לאישור חקיקת רפורמה.",
               },
+              is_correct: false,
             },
             {
-              thesis_id: 'mp_pm_c',
+              thesis_id: 'mp_pm06_c',
               text: {
-                en: 'The AMA lobbied for labeling laws primarily to protect its members from malpractice suits when patients were harmed by the interactions of medications and physician prescriptions.',
-                he: 'AMA לובתה לחוקי תיוג בעיקר כדי להגן על חבריה מתביעות רשלנות רפואית כאשר מטופלים נפגעו מאינטראקציות של תרופות ומרשמי רופאים.',
+                en: "Physicians supported the poison squad as a way to establish federal research funding for medicine — creating a government-funded laboratory structure that would later benefit academic medicine.",
+                he: "רופאים תמכו בכנופיית הרעל כדרך לביסוס מימון מחקר פדרלי לרפואה — יצירת מבנה מעבדה ממומן ממשלתית שיועיל מאוחר יותר לרפואה אקדמית.",
               },
+              is_correct: false,
             },
           ],
           points_value: 20,
         },
         private_industry: {
           question: {
-            en: 'How did the patent medicine industry weaponize newspaper dependency to block federal regulation in 1891?',
-            he: 'כיצד תעשיית תרופות הפטנט הפעילה את התלות בעיתונות כנשק נגד הרגולציה הפדרלית ב-1891?',
+            en: "Patent medicine manufacturers accepted disclosure labels as a 'survival compromise' in 1906. What specific feature of disclosure-only regulation allowed their most profitable products to survive?",
+            he: "יצרני תרופות פטנט קיבלו תוויות גילוי כ'פשרת הישרדות' ב-1906. אילו תכונה ספציפית של רגולציה-גילוי-בלבד אפשרה למוצריהם הרווחיים ביותר לשרוד?",
           },
           options: [
             {
-              thesis_id: 'pi_pm_a',
+              thesis_id: 'pi_pm06_a',
               text: {
-                en: 'Patent medicine companies wrote "red clause" contracts with newspapers: if any government regulation of patent medicines passed, the advertising contract was void — making editors financially dependent on blocking coverage of reform campaigns.',
-                he: 'חברות תרופות פטנט כתבו חוזי "סעיף אדום" עם עיתונים: אם תעבור כל רגולציה ממשלתית על תרופות פטנט, חוזה הפרסום יהיה בטל — מה שהפך עורכים לתלויים כלכלית בחסימת סיקור קמפיינים לרפורמה.',
+                en: "Disclosure required only honest labeling of ingredients — it did not require proof that those ingredients were safe or effective. Cocaine Toothache Drops could remain legal as long as the label said 'cocaine.'",
+                he: "גילוי דרש רק תיוג כנה של רכיבים — לא נדרשה הוכחה שהרכיבים הללו בטוחים או יעילים. טיפות קוקאין לכאב שיניים יכלו להישאר חוקיות כל עוד התווית אמרה 'קוקאין.'",
               },
               is_correct: true,
             },
             {
-              thesis_id: 'pi_pm_b',
+              thesis_id: 'pi_pm06_b',
               text: {
-                en: 'Patent medicine companies paid journalists directly to write favorable articles, and threatened libel lawsuits against any publication that criticized their products.',
-                he: 'חברות תרופות פטנט שילמו לעיתונאים ישירות לכתוב מאמרים חיוביים, ואיימו בתביעות לשון הרע נגד כל פרסום שביקר את מוצריהן.',
+                en: "Manufacturers successfully lobbied for an exemption from disclosure requirements for products sold directly by physicians, preserving their most medically-endorsed revenue stream.",
+                he: "יצרנים לחצו בהצלחה לפטור מדרישות גילוי למוצרים שנמכרו ישירות על ידי רופאים, שמרו על זרם ההכנסות המאושר רפואית ביותר שלהם.",
               },
+              is_correct: false,
             },
             {
-              thesis_id: 'pi_pm_c',
+              thesis_id: 'pi_pm06_c',
               text: {
-                en: 'Industry founders sat on the boards of major newspapers and used their ownership positions to kill reform stories before they could reach editors.',
-                he: 'מייסדי התעשייה ישבו בדירקטוריונים של עיתונים מרכזיים והשתמשו בעמדות הבעלות שלהם כדי להרוג סיפורי רפורמה לפני שהגיעו לעורכים.',
+                en: "The disclosure-only approach was structured to expire after five years, giving the industry time to lobby for permanent exemptions before the law could be extended.",
+                he: "גישת הגילוי-בלבד הייתה מובנית להתפוגג לאחר חמש שנים, נותנת לתעשייה זמן ללחוץ על פטורים קבועים לפני שהחוק יוכל להארך.",
               },
+              is_correct: false,
             },
           ],
           points_value: 20,
         },
         public_health: {
           question: {
-            en: 'Why did public health reformers focus on ingredient labeling rather than outright prohibition of addictive patent medicines in 1891?',
-            he: 'מדוע התמקדו מתקני בריאות הציבור בתיוג רכיבים ולא באיסור מוחלט על תרופות פטנט ממכרות ב-1891?',
+            en: "The 1906 Pure Food and Drug Act created a regulator (the Bureau of Chemistry, later FDA) that could police label truthfulness but NOT remove a dangerous drug from the market. What future disaster made Congress fix this structural limitation?",
+            he: "חוק המזון והתרופות הטהורים של 1906 יצר רגולטור (לשכת הכימיה, מאוחר יותר FDA) שיכול לאכוף אמיתות תוויות אבל לא להסיר תרופה מסוכנת מהשוק. איזה אסון עתידי גרם לקונגרס לתקן את המגבלה המבנית הזו?",
           },
           options: [
             {
-              thesis_id: 'ph_pm_a',
+              thesis_id: 'ph_pm06_a',
               text: {
-                en: 'Prohibition was politically impossible in 1891 — the industry\'s newspaper allies and laissez-faire Congress made it a non-starter. Labeling was the minimum reform that might survive the legislative process and at least enable consumers to make informed choices.',
-                he: 'האיסור היה בלתי אפשרי פוליטית ב-1891 — בעלי ברית העיתונות של התעשייה והקונגרס הלאיסה-פייר הפכו אותו לבלתי מעשי. תיוג היה הרפורמה המינימלית שעשויה לשרוד את התהליך החקיקתי.',
+                en: "The 1937 Sulfanilamide disaster — a drug company used diethylene glycol (antifreeze) as a solvent and killed 107 people. The FDA could only prosecute for mislabeling, not for the poison itself, exposing the limitation of disclosure-only regulation.",
+                he: "אסון הסולפאנילמיד של 1937 — חברת תרופות השתמשה בדיאתילן גליקול (נוזל קירור) כממס והרגה 107 אנשים. ה-FDA יכול היה רק לתבוע בגין תיוג שגוי, לא בגין הרעל עצמו, וחשף את מגבלת רגולציית גילוי-בלבד.",
               },
               is_correct: true,
             },
             {
-              thesis_id: 'ph_pm_b',
+              thesis_id: 'ph_pm06_b',
               text: {
-                en: 'Reformers genuinely believed that consumer information alone would destroy the market for addictive patent medicines, making prohibition unnecessary.',
-                he: 'המתקנים האמינו כנה שמידע צרכני בלבד יהרוס את השוק לתרופות פטנט ממכרות, מה שיהפוך את האיסור לבלתי נחוץ.',
+                en: "The 1918 influenza pandemic exposed that patent medicine 'flu cures' were killing patients faster than the disease itself — Congress responded with pre-market approval requirements to prevent future pandemic profiteering.",
+                he: "מגפת השפעת של 1918 חשפה שה'תרופות לשפעת' מתרופות הפטנט הרגו חולים מהר יותר מהמחלה עצמה — הקונגרס הגיב בדרישות אישור לפני השוק כדי למנוע ניצול מגפות עתידי.",
               },
+              is_correct: false,
             },
             {
-              thesis_id: 'ph_pm_c',
+              thesis_id: 'ph_pm06_c',
               text: {
-                en: 'Public health reformers had no legal authority to propose prohibition in 1891, so they focused on labeling as the only type of legislation within their professional jurisdiction.',
-                he: 'למתקני בריאות הציבור לא הייתה סמכות משפטית להציע איסור ב-1891, ולכן התמקדו בתיוג כסוג החקיקה היחיד בתחום שיפוטם המקצועי.',
+                en: "The Flexner Report's documentation of medical school fraud prompted Congress to extend the same disclosure standard to drug manufacturers — requiring not just honest labeling but proved medical school graduation for drug company executives.",
+                he: "תיעוד דוח פלקסנר על הונאת בית הספר לרפואה הניע את הקונגרס להרחיב את אותו תקן גילוי ליצרני תרופות — דרוש לא רק תיוג כנה אלא גם בוגר בית ספר לרפואה מוכח עבור מנהלי חברות תרופות.",
               },
+              is_correct: false,
             },
           ],
           points_value: 20,
         },
       },
-      the_historical_dilemma: {
-        en: 'Year: 1891. Patent medicines containing cocaine, morphine, and alcohol — marketed as cures for everything from "female weakness" to infant teething pain — generate $75 million per year. A coalition of physicians and journalists demands federal labeling requirements. What happened?',
-        he: 'שנה: 1891. תרופות פטנט המכילות קוקאין, מורפין ואלכוהול — המשווקות כתרופות לכל דבר, מ"חולשת נשים" ועד כאבי שיניים של תינוקות — מייצרות 75 מיליון דולר בשנה. קואליציה של רופאים ועיתונאים דורשת דרישות תיוג פדרלי. מה קרה?',
-      },
-      options: {
-        O_LABEL_LAW: {
-          title: { en: 'Pass Federal Ingredient Labeling Law', he: 'העבר חוק תיוג רכיבים פדרלי' },
-          represented_interest: { en: 'Medical Profession & Muckraking Press', he: 'המקצוע הרפואי ועיתונות החשיפה' },
-        },
-        O_NO_REGULATION: {
-          title: { en: 'No Federal Action — States and Markets Will Regulate', he: 'ללא פעולה פדרלית — מדינות ושווקים יסדירו' },
-          represented_interest: { en: 'Patent Medicine Industry', he: 'תעשיית תרופות הפטנט' },
-        },
-      },
       historical_truth_node: {
-        historical_choice_id: 'O_NO_REGULATION',
+        historical_choice_id: 'O_DISCLOSURE_ONLY',
         narrative_reveal: {
-          en: "Federal regulation failed in 1891. The patent medicine industry successfully lobbied against any disclosure requirements, using \"freedom of commerce\" arguments. It would take Upton Sinclair's The Jungle (1906) and the deaths of children from poisoned \"soothing syrups\" to finally pass the Pure Food and Drug Act of 1906. Fifteen years of unregulated addiction created a nationwide morphine dependency crisis — particularly among women prescribed these medicines by doctors.",
-          he: 'הרגולציה הפדרלית נכשלה בשנת 1891. תעשיית תרופות הפטנט לובתה בהצלחה נגד כל דרישות גילוי, תוך שימוש בטיעוני "חופש המסחר". יידרשו "הג\'ונגל" של אפטון סינקלייר (1906) ומותם של ילדים מ"סירופים מרגיעים" מורעלים כדי להעביר סופסוף את חוק מזון ותרופות טהורים משנת 1906. חמש עשרה שנות התמכרות בלתי מוסדרת יצרו משבר תלות מורפין לאומי — במיוחד בקרב נשים שנרשמו להן תרופות אלו על ידי רופאים.',
+          en: "Congress passed the Pure Food and Drug Act of 1906 — a disclosure law, not a safety law. The Bureau of Chemistry (Harvey Wiley's agency, precursor to the FDA) could prosecute for mislabeling, but it could not remove a product from the market simply because it was dangerous. A drug company could sell a lethal compound as long as the label accurately listed its ingredients. This structural limitation persisted for 31 years — until the 1937 Massengill Sulfanilamide disaster killed 107 people and Congress passed the Food, Drug, and Cosmetic Act of 1938, which finally required pre-market safety proof. The FDA we know today — an agency with power to require safety testing before sale — was born from this 1906 failure, not from 1906 itself.",
+          he: "הקונגרס העביר את חוק המזון והתרופות הטהורים של 1906 — חוק גילוי, לא חוק בטיחות. לשכת הכימיה (הסוכנות של הרווי ווילי, קודמת ה-FDA) יכלה לתבוע בגין תיוג שגוי, אבל לא יכלה להסיר מוצר מהשוק רק מכיוון שהיה מסוכן. חברת תרופות יכלה למכור תרכובת קטלנית כל עוד התווית פירטה בדיוק את רכיביה. המגבלה המבנית הזו נמשכה 31 שנה — עד שאסון הסולפאנילמיד של מסנגיל ב-1937 הרג 107 אנשים והקונגרס העביר את חוק המזון, התרופות והקוסמטיקה של 1938, שסוף סוף דרש הוכחת בטיחות לפני השוק. ה-FDA שאנחנו מכירים היום — סוכנות עם כוח לדרוש בדיקות בטיחות לפני מכירה — נולד מכישלון 1906 זה, לא מ-1906 עצמו.",
         },
         structural_debt_generated: {
           patch_id: 'P_PATENT_MED_VOID',
-          patch_name: { en: 'Patent Medicine Regulatory Void (1891)', he: 'חלל רגולטורי תרופות פטנט (1891)' },
+          patch_name: { en: 'Drug Disclosure Without Safety Approval (1906)', he: 'גילוי תרופות ללא אישור בטיחות (1906)' },
           penalty_points: 12,
           metrics_modifiers: {
+            royal_treasury_or_federal_power: +8,
             market_capitalization_private: +10,
-            social_cohesion_or_labor_protection: -10,
-            institutional_debt_index: +12,
+            institutional_debt_index: +10,
           },
+        },
+        world_comparison: {
+          framing: {
+            en: 'At the same moment, other nations were taking different structural approaches to drug safety:',
+            he: 'באותו רגע, מדינות אחרות נקטו גישות מבניות שונות לבטיחות תרופות:',
+          },
+          entries: [
+            {
+              country_name: { en: 'Germany', he: 'גרמניה' },
+              country_flag: '🇩🇪',
+              years: '1869–1906',
+              structural_choice: {
+                en: "Germany's 1869 Pharmacy Law required pharmaceutical products to meet pharmacopoeia standards — effectively pre-market quality requirements — and state health offices had authority to withdraw dangerous drugs from the market.",
+                he: "חוק בית המרקחת הגרמני של 1869 דרש שמוצרים פרמצבטיים יעמדו בתקני פרמקופיאה — בעצם דרישות איכות לפני השוק — ולמשרדי הבריאות הממלכתיים הייתה סמכות לסלק תרופות מסוכנות מהשוק.",
+              },
+              outcome_summary: {
+                en: "Germany had a functioning drug regulatory infrastructure 37 years before the US passed its first drug law — and that infrastructure had withdrawal authority the US wouldn't get until 1938.",
+                he: "לגרמניה הייתה תשתית רגולטורית תרופות פועלת 37 שנה לפני שארה\"ב העבירה את חוק התרופות הראשון שלה — ולתשתית ההיא הייתה סמכות משיכה שארה\"ב לא תקבל עד 1938.",
+              },
+              key_metric: {
+                label: { en: 'Years until drug withdrawal authority', he: 'שנים עד לסמכות משיכת תרופות' },
+                us_value: '32 years after 1906 (1938)',
+                their_value: '0 (built-in from 1869)',
+              },
+            },
+          ],
         },
       },
     },
