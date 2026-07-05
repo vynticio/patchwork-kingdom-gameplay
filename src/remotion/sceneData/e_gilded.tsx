@@ -289,30 +289,27 @@ export const E_GILDED_ELEMENTS: SceneElementConfig[] = [
     idle: { type: 'parallax', speed: 0.5 },
     svgFallback: FactoriesMid,
   },
-  // ── Street zone: sidewalk | road | sidewalk ──────────────────────────────
+  // ── Street zone: single combined street strip ────────────────────────────
   {
-    id: 'sidewalk_left',
-    label: 'Left sidewalk',
-    artPrompt: 'Dark cobblestone sidewalk strip, 1880s American city, worn grey-brown stones, steel engraving style, transparent PNG, 288×346px',
-    layout: { x: 0, y: 63, w: 15, h: 22, zIndex: 3 },
+    id: 'street',
+    pngPath: '/assets/cinematic/e_gilded/street.png',
+    label: 'Street',
+    artPrompt: 'cobblestone street with road',
+    layout: { x: 0, y: 63, w: 100, h: 24, zIndex: 3 },
     entrance: { type: 'slide-bottom', startFrame: 5, durationFrames: 35 },
-    svgFallback: (w, h) => Cobblestone(w, h, '#1a0d06'),
-  },
-  {
-    id: 'road',
-    label: 'Road center',
-    artPrompt: 'Worn dirt road 1880s American city, compacted earth with wheel ruts, dark tones, steel engraving style, transparent PNG, 1344×346px',
-    layout: { x: 15, y: 63, w: 70, h: 22, zIndex: 3 },
-    entrance: { type: 'slide-bottom', startFrame: 5, durationFrames: 35 },
-    svgFallback: Road,
-  },
-  {
-    id: 'sidewalk_right',
-    label: 'Right sidewalk',
-    artPrompt: 'Dark cobblestone sidewalk strip, 1880s American city, worn grey-brown stones, steel engraving style, transparent PNG, 288×346px',
-    layout: { x: 85, y: 63, w: 15, h: 22, zIndex: 3 },
-    entrance: { type: 'slide-bottom', startFrame: 5, durationFrames: 35 },
-    svgFallback: (w, h) => Cobblestone(w, h, '#1a0d06'),
+    svgFallback: (w, h) => (
+      <>
+        <g transform={`translate(${w * 0.15}, 0)`}>
+          {Road(w * 0.70, h)}
+        </g>
+        <g transform="translate(0, 0)">
+          {Cobblestone(w * 0.15, h, '#1a0d06')}
+        </g>
+        <g transform={`translate(${w * 0.85}, 0)`}>
+          {Cobblestone(w * 0.15, h, '#1a0d06')}
+        </g>
+      </>
+    ),
   },
   {
     id: 'ground',
@@ -333,60 +330,27 @@ export const E_GILDED_ELEMENTS: SceneElementConfig[] = [
     idle: { type: 'parallax', speed: 0.8 },
     svgFallback: HorseCart,
   },
+  // ── Era object: workers static layer (real photo asset, not a sprite sheet) ──
+  {
+    id: 'workers',
+    pngPath: '/assets/cinematic/e_gilded/workers.png',
+    label: 'Factory workers',
+    artPrompt: 'Group of Victorian factory workers, dark silhouettes, top hats and long coats, steel engraving style, transparent PNG',
+    layout: { x: 3, y: 56, w: 72, h: 30, zIndex: 6 },
+    entrance: { type: 'slide-bottom', startFrame: 40, durationFrames: 45 },
+    idle: { type: 'parallax', speed: 0.45 },
+    imageFit: 'contain',
+    imagePosition: 'center bottom',
+    svgFallback: WorkerFigure,
+  },
 ]
 
 // ─── Sprite walkers ───────────────────────────────────────────────────────────
-// Five independent worker sprites across three depth lanes.
-// sheet.pngPath points to the sprite sheet — add it once generated.
-// Until then, WorkerFigure SVG renders as a static walking silhouette.
+// Suppressed: the era now has a real photographic `workers` static layer
+// (see E_GILDED_ELEMENTS above). Per the design's PNG-branch rule, animated
+// procedural sprite silhouettes are dropped whenever a real photo/PNG layer
+// covers the same role, to avoid a redundant "static photo + walking SVG
+// silhouettes" look. See e_progressive.tsx / e_new_deal.tsx / e_great_society.tsx
+// / e_managed_care.tsx for the same precedent.
 
-export const E_GILDED_SPRITES: SpriteWalkerConfig[] = [
-  // Far lane (y=64, h=9) — small, slow
-  {
-    id: 'worker_far_1',
-    label: 'Far worker A',
-    artPrompt: 'Victorian factory worker walk cycle sprite sheet, 8 frames horizontal, dark silhouette top hat and long coat, 512×128px, transparent background, steel engraving style',
-    fallbackAspect: 0.45,
-    svgFallback: WorkerFigure,
-    lane: { y: 64, h: 9, zIndex: 4 },
-    walk: { direction: 'right', speedPx: 0.55, startXPercent: 10, fadeEdgePx: 60 },
-  },
-  {
-    id: 'worker_far_2',
-    label: 'Far worker B',
-    artPrompt: 'Victorian factory worker walk cycle sprite sheet, 8 frames horizontal, dark silhouette top hat and long coat, 512×128px, transparent background, steel engraving style',
-    fallbackAspect: 0.45,
-    svgFallback: WorkerFigure,
-    lane: { y: 64, h: 9, zIndex: 4 },
-    walk: { direction: 'left', speedPx: 0.45, startXPercent: 68, fadeEdgePx: 60 },
-  },
-  // Mid lane (y=68, h=13) — medium size and speed
-  {
-    id: 'worker_mid_1',
-    label: 'Mid worker A',
-    artPrompt: 'Victorian factory worker walk cycle sprite sheet, 8 frames horizontal, dark silhouette top hat and long coat, 512×160px, transparent background, steel engraving style',
-    fallbackAspect: 0.45,
-    svgFallback: WorkerFigure,
-    lane: { y: 68, h: 13, zIndex: 5 },
-    walk: { direction: 'right', speedPx: 1.1, startXPercent: 38, fadeEdgePx: 70 },
-  },
-  {
-    id: 'worker_mid_2',
-    label: 'Mid worker B',
-    artPrompt: 'Victorian factory worker walk cycle sprite sheet, 8 frames horizontal, dark silhouette top hat and long coat, 512×160px, transparent background, steel engraving style',
-    fallbackAspect: 0.45,
-    svgFallback: WorkerFigure,
-    lane: { y: 68, h: 13, zIndex: 5 },
-    walk: { direction: 'left', speedPx: 0.9, startXPercent: 82, fadeEdgePx: 70 },
-  },
-  // Near lane (y=73, h=17) — largest, fastest, most prominent
-  {
-    id: 'worker_near_1',
-    label: 'Near worker',
-    artPrompt: 'Victorian factory worker walk cycle sprite sheet, 8 frames horizontal, dark silhouette top hat and long coat, 512×192px, transparent background, steel engraving style',
-    fallbackAspect: 0.45,
-    svgFallback: WorkerFigure,
-    lane: { y: 73, h: 17, zIndex: 6 },
-    walk: { direction: 'right', speedPx: 1.9, startXPercent: 5, fadeEdgePx: 80 },
-  },
-]
+export const E_GILDED_SPRITES: SpriteWalkerConfig[] = []

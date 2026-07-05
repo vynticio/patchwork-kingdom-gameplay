@@ -62,9 +62,11 @@ export interface SceneElementConfig {
   }
   svgFallback: (w: number, h: number) => React.ReactNode
   /** Defaults to 'fill' (today's behavior — correct for tiled engraving PNGs).
-   *  Use 'cover' for photographic panoramic plates so they crop instead of stretch. */
-  imageFit?: 'fill' | 'cover'
-  /** CSS object-position, only meaningful when imageFit is 'cover'. Defaults to 'center'. */
+   *  Use 'cover' for photographic panoramic plates so they crop instead of stretch.
+   *  Use 'contain' for standalone static-object layers (e.g. a worker group photo)
+   *  so the asset's own aspect ratio is preserved within its layout box. */
+  imageFit?: 'fill' | 'cover' | 'contain'
+  /** CSS object-position, meaningful when imageFit is 'cover' or 'contain'. Defaults to 'center'. */
   imagePosition?: string
 }
 
