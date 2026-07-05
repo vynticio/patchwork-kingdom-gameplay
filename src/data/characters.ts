@@ -115,8 +115,8 @@ export const characters: Record<string, Character> = {
             {
               thesis_id: 'T20',
               text: {
-                en: "The AMA licensing monopoly (P_FLEXNER_MONOPOLY) had halved physician supply and doubled incomes — creating a well-funded guild with the resources to defeat government reform.",
-                he: 'מונופול הרישוי של ה-AMA (P_FLEXNER_MONOPOLY) חצה את אספקת הרופאים והכפיל הכנסות — יצר גילדה ממומנת עם משאבים לבטל רפורמה ממשלתית.',
+                en: "The AMA licensing monopoly (P_FLEXNER_MONOPOLY) had choked the physician pipeline and raised incomes — creating a well-funded guild with the resources to defeat government reform.",
+                he: 'מונופול הרישוי של ה-AMA (P_FLEXNER_MONOPOLY) חנק את צינור הרופאים והעלה הכנסות — יצר גילדה ממומנת עם משאבים לבטל רפורמה ממשלתית.',
               },
               is_correct_if_patch_present: 'P_FLEXNER_MONOPOLY',
             },

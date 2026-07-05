@@ -255,8 +255,8 @@ export const E_PROGRESSIVE: Era = {
         medical_profession: {
           advocated_option_id: 'O_VOLUNTARY_PLANS',
           rationale: {
-            en: "The AMA's reversal between 1916 and 1920 was not ideological — it was structural. The Flexner consolidation was now complete: physician supply was halved, AMA accreditation was the national standard, and doctor incomes had doubled. The profession no longer needed government to organize it. Now government was the threat — compulsory insurance would set fees, create oversight, and break the AMA's control over what physicians charged. Calling it 'German socialism' was the political vehicle; fee autonomy was the real interest.",
-            he: "ההיפוך של ה-AMA בין 1916 ל-1920 לא היה אידיאולוגי — הוא היה מבני. איחוד פלקסנר הושלם: אספקת הרופאים הוכפלה לרעה, הסמכת ה-AMA הייתה הסטנדרט הלאומי, והכנסות הרופאים הוכפלו. המקצוע כבר לא היה זקוק לממשלה כדי לארגן אותו. עכשיו הממשלה הייתה האיום — ביטוח חובה יקבע שכר טרחה, ייצור פיקוח, ויפגע בשליטת ה-AMA על מה שרופאים גובים. כינוי ההצעה 'סוציאליזם גרמני' היה הכלי הפוליטי; אוטונומיית השכר הייתה האינטרס האמיתי.",
+            en: "The AMA's reversal between 1916 and 1920 was not ideological — it was structural. The Flexner consolidation was now complete: medical schools had been cut nearly in half (155 down to about 80), new graduates were scarce, and per-capita physician supply was falling — while AMA accreditation was the national standard and doctor incomes had risen. The profession no longer needed government to organize it. Now government was the threat — compulsory insurance would set fees, create oversight, and break the AMA's control over what physicians charged. Calling it 'German socialism' was the political vehicle; fee autonomy was the real interest.",
+            he: "ההיפוך של ה-AMA בין 1916 ל-1920 לא היה אידיאולוגי — הוא היה מבני. איחוד פלקסנר הושלם: בתי הספר לרפואה נחתכו כמעט לחצי (מ-155 לכ-80), בוגרים חדשים היו נדירים, והיצע הרופאים לנפש הלך וירד — בעוד הסמכת ה-AMA הייתה הסטנדרט הלאומי והכנסות הרופאים עלו. המקצוע כבר לא היה זקוק לממשלה כדי לארגן אותו. עכשיו הממשלה הייתה האיום — ביטוח חובה יקבע שכר טרחה, ייצור פיקוח, ויפגע בשליטת ה-AMA על מה שרופאים גובים. כינוי ההצעה 'סוציאליזם גרמני' היה הכלי הפוליטי; אוטונומיית השכר הייתה האינטרס האמיתי.",
           },
         },
         private_industry: {
@@ -567,8 +567,8 @@ export const E_PROGRESSIVE: Era = {
             {
               thesis_id: 'mp_flex_a',
               text: {
-                en: "The AMA's existing organizational infrastructure — built during the railroad era to negotiate company doctor contracts — gave it the institutional capacity to commission, fund, and deploy a national study through a private foundation rather than government channels.",
-                he: "התשתית הארגונית הקיימת של ה-AMA — שנבנתה בעידן הרכבות כדי לנהל משא ומתן על חוזי רופאי חברה — נתנה לה את הכושר המוסדי להזמין, לממן ולפרוס מחקר לאומי דרך קרן פרטית ולא דרך ערוצים ממשלתיים.",
+                en: "The AMA's 1901 reorganization — a federation of county and state societies — plus its Council on Medical Education (1904) gave it the institutional machinery to grade every medical school in the country before Carnegie ever published a word. Flexner's report ratified rankings the AMA had already drawn up.",
+                he: "הארגון מחדש של ה-AMA ב-1901 — פדרציה של אגודות מחוזיות וממלכתיות — יחד עם המועצה שלו לחינוך רפואי (1904) נתנו לו את המנגנון המוסדי לדרג כל בית ספר לרפואה בארץ עוד לפני שקרנגי פרסם מילה אחת. דוח פלקסנר רק אישרר דירוגים שה-AMA כבר ניסח.",
               },
               is_correct: true,
             },
@@ -600,8 +600,8 @@ export const E_PROGRESSIVE: Era = {
             {
               thesis_id: 'pi_flex_a',
               text: {
-                en: "Company doctor programs — the dominant model for industrial healthcare since the railroad era — contracted practitioners at fixed low rates; AMA accreditation would reduce the supply of willing low-cost practitioners and force renegotiation upward.",
-                he: "תוכניות רופאי חברה — המודל השולט לשירותי בריאות תעשייתיים מאז עידן הרכבות — התקשרו עם מטפלים בתעריפים קבועים ונמוכים; הסמכת ה-AMA תצמצם את היצע המטפלים המוכנים בעלות נמוכה ותכריח משא ומתן מחדש כלפי מעלה.",
+                en: "Company doctor programs — a widespread model for industrial healthcare since the railroad era — contracted practitioners at fixed low rates; AMA accreditation would reduce the supply of willing low-cost practitioners and force renegotiation upward.",
+                he: "תוכניות רופאי חברה — מודל נפוץ לשירותי בריאות תעשייתיים מאז עידן הרכבות — התקשרו עם מטפלים בתעריפים קבועים ונמוכים; הסמכת ה-AMA תצמצם את היצע המטפלים המוכנים בעלות נמוכה ותכריח משא ומתן מחדש כלפי מעלה.",
               },
               is_correct: true,
             },
@@ -661,8 +661,8 @@ export const E_PROGRESSIVE: Era = {
       historical_truth_node: {
         historical_choice_id: 'O_AMA_MONOPOLY',
         narrative_reveal: {
-          en: 'State medical boards became legally dependent on AMA accreditation, effectively giving a private professional association government-backed monopoly power over who could practice medicine. This reduced the physician supply by 50% within 20 years, dramatically raising doctor salaries — and healthcare costs. The AMA used this power to oppose public health insurance for the next 60 years, calling it "socialized medicine." The irony: the same report that improved medical quality also made healthcare less accessible.',
-          he: 'לוחות הרפואה הממלכתיים נהיו תלויים משפטית בהסמכת AMA, ובכך נתנו לאגודה מקצועית פרטית כוח מונופול מגובה ממשלתית על מי שמותר לו לעסוק ברפואה. זה הפחית את אספקת הרופאים ב-50% תוך 20 שנה, והעלה דרמטית את שכר הרופאים — ואת עלויות הבריאות. ה-AMA השתמש בכוח זה כדי להתנגד לביטוח בריאות ציבורי במשך 60 השנים הבאות, וכינה אותו "רפואה מסוציאלת". האירוניה: אותו דוח ששיפר את איכות הרפואה הפך אותה גם ליותר בלתי נגישה.',
+          en: 'State medical boards became legally dependent on AMA accreditation, effectively giving a private professional association government-backed monopoly power over who could practice medicine. This cut the number of medical schools nearly in half and shrank per-capita physician supply by roughly a fifth over the next 20 years, dramatically raising doctor salaries — and healthcare costs. The AMA used this power to oppose public health insurance for the next 60 years, calling it "socialized medicine." The irony: the same report that improved medical quality also made healthcare less accessible.',
+          he: 'לוחות הרפואה הממלכתיים נהיו תלויים משפטית בהסמכת AMA, ובכך נתנו לאגודה מקצועית פרטית כוח מונופול מגובה ממשלתית על מי שמותר לו לעסוק ברפואה. זה צמצם את מספר בתי הספר לרפואה כמעט בחצי וכיווץ את היצע הרופאים לנפש בכחמישית במהלך 20 השנים הבאות, והעלה דרמטית את שכר הרופאים — ואת עלויות הבריאות. ה-AMA השתמש בכוח זה כדי להתנגד לביטוח בריאות ציבורי במשך 60 השנים הבאות, וכינה אותו "רפואה מסוציאלת". האירוניה: אותו דוח ששיפר את איכות הרפואה הפך אותה גם ליותר בלתי נגישה.',
         },
         structural_debt_generated: {
           patch_id: 'P_FLEXNER_MONOPOLY',
@@ -687,8 +687,8 @@ export const E_PROGRESSIVE: Era = {
         { from: 'ORG_AMA', to: 'LAW_SHEPPARD_TOWNER', type: 'opposed' },
       ],
       the_historical_dilemma: {
-        en: "Year: 1921. America has a maternal mortality crisis. One woman dies for every 154 live births. Infant mortality is 100 per 1,000. Congress debates the Sheppard-Towner Act: a federal grant program funding public health nurses, prenatal clinics, and maternal health education — the first federal foray into direct health service delivery. The AMA calls it 'state medicine' and the first step toward government control of physicians. Women's groups argue it will save tens of thousands of lives. What did Congress do?",
-        he: 'שנה: 1921. לאמריקה יש משבר תמותת אמהות. אישה אחת מתה לכל 154 לידות חי. תמותת תינוקות היא 100 ל-1,000. הקונגרס דן בחוק שפרד-טאונר: תוכנית מענקים פדרלית המממנת אחיות בריאות הציבור, מרפאות טרום-לידה וחינוך לבריאות אמהות — הכניסה הפדרלית הראשונה לאספקת שירותי בריאות ישירה. ה-AMA מכנה זאת "רפואת מדינה" והצעד הראשון לקראת שליטה ממשלתית על רופאים. קבוצות נשים טוענות שתציל עשרות אלפי חיים. מה הקונגרס עשה?',
+        en: "Year: 1921. America has a maternal mortality crisis. One woman dies for every 154 live births. Infant mortality is 76 per 1,000. Congress debates the Sheppard-Towner Act: a federal grant program funding public health nurses, prenatal clinics, and maternal health education — the first federal foray into direct health service delivery. The AMA calls it 'state medicine' and the first step toward government control of physicians. Women's groups argue it will save tens of thousands of lives. What did Congress do?",
+        he: 'שנה: 1921. לאמריקה יש משבר תמותת אמהות. אישה אחת מתה לכל 154 לידות חי. תמותת תינוקות היא 76 ל-1,000. הקונגרס דן בחוק שפרד-טאונר: תוכנית מענקים פדרלית המממנת אחיות בריאות הציבור, מרפאות טרום-לידה וחינוך לבריאות אמהות — הכניסה הפדרלית הראשונה לאספקת שירותי בריאות ישירה. ה-AMA מכנה זאת "רפואת מדינה" והצעד הראשון לקראת שליטה ממשלתית על רופאים. קבוצות נשים טוענות שתציל עשרות אלפי חיים. מה הקונגרס עשה?',
       },
       options: {
         O_PASS_ST: {
@@ -740,8 +740,8 @@ export const E_PROGRESSIVE: Era = {
             {
               thesis_id: 'lc_st_a',
               text: {
-                en: "The AMA Flexner monopoly had halved the physician supply — there simply were not enough licensed doctors to serve rural, poor, and Black communities, making a nurse-based public health program the only scalable alternative.",
-                he: "מונופול פלקסנר של ה-AMA חצה את היצע הרופאים — פשוט לא היו מספיק רופאים מורשים לשרת קהילות כפריות, עניות ושחורות, מה שהפך תוכנית בריאות הציבור מבוססת-אחיות לחלופה ניתנת-לשינוי בקנה מידה היחידה.",
+                en: "The AMA Flexner monopoly had choked the pipeline of new physicians — per-capita supply was falling and rural, poor, and Black communities were losing doctors first, making a nurse-based public health program the only scalable alternative.",
+                he: "מונופול פלקסנר של ה-AMA חנק את צינור הרופאים החדשים — ההיצע לנפש הלך וירד, וקהילות כפריות, עניות ושחורות היו הראשונות לאבד רופאים, מה שהפך תוכנית בריאות הציבור מבוססת-אחיות לחלופה ניתנת-להרחבה היחידה.",
               },
               is_correct: true,
             },
@@ -832,8 +832,8 @@ export const E_PROGRESSIVE: Era = {
         },
         public_health: {
           question: {
-            en: "Sheppard-Towner reduced infant mortality by ~30% and maternal mortality by ~12% in 8 years. When Congress killed it in 1929, what was the measurable structural consequence for public health?",
-            he: "שפרד-טאונר הפחית את תמותת התינוקות ב-~30% ותמותת האמהות ב-~12% ב-8 שנים. כאשר הקונגרס הרגו ב-1929, מה הייתה ההשלכה המבנית הניתנת למדידה לבריאות הציבור?",
+            en: "Sheppard-Towner measurably reduced infant mortality over 8 years while maternal mortality stayed flat. When Congress killed it in 1929, what was the measurable structural consequence for public health?",
+            he: "שפרד-טאונר הפחית באופן מדיד את תמותת התינוקות במהלך 8 שנים בעוד תמותת האמהות נותרה ללא שינוי. כאשר הקונגרס הרגו ב-1929, מה הייתה ההשלכה המבנית הניתנת למדידה לבריאות הציבור?",
           },
           options: [
             {
@@ -867,8 +867,8 @@ export const E_PROGRESSIVE: Era = {
       historical_truth_node: {
         historical_choice_id: 'O_PASS_ST',
         narrative_reveal: {
-          en: "Congress passed the Sheppard-Towner Act in November 1921. All 48 states plus Washington DC participated. Over 8 years, the program deployed public health nurses to rural and poor communities — reaching an estimated 700,000 pregnant women and infants annually. Infant mortality fell 30% (from 100 to 70 per 1,000). Maternal mortality fell 12%. Then the AMA lobbied Congress to let the authorization expire in June 1929 — exactly as the Great Depression began. The program died without renewal. Maternal and infant mortality stagnated through the 1930s. The infrastructure it had built was dismantled. The United States would not have a comparable maternal-infant health program again until the Medicaid maternal health provisions of 1965 — 36 years later.",
-          he: "הקונגרס העביר את חוק שפרד-טאונר בנובמבר 1921. כל 48 המדינות ועיר וושינגטון ד.ס. השתתפו. במשך 8 שנים, התוכנית פרסה אחיות בריאות הציבור לקהילות כפריות ועניות — הגיעה לאומדן של 700,000 נשים הרות ותינוקות מדי שנה. תמותת התינוקות ירדה ב-30% (מ-100 ל-70 ל-1,000). תמותת האמהות ירדה ב-12%. ואז ה-AMA לחצה על הקונגרס לאפשר לאישור לפוג ביוני 1929 — בדיוק כאשר השפל הגדול החל. התוכנית מתה ללא חידוש. תמותת האמהות והתינוקות נעצרה לאורך שנות השלושים. התשתית שבנתה פורקה. לארצות הברית לא תהיה תוכנית בריאות אמהות-תינוקות דומה שוב עד להוראות בריאות האמהות של מדיקייד ב-1965 — 36 שנה מאוחר יותר.",
+          en: "Congress passed the Sheppard-Towner Act in November 1921. Forty-five states participated — Massachusetts, Connecticut, and Illinois never joined, and Massachusetts sued to stop it (Massachusetts v. Mellon, 1923). Over 8 years, the program deployed public health nurses to rural and poor communities — reaching an estimated 700,000 pregnant women and infants annually. Infant mortality fell from about 76 to 68 per 1,000 over the decade, with studies crediting Sheppard-Towner's outreach for a measurable share of the decline. Maternal mortality barely moved — it would not fall anywhere in the world until antiseptic practice and sulfa drugs arrived in the late 1930s. Then the AMA lobbied Congress to let the authorization expire in June 1929 — exactly as the Great Depression began. The program died without renewal. The infrastructure it had built was dismantled. The United States would not have a comparable maternal-infant health program again until the Medicaid maternal health provisions of 1965 — 36 years later.",
+          he: "הקונגרס העביר את חוק שפרד-טאונר בנובמבר 1921. 45 מדינות השתתפו — מסצ'וסטס, קונטיקט ואיליינוי מעולם לא הצטרפו, ומסצ'וסטס אף תבעה כדי לעצור אותו (Massachusetts v. Mellon, 1923). במשך 8 שנים, התוכנית פרסה אחיות בריאות הציבור לקהילות כפריות ועניות — הגיעה לאומדן של 700,000 נשים הרות ותינוקות מדי שנה. תמותת התינוקות ירדה מכ-76 לכ-68 ל-1,000 במהלך העשור, כשמחקרים מייחסים לפעילות ההסברה של שפרד-טאונר חלק ניכר מהירידה. תמותת האמהות כמעט לא זזה — היא לא הייתה יורדת בשום מקום בעולם עד שהגיעו נוהלי אספסיס ותרופות סולפה בסוף שנות ה-30. ואז ה-AMA לחצה על הקונגרס לאפשר לאישור לפוג ביוני 1929 — בדיוק כאשר השפל הגדול החל. התוכנית מתה ללא חידוש. התשתית שבנתה פורקה. לארצות הברית לא תהיה תוכנית בריאות אמהות-תינוקות דומה שוב עד להוראות בריאות האמהות של מדיקייד ב-1965 — 36 שנה מאוחר יותר.",
         },
         structural_debt_generated: {
           patch_id: 'P_SHEPPARD_TOWNER_KILLED',
@@ -895,13 +895,13 @@ export const E_PROGRESSIVE: Era = {
                 he: "חוק רווחת האמהות והילדים הבריטי של 1918 יצר מסגרת לאומית קבועה לשירותי בריאות אמהות של רשות מקומית — מיילדות, מרפאות ואחיות ביקור ביתי כזכות חוקית.",
               },
               outcome_summary: {
-                en: 'UK maternal mortality: fell from 440 per 100,000 in 1918 to 280 by 1929 — a 36% reduction while the US program was running, maintained afterward through the permanent infrastructure. US maternal mortality: stagnated after 1929.',
-                he: "תמותת האמהות בבריטניה: ירדה מ-440 ל-100,000 ב-1918 ל-280 עד 1929 — ירידה של 36% בעוד התוכנית האמריקאית פעלה, נשמרה לאחר מכן דרך התשתית הקבועה. תמותת האמהות בארה\"ב: נעצרה לאחר 1929.",
+                en: "United Kingdom: maternal mortality stayed stubbornly high through the 1920s everywhere — but Britain's Maternity and Child Welfare Act (1918) built permanent local clinics that survived the interwar years. When effective treatment arrived in the late 1930s, the infrastructure was standing. The US had dismantled its own in 1929.",
+                he: "הממלכה המאוחדת: תמותת האמהות נותרה עקשנית וגבוהה לאורך שנות ה-20 בכל מקום — אך חוק רווחת האמהות והילדים הבריטי (1918) הקים מרפאות מקומיות קבועות ששרדו את שנות בין-המלחמות. כאשר הגיע טיפול יעיל בסוף שנות ה-30, התשתית כבר עמדה על תילה. ארה\"ב פירקה את שלה ב-1929.",
               },
               key_metric: {
-                label: { en: 'Maternal mortality per 100,000 live births (1929)', he: 'תמותת אמהות ל-100,000 לידות חי (1929)' },
-                us_value: '600',
-                their_value: '280',
+                label: { en: 'Permanent maternal health infrastructure standing (1938)', he: 'תשתית קבועה לבריאות אמהות עומדת על תילה (1938)' },
+                us_value: 'Dismantled 1929',
+                their_value: 'Standing',
               },
             },
           ],
