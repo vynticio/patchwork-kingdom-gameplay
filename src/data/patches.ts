@@ -81,7 +81,8 @@ export const PATCH_DEPENDENCIES: Record<string, PatchNode> = {
   P_DUAL_SYSTEM: {
     label: 'Two-Tier Public/Private System',
     era: 'E_GREAT_SOCIETY',
-    enables: ['P_ERISA_PREEMPTION'],
+    requires: ['P_WAGE_FREEZE_TAX', 'P_SOCIAL_SEC_NO_HEALTH'],
+    enables: ['P_ERISA_PREEMPTION', 'P_MEDICAID_GAP'],
   },
   P_HMO_ACT: {
     label: 'HMO Act 1973',
@@ -120,7 +121,7 @@ export const PATCH_DEPENDENCIES: Record<string, PatchNode> = {
   P_MEDICAID_GAP: {
     label: 'Medicaid Expansion Gap (SCOTUS 2012)',
     era: 'E_ACA_ERA',
-    requires: ['P_ACA_PASSED'],
+    requires: ['P_ACA_PASSED', 'P_DUAL_SYSTEM'],
   },
   P_COVID_EXPOSED: {
     label: 'COVID-19 Exposes Structural Fragility (2020)',
