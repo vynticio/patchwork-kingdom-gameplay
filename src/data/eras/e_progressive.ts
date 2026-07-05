@@ -19,6 +19,32 @@ export const E_PROGRESSIVE: Era = {
         chart_title: { en: 'US Life Expectancy vs. Global Average (Years)', he: 'תוחלת חיים בארה"ב לעומת ממוצע עולמי (שנים)' },
         axis_x_label: { en: 'Year', he: 'שנה' },
         axis_y_label: { en: 'Life Expectancy (Years)', he: 'תוחלת חיים (שנים)' },
+        data_sources: [
+          {
+            citation: {
+              en: 'CDC/NCHS National Vital Statistics System — US life tables (1900+).',
+              he: 'CDC/NCHS National Vital Statistics System — לוחות תוחלת חיים לארה"ב (1900+).',
+            },
+            url: 'https://www.cdc.gov/nchs/nvss/life-expectancy.htm',
+            tier: 'A',
+          },
+          {
+            citation: {
+              en: 'Human Mortality Database — peer-reviewed life-table reconstruction (Berkeley / MPIDR).',
+              he: 'Human Mortality Database — שחזור לוחות תמותה עם ביקורת עמיתים (Berkeley / MPIDR).',
+            },
+            url: 'https://www.mortality.org/',
+            tier: 'B',
+          },
+          {
+            citation: {
+              en: 'Our World in Data — life-expectancy series, compiling independent long-run estimates.',
+              he: 'Our World in Data — סדרת תוחלת חיים, המרכזת אומדנים עצמאיים לטווח ארוך.',
+            },
+            url: 'https://ourworldindata.org/life-expectancy',
+            tier: 'B',
+          },
+        ],
         historical_data_up_to_now: {
           1840: { us_value: 38, global_value: 29 },
           1850: { us_value: 38.3, global_value: 29.5 },
@@ -34,6 +60,32 @@ export const E_PROGRESSIVE: Era = {
         chart_title: { en: 'Infant Mortality Rate (per 1,000 live births)', he: 'שיעור תמותת תינוקות (לכל 1,000 לידות חי)' },
         axis_x_label: { en: 'Year', he: 'שנה' },
         axis_y_label: { en: 'Deaths per 1,000', he: 'מקרי מוות לכל 1,000' },
+        data_sources: [
+          {
+            citation: {
+              en: 'CDC/NCHS — Vital Statistics of the US 1890–1938 & MMWR "Healthier Mothers and Babies" (infant-mortality series).',
+              he: 'CDC/NCHS — סטטיסטיקה חיונית של ארה"ב 1890–1938 ו-MMWR "אמהות ותינוקות בריאים יותר" (סדרת תמותת תינוקות).',
+            },
+            url: 'https://www.cdc.gov/nchs/products/vsus/vsus_1890_1938.htm',
+            tier: 'A',
+          },
+          {
+            citation: {
+              en: 'Our World in Data — infant-mortality-rate series, compiling independent long-run estimates.',
+              he: 'Our World in Data — סדרת שיעור תמותת תינוקות, המרכזת אומדנים עצמאיים לטווח ארוך.',
+            },
+            url: 'https://ourworldindata.org/child-mortality',
+            tier: 'B',
+          },
+          {
+            citation: {
+              en: 'Historical reconstruction of pre-1933 US infant mortality (peer-reviewed, PMC6487507).',
+              he: 'שחזור היסטורי של תמותת תינוקות בארה"ב לפני 1933 (עם ביקורת עמיתים, PMC6487507).',
+            },
+            url: 'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6487507/',
+            tier: 'C',
+          },
+        ],
         historical_data_up_to_now: {
           1850: { us_value: 216, global_value: 230 },
           1860: { us_value: 200, global_value: 225 },
@@ -48,13 +100,31 @@ export const E_PROGRESSIVE: Era = {
         chart_title: { en: 'Number of US Medical Schools Over Time', he: 'מספר בתי ספר לרפואה בארה"ב לאורך זמן' },
         axis_x_label: { en: 'Year', he: 'שנה' },
         axis_y_label: { en: 'Number of Schools', he: 'מספר בתי ספר' },
-        data_source: {
-          citation: {
-            en: 'Flexner, A. (1910). Medical Education in the United States and Canada. Carnegie Foundation Bulletin No. 4; counts confirmed in PMC3178858.',
-            he: 'פלקסנר, א. (1910). חינוך רפואי בארה"ב ובקנדה. עלון קרן קרנגי מס׳ 4; הנתונים אושרו ב-PMC3178858.',
+        data_sources: [
+          {
+            citation: {
+              en: 'Flexner, A. (1910). Medical Education in the United States and Canada. Carnegie Foundation Bulletin No. 4.',
+              he: 'פלקסנר, א. (1910). חינוך רפואי בארה"ב ובקנדה. עלון קרן קרנגי מס׳ 4.',
+            },
+            url: 'https://archive.carnegiefoundation.org/publications/pdfs/elibrary/Carnegie_Flexner_Report.pdf',
+            tier: 'B',
           },
-          url: 'https://archive.carnegiefoundation.org/publications/pdfs/elibrary/Carnegie_Flexner_Report.pdf',
-        },
+          {
+            citation: {
+              en: 'AMA Council on Medical Education — annual counts of US medical schools (JAMA medical-education reports).',
+              he: 'AMA Council on Medical Education — ספירות שנתיות של בתי ספר לרפואה בארה"ב (דוחות החינוך הרפואי ב-JAMA).',
+            },
+            tier: 'B',
+          },
+          {
+            citation: {
+              en: 'Peer-reviewed review of the Flexner Report\'s impact, confirming school counts (PMC3178858).',
+              he: 'סקירה עם ביקורת עמיתים של השפעת דוח פלקסנר, המאששת את ספירות בתי הספר (PMC3178858).',
+            },
+            url: 'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3178858/',
+            tier: 'C',
+          },
+        ],
         historical_data_up_to_now: {
           1880: { us_value: 90, global_value: 0 },
           1890: { us_value: 130, global_value: 0 },

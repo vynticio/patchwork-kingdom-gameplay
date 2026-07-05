@@ -19,13 +19,32 @@ export const E_GILDED: Era = {
         chart_title: { en: 'US Life Expectancy vs. Global Average (Years)', he: 'תוחלת חיים בארה"ב לעומת ממוצע עולמי (שנים)' },
         axis_x_label: { en: 'Year', he: 'שנה' },
         axis_y_label: { en: 'Life Expectancy (Years)', he: 'תוחלת חיים (שנים)' },
-        data_source: {
-          citation: {
-            en: 'US (1900+): CDC/NCHS National Vital Statistics System; pre-1900 US & global: Human Mortality Database / Our World in Data.',
-            he: 'ארה"ב (1900+): מערכת הסטטיסטיקה הלאומית של CDC/NCHS; לפני 1900 ארה"ב ועולמי: Human Mortality Database / Our World in Data.',
+        data_sources: [
+          {
+            citation: {
+              en: 'CDC/NCHS National Vital Statistics System — US life tables (1900+).',
+              he: 'CDC/NCHS National Vital Statistics System — לוחות תוחלת חיים לארה"ב (1900+).',
+            },
+            url: 'https://www.cdc.gov/nchs/nvss/life-expectancy.htm',
+            tier: 'A',
           },
-          url: 'https://www.cdc.gov/nchs/nvss/life-expectancy.htm',
-        },
+          {
+            citation: {
+              en: 'Human Mortality Database — peer-reviewed life-table reconstruction (Berkeley / MPIDR).',
+              he: 'Human Mortality Database — שחזור לוחות תמותה עם ביקורת עמיתים (Berkeley / MPIDR).',
+            },
+            url: 'https://www.mortality.org/',
+            tier: 'B',
+          },
+          {
+            citation: {
+              en: 'Our World in Data — life-expectancy series, compiling independent long-run estimates.',
+              he: 'Our World in Data — סדרת תוחלת חיים, המרכזת אומדנים עצמאיים לטווח ארוך.',
+            },
+            url: 'https://ourworldindata.org/life-expectancy',
+            tier: 'B',
+          },
+        ],
         walkthrough: {
           why: {
             en: 'Life expectancy is the broadest read on whether the health system is working at all. It anchors the dashboard so every later decision can be judged against the single number people care about most.',
@@ -48,13 +67,32 @@ export const E_GILDED: Era = {
         chart_title: { en: 'Infant Mortality Rate (per 1,000 live births)', he: 'שיעור תמותת תינוקות (לכל 1,000 לידות חי)' },
         axis_x_label: { en: 'Year', he: 'שנה' },
         axis_y_label: { en: 'Deaths per 1,000', he: 'מקרי מוות לכל 1,000' },
-        data_source: {
-          citation: {
-            en: 'US: CDC/NCHS Vital Statistics of the US 1890–1938 & MMWR (PMC6487507); global: Our World in Data estimates.',
-            he: 'ארה"ב: CDC/NCHS סטטיסטיקה חיונית של ארה"ב 1890–1938 ו-MMWR; עולמי: אומדני Our World in Data.',
+        data_sources: [
+          {
+            citation: {
+              en: 'CDC/NCHS — Vital Statistics of the US 1890–1938 & MMWR "Healthier Mothers and Babies" (infant-mortality series).',
+              he: 'CDC/NCHS — סטטיסטיקה חיונית של ארה"ב 1890–1938 ו-MMWR "אמהות ותינוקות בריאים יותר" (סדרת תמותת תינוקות).',
+            },
+            url: 'https://www.cdc.gov/nchs/products/vsus/vsus_1890_1938.htm',
+            tier: 'A',
           },
-          url: 'https://www.cdc.gov/nchs/products/vsus/vsus_1890_1938.htm',
-        },
+          {
+            citation: {
+              en: 'Our World in Data — infant-mortality-rate series, compiling independent long-run estimates.',
+              he: 'Our World in Data — סדרת שיעור תמותת תינוקות, המרכזת אומדנים עצמאיים לטווח ארוך.',
+            },
+            url: 'https://ourworldindata.org/child-mortality',
+            tier: 'B',
+          },
+          {
+            citation: {
+              en: 'Historical reconstruction of pre-1933 US infant mortality (peer-reviewed, PMC6487507).',
+              he: 'שחזור היסטורי של תמותת תינוקות בארה"ב לפני 1933 (עם ביקורת עמיתים, PMC6487507).',
+            },
+            url: 'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6487507/',
+            tier: 'C',
+          },
+        ],
         walkthrough: {
           why: {
             en: 'Infant mortality is the most sensitive early-warning signal in public health — it reacts to sanitation, clean water, and access to care long before life expectancy does. It appears here so you can see the system\'s floor, not just its average.',
@@ -86,13 +124,31 @@ export const E_GILDED: Era = {
             he: 'עקבו אחר השיפוע. השיעור כמעט אינו זז עד שחוק אביזרי הבטיחות (1893) כופה מצמדים אוטומטיים ובלמי אוויר, ואז יורד בהתמדה עם אחריות פדרלית (1908) ופיצויי עובדים מדינתיים (שנות ה-1910) — קו שמתיישר הוא הסוגיה שחדלה להיות דחופה מבנית.',
           },
         },
-        data_source: {
-          citation: {
-            en: 'ICC railroad accident statistics (from 1889) & M. Aldrich, "History of Workplace Safety in the US, 1880–1970" (EH.net); National Safety Council. Rates are approximate per-1,000-employee fatalities.',
-            he: 'סטטיסטיקת תאונות רכבת של ה-ICC (מ-1889) ומ. אולדריץ’, "תולדות בטיחות העבודה בארה"ב, 1880–1970" (EH.net); המועצה הלאומית לבטיחות. השיעורים מקורבים, לכל 1,000 מועסקים.',
+        data_sources: [
+          {
+            citation: {
+              en: 'ICC (Interstate Commerce Commission) railroad accident statistics, official annual reports (from 1889).',
+              he: 'ICC (Interstate Commerce Commission) — סטטיסטיקת תאונות רכבת, דוחות שנתיים רשמיים (מ-1889).',
+            },
+            tier: 'A',
           },
-          url: 'https://eh.net/encyclopedia/history-of-workplace-safety-in-the-united-states-1880-1970-2/',
-        },
+          {
+            citation: {
+              en: 'M. Aldrich, "History of Workplace Safety in the US, 1880–1970" (EH.net encyclopedia) — peer-reviewed reconstruction.',
+              he: 'מ. אולדריץ׳, "תולדות בטיחות העבודה בארה"ב, 1880–1970" (אנציקלופדיית EH.net) — שחזור עם ביקורת עמיתים.',
+            },
+            url: 'https://eh.net/encyclopedia/history-of-workplace-safety-in-the-united-states-1880-1970-2/',
+            tier: 'B',
+          },
+          {
+            citation: {
+              en: 'National Safety Council — Accident Facts / Injury Facts historical fatality series.',
+              he: 'National Safety Council — סדרת תמותה היסטורית Accident Facts / Injury Facts.',
+            },
+            url: 'https://injuryfacts.nsc.org/',
+            tier: 'C',
+          },
+        ],
         historical_data_up_to_now: {
           1880: { us_value: 3.2, global_value: 0 },
           1885: { us_value: 3.1, global_value: 0 },

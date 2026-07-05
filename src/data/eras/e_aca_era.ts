@@ -19,6 +19,32 @@ export const E_ACA_ERA: Era = {
         chart_title: { en: 'US Life Expectancy vs. Global Average (Years)', he: 'תוחלת חיים בארה"ב לעומת ממוצע עולמי (שנים)' },
         axis_x_label: { en: 'Year', he: 'שנה' },
         axis_y_label: { en: 'Life Expectancy (Years)', he: 'תוחלת חיים (שנים)' },
+        data_sources: [
+          {
+            citation: {
+              en: 'CDC/NCHS National Vital Statistics System — US life tables (1900+).',
+              he: 'CDC/NCHS National Vital Statistics System — לוחות תוחלת חיים לארה"ב (1900+).',
+            },
+            url: 'https://www.cdc.gov/nchs/nvss/life-expectancy.htm',
+            tier: 'A',
+          },
+          {
+            citation: {
+              en: 'Human Mortality Database — peer-reviewed life-table reconstruction (Berkeley / MPIDR).',
+              he: 'Human Mortality Database — שחזור לוחות תמותה עם ביקורת עמיתים (Berkeley / MPIDR).',
+            },
+            url: 'https://www.mortality.org/',
+            tier: 'B',
+          },
+          {
+            citation: {
+              en: 'Our World in Data — life-expectancy series, compiling independent long-run estimates.',
+              he: 'Our World in Data — סדרת תוחלת חיים, המרכזת אומדנים עצמאיים לטווח ארוך.',
+            },
+            url: 'https://ourworldindata.org/life-expectancy',
+            tier: 'B',
+          },
+        ],
         historical_data_up_to_now: {
           1940: { us_value: 62.9, global_value: 44 },
           1970: { us_value: 70.8, global_value: 57 },
@@ -35,6 +61,32 @@ export const E_ACA_ERA: Era = {
         chart_title: { en: 'Infant Mortality Rate (per 1,000 live births)', he: 'שיעור תמותת תינוקות (לכל 1,000 לידות חי)' },
         axis_x_label: { en: 'Year', he: 'שנה' },
         axis_y_label: { en: 'Deaths per 1,000', he: 'מקרי מוות לכל 1,000' },
+        data_sources: [
+          {
+            citation: {
+              en: 'CDC/NCHS — Vital Statistics of the US 1890–1938 & MMWR "Healthier Mothers and Babies" (infant-mortality series).',
+              he: 'CDC/NCHS — סטטיסטיקה חיונית של ארה"ב 1890–1938 ו-MMWR "אמהות ותינוקות בריאים יותר" (סדרת תמותת תינוקות).',
+            },
+            url: 'https://www.cdc.gov/nchs/products/vsus/vsus_1890_1938.htm',
+            tier: 'A',
+          },
+          {
+            citation: {
+              en: 'Our World in Data — infant-mortality-rate series, compiling independent long-run estimates.',
+              he: 'Our World in Data — סדרת שיעור תמותת תינוקות, המרכזת אומדנים עצמאיים לטווח ארוך.',
+            },
+            url: 'https://ourworldindata.org/child-mortality',
+            tier: 'B',
+          },
+          {
+            citation: {
+              en: 'Historical reconstruction of pre-1933 US infant mortality (peer-reviewed, PMC6487507).',
+              he: 'שחזור היסטורי של תמותת תינוקות בארה"ב לפני 1933 (עם ביקורת עמיתים, PMC6487507).',
+            },
+            url: 'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6487507/',
+            tier: 'C',
+          },
+        ],
         historical_data_up_to_now: {
           1970: { us_value: 20.0, global_value: 72 },
           1990: { us_value: 9.2, global_value: 44 },
@@ -49,13 +101,32 @@ export const E_ACA_ERA: Era = {
         chart_title: { en: 'Share of Americans Without Health Insurance (%)', he: 'חלק האמריקאים ללא ביטוח בריאות (%)' },
         axis_x_label: { en: 'Year', he: 'שנה' },
         axis_y_label: { en: 'Uninsured (%)', he: 'לא מבוטחים (%)' },
-        data_source: {
-          citation: {
-            en: 'US Census Bureau CPS ASEC; KFF analysis of National Health Interview Survey (NHIS). ACA-era trend: KFF "Key Facts about the Uninsured Population."',
-            he: 'לשכת המפקד של ארה"ב CPS ASEC; ניתוח KFF של הסקר הלאומי לראיונות בריאות (NHIS). מגמת עידן ACA: KFF "עובדות מפתח על אוכלוסיית הלא-מבוטחים".',
+        data_sources: [
+          {
+            citation: {
+              en: 'US Census Bureau — CPS ASEC health-insurance coverage tables.',
+              he: 'לשכת המפקד של ארה"ב — טבלאות כיסוי ביטוח בריאות של CPS ASEC.',
+            },
+            url: 'https://www.census.gov/library/publications/2021/demo/p60-274.html',
+            tier: 'A',
           },
-          url: 'https://www.kff.org/uninsured/health-policy-101-the-uninsured-population-and-health-coverage/',
-        },
+          {
+            citation: {
+              en: 'CDC/NCHS — National Health Interview Survey (NHIS) uninsured-rate estimates.',
+              he: 'CDC/NCHS — אומדני שיעור לא-מבוטחים מהסקר הלאומי לראיונות בריאות (NHIS).',
+            },
+            url: 'https://www.cdc.gov/nchs/nhis/healthinsurancecoverage.htm',
+            tier: 'A',
+          },
+          {
+            citation: {
+              en: 'KFF — "Key Facts about the Uninsured Population" (analysis of NHIS/ACS).',
+              he: 'KFF — "עובדות מפתח על אוכלוסיית הלא-מבוטחים" (ניתוח NHIS/ACS).',
+            },
+            url: 'https://www.kff.org/uninsured/health-policy-101-the-uninsured-population-and-health-coverage/',
+            tier: 'B',
+          },
+        ],
         historical_data_up_to_now: {
           2008: { us_value: 15.4, global_value: 0 },
           2010: { us_value: 15.8, global_value: 0 },

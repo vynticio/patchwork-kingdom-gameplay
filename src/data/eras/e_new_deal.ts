@@ -19,6 +19,32 @@ export const E_NEW_DEAL: Era = {
         chart_title: { en: 'US Life Expectancy vs. Global Average (Years)', he: 'תוחלת חיים בארה"ב לעומת ממוצע עולמי (שנים)' },
         axis_x_label: { en: 'Year', he: 'שנה' },
         axis_y_label: { en: 'Life Expectancy (Years)', he: 'תוחלת חיים (שנים)' },
+        data_sources: [
+          {
+            citation: {
+              en: 'CDC/NCHS National Vital Statistics System — US life tables (1900+).',
+              he: 'CDC/NCHS National Vital Statistics System — לוחות תוחלת חיים לארה"ב (1900+).',
+            },
+            url: 'https://www.cdc.gov/nchs/nvss/life-expectancy.htm',
+            tier: 'A',
+          },
+          {
+            citation: {
+              en: 'Human Mortality Database — peer-reviewed life-table reconstruction (Berkeley / MPIDR).',
+              he: 'Human Mortality Database — שחזור לוחות תמותה עם ביקורת עמיתים (Berkeley / MPIDR).',
+            },
+            url: 'https://www.mortality.org/',
+            tier: 'B',
+          },
+          {
+            citation: {
+              en: 'Our World in Data — life-expectancy series, compiling independent long-run estimates.',
+              he: 'Our World in Data — סדרת תוחלת חיים, המרכזת אומדנים עצמאיים לטווח ארוך.',
+            },
+            url: 'https://ourworldindata.org/life-expectancy',
+            tier: 'B',
+          },
+        ],
         historical_data_up_to_now: {
           1840: { us_value: 38, global_value: 29 },
           1880: { us_value: 39.4, global_value: 31 },
@@ -34,6 +60,32 @@ export const E_NEW_DEAL: Era = {
         chart_title: { en: 'Infant Mortality Rate (per 1,000 live births)', he: 'שיעור תמותת תינוקות (לכל 1,000 לידות חי)' },
         axis_x_label: { en: 'Year', he: 'שנה' },
         axis_y_label: { en: 'Deaths per 1,000', he: 'מקרי מוות לכל 1,000' },
+        data_sources: [
+          {
+            citation: {
+              en: 'CDC/NCHS — Vital Statistics of the US 1890–1938 & MMWR "Healthier Mothers and Babies" (infant-mortality series).',
+              he: 'CDC/NCHS — סטטיסטיקה חיונית של ארה"ב 1890–1938 ו-MMWR "אמהות ותינוקות בריאים יותר" (סדרת תמותת תינוקות).',
+            },
+            url: 'https://www.cdc.gov/nchs/products/vsus/vsus_1890_1938.htm',
+            tier: 'A',
+          },
+          {
+            citation: {
+              en: 'Our World in Data — infant-mortality-rate series, compiling independent long-run estimates.',
+              he: 'Our World in Data — סדרת שיעור תמותת תינוקות, המרכזת אומדנים עצמאיים לטווח ארוך.',
+            },
+            url: 'https://ourworldindata.org/child-mortality',
+            tier: 'B',
+          },
+          {
+            citation: {
+              en: 'Historical reconstruction of pre-1933 US infant mortality (peer-reviewed, PMC6487507).',
+              he: 'שחזור היסטורי של תמותת תינוקות בארה"ב לפני 1933 (עם ביקורת עמיתים, PMC6487507).',
+            },
+            url: 'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6487507/',
+            tier: 'C',
+          },
+        ],
         historical_data_up_to_now: {
           1880: { us_value: 165, global_value: 210 },
           1900: { us_value: 120, global_value: 190 },
@@ -48,13 +100,31 @@ export const E_NEW_DEAL: Era = {
         chart_title: { en: 'Share of Americans with Health Insurance (%)', he: 'חלק האמריקאים עם ביטוח בריאות (%)' },
         axis_x_label: { en: 'Year', he: 'שנה' },
         axis_y_label: { en: 'Insured (%)', he: 'מבוטחים (%)' },
-        data_source: {
-          citation: {
-            en: 'SSA/BLS: "The Development and Growth of Employer-Provided Health Benefits" (BLS MLR 1994); AEI / Census Bureau estimates; NCHS Health Insurance Coverage Trends 1959–2007.',
-            he: 'SSA/BLS: "פיתוח וצמיחת הטבות בריאות מוענקות על ידי מעסיקים" (BLS MLR 1994); אומדני AEI / לשכת המפקד; NCHS מגמות כיסוי ביטוח בריאות 1959–2007.',
+        data_sources: [
+          {
+            citation: {
+              en: 'BLS Monthly Labor Review — "The Development and Growth of Employer-Provided Health Benefits" (1994).',
+              he: 'BLS Monthly Labor Review — "פיתוח וצמיחת הטבות בריאות מוענקות על ידי מעסיקים" (1994).',
+            },
+            url: 'https://www.bls.gov/opub/mlr/1994/03/art1full.pdf',
+            tier: 'A',
           },
-          url: 'https://www.bls.gov/opub/mlr/1994/03/art1full.pdf',
-        },
+          {
+            citation: {
+              en: 'CDC/NCHS — Health Insurance Coverage Trends, 1959–2007 (Health, US series).',
+              he: 'CDC/NCHS — מגמות כיסוי ביטוח בריאות, 1959–2007 (סדרת Health, US).',
+            },
+            url: 'https://www.cdc.gov/nchs/data/hus/2010/fig10.pdf',
+            tier: 'A',
+          },
+          {
+            citation: {
+              en: 'US Census Bureau — historical health-insurance coverage estimates.',
+              he: 'לשכת המפקד של ארה"ב — אומדני כיסוי ביטוח בריאות היסטוריים.',
+            },
+            tier: 'A',
+          },
+        ],
         historical_data_up_to_now: {
           1929: { us_value: 3, global_value: 0 },
           1935: { us_value: 8, global_value: 0 },

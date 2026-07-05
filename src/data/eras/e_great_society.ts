@@ -19,6 +19,32 @@ export const E_GREAT_SOCIETY: Era = {
         chart_title: { en: 'US Life Expectancy vs. Global Average (Years)', he: 'תוחלת חיים בארה"ב לעומת ממוצע עולמי (שנים)' },
         axis_x_label: { en: 'Year', he: 'שנה' },
         axis_y_label: { en: 'Life Expectancy (Years)', he: 'תוחלת חיים (שנים)' },
+        data_sources: [
+          {
+            citation: {
+              en: 'CDC/NCHS National Vital Statistics System — US life tables (1900+).',
+              he: 'CDC/NCHS National Vital Statistics System — לוחות תוחלת חיים לארה"ב (1900+).',
+            },
+            url: 'https://www.cdc.gov/nchs/nvss/life-expectancy.htm',
+            tier: 'A',
+          },
+          {
+            citation: {
+              en: 'Human Mortality Database — peer-reviewed life-table reconstruction (Berkeley / MPIDR).',
+              he: 'Human Mortality Database — שחזור לוחות תמותה עם ביקורת עמיתים (Berkeley / MPIDR).',
+            },
+            url: 'https://www.mortality.org/',
+            tier: 'B',
+          },
+          {
+            citation: {
+              en: 'Our World in Data — life-expectancy series, compiling independent long-run estimates.',
+              he: 'Our World in Data — סדרת תוחלת חיים, המרכזת אומדנים עצמאיים לטווח ארוך.',
+            },
+            url: 'https://ourworldindata.org/life-expectancy',
+            tier: 'B',
+          },
+        ],
         historical_data_up_to_now: {
           1880: { us_value: 39.4, global_value: 31 },
           1910: { us_value: 50.0, global_value: 38 },
@@ -34,6 +60,32 @@ export const E_GREAT_SOCIETY: Era = {
         chart_title: { en: 'Infant Mortality Rate (per 1,000 live births)', he: 'שיעור תמותת תינוקות (לכל 1,000 לידות חי)' },
         axis_x_label: { en: 'Year', he: 'שנה' },
         axis_y_label: { en: 'Deaths per 1,000', he: 'מקרי מוות לכל 1,000' },
+        data_sources: [
+          {
+            citation: {
+              en: 'CDC/NCHS — Vital Statistics of the US 1890–1938 & MMWR "Healthier Mothers and Babies" (infant-mortality series).',
+              he: 'CDC/NCHS — סטטיסטיקה חיונית של ארה"ב 1890–1938 ו-MMWR "אמהות ותינוקות בריאים יותר" (סדרת תמותת תינוקות).',
+            },
+            url: 'https://www.cdc.gov/nchs/products/vsus/vsus_1890_1938.htm',
+            tier: 'A',
+          },
+          {
+            citation: {
+              en: 'Our World in Data — infant-mortality-rate series, compiling independent long-run estimates.',
+              he: 'Our World in Data — סדרת שיעור תמותת תינוקות, המרכזת אומדנים עצמאיים לטווח ארוך.',
+            },
+            url: 'https://ourworldindata.org/child-mortality',
+            tier: 'B',
+          },
+          {
+            citation: {
+              en: 'Historical reconstruction of pre-1933 US infant mortality (peer-reviewed, PMC6487507).',
+              he: 'שחזור היסטורי של תמותת תינוקות בארה"ב לפני 1933 (עם ביקורת עמיתים, PMC6487507).',
+            },
+            url: 'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6487507/',
+            tier: 'C',
+          },
+        ],
         historical_data_up_to_now: {
           1910: { us_value: 95, global_value: 175 },
           1930: { us_value: 65, global_value: 145 },
@@ -48,13 +100,31 @@ export const E_GREAT_SOCIETY: Era = {
         chart_title: { en: 'Medicare Spending: Actual vs. Original Projection ($ Billions)', he: 'הוצאות מדיקר: בפועל לעומת תחזית מקורית (מיליארד דולר)' },
         axis_x_label: { en: 'Year', he: 'שנה' },
         axis_y_label: { en: '$ Billions', he: 'מיליארד דולר' },
-        data_source: {
-          citation: {
-            en: 'Actual: CMS/SSA "National Health Expenditures 1950–67" (SSB v32n1); projections: House Ways & Means Committee actuarial estimates (1965), via Washington Post fact-check 2013.',
-            he: 'בפועל: CMS/SSA "הוצאות בריאות לאומיות 1950–67" (SSB v32n1); תחזיות: אומדנים אקטואריים של ועדת דרכים ואמצעים של בית הנבחרים (1965).',
+        data_sources: [
+          {
+            citation: {
+              en: 'Actual spending: CMS/SSA "National Health Expenditures 1950–67" (Social Security Bulletin v32n1).',
+              he: 'הוצאה בפועל: CMS/SSA "הוצאות בריאות לאומיות 1950–67" (Social Security Bulletin v32n1).',
+            },
+            url: 'https://www.ssa.gov/policy/docs/ssb/v32n1/v32n1p3.pdf',
+            tier: 'A',
           },
-          url: 'https://www.ssa.gov/policy/docs/ssb/v32n1/v32n1p3.pdf',
-        },
+          {
+            citation: {
+              en: 'Original 1965 projection: House Ways & Means Committee actuarial estimates for Medicare.',
+              he: 'תחזית מקורית מ-1965: אומדנים אקטואריים של ועדת דרכים ואמצעים של בית הנבחרים למדיקר.',
+            },
+            tier: 'B',
+          },
+          {
+            citation: {
+              en: 'CBO — historical Medicare outlays (Budget & Economic Outlook historical tables).',
+              he: 'CBO — הוצאות מדיקר היסטוריות (טבלאות היסטוריות של Budget & Economic Outlook).',
+            },
+            url: 'https://www.cbo.gov/data/budget-economic-data',
+            tier: 'A',
+          },
+        ],
         walkthrough: {
           why: {
             en: 'The gap between actual cost (blue line) and original projection (gray line) is the structural debt made visible. By 1990, Medicare hospital costs reach $67 billion against the $9 billion forecast made in 1965 — because the fee-for-service compromise gave physicians a blank check.',

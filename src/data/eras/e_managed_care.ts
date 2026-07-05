@@ -19,6 +19,32 @@ export const E_MANAGED_CARE: Era = {
         chart_title: { en: 'US Life Expectancy vs. Global Average (Years)', he: 'תוחלת חיים בארה"ב לעומת ממוצע עולמי (שנים)' },
         axis_x_label: { en: 'Year', he: 'שנה' },
         axis_y_label: { en: 'Life Expectancy (Years)', he: 'תוחלת חיים (שנים)' },
+        data_sources: [
+          {
+            citation: {
+              en: 'CDC/NCHS National Vital Statistics System — US life tables (1900+).',
+              he: 'CDC/NCHS National Vital Statistics System — לוחות תוחלת חיים לארה"ב (1900+).',
+            },
+            url: 'https://www.cdc.gov/nchs/nvss/life-expectancy.htm',
+            tier: 'A',
+          },
+          {
+            citation: {
+              en: 'Human Mortality Database — peer-reviewed life-table reconstruction (Berkeley / MPIDR).',
+              he: 'Human Mortality Database — שחזור לוחות תמותה עם ביקורת עמיתים (Berkeley / MPIDR).',
+            },
+            url: 'https://www.mortality.org/',
+            tier: 'B',
+          },
+          {
+            citation: {
+              en: 'Our World in Data — life-expectancy series, compiling independent long-run estimates.',
+              he: 'Our World in Data — סדרת תוחלת חיים, המרכזת אומדנים עצמאיים לטווח ארוך.',
+            },
+            url: 'https://ourworldindata.org/life-expectancy',
+            tier: 'B',
+          },
+        ],
         historical_data_up_to_now: {
           1940: { us_value: 62.9, global_value: 44 },
           1960: { us_value: 69.7, global_value: 52 },
@@ -35,6 +61,32 @@ export const E_MANAGED_CARE: Era = {
         chart_title: { en: 'Infant Mortality Rate (per 1,000 live births)', he: 'שיעור תמותת תינוקות (לכל 1,000 לידות חי)' },
         axis_x_label: { en: 'Year', he: 'שנה' },
         axis_y_label: { en: 'Deaths per 1,000', he: 'מקרי מוות לכל 1,000' },
+        data_sources: [
+          {
+            citation: {
+              en: 'CDC/NCHS — Vital Statistics of the US 1890–1938 & MMWR "Healthier Mothers and Babies" (infant-mortality series).',
+              he: 'CDC/NCHS — סטטיסטיקה חיונית של ארה"ב 1890–1938 ו-MMWR "אמהות ותינוקות בריאים יותר" (סדרת תמותת תינוקות).',
+            },
+            url: 'https://www.cdc.gov/nchs/products/vsus/vsus_1890_1938.htm',
+            tier: 'A',
+          },
+          {
+            citation: {
+              en: 'Our World in Data — infant-mortality-rate series, compiling independent long-run estimates.',
+              he: 'Our World in Data — סדרת שיעור תמותת תינוקות, המרכזת אומדנים עצמאיים לטווח ארוך.',
+            },
+            url: 'https://ourworldindata.org/child-mortality',
+            tier: 'B',
+          },
+          {
+            citation: {
+              en: 'Historical reconstruction of pre-1933 US infant mortality (peer-reviewed, PMC6487507).',
+              he: 'שחזור היסטורי של תמותת תינוקות בארה"ב לפני 1933 (עם ביקורת עמיתים, PMC6487507).',
+            },
+            url: 'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6487507/',
+            tier: 'C',
+          },
+        ],
         historical_data_up_to_now: {
           1945: { us_value: 39, global_value: 120 },
           1960: { us_value: 26.0, global_value: 85 },
@@ -50,13 +102,32 @@ export const E_MANAGED_CARE: Era = {
         chart_title: { en: 'US Healthcare Spending as % of GDP', he: 'הוצאות שירותי בריאות בארה"ב כ-% מהתוצר הלאומי הגולמי' },
         axis_x_label: { en: 'Year', he: 'שנה' },
         axis_y_label: { en: '% of GDP', he: '% מהתוצר הלאומי הגולמי' },
-        data_source: {
-          citation: {
-            en: 'CMS National Health Expenditure Accounts (NHEA), historical series 1960–present; OECD Health Statistics for international comparison.',
-            he: 'חשבונות הוצאות בריאות לאומיות של CMS (NHEA), סדרה היסטורית 1960–עד כה; נתוני בריאות OECD להשוואה בינלאומית.',
+        data_sources: [
+          {
+            citation: {
+              en: 'CMS National Health Expenditure Accounts (NHEA), historical series 1960–present.',
+              he: 'חשבונות הוצאות בריאות לאומיות של CMS (NHEA), סדרה היסטורית 1960–עד כה.',
+            },
+            url: 'https://www.cms.gov/data-research/statistics-trends-and-reports/national-health-expenditure-data/historical',
+            tier: 'A',
           },
-          url: 'https://www.cms.gov/data-research/statistics-trends-and-reports/national-health-expenditure-data/historical',
-        },
+          {
+            citation: {
+              en: 'OECD Health Statistics — health expenditure as % of GDP (international comparison).',
+              he: 'נתוני בריאות OECD — הוצאות בריאות כ-% מהתוצר (השוואה בינלאומית).',
+            },
+            url: 'https://www.oecd.org/en/data/datasets/oecd-health-statistics.html',
+            tier: 'A',
+          },
+          {
+            citation: {
+              en: 'Peterson-KFF Health System Tracker — US health spending as share of GDP.',
+              he: 'Peterson-KFF Health System Tracker — הוצאות בריאות בארה"ב כחלק מהתוצר.',
+            },
+            url: 'https://www.healthsystemtracker.org/',
+            tier: 'B',
+          },
+        ],
         historical_data_up_to_now: {
           1965: { us_value: 5.9, global_value: 5.1 },
           1970: { us_value: 7.2, global_value: 5.5 },
