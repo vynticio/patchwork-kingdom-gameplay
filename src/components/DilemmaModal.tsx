@@ -66,9 +66,19 @@ function RevealScreen() {
 
         {/* ── Party positions ─────────────────────────────────────── */}
         {hasPartyPositions && (
-          <section className="mb-6">
-            <div className="font-mono text-xs text-ink-400 uppercase tracking-widest mb-3">
-              ◈ {t('reveal_party_positions')}
+          <section
+            className="mb-6 p-6 sm:p-8"
+            style={{
+              backgroundColor: '#130f09',
+              backgroundImage: 'radial-gradient(ellipse at 20% 12%, rgba(120,90,50,.16), transparent 55%), radial-gradient(ellipse at 85% 85%, rgba(80,40,30,.14), transparent 50%)',
+              boxShadow: 'inset 0 0 90px rgba(0,0,0,.6)',
+            }}
+          >
+            <div
+              className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.28em] pb-2.5 mb-4"
+              style={{ color: '#8a6a3a', borderBottom: '1px solid #b7a67e' }}
+            >
+              {t('reveal_party_positions')}
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {parties.map(party => {
@@ -79,21 +89,36 @@ function RevealScreen() {
                 return (
                   <div
                     key={party.id}
-                    className={`border p-4 ${isWinner ? 'border-emerald-600 bg-emerald-950/30' : 'border-ink-700 bg-ink-900'}`}
+                    className="border p-4"
+                    style={
+                      isWinner
+                        ? { borderColor: '#2a6e4f', backgroundColor: 'rgba(236,225,198,0.9)' }
+                        : { borderColor: 'rgba(138,115,74,0.4)', backgroundColor: 'rgba(29,22,12,0.6)' }
+                    }
                   >
                     <div className="flex items-center gap-2 mb-1">
                       <span>{party.icon}</span>
                       <span className="font-mono text-xs font-bold uppercase" style={{ color: party.color }}>
                         {loc(party.name)}
                       </span>
-                      {isWinner && <span className="font-mono text-xs text-emerald-400">✓ won</span>}
+                      {isWinner && (
+                        <span className="font-mono text-xs font-bold" style={{ color: '#1f7a4d' }}>
+                          ✓ {t('reveal_won')}
+                        </span>
+                      )}
                     </div>
                     {optionTitle && (
-                      <div className="font-mono text-sm font-bold text-white mb-1">
+                      <div
+                        className="font-mono text-sm font-bold mb-1"
+                        style={{ color: isWinner ? '#2a2016' : '#ddceac' }}
+                      >
                         {loc(optionTitle)}
                       </div>
                     )}
-                    <div className="font-mono text-xs text-ink-300 leading-relaxed">
+                    <div
+                      className="font-mono text-xs leading-relaxed"
+                      style={{ color: isWinner ? '#4a3f2e' : '#c7b48c' }}
+                    >
                       {loc(pos.rationale)}
                     </div>
                   </div>
