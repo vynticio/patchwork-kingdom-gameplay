@@ -283,7 +283,7 @@ export const E_GILDED: Era = {
       revealed_relationships: [
         { from: 'ORG_LEGITIMATE_MED', to: 'ORG_PATENT_MED', type: 'opposed' },
         { from: 'ORG_PATENT_MED', to: 'PARTY_PRIVATE_INDUSTRY', type: 'affiliated' },
-        { from: 'PARTY_MEDICAL_PROFESSION', to: 'PARTY_PRIVATE_INDUSTRY', type: 'opposed' },
+        { from: 'ORG_LEGITIMATE_MED', to: 'PARTY_MEDICAL_PROFESSION', type: 'affiliated' },
       ],
       party_positions: {
         labor_consumer: {
