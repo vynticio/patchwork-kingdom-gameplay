@@ -43,16 +43,16 @@ function RevealScreen() {
               <div className="absolute inset-0 pk-grain" />
 
               <div
-                className="absolute top-4 right-4 sm:top-6 sm:right-8 w-20 h-20 sm:w-[100px] sm:h-[100px] rounded-full flex flex-col items-center justify-center text-center"
+                className="absolute top-4 end-4 sm:top-6 sm:end-8 w-20 h-20 sm:w-[100px] sm:h-[100px] rounded-full flex flex-col items-center justify-center text-center"
                 style={{ border: `2px solid ${meta.visualIdentity.accentColor}88`, color: meta.visualIdentity.accentColor, boxShadow: 'inset 0 0 24px rgba(0,0,0,.5)' }}
               >
                 <div className="absolute inset-1.5 rounded-full" style={{ border: `1px solid ${meta.visualIdentity.accentColor}88` }} />
-                <div className="font-mono text-[8px] tracking-[0.24em]">HISTORICAL</div>
-                <div className="font-bold text-sm my-0.5" style={{ fontFamily: "'Playfair Display', serif" }}>RECORD</div>
+                <div className="font-mono text-[8px] tracking-[0.24em]">{t('reveal_seal_historical')}</div>
+                <div className="font-bold text-sm my-0.5" style={{ fontFamily: "'Playfair Display', serif" }}>{t('reveal_seal_record')}</div>
                 <div className="font-mono text-[8px] tracking-[0.24em]">{currentDilemma.year}</div>
               </div>
 
-              <div className="absolute left-4 right-4 sm:left-8 sm:right-8 bottom-4">
+              <div className="absolute start-4 end-4 sm:start-8 sm:end-8 bottom-4">
                 <div className="font-mono text-[10px] sm:text-[11px] tracking-[0.34em] uppercase" style={{ color: meta.visualIdentity.accentColor }}>
                   ✦ {hasPartyPositions ? t('reveal_what_won') : t('what_happened')}
                 </div>

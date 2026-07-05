@@ -266,6 +266,8 @@ const translations = {
     reveal_vote_label: 'Vote',
     reveal_correct_was: 'The correct reasoning was:',
     deduction_locked: '✓ Reasoning locked — revealed after the vote',
+    reveal_seal_historical: 'HISTORICAL',
+    reveal_seal_record: 'RECORD',
     // Credibility stake (Engagement Layer · Instrument 1)
     stake_prompt: 'Stake your credibility',
     stake_hint: 'Confident and right pays most. Confident and wrong costs most.',
@@ -567,6 +569,8 @@ const translations = {
     reveal_vote_label: 'הצבעה',
     reveal_correct_was: 'ההנמקה הנכונה הייתה:',
     deduction_locked: '✓ ההנמקה ננעלה — תיחשף אחרי ההצבעה',
+    reveal_seal_historical: 'היסטורי',
+    reveal_seal_record: 'תיעוד',
     // Credibility stake (Engagement Layer · Instrument 1)
     stake_prompt: 'המר על האמינות שלך',
     stake_hint: 'בטוח וצודק — מרוויח הכי הרבה. בטוח וטועה — מפסיד הכי הרבה.',
