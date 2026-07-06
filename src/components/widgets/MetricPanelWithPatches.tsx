@@ -35,15 +35,22 @@ export function MetricPanelWithPatches({ metricWidget, patchWidgets }: {
   // never overflow a fixed track and cover the card below it.
   return (
     <div
-      className="break-inside-avoid mb-3 bg-ink-900 border flex flex-col"
-      style={{ borderColor: ACCENT + '40' }}
+      className="break-inside-avoid mb-3 border flex flex-col"
+      style={{
+        borderColor: ACCENT + '40',
+        background: 'var(--pk-surface, #0c0a09)',
+        borderRadius: 'var(--pk-radius, 0px)',
+      }}
     >
       <div
         className="px-3 py-2 flex items-center gap-2 border-b flex-shrink-0"
         style={{ borderColor: ACCENT + '30', backgroundColor: ACCENT + '10' }}
       >
         <div className="w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ backgroundColor: ACCENT }} />
-        <span className="font-mono text-xs font-bold text-white truncate flex-1">
+        <span
+          className="font-mono text-xs font-bold truncate flex-1"
+          style={{ color: 'var(--pk-ink, #ffffff)' }}
+        >
           {loc(metricWidget.title)}
         </span>
         {hasWalkthrough && (

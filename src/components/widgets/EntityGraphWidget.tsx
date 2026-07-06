@@ -347,7 +347,7 @@ export function EntityGraphWidget({ widget: _widget }: { widget: DashboardWidget
               {selectedNode.emoji ?? '●'}
             </span>
             <div className="min-w-0 flex-1">
-              <div className="font-mono text-xs font-bold text-white truncate">
+              <div className="font-mono text-xs font-bold truncate" style={{ color: 'var(--pk-ink, #ffffff)' }}>
                 {loc(selectedNode.label)}
               </div>
               <div className="font-mono text-[10px] text-ink-500 uppercase tracking-widest">

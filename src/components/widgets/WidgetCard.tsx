@@ -32,8 +32,12 @@ export function WidgetCard({ widget }: { widget: DashboardWidget }) {
 
   return (
     <div
-      className={`${heightClasses[widget.size] ?? 'h-[168px]'} break-inside-avoid mb-3 bg-ink-900 border flex flex-col overflow-hidden`}
-      style={{ borderColor: accentColor + '40' }}
+      className={`${heightClasses[widget.size] ?? 'h-[168px]'} break-inside-avoid mb-3 border flex flex-col overflow-hidden`}
+      style={{
+        borderColor: accentColor + '40',
+        background: 'var(--pk-surface, #0c0a09)',
+        borderRadius: 'var(--pk-radius, 0px)',
+      }}
     >
       {/* Widget header */}
       <div
@@ -41,7 +45,10 @@ export function WidgetCard({ widget }: { widget: DashboardWidget }) {
         style={{ borderColor: accentColor + '30', backgroundColor: accentColor + '10' }}
       >
         <div className="w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ backgroundColor: accentColor }} />
-        <span className="font-mono text-xs font-bold text-white truncate flex-1">
+        <span
+          className="font-mono text-xs font-bold truncate flex-1"
+          style={{ color: 'var(--pk-ink, #ffffff)' }}
+        >
           {loc(widget.title)}
         </span>
         {hasWalkthrough && (

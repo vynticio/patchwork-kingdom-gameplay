@@ -8,15 +8,18 @@ export function StatFigureWidget({ widget }: { widget: DashboardWidget }) {
 
   return (
     <div className="h-full flex flex-col justify-center">
-      <div className="font-mono text-3xl font-bold text-amber-400 leading-none">
+      <div
+        className="text-3xl font-bold leading-none"
+        style={{ color: 'var(--pk-accent, #fbbf24)', fontFamily: 'var(--pk-font-display, "Playfair Display", serif)' }}
+      >
         {data.value}
       </div>
       {data.unit && (
-        <div className="font-mono text-xs text-ink-400 mt-1 uppercase tracking-widest">
+        <div className="font-mono text-xs mt-1 uppercase tracking-widest" style={{ color: 'var(--pk-ink, #a8a29e)', opacity: 0.65 }}>
           {loc(data.unit)}
         </div>
       )}
-      <div className="font-mono text-xs text-ink-300 mt-2 leading-snug overflow-hidden">
+      <div className="font-mono text-xs mt-2 leading-snug overflow-hidden" style={{ color: 'var(--pk-ink, #d6d3d1)', opacity: 0.85 }}>
         {loc(widget.description)}
       </div>
     </div>

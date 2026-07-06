@@ -23,7 +23,9 @@ function useCountUp(to: number, from: number, ms = 700): number {
   return val
 }
 
-function MetricRow({ id, label, color, goodHigh }: {
+/** Cinematic metric card (design handoff §3): color dot + label, big display
+ *  number + /100, progress bar, and a delta note vs `state.macroMetricsPrev`. */
+function MetricCard({ id, label, color, goodHigh }: {
   id: string; label: string; color: string; goodHigh?: boolean
 }) {
   const { state } = useGame()
@@ -35,41 +37,58 @@ function MetricRow({ id, label, color, goodHigh }: {
   const value = useCountUp(target, hasDelta ? prev : target)
   const isBad = goodHigh ? value < 30 : value > 70
 
-  // Fade the delta badge out a few seconds after it appears.
-  const [showDelta, setShowDelta] = useState(hasDelta)
+  // Emphasise the delta note briefly after it appears, then keep it dimmed.
+  const [freshDelta, setFreshDelta] = useState(hasDelta)
   useEffect(() => {
     if (!hasDelta) return
-    setShowDelta(true)
-    const tmo = setTimeout(() => setShowDelta(false), 3200)
+    setFreshDelta(true)
+    const tmo = setTimeout(() => setFreshDelta(false), 3200)
     return () => clearTimeout(tmo)
   }, [hasDelta, target])
 
   return (
-    <div>
-      <div className="flex justify-between items-center mb-1">
-        <span className="font-mono text-xs text-ink-300">{label}</span>
-        <span className="flex items-center gap-1.5">
-          {hasDelta && (
-            <span
-              className="font-mono text-[10px] font-bold transition-opacity duration-700"
-              style={{
-                color: delta > 0 ? '#fcd34d' : '#fb7185',
-                opacity: showDelta ? 1 : 0,
-              }}
-            >
-              {delta > 0 ? `▲ +${delta}` : `▼ ${delta}`}
-            </span>
-          )}
-          <span className="font-mono text-xs font-bold" style={{ color: isBad ? '#f43f5e' : color }}>
-            {value}
-          </span>
+    <div
+      className="border p-2.5 flex flex-col"
+      style={{ borderColor: color + '35', backgroundColor: color + '0d', borderRadius: 'var(--pk-radius, 0px)' }}
+    >
+      <div className="flex items-center gap-1.5">
+        <span className="w-[7px] h-[7px] rounded-full flex-shrink-0" style={{ backgroundColor: color }} />
+        <span
+          className="font-mono text-[9.5px] uppercase tracking-wider leading-tight truncate"
+          style={{ color: 'var(--pk-ink, #d6d3d1)', opacity: 0.75 }}
+        >
+          {label}
         </span>
       </div>
-      <div className="h-1.5 bg-ink-700 rounded-full overflow-hidden">
+      <div
+        className="font-bold leading-none mt-2 mb-1.5"
+        style={{
+          fontFamily: 'var(--pk-font-display, "Playfair Display", serif)',
+          fontSize: 30,
+          color: isBad ? '#f43f5e' : 'var(--pk-ink, #f5efe0)',
+        }}
+      >
+        {value}
+        <span className="text-[13px]" style={{ color: 'var(--pk-ink, #7c6746)', opacity: 0.5 }}>/100</span>
+      </div>
+      <div className="h-1 overflow-hidden" style={{ backgroundColor: color + '22' }}>
         <div
-          className="h-full rounded-full transition-all duration-700"
+          className="h-full transition-all duration-700"
           style={{ width: `${value}%`, backgroundColor: color }}
         />
+      </div>
+      <div className="mt-1.5 min-h-[14px]">
+        {hasDelta && (
+          <span
+            className="font-mono text-[10px] font-bold transition-opacity duration-700"
+            style={{
+              color: delta > 0 ? '#fcd34d' : '#fb7185',
+              opacity: freshDelta ? 1 : 0.7,
+            }}
+          >
+            {delta > 0 ? `▲ +${delta}` : `▼ ${delta}`}
+          </span>
+        )}
       </div>
     </div>
   )
@@ -79,9 +98,9 @@ export function MetricPanelWidget({ widget: _widget }: { widget: DashboardWidget
   const { loc } = useGame()
   return (
     <div className="h-full flex flex-col">
-      <div className="space-y-3">
+      <div className="grid grid-cols-2 gap-2">
         {listMetrics().map(({ id, label, color, goodHigh }) => (
-          <MetricRow key={id} id={id} label={loc(label)} color={color} goodHigh={goodHigh} />
+          <MetricCard key={id} id={id} label={loc(label)} color={color} goodHigh={goodHigh} />
         ))}
       </div>
     </div>

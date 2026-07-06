@@ -25,6 +25,10 @@ import {
   selectOrgsForCurrentEra,
   selectCatalystChainNodes,
   selectPatchNameById,
+  selectMetricTrajectory,
+  selectEraDilemmaDocket,
+  type MetricTrajectoryPoint,
+  type DocketEntry,
   type PatchDetail,
   type EraListItem,
   type TimelineEvent,
@@ -60,6 +64,8 @@ interface GameContextValue {
   orgsForEra: InstitutionalEntity[];
   catalystChainNodes: CatalystChainNode[];
   patchNameById: Record<string, LS>;
+  metricTrajectory: MetricTrajectoryPoint[];
+  eraDocket: DocketEntry[];
 
   // Action helpers — call these instead of raw dispatch
   actions: {
@@ -138,6 +144,8 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
     orgEntityGraph: selectOrgEntityGraph(state),
     partyDossiers: selectAllPartyDossiers(state),
     orgsForEra: selectOrgsForCurrentEra(state),
+    metricTrajectory: selectMetricTrajectory(state),
+    eraDocket: selectEraDilemmaDocket(state),
     // Static — derived from game data, no state dependency; stable across renders
     catalystChainNodes: React.useMemo(() => selectCatalystChainNodes(), []),
     patchNameById: React.useMemo(() => selectPatchNameById(), []),

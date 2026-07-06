@@ -27,12 +27,12 @@ export function OrgCardWidget({ widget }: { widget: DashboardWidget }) {
       </div>
 
       {/* Era role */}
-      <p className="font-mono text-xs font-bold text-white leading-snug">
+      <p className="font-mono text-xs font-bold leading-snug" style={{ color: 'var(--pk-ink, #ffffff)' }}>
         {loc(orgData.role)}
       </p>
 
       {/* Blurb (== widget.description, already era-scoped by the reducer) */}
-      <p className="font-mono text-xs text-ink-300 leading-relaxed flex-1 min-h-0 overflow-hidden">
+      <p className="font-mono text-xs leading-relaxed flex-1 min-h-0 overflow-hidden" style={{ color: 'var(--pk-ink, #d6d3d1)', opacity: 0.85 }}>
         {loc(widget.description)}
       </p>
     </div>

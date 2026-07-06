@@ -353,6 +353,24 @@ const translations = {
     patch_chain_legend_potential: 'Potential chain',
     patch_chain_catalyst_open: 'Open catalyst dossier: {title}',
     patch_chain_close: 'Close',
+
+    // Cinematic dashboard
+    dash_meta_situation: 'SITUATION: {years}',
+    dash_case_status: 'Case Status',
+    dash_patches_on_record: '{n} structural patches on record',
+    dash_live_metrics: 'National Health System — Live Metrics',
+    docket_heading: 'Case Docket',
+    docket_file_no: 'FILE №{n} · {year}',
+    docket_next_up: 'NEXT UP',
+    docket_sealed: 'SEALED',
+    docket_on_record: '✓ ON RECORD',
+
+    // Era trajectory chart
+    trajectory_title: 'Structural Metrics — Era Trajectory',
+    trajectory_federal: 'Federal Authority',
+    trajectory_labor: 'Labor Protection',
+    trajectory_market: 'Private Market',
+    trajectory_debt: 'Structural Debt',
   },
   he: {
     // App
@@ -706,6 +724,24 @@ const translations = {
     patch_chain_legend_potential: 'שרשרת אפשרית',
     patch_chain_catalyst_open: 'פתח/י תיק זרז: {title}',
     patch_chain_close: 'סגור',
+
+    // Cinematic dashboard
+    dash_meta_situation: 'מצב: {years}',
+    dash_case_status: 'סטטוס התיק',
+    dash_patches_on_record: '{n} טלאים מבניים ברשומות',
+    dash_live_metrics: 'מערכת הבריאות הלאומית — מדדים חיים',
+    docket_heading: 'לוח התיקים',
+    docket_file_no: 'תיק מס׳ {n} · {year}',
+    docket_next_up: 'הבא בתור',
+    docket_sealed: 'חתום',
+    docket_on_record: '✓ ברשומות',
+
+    // Era trajectory chart
+    trajectory_title: 'מדדים מבניים — מסלול העידנים',
+    trajectory_federal: 'סמכות פדרלית',
+    trajectory_labor: 'הגנת עבודה',
+    trajectory_market: 'שוק פרטי',
+    trajectory_debt: 'חוב מבני',
   },
 } as const;
 
