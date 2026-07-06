@@ -301,6 +301,7 @@ const translations = {
     dilemma_file_label: 'FILE · {year}',
     dilemma_deduction_meta: 'FILE · {year} · THE REASONING',
     dilemma_vote_meta: 'FILE · {year} · THE QUESTION',
+    dilemma_reveal_meta: 'FILE · {year} · THE RECORD',
     vote_positions_label: 'Positions on the floor',
     vote_option_label: 'Option {letter}',
     vote_player_turn: "{name}'s turn",
@@ -324,6 +325,10 @@ const translations = {
     reveal_seal_historical: 'HISTORICAL',
     reveal_seal_record: 'RECORD',
     reveal_won: 'WON',
+    // Cinematic record reveal
+    reveal_the_record: 'The Record',
+    reveal_patch_line: 'Patch {patch} · permanent · −{penalty} penalty',
+    reveal_enter_record: 'Enter Into The Record',
     // Credibility stake (Engagement Layer · Instrument 1)
     stake_prompt: 'Stake your credibility',
     stake_hint: 'Confident and right pays most. Confident and wrong costs most.',
@@ -689,6 +694,7 @@ const translations = {
     dilemma_file_label: 'תיק · {year}',
     dilemma_deduction_meta: 'תיק · {year} · ההנמקה',
     dilemma_vote_meta: 'תיק · {year} · השאלה',
+    dilemma_reveal_meta: 'תיק · {year} · הרשומה',
     vote_positions_label: 'העמדות שעל הפרק',
     vote_option_label: 'אפשרות {letter}',
     vote_player_turn: 'התור של {name}',
@@ -712,6 +718,10 @@ const translations = {
     reveal_seal_historical: 'היסטורי',
     reveal_seal_record: 'תיעוד',
     reveal_won: 'ניצח',
+    // Cinematic record reveal
+    reveal_the_record: 'הרשומה',
+    reveal_patch_line: 'טלאי {patch} · קבוע · קנס −{penalty}',
+    reveal_enter_record: 'הוסף לרשומה ההיסטורית',
     // Credibility stake (Engagement Layer · Instrument 1)
     stake_prompt: 'המר על האמינות שלך',
     stake_hint: 'בטוח וצודק — מרוויח הכי הרבה. בטוח וטועה — מפסיד הכי הרבה.',
