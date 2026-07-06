@@ -185,6 +185,13 @@ const translations = {
     case_board_now_marker: '◄ now',
     case_board_current_note: 'being decided now',
     case_board_sealed_note: 'not yet reached',
+    case_board_legend_catalyst: 'Catalyst',
+    case_board_tag_catalyst: '⚡ SIGNAL',
+    case_board_catalyst_note: 'triggering event',
+    // Dashboard launcher panel (replaces the inline patch chain)
+    case_board_launch_blurb: 'The evidence board — every structural patch on record and the catalysts that set them off, strung across the eras.',
+    case_board_launch_meta: '{active} confirmed · {total} filed · {catalysts} catalysts',
+    case_board_open_cta: 'Open Case Board',
 
     // Walkthrough
     walkthrough_skip: 'Skip Tutorial',
@@ -595,6 +602,13 @@ const translations = {
     case_board_now_marker: '◄ כעת',
     case_board_current_note: 'מוכרע בימים אלה',
     case_board_sealed_note: 'טרם נחשף',
+    case_board_legend_catalyst: 'זרז',
+    case_board_tag_catalyst: '⚡ אות',
+    case_board_catalyst_note: 'אירוע מפעיל',
+    // Dashboard launcher panel (replaces the inline patch chain)
+    case_board_launch_blurb: 'לוח הראיות — כל טלאי מבני שנרשם והזרזים שהציתו אותו, מתוחים לאורך העידנים.',
+    case_board_launch_meta: '{active} מאושרים · {total} בתיק · {catalysts} זרזים',
+    case_board_open_cta: 'פתחו את לוח החקירה',
 
     // Walkthrough
     walkthrough_skip: 'דלג על מדריך',

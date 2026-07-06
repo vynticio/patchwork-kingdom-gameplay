@@ -21,14 +21,17 @@ import { FilmGrain } from './cinematic'
 
 // ── Reference geometry from the design spec (board field 2400×840) ──────────
 const FIELD_W = 2400
-const FIELD_H = 840
 const FIELD_PAD = 30          // felt margin around the field
+const FIELD_H_MIN = 520       // keep the felt from collapsing when every column is short
 const COL_X0 = 40             // first column x
 const COL_STEP = 390          // column pitch (40, 430, 820, 1210, 1600, 1990)
 const CARD_W = 300
-const CARD_H = 112            // nominal card height, used for string anchors
-const ROW_Y0 = 140            // first card top
-const ROW_STEP = 180          // vertical pitch between stacked cards
+const CARD_H = 112            // nominal patch-card height, used for string anchors
+const ROW_Y0 = 140            // first row top
+const ROW_GAP = 68            // gap below a patch card (CARD_H + ROW_GAP ≈ the old 180 pitch)
+const CAT_W = 260             // catalyst signal card width (narrower than a patch card)
+const CAT_H = 66              // nominal catalyst-card height, used for string anchors
+const CAT_GAP = 16            // gap below a catalyst card, before the patch it triggered
 const HEADER_H = 58
 
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI']
@@ -57,8 +60,14 @@ function stripTrailingParen(title: string): string {
   return title.replace(/\s*\([^()]*\)\s*$/, '').trim()
 }
 
+/** Drop the "BULLETIN: " prefix catalyst titles carry, so the signal card shows only
+ *  the headline (the ⚡ tag already says it's a signal). */
+function stripBulletin(title: string): string {
+  return title.replace(/^BULLETIN:\s*/i, '').trim()
+}
+
 export function CaseBoard() {
-  const { state, actions, t, loc, eraList, patchNameById } = useGame()
+  const { state, actions, t, loc, eraList, patchNameById, catalystChainNodes } = useGame()
 
   useScrollLock(state.caseBoardOpen)   // freeze the page behind the fullscreen board
 
@@ -77,18 +86,40 @@ export function CaseBoard() {
   const colXOf = (col: number) => (isRtl ? ERA_ORDER_ALL.length - 1 - col : col)
   const colLeft = (col: number) => COL_X0 + colXOf(col) * COL_STEP
 
-  // ── Card positions: group patches by era (data order), stack per column ───
+  // ── Catalyst anchoring: each catalyst pins directly above the FIRST patch it
+  //    connects to (same rule as the dashboard chain), so it reads as the event that
+  //    triggered that file. Catalysts with no connected patch never surface here.
+  const catalystsByAnchor: Record<string, typeof catalystChainNodes> = {}
+  for (const cat of catalystChainNodes) {
+    const anchor = cat.connectedPatchIds[0]
+    if (!anchor) continue
+    ;(catalystsByAnchor[anchor] ??= []).push(cat)
+  }
+
+  // ── Positions: walk each era column top-down, inserting any anchored catalyst
+  //    card immediately above its patch so a column only reserves vertical space where
+  //    a catalyst actually sits. The field height grows to the tallest column.
   const byEra: Record<string, string[]> = {}
   for (const [pid, node] of Object.entries(PATCH_DEPENDENCIES)) {
     ;(byEra[node.era] ??= []).push(pid)
   }
   const cardPos: Record<string, { x: number; y: number }> = {}
+  const catPos: Record<string, { x: number; y: number }> = {}
+  const colBottoms: number[] = []
   ERA_ORDER_ALL.forEach((eraId, col) => {
     const x = colLeft(col)
-    ;(byEra[eraId] ?? []).forEach((pid, row) => {
-      cardPos[pid] = { x, y: ROW_Y0 + row * ROW_STEP }
+    let y = ROW_Y0
+    ;(byEra[eraId] ?? []).forEach(pid => {
+      for (const cat of catalystsByAnchor[pid] ?? []) {
+        catPos[cat.id] = { x: x + (CARD_W - CAT_W) / 2, y }
+        y += CAT_H + CAT_GAP
+      }
+      cardPos[pid] = { x, y }
+      y += CARD_H + ROW_GAP
     })
+    colBottoms.push(y)
   })
+  const fieldH = Math.max(FIELD_H_MIN, ...colBottoms) + FIELD_PAD
 
   // ── Red string edges: one line per `enables` edge, endpoints derived ──────
   const edges: Array<{ key: string; x1: number; y1: number; x2: number; y2: number }> = []
@@ -165,6 +196,10 @@ export function CaseBoard() {
               {t('case_board_legend_sealed')}
             </span>
             <span className="flex items-center gap-1.5">
+              <span className="w-[11px] h-[11px] rounded-full" style={{ background: 'radial-gradient(circle at 35% 30%,#c4b5fd,#7c3aed)' }} />
+              {t('case_board_legend_catalyst')}
+            </span>
+            <span className="flex items-center gap-1.5">
               <span className="w-[18px] h-[2px]" style={{ background: '#b5341f' }} />
               {t('case_board_legend_string')}
             </span>
@@ -207,7 +242,7 @@ export function CaseBoard() {
           </div>
 
           {/* Board field: dividers + strings + cards */}
-          <div className="relative" style={{ width: FIELD_W, height: FIELD_H, margin: `0 ${FIELD_PAD}px ${FIELD_PAD}px` }}>
+          <div className="relative" style={{ width: FIELD_W, height: fieldH, margin: `0 ${FIELD_PAD}px ${FIELD_PAD}px` }}>
 
             {/* Column dividers — the current era's start divider is brighter */}
             {ERA_ORDER_ALL.map((_, col) => {
@@ -232,17 +267,36 @@ export function CaseBoard() {
               />
             )}
 
-            {/* Red string — endpoints derived from computed card positions */}
+            {/* Strings — endpoints derived from computed card positions */}
             <svg
-              viewBox={`0 0 ${FIELD_W} ${FIELD_H}`}
+              viewBox={`0 0 ${FIELD_W} ${fieldH}`}
               className="absolute inset-0"
-              style={{ width: FIELD_W, height: FIELD_H, zIndex: 2, pointerEvents: 'none' }}
+              style={{ width: FIELD_W, height: fieldH, zIndex: 2, pointerEvents: 'none' }}
               aria-hidden
             >
+              {/* Red twine — patch requires/enables patch */}
               <g stroke="#b5341f" strokeWidth="2" opacity="0.7" fill="none">
                 {edges.map(e => (
                   <line key={e.key} x1={e.x1} y1={e.y1} x2={e.x2} y2={e.y2} />
                 ))}
+              </g>
+              {/* Violet twine — the catalyst that triggered a file, pinned above it */}
+              <g stroke="#8b5cf6" strokeWidth="2" opacity="0.6" fill="none">
+                {catalystChainNodes.map(cat => {
+                  const from = catPos[cat.id]
+                  if (!from) return null
+                  return cat.connectedPatchIds.map(pid => {
+                    const to = cardPos[pid]
+                    if (!to) return null
+                    return (
+                      <line
+                        key={`${cat.id}-${pid}`}
+                        x1={from.x + CAT_W / 2} y1={from.y + CAT_H}
+                        x2={to.x + CARD_W / 2} y2={to.y}
+                      />
+                    )
+                  })
+                })}
               </g>
             </svg>
 
@@ -272,6 +326,66 @@ export function CaseBoard() {
                 <span style={{ width: 60, height: 2, background: '#f0b23c' }} />
               </div>
             )}
+
+            {/* Catalyst signal cards — violet bulletins pinned above the file they set
+                off. "Logged" once any file they trigger is on record; otherwise a dim
+                dashed stub, like a sealed patch. */}
+            {catalystChainNodes.map(cat => {
+              const pos = catPos[cat.id]
+              if (!pos) return null
+              const isLogged = cat.connectedPatchIds.some(pid => activeSet.has(pid))
+              const title = stripBulletin(loc(cat.title))
+              const rot = microRot(cat.id, 1.6)
+              return (
+                <div
+                  key={cat.id}
+                  className="absolute"
+                  style={{ left: pos.x, top: pos.y, width: CAT_W, zIndex: 4, transform: `rotate(${rot.toFixed(2)}deg)` }}
+                >
+                  {/* Push-pin */}
+                  <div
+                    className="absolute rounded-full"
+                    style={{
+                      top: -8, left: '50%', transform: 'translateX(-50%)',
+                      width: 13, height: 13,
+                      background: isLogged ? 'radial-gradient(circle at 35% 30%,#c4b5fd,#7c3aed)' : '#4a3a6a',
+                      boxShadow: isLogged ? '0 0 12px 1px rgba(167,139,250,.6)' : '0 3px 6px rgba(0,0,0,.6)',
+                      zIndex: 1,
+                    }}
+                  />
+                  {/* Card body */}
+                  <div
+                    style={{
+                      padding: '9px 12px',
+                      background: isLogged ? 'linear-gradient(160deg,#2a1c4a,#1a1030)' : 'linear-gradient(160deg,#1a1526,#120d1c)',
+                      border: isLogged ? '1px solid #a78bfa' : '1px dashed #4a3a6a',
+                      boxShadow: '0 10px 22px -10px rgba(0,0,0,.7)',
+                    }}
+                  >
+                    <div className="flex justify-between gap-2 items-center">
+                      <span
+                        className="font-mono font-bold text-[8.5px] whitespace-nowrap"
+                        style={{ letterSpacing: '.1em', color: isLogged ? '#c4b5fd' : '#8a7aae' }}
+                      >
+                        {t('case_board_tag_catalyst')}
+                      </span>
+                      <span dir="ltr" className="font-mono text-[8.5px]" style={{ color: isLogged ? '#a78bfa' : '#6a5a8a' }}>
+                        {cat.year}
+                      </span>
+                    </div>
+                    <div
+                      className="font-display font-bold text-[13px] leading-[1.15]"
+                      style={{ margin: '5px 0 4px', color: isLogged ? '#f3f0ff' : '#8a7aae' }}
+                    >
+                      {title}
+                    </div>
+                    <div className="font-mono text-[8.5px] uppercase" style={{ letterSpacing: '.1em', color: isLogged ? '#9a86c8' : '#6a5a8a' }}>
+                      {t('case_board_catalyst_note')}
+                    </div>
+                  </div>
+                </div>
+              )
+            })}
 
             {/* Cards — one per patch */}
             {ERA_ORDER_ALL.map(eraId =>

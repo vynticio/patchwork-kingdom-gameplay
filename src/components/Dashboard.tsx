@@ -3,7 +3,7 @@ import { useGame } from '../store/GameContext'
 import { WidgetCard } from './widgets/WidgetCard'
 import { MetricPanelWithPatches } from './widgets/MetricPanelWithPatches'
 import { MetricTrajectoryWidget } from './widgets/MetricTrajectoryWidget'
-import { PatchChain } from './PatchChain'
+import { PATCH_DEPENDENCIES } from '../data/patches'
 import { Layout } from './Layout'
 import { ReelFrame } from './cinematic'
 import { eraThemeVars, ERA_THEMES } from '../data/eraThemes'
@@ -23,12 +23,12 @@ function SectionHeading({ children }: { children: React.ReactNode }) {
 }
 
 export function Dashboard() {
-  const { state, currentDilemma, dispatch, t, loc, viewingEra, eraDocket } = useGame()
+  const { state, currentDilemma, dispatch, actions, t, loc, viewingEra, eraDocket, catalystChainNodes } = useGame()
   const { dashboardWidgets } = state
   const metricWidget = dashboardWidgets.find(w => w.type === 'metric_panel')
   const patchWidgets = dashboardWidgets.filter(w => w.type === 'patch_card')
-  // catalyst_card widgets surface via the purple badge on the Structural Patch Chain
-  // instead of the dashboard grid — see PatchChain.tsx
+  // catalyst_card widgets surface as violet signal cards on the Case Board (the
+  // fullscreen evidence board opened from the launcher below) — not in this grid.
   const otherWidgets = dashboardWidgets.filter(w =>
     w.type !== 'metric_panel' && w.type !== 'patch_card' && w.type !== 'catalyst_card'
   )
@@ -247,13 +247,39 @@ export function Dashboard() {
               ))}
             </div>
 
-            {/* ── Structural Patch Chain DAG (evidence board stays dark in every era —
-                it is the investigation's cork board, not part of the era's medium) ── */}
+            {/* ── Case Board launcher — the evidence board (patches + catalysts, strung
+                across the eras) lives fullscreen where it can breathe. It stays dark in
+                every era: it is the investigation's cork board, not part of the era's
+                medium, so this panel is not era-themed. ─────────────────────────────── */}
             <div className="mt-6">
               <SectionHeading>{t('patch_chain_heading')}</SectionHeading>
-              <div className="bg-ink-900 border border-ink-700 p-4 overflow-x-auto">
-                <PatchChain />
-              </div>
+              <button
+                type="button"
+                onClick={() => actions.toggleCaseBoard()}
+                className="w-full text-start bg-ink-900 border border-ink-700 hover:border-amber-500/70 transition-colors p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4"
+              >
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-2 mb-2">
+                    <span className="text-base leading-none">📌</span>
+                    <span className="font-mono text-[11px] uppercase tracking-widest text-amber-400">
+                      {t('case_board_eyebrow')}
+                    </span>
+                  </div>
+                  <p className="font-mono text-xs text-ink-300 leading-relaxed max-w-xl">
+                    {t('case_board_launch_blurb')}
+                  </p>
+                  <div className="font-mono text-[11px] text-ink-500 uppercase tracking-wider mt-2.5">
+                    {t('case_board_launch_meta', {
+                      active: state.activePatchIds.length,
+                      total: Object.keys(PATCH_DEPENDENCIES).length,
+                      catalysts: catalystChainNodes.length,
+                    })}
+                  </div>
+                </div>
+                <span className="flex-shrink-0 font-mono font-bold text-xs uppercase tracking-wider bg-amber-500 text-ink-950 px-4 py-2.5">
+                  {t('case_board_open_cta')} →
+                </span>
+              </button>
             </div>
           </div>
         </ReelFrame>

@@ -168,6 +168,8 @@ export interface CatalystChainNode {
   eraId: string;
   /** Short display title (EN) — used as the node label in the DAG. */
   titleEn: string;
+  /** Bilingual title — used where the node label must localise (e.g. the Case Board). */
+  title: LS;
   connectedPatchIds: string[];
 }
 
@@ -185,6 +187,7 @@ export function selectCatalystChainNodes(): CatalystChainNode[] {
         year: c.year,
         eraId,
         titleEn: c.title.en,
+        title: c.title,
         connectedPatchIds: c.connected_patch_ids!,
       }))
   );
