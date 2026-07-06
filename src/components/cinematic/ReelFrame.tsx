@@ -75,7 +75,12 @@ export function ReelFrame({
 
       <FilmGrain />
 
-      {/* Film-reel top bar */}
+      {/* Film-reel top bar. Both spans stay on a single line (whiteSpace:nowrap): if
+          they wrap, the strip grows past its 52px height and collides with each
+          screen's own header, which sits just below at pt-12/pt-14. The brand never
+          shrinks; the (longer, flavour) meta is shown only from `lg` up — the width at
+          which it always fits in full beside the brand — and dropped below that so it
+          never truncates or crowds the brand on phones and tablets. */}
       <div
         style={{
           position: 'absolute',
@@ -87,20 +92,21 @@ export function ReelFrame({
           display: 'flex',
           alignItems: 'flex-start',
           justifyContent: 'space-between',
+          gap: 12,
           padding: '16px 22px',
           pointerEvents: 'none',
         }}
       >
         <span
           className="font-mono text-[10px]"
-          style={{ letterSpacing: '.34em', color: accentColor }}
+          style={{ letterSpacing: '.34em', color: accentColor, whiteSpace: 'nowrap', flexShrink: 0 }}
         >
           ◈ PATCHWORK KINGDOM — {barLabel ?? `REEL ${reelNumeral}`}
         </span>
         {meta != null && (
           <span
-            className="font-mono text-[10px]"
-            style={{ letterSpacing: '.28em', color: metaColor }}
+            className="font-mono text-[10px] hidden lg:block"
+            style={{ letterSpacing: '.28em', color: metaColor, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', minWidth: 0, textAlign: 'end' }}
           >
             {meta}
           </span>
