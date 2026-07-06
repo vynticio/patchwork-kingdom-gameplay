@@ -1,8 +1,16 @@
 import { useState } from 'react'
 import { useGame } from '../store/GameContext'
+import { ReelFrame, DilemmaHero } from './cinematic'
+import { eraThemeVars, ERA_THEMES } from '../data/eraThemes'
+import type { EraId } from '../data/gameData'
+import { toRoman } from '../utils/roman'
+import { getDilemmaImagePath } from '../utils/assetPaths'
+
+/** Muted variants of the era ink for borders / secondary copy. */
+const inkMix = (pct: number) => `color-mix(in srgb, var(--pk-ink) ${pct}%, transparent)`
 
 export function PartyDeduction() {
-  const { state, currentDilemma, dispatch, t, loc } = useGame()
+  const { state, currentEra, currentDilemma, dispatch, t, loc } = useGame()
   const player = state.players[state.votingPlayerIndex]
   const partyId = player ? state.dilemmaPartyChoices[player.id] : null
   const [selected, setSelected] = useState<string | null>(null)
@@ -16,39 +24,132 @@ export function PartyDeduction() {
     return null
   }
 
+  const theme = ERA_THEMES[currentEra.id as EraId] ?? ERA_THEMES.E_GILDED
+
   return (
-    <div dir={dir} className="min-h-screen bg-ink-950 flex items-center justify-center px-4 pb-24">
-      <div className="w-full max-w-2xl">
-        <div className="font-mono text-xs text-ink-500 uppercase tracking-widest mb-2">
-          {t('party_deduction_step')} — <span style={{ color: player.color }}>{player.name}</span>
-        </div>
-        <div className="border border-ink-700 bg-ink-900 p-6 mb-4">
-          <div className="font-mono text-xs text-amber-500 uppercase mb-3">{t('deduction_prompt_intro')}</div>
-          <p className="font-mono text-lg text-white leading-relaxed">{loc(challenge.question)}</p>
-        </div>
+    <div
+      dir={dir}
+      className="min-h-screen"
+      style={{
+        ...eraThemeVars(currentEra.id),
+        background: 'var(--pk-bg)',
+        color: 'var(--pk-ink)',
+        fontFamily: 'var(--pk-font-body)',
+      }}
+    >
+      <ReelFrame
+        reelNumeral={toRoman(state.currentEraIndex + 1)}
+        meta={t('dilemma_deduction_meta', { year: currentDilemma.year })}
+        accentColor={theme.accent2 ?? theme.accent}
+        className="min-h-screen"
+      >
+        <div className="relative max-w-3xl mx-auto px-4 pt-14 pb-28 sm:px-6">
+          <DilemmaHero
+            imageSrc={getDilemmaImagePath(currentDilemma.id)}
+            imageFilter={theme.heroFilter}
+            eyebrow={<>◈ {t('dilemma_file_label', { year: currentDilemma.year })}</>}
+            kicker={t('party_deduction_step')}
+            headline={loc(currentDilemma.topic)}
+          />
 
-        <div className="space-y-2 mb-6">
-          {challenge.options.map(opt => (
-            <button
-              key={opt.thesis_id}
-              onClick={() => setSelected(opt.thesis_id)}
-              className={`w-full text-start border p-4 transition-colors ${
-                selected === opt.thesis_id ? 'border-amber-500 bg-amber-950/20' : 'border-ink-700 hover:border-ink-500'
-              }`}
+          {/* Player-turn chip */}
+          <div className="flex items-center gap-2 mt-4">
+            <span
+              className="inline-block w-[9px] h-[9px] rounded-full"
+              style={{ background: player.color, boxShadow: `0 0 10px ${player.color}` }}
+            />
+            <span
+              className="font-mono text-[11px] uppercase"
+              style={{ letterSpacing: '.18em', color: inkMix(70) }}
             >
-              <div className="font-mono text-sm text-white">{loc(opt.text)}</div>
-            </button>
-          ))}
-        </div>
+              {t('deduction_player_turn', { name: player.name })}
+            </span>
+          </div>
 
-        <button
-          onClick={() => selected && dispatch({ type: 'SUBMIT_PARTY_DEDUCTION', playerId: player.id, partyId, optionId: selected })}
-          disabled={!selected}
-          className="w-full bg-amber-500 disabled:opacity-30 text-ink-950 font-mono font-bold py-3 tracking-wider uppercase"
-        >
-          {t('deduction_confirm')}
-        </button>
-      </div>
+          {/* "Think like your party" question panel */}
+          <div
+            className="mt-4 p-5 sm:p-6 animate-pk-up"
+            style={{
+              border: `1px solid ${inkMix(20)}`,
+              background: 'var(--pk-surface)',
+              borderRadius: 'var(--pk-radius, 0px)',
+            }}
+          >
+            <div
+              className="font-mono text-[10px] uppercase"
+              style={{ letterSpacing: '.28em', color: 'var(--pk-accent2, var(--pk-accent))' }}
+            >
+              {t('deduction_prompt_intro')}
+            </div>
+            <p
+              className="m-0"
+              style={{
+                fontFamily: 'var(--pk-font-display)',
+                fontSize: 'clamp(19px, 3vw, 25px)',
+                lineHeight: 1.35,
+                color: 'var(--pk-ink)',
+                marginTop: 10,
+              }}
+            >
+              {loc(challenge.question)}
+            </p>
+          </div>
+
+          {/* Long-text option cards */}
+          <div className="space-y-2.5 mt-5 mb-7">
+            {challenge.options.map(opt => {
+              const isSelected = selected === opt.thesis_id
+              return (
+                <button
+                  key={opt.thesis_id}
+                  onClick={() => setSelected(opt.thesis_id)}
+                  aria-pressed={isSelected}
+                  className="w-full text-start p-4 sm:p-5 transition-all duration-150"
+                  style={
+                    isSelected
+                      ? {
+                          border: '1px solid var(--pk-accent)',
+                          background: 'color-mix(in srgb, var(--pk-accent) 10%, var(--pk-surface))',
+                          boxShadow: '0 0 26px -10px var(--pk-accent)',
+                          borderRadius: 'var(--pk-radius, 0px)',
+                        }
+                      : {
+                          border: `1px solid ${inkMix(18)}`,
+                          background: 'var(--pk-surface)',
+                          borderRadius: 'var(--pk-radius, 0px)',
+                        }
+                  }
+                >
+                  <div
+                    className="font-mono text-[13px] leading-relaxed"
+                    style={{ color: isSelected ? 'var(--pk-ink)' : inkMix(80) }}
+                  >
+                    {loc(opt.text)}
+                  </div>
+                </button>
+              )
+            })}
+          </div>
+
+          {/* Lock In Reasoning CTA */}
+          <button
+            onClick={() =>
+              selected &&
+              dispatch({ type: 'SUBMIT_PARTY_DEDUCTION', playerId: player.id, partyId, optionId: selected })
+            }
+            disabled={!selected}
+            className="w-full font-mono font-bold text-[13px] uppercase py-3.5 disabled:opacity-30 transition-opacity"
+            style={{
+              background: 'var(--pk-accent)',
+              color: 'var(--pk-bg)',
+              letterSpacing: '.22em',
+              borderRadius: 'var(--pk-radius, 0px)',
+            }}
+          >
+            {t('deduction_confirm')}
+          </button>
+        </div>
+      </ReelFrame>
     </div>
   )
 }

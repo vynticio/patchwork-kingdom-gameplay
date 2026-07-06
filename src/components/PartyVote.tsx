@@ -3,11 +3,20 @@ import { useGame } from '../store/GameContext'
 import { parties } from '../data/playerConfig'
 import { STAKE_TABLE } from '../engine/scoring'
 import type { StakeLevel } from '../types'
+import { GlossaryText } from '../utils/glossary'
+import { ReelFrame, DilemmaHero } from './cinematic'
+import { eraThemeVars, ERA_THEMES } from '../data/eraThemes'
+import type { EraId } from '../data/gameData'
+import { toRoman } from '../utils/roman'
+import { getDilemmaImagePath } from '../utils/assetPaths'
 
 const STAKE_ORDER: StakeLevel[] = ['hedge', 'commit', 'allin']
 
+/** Muted variants of the era ink for borders / secondary copy. */
+const inkMix = (pct: number) => `color-mix(in srgb, var(--pk-ink) ${pct}%, transparent)`
+
 export function PartyVote() {
-  const { state, currentDilemma, dispatch, t, loc } = useGame()
+  const { state, currentEra, currentDilemma, dispatch, t, loc } = useGame()
   const player = state.players[state.votingPlayerIndex]
   const partyId = player ? state.dilemmaPartyChoices[player.id] : null
   const party = partyId ? parties.find(p => p.id === partyId) : null
@@ -18,6 +27,8 @@ export function PartyVote() {
   const isMasteryEra = state.currentEraIndex >= 3
 
   if (!player || !party || !currentDilemma) return null
+
+  const theme = ERA_THEMES[currentEra.id as EraId] ?? ERA_THEMES.E_GILDED
 
   const handleVote = () => {
     if (!selected || !stake) return
@@ -37,96 +48,265 @@ export function PartyVote() {
   }
 
   return (
-    <div dir={dir} className="min-h-screen bg-ink-950 flex items-center justify-center px-4 pb-24">
-      <div className="w-full max-w-2xl">
-        <div className="font-mono text-xs text-ink-500 uppercase mb-2">
-          {t('party_vote_step')} — <span style={{ color: player.color }}>{player.name}</span>
-        </div>
-        {state.deductionResults[player.id] && (
-          <div className="font-mono text-[11px] text-emerald-500/80 mb-2">
-            {t('deduction_locked')}
+    <div
+      dir={dir}
+      className="min-h-screen"
+      style={{
+        ...eraThemeVars(currentEra.id),
+        background: 'var(--pk-bg)',
+        color: 'var(--pk-ink)',
+        fontFamily: 'var(--pk-font-body)',
+      }}
+    >
+      <ReelFrame
+        reelNumeral={toRoman(state.currentEraIndex + 1)}
+        meta={t('dilemma_vote_meta', { year: currentDilemma.year })}
+        accentColor={theme.accent2 ?? theme.accent}
+        className="min-h-screen"
+      >
+        <div className="relative max-w-4xl mx-auto px-4 pt-14 pb-28 sm:px-6">
+          <DilemmaHero
+            imageSrc={getDilemmaImagePath(currentDilemma.id)}
+            imageFilter={theme.heroFilter}
+            eyebrow={<>◈ {t('dilemma_file_label', { year: currentDilemma.year })}</>}
+            kicker={t('party_vote_step')}
+            headline={loc(currentDilemma.topic)}
+          />
+
+          {/* Party framing + deduction-locked chip */}
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 mt-4">
+            <span
+              className="font-mono text-[11px] uppercase"
+              style={{ letterSpacing: '.18em', color: party.color }}
+            >
+              {loc(party.name)}
+            </span>
+            {state.deductionResults[player.id] && (
+              <span className="font-mono text-[11px]" style={{ color: '#10b981' }}>
+                {t('deduction_locked')}
+              </span>
+            )}
           </div>
-        )}
-        <div className="border border-ink-700 bg-ink-900 p-5 mb-4">
-          <div className="font-mono text-xs uppercase mb-1" style={{ color: party.color }}>
-            {loc(party.name)}
-          </div>
-          <div className="font-mono text-lg font-bold text-white">
+          <h2
+            className="font-bold m-0 animate-pk-up"
+            style={{
+              fontFamily: 'var(--pk-font-display)',
+              fontSize: 'clamp(20px, 3.4vw, 27px)',
+              lineHeight: 1.2,
+              color: 'var(--pk-ink)',
+              marginTop: 8,
+            }}
+          >
             {t('vote_party_question')}
-          </div>
-          <div className="font-mono text-xs text-ink-400 mt-2">
+          </h2>
+          <div className="font-mono text-xs mt-1.5" style={{ color: inkMix(55) }}>
             {t('vote_party_subtitle')}
           </div>
-        </div>
 
-        <div className="space-y-2 mb-6">
-          {Object.entries(currentDilemma.options).map(([optId, opt]) => (
-            <button
-              key={optId}
-              onClick={() => setSelected(optId)}
-              className={`w-full text-start border p-4 transition-colors ${
-                selected === optId ? 'border-amber-500 bg-amber-950/20' : 'border-ink-700 hover:border-ink-500'
-              }`}
-            >
-              <div className="font-mono text-sm font-bold text-white">{loc(opt.title)}</div>
-              <div className="font-mono text-xs text-ink-400 mt-1">{loc(opt.represented_interest)}</div>
-            </button>
-          ))}
-        </div>
+          {/* The historical dilemma — narrative with clickable glossary terms */}
+          <p
+            className="text-[13px] leading-relaxed max-w-3xl"
+            style={{ color: inkMix(70), margin: '16px 0 22px' }}
+          >
+            <GlossaryText text={loc(currentDilemma.the_historical_dilemma)} />
+          </p>
 
-        {/* ── Stake your credibility (Engagement Layer · Instrument 1) ───────── */}
-        <div className={`border bg-ink-900 p-4 mb-6 transition-opacity ${selected ? 'border-ink-700 opacity-100' : 'border-ink-800 opacity-50 pointer-events-none'}`}>
-          <div className="font-mono text-xs text-ink-300 uppercase tracking-wider mb-1">
-            ◆ {t('stake_prompt')}
+          {/* Positions on the floor — option cards */}
+          <div
+            className="font-mono text-[10px] uppercase mb-3"
+            style={{ letterSpacing: '.28em', color: 'var(--pk-accent2, var(--pk-accent))' }}
+          >
+            {t('vote_positions_label')}
           </div>
-          <div className="font-mono text-[11px] text-ink-500 mb-3">{t('stake_hint')}</div>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            {STAKE_ORDER.map(lvl => {
-              const tbl = STAKE_TABLE[lvl]
-              const win = Math.round(20 * tbl.reward * (1 + 0.2 * state.currentEraIndex))
-              const isSel = stake === lvl
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-7">
+            {Object.entries(currentDilemma.options).map(([optId, opt], i) => {
+              const isSelected = selected === optId
               return (
                 <button
-                  key={lvl}
-                  onClick={() => setStake(lvl)}
-                  className={`border p-2.5 text-center transition-colors ${
-                    isSel ? 'border-amber-500 bg-amber-950/30' : 'border-ink-700 hover:border-ink-500'
-                  }`}
+                  key={optId}
+                  onClick={() => setSelected(optId)}
+                  aria-pressed={isSelected}
+                  className="text-start p-5 transition-all duration-150"
+                  style={
+                    isSelected
+                      ? {
+                          border: '1px solid var(--pk-accent)',
+                          background: 'color-mix(in srgb, var(--pk-accent) 10%, var(--pk-surface))',
+                          boxShadow: '0 0 30px -8px var(--pk-accent)',
+                          borderRadius: 'var(--pk-radius, 0px)',
+                        }
+                      : {
+                          border: `1px solid ${inkMix(18)}`,
+                          background: 'var(--pk-surface)',
+                          borderRadius: 'var(--pk-radius, 0px)',
+                        }
+                  }
                 >
-                  <div className={`font-mono text-sm font-bold ${isSel ? 'text-amber-300' : 'text-white'}`}>{stakeMeta[lvl].label}</div>
-                  <div className="font-mono text-[10px] text-ink-500 mt-0.5">{stakeMeta[lvl].sub}</div>
-                  <div className="font-mono text-[10px] mt-1">
-                    <span className="text-emerald-400">+{win}</span>
-                    <span className="text-ink-600"> / </span>
-                    <span className="text-rose-400">×{tbl.penalty}</span>
+                  <div
+                    className="font-mono text-[10px] uppercase"
+                    style={{
+                      letterSpacing: '.18em',
+                      color: isSelected ? 'var(--pk-accent)' : inkMix(55),
+                    }}
+                  >
+                    {t('vote_option_label', { letter: String.fromCharCode(65 + i) })}
+                  </div>
+                  <div
+                    className="font-bold"
+                    style={{
+                      fontFamily: 'var(--pk-font-display)',
+                      fontSize: 19,
+                      lineHeight: 1.25,
+                      color: 'var(--pk-ink)',
+                      margin: '8px 0 6px',
+                    }}
+                  >
+                    {loc(opt.title)}
+                  </div>
+                  <div
+                    className="font-mono text-xs leading-relaxed"
+                    style={{ color: inkMix(isSelected ? 75 : 60) }}
+                  >
+                    {loc(opt.represented_interest)}
                   </div>
                 </button>
               )
             })}
           </div>
-          {isMasteryEra && (
-            <div className="font-mono text-[10px] text-sky-400/80 mt-3">★ {t('mastery_era_note')}</div>
-          )}
-        </div>
 
-        <div className="flex gap-3">
-          <button
-            onClick={handleVote}
-            disabled={!selected || !stake}
-            className="flex-1 bg-amber-500 disabled:opacity-30 text-ink-950 font-mono font-bold py-3 tracking-wider uppercase"
+          {/* ── Stake your credibility (Engagement Layer · Instrument 1) ───── */}
+          <div
+            className={`p-4 sm:p-5 mb-7 transition-opacity ${selected ? 'opacity-100' : 'opacity-50 pointer-events-none'}`}
+            style={{
+              border: `1px solid ${inkMix(selected ? 20 : 12)}`,
+              background: 'var(--pk-surface)',
+              borderRadius: 'var(--pk-radius, 0px)',
+            }}
           >
-            {t('party_vote_confirm')}
-          </button>
-          {state.defaultPlayerCount >= 2 && (
-            <button
-              onClick={handleSkip}
-              className="border border-ink-600 text-ink-300 font-mono py-3 px-6 uppercase tracking-wider hover:border-rose-700 hover:text-rose-400"
+            <div
+              className="font-mono text-[10px] uppercase mb-1"
+              style={{ letterSpacing: '.28em', color: 'var(--pk-accent2, var(--pk-accent))' }}
             >
-              {t('party_vote_skip')}
-            </button>
-          )}
+              ◆ {t('stake_prompt')}
+            </div>
+            <div className="font-mono text-[11px] mb-3" style={{ color: inkMix(55) }}>
+              {t('stake_hint')}
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              {STAKE_ORDER.map(lvl => {
+                const tbl = STAKE_TABLE[lvl]
+                const win = Math.round(20 * tbl.reward * (1 + 0.2 * state.currentEraIndex))
+                const isSel = stake === lvl
+                // Spec: middle segment (Commit) reads as the visual default —
+                // emphasized border only; never pre-selected.
+                const isDefaultEmphasis = stake === null && lvl === 'commit'
+                return (
+                  <button
+                    key={lvl}
+                    onClick={() => setStake(lvl)}
+                    aria-pressed={isSel}
+                    className="p-3 text-center transition-all duration-150"
+                    style={
+                      isSel
+                        ? {
+                            border: '1px solid var(--pk-accent)',
+                            background: 'color-mix(in srgb, var(--pk-accent) 12%, var(--pk-surface))',
+                            boxShadow: '0 0 22px -8px var(--pk-accent)',
+                            borderRadius: 'var(--pk-radius, 0px)',
+                          }
+                        : {
+                            border: `1px solid ${isDefaultEmphasis ? inkMix(45) : inkMix(18)}`,
+                            background: 'var(--pk-surface)',
+                            borderRadius: 'var(--pk-radius, 0px)',
+                          }
+                    }
+                  >
+                    <div
+                      style={{
+                        fontFamily: 'var(--pk-font-display)',
+                        fontSize: 18,
+                        fontWeight: 700,
+                        color: isSel ? 'var(--pk-accent)' : 'var(--pk-ink)',
+                      }}
+                    >
+                      {stakeMeta[lvl].label}
+                    </div>
+                    <div className="font-mono text-[10px] mt-0.5" style={{ color: inkMix(50) }}>
+                      ×{tbl.reward} · {stakeMeta[lvl].sub}
+                    </div>
+                    <div className="font-mono text-[10px] mt-1">
+                      <span style={{ color: '#10b981' }}>+{win}</span>
+                      <span style={{ color: inkMix(35) }}> / </span>
+                      <span style={{ color: 'var(--pk-danger)' }}>×{tbl.penalty}</span>
+                    </div>
+                  </button>
+                )
+              })}
+            </div>
+            {isMasteryEra && (
+              <div
+                className="font-mono text-[10px] mt-3"
+                style={{ color: 'var(--pk-accent2, var(--pk-accent))' }}
+              >
+                ★ {t('mastery_era_note')}
+              </div>
+            )}
+          </div>
+
+          {/* Footer: player-turn chip + hot-seat hint + CTAs */}
+          <div
+            className="flex flex-wrap items-center gap-x-4 gap-y-3 pt-4"
+            style={{ borderTop: `1px solid ${inkMix(16)}` }}
+          >
+            <span className="flex items-center gap-2">
+              <span
+                className="inline-block w-[9px] h-[9px] rounded-full"
+                style={{ background: player.color, boxShadow: `0 0 10px ${player.color}` }}
+              />
+              <span
+                className="font-mono text-[11px] uppercase"
+                style={{ letterSpacing: '.14em', color: inkMix(80) }}
+              >
+                {t('vote_player_turn', { name: player.name })}
+              </span>
+            </span>
+            {state.defaultPlayerCount >= 2 && (
+              <span className="font-mono text-[11px]" style={{ color: inkMix(45) }}>
+                {t('vote_hotseat_hint')}
+              </span>
+            )}
+            <span className="ms-auto flex items-center gap-3">
+              {state.defaultPlayerCount >= 2 && (
+                <button
+                  onClick={handleSkip}
+                  className="font-mono text-[12px] uppercase px-5 py-3.5 transition-colors"
+                  style={{
+                    border: `1px solid ${inkMix(30)}`,
+                    color: inkMix(65),
+                    letterSpacing: '.18em',
+                    borderRadius: 'var(--pk-radius, 0px)',
+                  }}
+                >
+                  {t('party_vote_skip')}
+                </button>
+              )}
+              <button
+                onClick={handleVote}
+                disabled={!selected || !stake}
+                className="font-mono font-bold text-[13px] uppercase px-8 py-3.5 disabled:opacity-30 transition-opacity"
+                style={{
+                  background: 'var(--pk-accent)',
+                  color: 'var(--pk-bg)',
+                  letterSpacing: '.22em',
+                  borderRadius: 'var(--pk-radius, 0px)',
+                }}
+              >
+                {t('party_vote_confirm')}
+              </button>
+            </span>
+          </div>
         </div>
-      </div>
+      </ReelFrame>
     </div>
   )
 }

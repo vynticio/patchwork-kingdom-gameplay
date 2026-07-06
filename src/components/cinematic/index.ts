@@ -1,3 +1,5 @@
 export { FilmGrain } from './FilmGrain'
 export { ReelFrame } from './ReelFrame'
 export type { ReelFrameProps } from './ReelFrame'
+export { DilemmaHero } from './DilemmaHero'
+export type { DilemmaHeroProps } from './DilemmaHero'

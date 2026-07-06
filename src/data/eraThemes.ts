@@ -34,6 +34,8 @@ export interface EraTheme {
   fontDisplay?: string
   /** Corner radius for cards ("0px" for print/terminal media). */
   radius: string
+  /** CSS `filter` grade applied to hero photos (era-graded look). */
+  heroFilter?: string
 }
 
 export const ERA_THEMES: Record<EraId, EraTheme> = {
@@ -49,6 +51,7 @@ export const ERA_THEMES: Record<EraId, EraTheme> = {
     fontBody: '"IBM Plex Mono", monospace',
     fontDisplay: '"Playfair Display", serif',
     radius: '0px',
+    heroFilter: 'sepia(.5) saturate(1.1) contrast(1.06) brightness(.58)',
   },
   // II · 1910–1921 — muckraker newsprint (broadsheet columns, rubber stamps)
   E_PROGRESSIVE: {
@@ -61,6 +64,7 @@ export const ERA_THEMES: Record<EraId, EraTheme> = {
     fontBody: '"IBM Plex Mono", monospace',
     fontDisplay: '"Playfair Display", serif',
     radius: '0px',
+    heroFilter: 'sepia(.4) contrast(1.12) brightness(.9)',
   },
   // III · 1929–1945 — stamped federal form (manila case folder, engraved seals)
   E_NEW_DEAL: {
@@ -74,6 +78,7 @@ export const ERA_THEMES: Record<EraId, EraTheme> = {
     fontBody: '"IBM Plex Mono", monospace',
     fontDisplay: '"Playfair Display", serif',
     radius: '0px',
+    heroFilter: 'sepia(.3) saturate(.9) contrast(1.08) brightness(.85)',
   },
   // IV · 1960–1968 — mainframe green-bar printout (tractor-feed, ASCII bars)
   E_GREAT_SOCIETY: {
@@ -86,6 +91,7 @@ export const ERA_THEMES: Record<EraId, EraTheme> = {
     fontBody: '"IBM Plex Mono", monospace',
     fontDisplay: 'VT323, monospace',
     radius: '0px',
+    heroFilter: 'saturate(.8) contrast(1.08) brightness(.85)',
   },
   // V · 1973–1993 — early-90s desktop OS (teal desktop, silver bevel chrome)
   E_MANAGED_CARE: {
@@ -99,6 +105,7 @@ export const ERA_THEMES: Record<EraId, EraTheme> = {
     fontBody: 'Tahoma, "Segoe UI", "Helvetica Neue", Arial, sans-serif',
     fontDisplay: 'Tahoma, "Segoe UI", "Helvetica Neue", Arial, sans-serif',
     radius: '0px',
+    heroFilter: 'saturate(1.15) contrast(1.05) brightness(.9)',
   },
   // VI · 2009–2020 — modern web dashboard (white cards, soft shadows)
   E_ACA_ERA: {
