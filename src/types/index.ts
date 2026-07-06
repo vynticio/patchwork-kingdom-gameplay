@@ -524,6 +524,8 @@ export interface GameState {
   activeGlossaryTerm: string | null;
   glossaryPanelOpen: boolean;
   miniDashboardOpen: boolean;
+  /** Case Board overlay — fullscreen cork-board view of the patch chain, togglable from any phase. */
+  caseBoardOpen: boolean;
   entityGraph: { nodes: EntityNode[]; edges: EntityEdge[] };
   /** Per-dilemma: which party each player chose. Cleared on APPLY_DILEMMA_OUTCOME. */
   dilemmaPartyChoices: Record<string, PartyId>;

@@ -90,6 +90,7 @@ export const initialState: GameState = {
   activeGlossaryTerm: null,
   glossaryPanelOpen: false,
   miniDashboardOpen: false,
+  caseBoardOpen: false,
   entityGraph: { nodes: [], edges: [] },
   dilemmaPartyChoices: {},
   replayHistory: [],

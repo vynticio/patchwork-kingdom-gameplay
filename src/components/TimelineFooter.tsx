@@ -93,6 +93,22 @@ export function TimelineFooter() {
           <span className="hidden sm:inline">{t('glossary_panel_toggle')}</span>
         </button>
 
+        {/* Case Board dock tab */}
+        <button
+          onClick={() => actions.toggleCaseBoard()}
+          className="flex items-center gap-1 font-mono text-[10px] px-2 py-1 border transition-opacity hover:opacity-80"
+          style={{
+            background: 'linear-gradient(180deg,#1e1206,#140d06)',
+            borderColor: '#7a5a1f',
+            color: '#f0b23c',
+            letterSpacing: '.12em',
+            textTransform: 'uppercase',
+          }}
+        >
+          <span>📌</span>
+          <span className="hidden sm:inline">{t('case_board_toggle')}</span>
+        </button>
+
         {/* Viewing era indicator */}
         {state.viewingEraIndex !== null && (
           <>

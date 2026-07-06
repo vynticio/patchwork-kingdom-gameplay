@@ -103,6 +103,7 @@ export type GameAction =
   /** Durably record that a player answered a term's structural-inference quiz incorrectly (kills the first-try reward, survives modal close/reopen). */
   | { type: 'RECORD_LEXICON_WRONG'; playerId: string; termId: string }
   | { type: 'TOGGLE_MINI_DASHBOARD' }
+  | { type: 'TOGGLE_CASE_BOARD' }
   | { type: 'JUMP_TO_ERA_REVIEW'; eraIndex: number }
   | { type: 'EXIT_ERA_REVIEW' }
   | { type: 'DISMISS_WALKTHROUGH' }
@@ -358,6 +359,9 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
 
     case 'TOGGLE_MINI_DASHBOARD':
       return { ...state, miniDashboardOpen: !state.miniDashboardOpen };
+
+    case 'TOGGLE_CASE_BOARD':
+      return { ...state, caseBoardOpen: !state.caseBoardOpen };
 
     case 'ADVANCE_TERM': {
       const rank = { understood: 1, mastered: 2 } as const;

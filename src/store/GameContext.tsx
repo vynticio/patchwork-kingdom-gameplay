@@ -72,6 +72,8 @@ interface GameContextValue {
     recordLexiconWrong: (playerId: string, termId: string) => void;
     closeGlossary: () => void;
     toggleMiniDashboard: () => void;
+    /** Toggle the fullscreen Case Board overlay (cork-board patch chain). */
+    toggleCaseBoard: () => void;
   };
 }
 
@@ -97,6 +99,9 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
     },
     toggleMiniDashboard() {
       dispatch({ type: 'TOGGLE_MINI_DASHBOARD' });
+    },
+    toggleCaseBoard() {
+      dispatch({ type: 'TOGGLE_CASE_BOARD' });
     },
     advanceTerm(playerId: string, termId: string, to: 'understood' | 'mastered', points: number) {
       dispatch({ type: 'ADVANCE_TERM', playerId, termId, to, points });

@@ -15,6 +15,7 @@ import { GameOver }              from './components/GameOver'
 import { GlossaryQuiz }          from './components/GlossaryQuiz'
 import { GlossaryPanel }         from './components/GlossaryPanel'
 import { MiniDashboard }         from './components/MiniDashboard'
+import { CaseBoard }             from './components/CaseBoard'
 import { WalkthroughModal }      from './components/WalkthroughModal'
 import { DashboardWalkthrough }  from './components/DashboardWalkthrough'
 import { WidgetWalkthroughOverlay } from './components/WidgetWalkthroughOverlay'
@@ -93,6 +94,7 @@ function GameRouter() {
       )}
       <GlossaryPanel />
       <MiniDashboard />
+      <CaseBoard />
       <WidgetWalkthroughOverlay />
       <TimelineFooter />
     </>

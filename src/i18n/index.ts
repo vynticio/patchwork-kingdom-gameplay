@@ -152,6 +152,23 @@ const translations = {
     cinematic_tap_to_continue: '— tap anywhere to continue —',
     mini_dashboard_toggle: 'Metrics',
 
+    // Case Board overlay
+    case_board_toggle: 'Case Board',
+    case_board_eyebrow: 'Case Board',
+    case_board_title: 'The Patch Chain — Structural Debt On Record',
+    case_board_legend_on_record: 'On Record',
+    case_board_legend_current: 'Current',
+    case_board_legend_sealed: 'Sealed',
+    case_board_legend_string: 'requires / enables',
+    case_board_collapse: 'Collapse',
+    case_board_tag_on_record: '✓ ON RECORD',
+    case_board_tag_current: '◉ CURRENT',
+    case_board_tag_sealed: 'SEALED',
+    case_board_you_are_here: '◉ You are here',
+    case_board_now_marker: '◄ now',
+    case_board_current_note: 'being decided now',
+    case_board_sealed_note: 'not yet reached',
+
     // Walkthrough
     walkthrough_skip: 'Skip Tutorial',
     walkthrough_next: 'Next →',
@@ -487,6 +504,23 @@ const translations = {
     // Era cinematic
     cinematic_tap_to_continue: '— הקש כדי להמשיך —',
     mini_dashboard_toggle: 'מדדים',
+
+    // Case Board overlay
+    case_board_toggle: 'לוח החקירה',
+    case_board_eyebrow: 'לוח החקירה',
+    case_board_title: 'שרשרת הטלאים — החוב המבני הרשום בתיק',
+    case_board_legend_on_record: 'רשום בתיק',
+    case_board_legend_current: 'נוכחי',
+    case_board_legend_sealed: 'חתום',
+    case_board_legend_string: 'דורש / מאפשר',
+    case_board_collapse: 'סגירה',
+    case_board_tag_on_record: '✓ רשום בתיק',
+    case_board_tag_current: '◉ נוכחי',
+    case_board_tag_sealed: 'חתום',
+    case_board_you_are_here: '◉ אתם נמצאים כאן',
+    case_board_now_marker: '◄ כעת',
+    case_board_current_note: 'מוכרע בימים אלה',
+    case_board_sealed_note: 'טרם נחשף',
 
     // Walkthrough
     walkthrough_skip: 'דלג על מדריך',
