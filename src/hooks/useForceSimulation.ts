@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useMemo } from 'react'
 import {
   forceSimulation,
   forceLink,
@@ -13,69 +13,73 @@ export interface SimNode extends EntityNode {
   y: number
 }
 
+// Run the layout to convergence in one synchronous pass. alpha decays by ALPHA_DECAY
+// each tick from 1 down to ALPHA_MIN; this many ticks reaches that floor.
+const ALPHA_MIN = 0.001
+const ALPHA_DECAY = 0.0228
+const TICKS = Math.ceil(Math.log(ALPHA_MIN) / Math.log(1 - ALPHA_DECAY))
+
+/**
+ * Computes force-directed node positions **synchronously**.
+ *
+ * The graph is tiny (a few dozen nodes), so we run the whole simulation to
+ * convergence inside a `useMemo` and return positioned nodes immediately —
+ * rather than the old async `forceSimulation().on('tick', setState)` approach.
+ * That async version could silently leave `simNodes` empty (the graph rendered
+ * nothing) whenever the effect's restart cadence and the canvas ResizeObserver
+ * fought each other — e.g. inside a CSS-columns masonry, where the observed
+ * width jitters every frame. Synchronous layout can't have that failure mode:
+ * if there are nodes, there are positions.
+ *
+ * Deps are a stable structure key (the set of node/edge ids), NOT the raw
+ * arrays (new refs each render) and NOT width/height (which jitter under a
+ * ResizeObserver). The layout centers at the current size; the widget's
+ * fit-to-view re-centers, so a slightly stale center is harmless.
+ */
 export function useForceSimulation(
   nodes: EntityNode[],
   edges: EntityEdge[],
   width: number,
   height: number
-) {
-  const [simNodes, setSimNodes] = useState<SimNode[]>([])
-  const simulationRef = useRef<ReturnType<typeof forceSimulation> | null>(null)
+): SimNode[] {
+  const structureKey =
+    nodes.map(n => n.id).join('|') + '::' + edges.map(e => e.id).join('|')
 
-  useEffect(() => {
-    if (nodes.length === 0) {
-      setSimNodes([])
-      return
-    }
+  return useMemo<SimNode[]>(() => {
+    if (nodes.length === 0) return []
 
-    // Stop any previous simulation
-    simulationRef.current?.stop()
+    const cx = width / 2
+    const cy = height / 2
 
-    // Clone nodes to avoid mutating external state
-    const simData: SimNode[] = nodes.map(n => ({
-      ...n,
-      x: n.x ?? width / 2 + (Math.random() - 0.5) * 40,
-      y: n.y ?? height / 2 + (Math.random() - 0.5) * 40,
-    }))
+    // Deterministic ring seed (not Math.random) so repeated computes for the
+    // same structure are identical — no flicker if width jitter forces a recompute.
+    const simData: SimNode[] = nodes.map((n, i) => {
+      const a = (i / nodes.length) * Math.PI * 2
+      return {
+        ...n,
+        x: n.x ?? cx + Math.cos(a) * 70,
+        y: n.y ?? cy + Math.sin(a) * 70,
+      }
+    })
 
-    // Map node ids to their array index for d3-force link resolution
     const nodeIndex = new Map(simData.map((n, i) => [n.id, i]))
     const linkData = edges
       .map(e => ({
         source: nodeIndex.get(e.source) ?? -1,
         target: nodeIndex.get(e.target) ?? -1,
-        weight: e.weight,
       }))
       .filter(l => l.source >= 0 && l.target >= 0)
 
     const sim = forceSimulation(simData as any)
       .force('link', forceLink(linkData).distance(90).strength(0.4))
       .force('charge', forceManyBody().strength(-220))
-      .force('center', forceCenter(width / 2, height / 2))
+      .force('center', forceCenter(cx, cy))
       .force('collision', forceCollide(28))
-      .alphaDecay(0.025)
-      .on('tick', () => {
-        if (sim.alpha() < 0.15) {
-          setSimNodes([...simData] as SimNode[])
-        }
-      })
-      .on('end', () => {
-        setSimNodes([...simData] as SimNode[])
-      })
+      .stop() // we drive ticks ourselves — no async timer
 
-    simulationRef.current = sim
+    for (let i = 0; i < TICKS; i++) sim.tick()
 
-    return () => {
-      sim.stop()
-    }
-    // Re-run ONLY when the graph structure changes — NOT on width/height.
-    // The canvas size is measured via a ResizeObserver, which can jitter every
-    // frame inside a CSS-columns masonry; restarting the sim on each jitter would
-    // reset alpha before it ever converges, so `simNodes` would stay empty and the
-    // graph would render nothing (while pinning the main thread). width/height are
-    // still read at creation for initial centering; the widget's fit-to-view
-    // re-centers the result, so a slightly stale center is harmless.
-  }, [nodes.length, edges.length])  // eslint-disable-line react-hooks/exhaustive-deps
-
-  return simNodes
+    return simData
+    // width/height intentionally excluded — see doc comment.
+  }, [structureKey]) // eslint-disable-line react-hooks/exhaustive-deps
 }
