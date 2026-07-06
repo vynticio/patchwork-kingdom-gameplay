@@ -90,7 +90,7 @@ export function Dashboard() {
         {/* Structural Patch Chain DAG */}
         <div className="mt-6">
           <div className="font-mono text-xs text-ink-400 uppercase tracking-widest mb-3">
-            Structural Patch Chain
+            {t('patch_chain_heading')}
           </div>
           <div className="bg-ink-900 border border-ink-700 p-4 overflow-x-auto">
             <PatchChain />

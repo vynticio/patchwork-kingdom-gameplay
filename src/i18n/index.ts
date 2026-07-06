@@ -315,6 +315,17 @@ const translations = {
     entity_dossier_label: 'Track record',
     entity_dossier_with: 'with',
     entity_dossier_against: 'against',
+
+    // Patch chain evidence board
+    patch_chain_heading: 'Structural Patch Chain',
+    patch_chain_aria: 'Structural patch dependency chain',
+    patch_chain_legend_catalyst: 'Catalyst pin',
+    patch_chain_legend_active: 'Active file',
+    patch_chain_legend_pending: 'Pending file',
+    patch_chain_legend_confirmed: 'Confirmed chain',
+    patch_chain_legend_potential: 'Potential chain',
+    patch_chain_catalyst_open: 'Open catalyst dossier: {title}',
+    patch_chain_close: 'Close',
   },
   he: {
     // App
@@ -630,6 +641,17 @@ const translations = {
     entity_dossier_label: 'רקורד',
     entity_dossier_with: 'עם',
     entity_dossier_against: 'נגד',
+
+    // Patch chain evidence board
+    patch_chain_heading: 'שרשרת הטלאים המבנית',
+    patch_chain_aria: 'שרשרת התלות של הטלאים המבניים',
+    patch_chain_legend_catalyst: 'סיכת זרז',
+    patch_chain_legend_active: 'תיק פעיל',
+    patch_chain_legend_pending: 'תיק ממתין',
+    patch_chain_legend_confirmed: 'שרשרת מאושרת',
+    patch_chain_legend_potential: 'שרשרת אפשרית',
+    patch_chain_catalyst_open: 'פתח/י תיק זרז: {title}',
+    patch_chain_close: 'סגור',
   },
 } as const;
 

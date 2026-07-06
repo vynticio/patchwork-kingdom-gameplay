@@ -83,9 +83,15 @@ function tornCardPath(w: number, h: number): string {
 const CARD_PATH = tornCardPath(BOX_W, BOX_H)
 
 export function PatchChain() {
-  const { state, catalystChainNodes, loc } = useGame()
+  const { state, catalystChainNodes, loc, t } = useGame()
+  const isRtl = state.language === 'he'
   const activePatchIds = new Set(state.activePatchIds)
   const [selectedCatalystId, setSelectedCatalystId] = useState<string | null>(null)
+
+  // In RTL, mirror each era's column index so era 0 sits on the RIGHT and later eras
+  // flow leftward. Every patch/catalyst/header/seam x derives from this, so the whole
+  // board (boxes, pins, catalyst pills, yarn edges) mirrors together.
+  const colXOf = (col: number) => (isRtl ? ERA_ORDER_ALL.length - 1 - col : col)
 
   // Group patches by era in display order
   const byEra: Record<string, string[]> = {}
@@ -111,7 +117,7 @@ export function PatchChain() {
   const colHeights: number[] = []
   ERA_ORDER_ALL.forEach((eraId, col) => {
     const patches = byEra[eraId] ?? []
-    const x = PAD + col * COL_W
+    const x = PAD + colXOf(col) * COL_W
     let yCursor = PAD + 44
     patches.forEach(pid => {
       const anchoredCats = catalystsByAnchorPatch[pid] ?? []
@@ -129,15 +135,16 @@ export function PatchChain() {
   const svgW = PAD * 2 + ERA_ORDER_ALL.length * COL_W
 
   return (
-    <div>
+    <div dir={isRtl ? 'rtl' : 'ltr'}>
       {/* The evidence-board SVG — shown at every size. On phones it overflows its container and
-          scrolls horizontally (drag sideways through the eras); on desktop it fits. */}
+          scrolls horizontally (drag sideways through the eras); on desktop it fits. In RTL the
+          dir on this scroll container puts the scroll origin on the right (era 0 shown first). */}
       <div className="pk-corkboard overflow-x-auto p-3" style={{ WebkitOverflowScrolling: 'touch' }}>
         <svg
           width={svgW}
           height={svgH}
           style={{ fontFamily: 'IBM Plex Mono, monospace', display: 'block' }}
-          aria-label="Structural patch dependency chain"
+          aria-label={t('patch_chain_aria')}
         >
           <defs>
             <filter id="cardShadow" x="-30%" y="-30%" width="160%" height="160%">
@@ -150,7 +157,7 @@ export function PatchChain() {
             const meta = eraMeta[eraId]
             const accent = meta?.visualIdentity.accentColor ?? '#94a3b8'
             const rot = col % 2 === 0 ? -2 : 2
-            const cx = PAD + col * COL_W + BOX_W / 2
+            const cx = PAD + colXOf(col) * COL_W + BOX_W / 2
             const cy = PAD + 6
             return (
               <g key={eraId} transform={`translate(${cx},${cy}) rotate(${rot})`}>
@@ -167,9 +174,9 @@ export function PatchChain() {
           {ERA_ORDER_ALL.map((_, col) => col > 0 && (
             <line
               key={`sep-${col}`}
-              x1={PAD + col * COL_W - 8}
+              x1={PAD + colXOf(col) * COL_W - 8}
               y1={PAD + 20}
-              x2={PAD + col * COL_W - 8}
+              x2={PAD + colXOf(col) * COL_W - 8}
               y2={svgH - PAD}
               stroke="#000000"
               strokeOpacity={0.3}
@@ -264,7 +271,7 @@ export function PatchChain() {
                 style={{ cursor: isEncountered ? 'pointer' : 'default' }}
                 tabIndex={isEncountered ? 0 : undefined}
                 role={isEncountered ? 'button' : undefined}
-                aria-label={isEncountered ? `Open catalyst dossier: ${shortCatalystLabel(cat.titleEn)}` : undefined}
+                aria-label={isEncountered ? t('patch_chain_catalyst_open', { title: shortCatalystLabel(cat.titleEn) }) : undefined}
                 onClick={() => isEncountered && setSelectedCatalystId(isSelected ? null : cat.id)}
                 onKeyDown={e => {
                   if (isEncountered && (e.key === 'Enter' || e.key === ' ')) {
