@@ -68,8 +68,14 @@ export function useForceSimulation(
     return () => {
       sim.stop()
     }
-    // Re-run only when node/edge count changes or viewport changes
-  }, [nodes.length, edges.length, width, height])  // eslint-disable-line react-hooks/exhaustive-deps
+    // Re-run ONLY when the graph structure changes — NOT on width/height.
+    // The canvas size is measured via a ResizeObserver, which can jitter every
+    // frame inside a CSS-columns masonry; restarting the sim on each jitter would
+    // reset alpha before it ever converges, so `simNodes` would stay empty and the
+    // graph would render nothing (while pinning the main thread). width/height are
+    // still read at creation for initial centering; the widget's fit-to-view
+    // re-centers the result, so a slightly stale center is harmless.
+  }, [nodes.length, edges.length])  // eslint-disable-line react-hooks/exhaustive-deps
 
   return simNodes
 }

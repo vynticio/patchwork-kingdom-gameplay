@@ -77,8 +77,10 @@ export function Dashboard() {
           )}
         </div>
 
-        {/* Widget grid — one card per row on phones, auto-filled multi-column from sm up. */}
-        <div className="grid gap-3 auto-rows-[160px] grid-cols-1 sm:[grid-template-columns:repeat(auto-fill,minmax(280px,1fr))]">
+        {/* Widget masonry — uniform-width cards, natural heights, packed with no overlap.
+            One column on phones, more as width allows. Each card is break-inside-avoid so it
+            never splits across a column or covers a neighbour as widgets are added. */}
+        <div className="columns-1 sm:columns-2 xl:columns-3 gap-3">
           {metricWidget && (
             <MetricPanelWithPatches metricWidget={metricWidget} patchWidgets={patchWidgets} />
           )}

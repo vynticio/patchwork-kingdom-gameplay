@@ -9,11 +9,12 @@ import { EntityGraphWidget } from './EntityGraphWidget'
 import { OrgCardWidget } from './OrgCardWidget'
 import { widgetHasWalkthrough } from '../../utils/widgetWalkthrough'
 
-const sizeClasses: Record<string, string> = {
-  small: 'col-span-1 row-span-1',
-  medium: 'col-span-1 row-span-2',
-  // One column on phones (each card its own row); two columns from sm up.
-  large: 'col-span-1 sm:col-span-2 row-span-2',
+// Masonry: uniform-width cards with a fixed height per size class. break-inside-avoid + mb keep
+// each card whole within its column so no card ever overlaps another as the board fills in.
+const heightClasses: Record<string, string> = {
+  small: 'h-[168px]',
+  medium: 'h-[320px]',
+  large: 'h-[320px]',
 }
 
 const sourceColors: Record<string, string> = {
@@ -31,7 +32,7 @@ export function WidgetCard({ widget }: { widget: DashboardWidget }) {
 
   return (
     <div
-      className={`${sizeClasses[widget.size]} bg-ink-900 border flex flex-col overflow-hidden`}
+      className={`${heightClasses[widget.size] ?? 'h-[168px]'} break-inside-avoid mb-3 bg-ink-900 border flex flex-col overflow-hidden`}
       style={{ borderColor: accentColor + '40' }}
     >
       {/* Widget header */}

@@ -30,16 +30,13 @@ export function MetricPanelWithPatches({ metricWidget, patchWidgets }: {
       return next
     })
   }
-  // Reserve one extra row-span per expanded patch, a fraction of a row per collapsed one,
-  // so the grid track grows with content instead of clipping it (grid rows otherwise fixed height).
-  const rowSpan = Math.ceil(
-    2 + patchWidgets.reduce((sum, w) => sum + (expandedIds.has(w.id) ? 2 : 0.5), 0)
-  )
-
+  // Masonry card: height follows its content (metric rows + expandable patch cards). No fixed
+  // grid-row span, so expanding a patch simply grows the card and the column reflows — it can
+  // never overflow a fixed track and cover the card below it.
   return (
     <div
-      className="col-span-1 bg-ink-900 border flex flex-col self-start"
-      style={{ borderColor: ACCENT + '40', gridRow: `span ${rowSpan}` }}
+      className="break-inside-avoid mb-3 bg-ink-900 border flex flex-col"
+      style={{ borderColor: ACCENT + '40' }}
     >
       <div
         className="px-3 py-2 flex items-center gap-2 border-b flex-shrink-0"
