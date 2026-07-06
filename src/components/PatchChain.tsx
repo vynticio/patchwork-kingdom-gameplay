@@ -371,23 +371,23 @@ export function PatchChain() {
       <div className="flex flex-wrap gap-4 mt-3 px-1">
         <div className="flex items-center gap-1.5">
           <span className="inline-block w-2.5 h-2.5 rounded-full bg-violet-500" style={{ boxShadow: '0 0 4px rgba(167,139,250,0.8)' }} />
-          <span className="font-mono text-[11px] text-ink-300 uppercase tracking-wide">Catalyst pin</span>
+          <span className="font-mono text-[11px] text-ink-300 uppercase tracking-wide">{t('patch_chain_legend_catalyst')}</span>
         </div>
         <div className="flex items-center gap-1.5">
           <div className="w-3 h-3 border border-rose-500 bg-rose-950/40" />
-          <span className="font-mono text-[11px] text-ink-300 uppercase tracking-wide">Active file</span>
+          <span className="font-mono text-[11px] text-ink-300 uppercase tracking-wide">{t('patch_chain_legend_active')}</span>
         </div>
         <div className="flex items-center gap-1.5">
           <div className="w-3 h-3 border border-dashed border-[#7a5f47] opacity-80" />
-          <span className="font-mono text-[11px] text-ink-300 uppercase tracking-wide">Pending file</span>
+          <span className="font-mono text-[11px] text-ink-300 uppercase tracking-wide">{t('patch_chain_legend_pending')}</span>
         </div>
         <div className="flex items-center gap-2 ms-4">
           <div className="w-6 border-t-2 border-rose-500" />
-          <span className="font-mono text-[11px] text-ink-300 uppercase tracking-wide">Confirmed chain</span>
+          <span className="font-mono text-[11px] text-ink-300 uppercase tracking-wide">{t('patch_chain_legend_confirmed')}</span>
         </div>
         <div className="flex items-center gap-2">
           <div className="w-6 border-t border-dotted border-[#7a5f47]" />
-          <span className="font-mono text-[11px] text-ink-300 uppercase tracking-wide">Potential chain</span>
+          <span className="font-mono text-[11px] text-ink-300 uppercase tracking-wide">{t('patch_chain_legend_potential')}</span>
         </div>
       </div>
 
@@ -402,7 +402,7 @@ export function PatchChain() {
               <button
                 onClick={() => setSelectedCatalystId(null)}
                 className="font-mono text-xs text-ink-400 hover:text-white px-1 flex-shrink-0"
-                aria-label="Close"
+                aria-label={t('patch_chain_close')}
               >
                 ✕
               </button>
