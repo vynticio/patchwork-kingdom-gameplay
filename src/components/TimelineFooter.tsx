@@ -67,19 +67,6 @@ export function TimelineFooter() {
 
       {/* Toolbar row — always visible */}
       <div className="flex items-center gap-2 px-3 py-1.5">
-        {/* Metrics button */}
-        <button
-          onClick={() => actions.toggleMiniDashboard()}
-          className={`flex items-center gap-1 font-mono text-[10px] px-2 py-1 border transition-colors ${
-            state.miniDashboardOpen
-              ? 'border-amber-500 text-amber-400 bg-amber-950/40'
-              : 'border-ink-700 text-ink-400 hover:border-amber-500 hover:text-amber-400'
-          }`}
-        >
-          <span>📊</span>
-          <span className="hidden sm:inline">{t('mini_dashboard_toggle')}</span>
-        </button>
-
         {/* Glossary button */}
         <button
           onClick={() => actions.toggleGlossaryPanel()}
