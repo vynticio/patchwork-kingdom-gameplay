@@ -27,8 +27,10 @@ import {
   selectPatchNameById,
   selectMetricTrajectory,
   selectEraDilemmaDocket,
+  selectEraVerdicts,
   type MetricTrajectoryPoint,
   type DocketEntry,
+  type EraVerdictEntry,
   type PatchDetail,
   type EraListItem,
   type TimelineEvent,
@@ -66,6 +68,8 @@ interface GameContextValue {
   patchNameById: Record<string, LS>;
   metricTrajectory: MetricTrajectoryPoint[];
   eraDocket: DocketEntry[];
+  /** The current era's resolved dilemmas as Verdict Dossier case-sheet entries. */
+  eraVerdicts: EraVerdictEntry[];
 
   // Action helpers — call these instead of raw dispatch
   actions: {
@@ -146,6 +150,7 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
     orgsForEra: selectOrgsForCurrentEra(state),
     metricTrajectory: selectMetricTrajectory(state),
     eraDocket: selectEraDilemmaDocket(state),
+    eraVerdicts: selectEraVerdicts(state),
     // Static — derived from game data, no state dependency; stable across renders
     catalystChainNodes: React.useMemo(() => selectCatalystChainNodes(), []),
     patchNameById: React.useMemo(() => selectPatchNameById(), []),

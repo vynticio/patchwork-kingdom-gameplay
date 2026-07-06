@@ -1,4 +1,4 @@
-import type { GameState, LS, EntityNode, EntityEdge, EraEventRef, InstitutionalEntity, RelationType, PartyId, PartyPosition } from '../types';
+import type { GameState, LS, EntityNode, EntityEdge, EraEventRef, InstitutionalEntity, RelationType, PartyId, PartyPosition, WorldComparison } from '../types';
 import type { Era, Dilemma, Player, CatalystEvent } from '../types';
 import { gameData } from '../data/gameData';
 import { institutionalEntities } from '../data/orgs';
@@ -548,6 +548,82 @@ export function selectEraDilemmaDocket(state: GameState): DocketEntry[] {
     entries.push({ key: evt.key, year: evt.year, topic: dilemma.topic, status })
   })
   return entries
+}
+
+// ─── Era Verdicts (Verdict Dossier / ERA_SCORE_BOARD) ─────────────────────────
+
+export interface EraVerdictPosition {
+  partyId: PartyId
+  partyName: LS
+  partyColor: string
+  partyIcon: string
+  optionTitle: LS
+  enacted: boolean
+}
+
+export interface EraVerdictEntry {
+  dilemmaId: string
+  year: number
+  topic: LS
+  enactedOptionTitle: LS
+  /** All four parties' advocated options; empty for gated dilemmas without party_positions. */
+  positions: EraVerdictPosition[]
+  patchId: string
+  patchName: LS
+  penaltyPoints: number
+  modifiers: Record<string, number>
+  worldComparison?: WorldComparison
+}
+
+/**
+ * The current era's RESOLVED dilemmas as filed case-sheet entries for the
+ * Verdict Dossier: each party's position on the record, the enacted option
+ * (the ENACTED stamp target), and the structural debt incurred. A dilemma is
+ * resolved iff its patch is in `state.activePatchIds` — skipped gated dilemmas
+ * never applied their patch, so gated eras can legitimately return [].
+ */
+export function selectEraVerdicts(state: GameState): EraVerdictEntry[] {
+  const eraId = state.eraOrder[state.currentEraIndex]
+  const era = gameData.timeline.eras[eraId]
+  if (!era) return []
+  const active = new Set(state.activePatchIds)
+
+  return Object.values(era.dilemmas)
+    .filter(d => active.has(d.historical_truth_node.structural_debt_generated.patch_id))
+    .sort((a, b) => a.year - b.year)
+    .map(d => {
+      const truth = d.historical_truth_node
+      const debt = truth.structural_debt_generated
+      const positions: EraVerdictPosition[] = d.party_positions
+        ? parties.flatMap(p => {
+            const pos = d.party_positions![p.id]
+            if (!pos) return []
+            const opt = d.options[pos.advocated_option_id]
+            return [{
+              partyId: p.id,
+              partyName: p.name,
+              partyColor: p.color,
+              partyIcon: p.icon,
+              optionTitle: opt?.title ?? { en: pos.advocated_option_id, he: pos.advocated_option_id },
+              enacted: pos.advocated_option_id === truth.historical_choice_id,
+            }]
+          })
+        : []
+      return {
+        dilemmaId: d.id,
+        year: d.year,
+        topic: d.topic,
+        enactedOptionTitle:
+          d.options[truth.historical_choice_id]?.title
+          ?? { en: truth.historical_choice_id, he: truth.historical_choice_id },
+        positions,
+        patchId: debt.patch_id,
+        patchName: debt.patch_name,
+        penaltyPoints: debt.penalty_points,
+        modifiers: debt.metrics_modifiers as Record<string, number>,
+        worldComparison: truth.world_comparison,
+      }
+    })
 }
 
 // ─── Institutional Entities ───────────────────────────────────────────────────

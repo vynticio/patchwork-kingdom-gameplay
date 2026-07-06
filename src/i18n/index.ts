@@ -148,6 +148,23 @@ const translations = {
     play_again: 'Start New Game',
     final_metrics: 'Final System State',
 
+    // Verdict Dossier (ERA_SCORE_BOARD cinematic)
+    verdict_meta: 'CASE FILE · {years} · VERDICT',
+    verdict_title: 'Verdict On Record',
+    verdict_classification: 'Classification',
+    verdict_classification_value: 'STRUCTURAL — PERMANENT',
+    verdict_positions: 'Positions Entered Into The Record',
+    verdict_enacted: 'ENACTED',
+    verdict_enacted_outcome: 'Enacted outcome',
+    verdict_finding: 'Finding',
+    verdict_filed_under: '— filed under Institutional Debt, {patches}',
+    verdict_no_record: 'No positions were entered into the record this era — the case files remain sealed.',
+    verdict_ledger: 'Ledger — Debt Incurred',
+    verdict_penalty_pts: 'penalty −{pts} pts',
+    verdict_standings: 'Standings — The Analysts',
+    verdict_world: 'How Other Nations Chose — The Same Question',
+    verdict_close_file: 'Close File',
+
     // Era cinematic
     cinematic_tap_to_continue: '— tap anywhere to continue —',
     mini_dashboard_toggle: 'Metrics',
@@ -540,6 +557,23 @@ const translations = {
     winner_label: 'אלוף היסטורי',
     play_again: 'התחל משחק חדש',
     final_metrics: 'מצב מערכת סופי',
+
+    // Verdict Dossier (ERA_SCORE_BOARD cinematic)
+    verdict_meta: 'תיק חקירה · {years} · פסק דין',
+    verdict_title: 'פסק דין נרשם',
+    verdict_classification: 'סיווג',
+    verdict_classification_value: 'מבני — קבוע',
+    verdict_positions: 'עמדות שנרשמו בפרוטוקול',
+    verdict_enacted: 'נחקק',
+    verdict_enacted_outcome: 'התוצאה שנחקקה',
+    verdict_finding: 'ממצא',
+    verdict_filed_under: '— תויק תחת חוב מוסדי, {patches}',
+    verdict_no_record: 'לא נרשמו עמדות בפרוטוקול בעידן הזה — תיקי החקירה נותרו חתומים.',
+    verdict_ledger: 'פנקס — חוב שנצבר',
+    verdict_penalty_pts: 'קנס −{pts} נק׳',
+    verdict_standings: 'דירוג — האנליסטים',
+    verdict_world: 'איך מדינות אחרות בחרו — אותה שאלה',
+    verdict_close_file: 'סגור תיק',
 
     // Era cinematic
     cinematic_tap_to_continue: '— הקש כדי להמשיך —',

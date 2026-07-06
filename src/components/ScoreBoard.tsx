@@ -1,71 +1,429 @@
+import type { CSSProperties } from 'react'
 import { useGame } from '../store/GameContext'
 import { Layout } from './Layout'
-import { MetricsPanel } from './MetricsPanel'
+import { ReelFrame } from './cinematic'
+import { eraThemeVars, ERA_THEMES } from '../data/eraThemes'
+import type { EraId } from '../data/gameData'
+import { eraMeta } from '../data/eraMeta'
+import { getMetricConfig } from '../data/metrics'
+import { toRoman } from '../utils/roman'
+import { hideImageContainerOnError } from '../utils/assetPaths'
 
 const RANK_LABELS = ['1st', '2nd', '3rd', '4th']
 
+/** Rubber-stamp red — constant across eras (design handoff §7). */
+const STAMP_RED = '#a3202c'
+
+/** Relative luminance of a `#rrggbb` / `#rgb` hex — decides aged-paper vs theme surface. */
+function isDarkHex(hex: string): boolean {
+  let h = hex.replace('#', '')
+  if (h.length === 3) h = h.split('').map(c => c + c).join('')
+  const n = parseInt(h, 16)
+  const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b < 128
+}
+
+interface PaperStyle {
+  bg: string
+  ink: string
+  muted: string
+  label: string
+  rule: string
+  dashed: string
+}
+
+/** Aged-document sheet palette. Dark-surface eras (Gilded) get the prototype's
+ *  cream paper; light-medium eras keep their own surface as the "paper". */
+function paperFor(surface: string): PaperStyle {
+  if (isDarkHex(surface)) {
+    return {
+      bg: 'linear-gradient(160deg,#ece1c6,#dcceac)',
+      ink: '#2a2016',
+      muted: '#6b5a38',
+      label: '#8a6a3a',
+      rule: '#b7a67e',
+      dashed: '#c3b287',
+    }
+  }
+  return {
+    bg: 'var(--pk-surface)',
+    ink: 'var(--pk-ink)',
+    muted: 'color-mix(in srgb, var(--pk-ink) 62%, transparent)',
+    label: 'color-mix(in srgb, var(--pk-ink) 55%, transparent)',
+    rule: 'color-mix(in srgb, var(--pk-ink) 28%, transparent)',
+    dashed: 'color-mix(in srgb, var(--pk-ink) 22%, transparent)',
+  }
+}
+
+function SheetLabel({ paper, children }: { paper: PaperStyle; children: React.ReactNode }) {
+  return (
+    <div
+      className="font-mono text-[10px] uppercase pb-2"
+      style={{ letterSpacing: '.26em', color: paper.label, borderBottom: `1px solid ${paper.rule}` }}
+    >
+      {children}
+    </div>
+  )
+}
+
+function EnactedStamp({ label }: { label: string }) {
+  return (
+    <div
+      className="absolute font-bold pointer-events-none"
+      style={{
+        insetInlineEnd: 2,
+        top: -14,
+        fontFamily: 'var(--pk-font-display)',
+        fontSize: 15,
+        color: STAMP_RED,
+        border: `3px double ${STAMP_RED}`,
+        padding: '1px 10px',
+        borderRadius: 3,
+        transform: 'rotate(-9deg)',
+        opacity: 0.92,
+      }}
+    >
+      {label}
+    </div>
+  )
+}
+
 export function ScoreBoard() {
-  const { dispatch, t, loc, currentEra, sortedPlayers, isLastEra } = useGame()
+  const { state, dispatch, t, loc, currentEra, sortedPlayers, isLastEra, eraVerdicts } = useGame()
 
   // Scores can be negative (the addPoints floor was removed). Clamp ONLY the bar geometry —
   // both here and at the width numerator below — the raw score TEXT (line ~49) must stay
   // truthful and show real negative values. Don't remove these clamps; don't clamp the text.
   const maxScore = Math.max(0, sortedPlayers[0]?.score ?? 1)
 
+  const theme = ERA_THEMES[currentEra.id as EraId] ?? ERA_THEMES.E_GILDED
+  const paper = paperFor(theme.surface)
+  const dir = state.language === 'he' ? 'rtl' : 'ltr'
+  const meta = eraMeta[currentEra.id]
+  const heroPath = meta?.media.heroImagePath
+
+  // Finding: era theme_description — era-level, already seen at ERA_INTRO, zero
+  // spoiler risk; reads as the era's closing verdict.
+  const finding = loc(currentEra.theme_description)
+  const filedPatches = eraVerdicts.map(v => v.patchId).join(', ')
+
+  // World comparison: the LAST resolved dilemma of the era that carries one
+  // (scope call — full per-dilemma panels already appeared at DILEMMA_REVEAL).
+  const worldComparison = [...eraVerdicts].reverse().find(v => v.worldComparison)?.worldComparison
+
+  const sheetBase: CSSProperties = {
+    background: paper.bg,
+    color: paper.ink,
+    borderRadius: 'var(--pk-radius, 0px)',
+    boxShadow: '0 20px 40px -12px rgba(0,0,0,.55)',
+  }
+
   return (
     <Layout>
-      <div className="max-w-2xl mx-auto px-4 py-8">
-        <div className="mb-8 text-center">
-          <div className="font-mono text-xs text-ink-400 uppercase tracking-widest mb-2">
-            {t('era_complete')}
-          </div>
-          <h1 className="font-mono text-3xl font-bold text-white">{loc(currentEra.name)}</h1>
-          <div className="font-mono text-amber-600 text-sm mt-1">{currentEra.years}</div>
-        </div>
+      <div
+        dir={dir}
+        className="min-h-full"
+        style={{
+          ...eraThemeVars(currentEra.id),
+          background: 'var(--pk-bg)',
+          color: 'var(--pk-ink)',
+          fontFamily: 'var(--pk-font-body)',
+        }}
+      >
+        <ReelFrame
+          reelNumeral={toRoman(state.currentEraIndex + 1)}
+          meta={t('verdict_meta', { years: currentEra.years })}
+          accentColor={theme.accent2 ?? theme.accent}
+          className="min-h-full"
+        >
+          {/* Dossier felt wash under the sheets */}
+          <div
+            aria-hidden
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              background:
+                'radial-gradient(ellipse at 20% 12%, rgba(120,90,50,.10), transparent 55%), radial-gradient(ellipse at 85% 85%, rgba(80,40,30,.09), transparent 50%)',
+            }}
+          />
 
-        <div className="bg-ink-900 border border-ink-700 p-6 mb-4">
-          <div className="font-mono text-xs text-ink-400 uppercase tracking-widest mb-5">
-            {t('scoreboard_title')}
-          </div>
-          <div className="space-y-4">
-            {sortedPlayers.map((player, i) => (
-              <div key={player.id} className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                <span className="font-mono text-xs text-ink-500 w-6">{RANK_LABELS[i]}</span>
-                <div className="w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ backgroundColor: player.color }} />
-                <span className="font-mono text-sm text-ink-200 flex-1 min-w-0 truncate">{player.name}</span>
-                {/* Bar + terms: their own full-width line on phones, inline from sm: up */}
-                <div className="basis-full order-last flex items-center gap-3 sm:basis-0 sm:flex-1 sm:order-none">
-                  <div className="flex-1 bg-ink-800 h-2 rounded-full overflow-hidden">
+          <div className="relative max-w-4xl mx-auto px-4 pt-14 pb-14 sm:px-6">
+            {/* ── Case-file header ─────────────────────────────────────────── */}
+            <div className="flex flex-wrap items-start justify-between gap-3 mb-7 animate-pk-up">
+              <div>
+                <div
+                  className="font-mono text-[11px] uppercase"
+                  style={{ letterSpacing: '.34em', color: 'var(--pk-accent2, var(--pk-accent))' }}
+                >
+                  {t('era_complete')}
+                </div>
+                <div
+                  className="font-bold mt-1.5"
+                  style={{ fontFamily: 'var(--pk-font-display)', fontSize: 'clamp(24px, 4.5vw, 32px)', color: 'var(--pk-ink)' }}
+                >
+                  {t('verdict_title')}
+                </div>
+                <div className="font-mono text-xs mt-1" style={{ color: 'color-mix(in srgb, var(--pk-ink) 60%, transparent)' }}>
+                  {loc(currentEra.name)} · {currentEra.years}
+                </div>
+              </div>
+              <div className="text-end font-mono text-[10px] uppercase" style={{ letterSpacing: '.2em', lineHeight: 1.9 }}>
+                <span style={{ color: 'color-mix(in srgb, var(--pk-ink) 55%, transparent)' }}>{t('verdict_classification')}</span>
+                <br />
+                <span style={{ color: 'var(--pk-danger)' }}>{t('verdict_classification_value')}</span>
+              </div>
+            </div>
+
+            {/* ── Filed sheets: positions + finding | pinned photo + ledger ── */}
+            <div className="flex flex-col lg:flex-row gap-6 mb-8">
+              {/* Main case sheet */}
+              <div
+                className="flex-1 p-6 sm:p-7"
+                style={{ ...sheetBase, transform: 'rotate(-.5deg)' }}
+              >
+                <SheetLabel paper={paper}>{t('verdict_positions')}</SheetLabel>
+
+                {eraVerdicts.length === 0 && (
+                  <p className="font-mono text-xs mt-4 leading-relaxed" style={{ color: paper.muted }}>
+                    {t('verdict_no_record')}
+                  </p>
+                )}
+
+                {eraVerdicts.map(v => (
+                  <div key={v.dilemmaId} className="mt-4">
                     <div
-                      className="h-full rounded-full transition-all duration-700"
+                      className="font-bold text-sm"
+                      style={{ fontFamily: 'var(--pk-font-display)', color: paper.ink }}
+                    >
+                      № {v.year} — {loc(v.topic)}
+                    </div>
+                    <div className="flex flex-col mt-1">
+                      {v.positions.length > 0 ? (
+                        v.positions.map(pos =>
+                          pos.enacted ? (
+                            <div
+                              key={pos.partyId}
+                              className="relative flex flex-wrap gap-x-2.5 gap-y-0.5 items-baseline px-2 py-2.5 -mx-2 my-0.5"
+                              style={{ background: 'rgba(180,40,50,.08)', borderBottom: `1px dashed ${paper.dashed}` }}
+                            >
+                              <span className="text-[13px] font-bold flex-1 min-w-[10ch]">
+                                {pos.partyIcon} {loc(pos.partyName)}
+                              </span>
+                              <span className="text-xs font-semibold" style={{ color: paper.ink }}>
+                                → {loc(pos.optionTitle)}
+                              </span>
+                              <EnactedStamp label={t('verdict_enacted')} />
+                            </div>
+                          ) : (
+                            <div
+                              key={pos.partyId}
+                              className="flex flex-wrap gap-x-2.5 gap-y-0.5 items-baseline py-2"
+                              style={{ borderBottom: `1px dashed ${paper.dashed}` }}
+                            >
+                              <span className="text-[13px] font-semibold flex-1 min-w-[10ch]">
+                                {pos.partyIcon} {loc(pos.partyName)}
+                              </span>
+                              <span className="text-xs" style={{ color: paper.muted }}>
+                                → {loc(pos.optionTitle)}
+                              </span>
+                            </div>
+                          )
+                        )
+                      ) : (
+                        <div
+                          className="relative flex flex-wrap gap-x-2.5 gap-y-0.5 items-baseline px-2 py-2.5 -mx-2 my-0.5"
+                          style={{ background: 'rgba(180,40,50,.08)', borderBottom: `1px dashed ${paper.dashed}` }}
+                        >
+                          <span className="text-[13px] font-bold flex-1 min-w-[10ch]" style={{ color: paper.muted }}>
+                            {t('verdict_enacted_outcome')}
+                          </span>
+                          <span className="text-xs font-semibold">→ {loc(v.enactedOptionTitle)}</span>
+                          <EnactedStamp label={t('verdict_enacted')} />
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                ))}
+
+                <div className="mt-6">
+                  <SheetLabel paper={paper}>{t('verdict_finding')}</SheetLabel>
+                  <p className="text-[13px] mt-3 mb-0" style={{ lineHeight: 1.9, color: paper.ink }}>
+                    {finding}
+                  </p>
+                  {filedPatches && (
+                    <div
+                      className="mt-4 text-[13px] italic"
+                      style={{ fontFamily: 'var(--pk-font-display)', color: paper.muted }}
+                    >
+                      {t('verdict_filed_under', { patches: filedPatches })}
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* Side column: pinned photo + debt ledger */}
+              <div className="lg:w-72 flex flex-col gap-5">
+                {heroPath && (
+                  <div className="relative" style={{ transform: 'rotate(2deg)' }}>
+                    {/* Tape */}
+                    <div
+                      aria-hidden
+                      className="absolute -top-2.5 left-1/2 w-[70px] h-5 z-10"
                       style={{
-                        width: `${maxScore > 0 ? (Math.max(0, player.score) / maxScore) * 100 : 0}%`,
-                        backgroundColor: player.color,
+                        transform: 'translateX(-50%) rotate(-2deg)',
+                        background: 'rgba(201,164,95,.35)',
+                        border: '1px solid rgba(201,164,95,.4)',
                       }}
                     />
+                    <div style={{ border: '6px solid #efe6d0', boxShadow: '0 14px 30px -10px rgba(0,0,0,.7)' }}>
+                      <img
+                        src={heroPath}
+                        alt={loc(meta.media.heroImageAlt)}
+                        className="w-full h-[140px] object-cover block"
+                        style={{ filter: theme.heroFilter ?? 'sepia(.5) contrast(1.05) brightness(.9)' }}
+                        onError={hideImageContainerOnError}
+                      />
+                      <div
+                        className="text-[10px] italic px-2 py-1.5"
+                        style={{ background: '#efe6d0', color: '#4a3a22', fontFamily: 'var(--pk-font-display)' }}
+                      >
+                        {loc(meta.media.heroImageAlt)}
+                      </div>
+                    </div>
                   </div>
-                  <span className="font-mono text-xs text-amber-600 whitespace-nowrap">
-                    {Object.keys(player.termStates).length} {t('glossary_terms_collected')}
-                  </span>
-                </div>
-                <span className="font-mono text-sm font-bold" style={{ color: player.color }}>
-                  {player.score}
-                </span>
+                )}
+
+                {eraVerdicts.length > 0 && (
+                  <div
+                    className="p-4"
+                    style={{ ...sheetBase, transform: 'rotate(-1.5deg)' }}
+                  >
+                    <div
+                      className="font-mono text-[10px] uppercase font-semibold"
+                      style={{ letterSpacing: '.2em', color: STAMP_RED }}
+                    >
+                      ⚠ {t('verdict_ledger')}
+                    </div>
+                    <div className="flex flex-col gap-3.5 mt-3">
+                      {eraVerdicts.map(v => (
+                        <div key={v.patchId}>
+                          <div className="flex items-baseline justify-between gap-2">
+                            <span className="text-[13px] font-bold" style={{ fontFamily: 'var(--pk-font-display)' }}>
+                              {loc(v.patchName)}
+                            </span>
+                            <span className="font-mono text-[10px] whitespace-nowrap" style={{ color: STAMP_RED }}>
+                              {t('verdict_penalty_pts', { pts: v.penaltyPoints })}
+                            </span>
+                          </div>
+                          <div className="flex flex-col gap-1 mt-1.5">
+                            {Object.entries(v.modifiers).map(([k, val]) => {
+                              const cfg = getMetricConfig(k)
+                              return (
+                                <div key={k} className="flex justify-between font-mono text-[12px]">
+                                  <span style={{ color: paper.muted }}>{cfg ? loc(cfg.label) : k.replace(/_/g, ' ')}</span>
+                                  <span className="font-bold" style={{ color: val > 0 ? STAMP_RED : paper.muted }}>
+                                    {val > 0 ? `+${val}` : val}
+                                  </span>
+                                </div>
+                              )
+                            })}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
-            ))}
+            </div>
+
+            {/* ── Standings — the analysts' dossier table ─────────────────── */}
+            <div
+              className="p-6 sm:p-7 mb-8"
+              style={{ ...sheetBase, transform: 'rotate(.4deg)' }}
+            >
+              <SheetLabel paper={paper}>{t('verdict_standings')}</SheetLabel>
+              <div className="flex flex-col gap-4 mt-4">
+                {sortedPlayers.map((player, i) => (
+                  <div key={player.id} className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                    <span className="font-mono text-xs w-6" style={{ color: paper.muted }}>{RANK_LABELS[i]}</span>
+                    <div
+                      className="w-2.5 h-2.5 rounded-full flex-shrink-0"
+                      style={{ backgroundColor: player.color, boxShadow: `0 0 6px ${player.color}` }}
+                    />
+                    <span className="font-mono text-sm flex-1 min-w-0 truncate" style={{ color: paper.ink }}>
+                      {player.name}
+                    </span>
+                    {/* Bar + terms: their own full-width line on phones, inline from sm: up */}
+                    <div className="basis-full order-last flex items-center gap-3 sm:basis-0 sm:flex-1 sm:order-none">
+                      <div
+                        className="flex-1 h-2 rounded-full overflow-hidden"
+                        style={{ background: 'rgba(0,0,0,.14)', border: `1px solid ${paper.dashed}` }}
+                      >
+                        <div
+                          className="h-full rounded-full transition-all duration-700"
+                          style={{
+                            width: `${maxScore > 0 ? (Math.max(0, player.score) / maxScore) * 100 : 0}%`,
+                            backgroundColor: player.color,
+                          }}
+                        />
+                      </div>
+                      <span className="font-mono text-xs whitespace-nowrap" style={{ color: paper.label }}>
+                        {Object.keys(player.termStates).length} {t('glossary_terms_collected')}
+                      </span>
+                    </div>
+                    <span className="font-mono text-sm font-bold" style={{ color: player.color }}>
+                      {player.score}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* ── How Other Nations Chose (last resolved dilemma's panel) ─── */}
+            {worldComparison && (
+              <div className="mb-8">
+                <div
+                  className="font-mono text-[11px] uppercase mb-3"
+                  style={{ letterSpacing: '.28em', color: 'var(--pk-accent2, var(--pk-accent))' }}
+                >
+                  ◈ {t('verdict_world')}
+                </div>
+                <div className="flex flex-col sm:flex-row gap-4">
+                  {worldComparison.entries.map((entry, i) => (
+                    <div
+                      key={i}
+                      className="flex-1 p-4"
+                      style={{ ...sheetBase, transform: `rotate(${i % 2 === 0 ? -0.5 : 0.6}deg)` }}
+                    >
+                      <div className="flex justify-between items-baseline gap-2">
+                        <span className="font-bold text-[15px]" style={{ fontFamily: 'var(--pk-font-display)' }}>
+                          {entry.country_flag} {loc(entry.country_name)}
+                        </span>
+                        <span className="font-mono text-[10px]" style={{ color: paper.label }}>{entry.years}</span>
+                      </div>
+                      <div className="text-xs mt-1.5" style={{ lineHeight: 1.55, color: paper.muted }}>
+                        {loc(entry.outcome_summary)}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* ── Close File · Advance ────────────────────────────────────── */}
+            <button
+              onClick={() => dispatch({ type: 'NEXT_ERA' })}
+              className="w-full font-mono font-bold text-[13px] uppercase py-4 transition-opacity hover:opacity-85"
+              style={{
+                background: 'var(--pk-accent)',
+                color: 'var(--pk-bg)',
+                letterSpacing: '.24em',
+                borderRadius: 'var(--pk-radius, 0px)',
+              }}
+            >
+              {t('verdict_close_file')} · {isLastEra ? t('game_over_title') : t('next_era')} →
+            </button>
           </div>
-        </div>
-
-        <div className="mb-4">
-          <MetricsPanel />
-        </div>
-
-        <button
-          onClick={() => dispatch({ type: 'NEXT_ERA' })}
-          className="w-full bg-amber-500 hover:bg-amber-400 text-ink-950 font-mono font-bold py-3 tracking-wider uppercase transition-colors"
-        >
-          {isLastEra ? t('game_over_title') : t('next_era')} →
-        </button>
+        </ReelFrame>
       </div>
     </Layout>
   )
