@@ -5,6 +5,7 @@ import { SCENE_DATA } from '../remotion/sceneData';
 import { SCENE_CONFIGS } from '../remotion/sceneConfig';
 import { toRoman } from '../utils/roman';
 import { ChapterPlate } from './ChapterPlate';
+import { ReelFrame } from './cinematic';
 
 export function EraIntro() {
   const { state, dispatch, t, loc, currentEra, actions } = useGame();
@@ -23,94 +24,40 @@ export function EraIntro() {
     const filmYear = currentEra.years.match(/\d{4}/)?.[0] ?? '';
 
     return (
-      <div
+      <ReelFrame
         dir={dir}
-        className="relative min-h-screen overflow-hidden cursor-pointer select-none pk-scene-frame"
+        className="min-h-screen overflow-hidden cursor-pointer select-none pk-scene-frame"
         onClick={() => setCinematicDone(true)}
         style={{ backgroundColor: hasScene ? 'transparent' : sceneCfg.skyColor }}
+        reelNumeral={toRoman(state.currentEraIndex + 1)}
+        accentColor={accent}
+        metaColor="#9c8f76"
+        meta={
+          <span dir="ltr" style={{ unicodeBidi: 'isolate' }}>
+            {filmYear} / 24fps · LIVE
+          </span>
+        }
+        backdrop={
+          <>
+            {/* Era color wash */}
+            <div
+              className="absolute inset-0"
+              style={{
+                background: accent,
+                mixBlendMode: 'overlay',
+                opacity: 0.22,
+                pointerEvents: 'none',
+              }}
+            />
+
+            {/* Edge vignette */}
+            <div className="pk-vignette" />
+
+            {/* Letterbox bars */}
+            <div className="pk-letterbox" />
+          </>
+        }
       >
-
-        {/* Era color wash */}
-        <div
-          className="absolute inset-0"
-          style={{
-            background: accent,
-            mixBlendMode: 'overlay',
-            opacity: 0.22,
-            pointerEvents: 'none',
-          }}
-        />
-
-        {/* Edge vignette */}
-        <div className="pk-vignette" />
-
-        {/* Letterbox bars */}
-        <div className="pk-letterbox" />
-
-        {/* Film grain */}
-        <div className="pk-grain" />
-
-        {/* Top chrome bar */}
-        <div
-          style={{
-            position: 'absolute',
-            top: 0,
-            left: 0,
-            right: 0,
-            height: 52,
-            background: 'linear-gradient(180deg,#050403,transparent)',
-            display: 'flex',
-            alignItems: 'flex-start',
-            justifyContent: 'space-between',
-            padding: '16px 22px',
-            pointerEvents: 'none',
-          }}
-        >
-          <span
-            className="font-mono text-[10px]"
-            style={{ letterSpacing: '.34em', color: accent }}
-          >
-            ◈ PATCHWORK KINGDOM — REEL {toRoman(state.currentEraIndex + 1)}
-          </span>
-          <span
-            className="font-mono text-[10px]"
-            style={{ letterSpacing: '.28em', color: '#9c8f76' }}
-          >
-            <span dir="ltr" style={{ unicodeBidi: 'isolate' }}>
-              {filmYear} / 24fps · LIVE
-            </span>
-          </span>
-        </div>
-
-        {/* Corner ticks — viewfinder-style decorative framing, intentionally fixed
-            to the visual (LTR) corners regardless of `dir`. Like a camera/film
-            HUD overlay, this is not text-flow content, so it does not mirror
-            with reading direction. */}
-        <div
-          style={{
-            position: 'absolute', top: 14, left: 14, width: 16, height: 16, opacity: 0.5,
-            borderTop: `1px solid ${accent}`, borderLeft: `1px solid ${accent}`,
-          }}
-        />
-        <div
-          style={{
-            position: 'absolute', top: 14, right: 14, width: 16, height: 16, opacity: 0.5,
-            borderTop: `1px solid ${accent}`, borderRight: `1px solid ${accent}`,
-          }}
-        />
-        <div
-          style={{
-            position: 'absolute', bottom: 14, left: 14, width: 16, height: 16, opacity: 0.5,
-            borderBottom: `1px solid ${accent}`, borderLeft: `1px solid ${accent}`,
-          }}
-        />
-        <div
-          style={{
-            position: 'absolute', bottom: 14, right: 14, width: 16, height: 16, opacity: 0.5,
-            borderBottom: `1px solid ${accent}`, borderRight: `1px solid ${accent}`,
-          }}
-        />
-
         {/* Title block */}
         <div
           style={{
@@ -177,7 +124,7 @@ export function EraIntro() {
             ▸ {t('cinematic_tap_to_continue')}
           </div>
         </div>
-      </div>
+      </ReelFrame>
     );
   }
 
