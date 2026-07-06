@@ -25,6 +25,12 @@ import { FilmGrain } from './FilmGrain'
 export interface ReelFrameProps extends HTMLAttributes<HTMLDivElement> {
   /** Roman numeral (or other label) shown after "REEL" in the top bar. */
   reelNumeral: string
+  /**
+   * Optional override for the bar suffix. When set, the bar reads
+   * `◈ PATCHWORK KINGDOM — {barLabel}` instead of `… — REEL {reelNumeral}`
+   * (the start screen uses "TITLE REEL" per the prototype).
+   */
+  barLabel?: string
   /** Meta text for the end side of the top bar, e.g. "1875 / 24fps / SEPIA". */
   meta?: ReactNode
   /** Chrome accent (reel bar text + corner marks). Defaults to reel gold. */
@@ -45,6 +51,7 @@ const CORNER_BASE: CSSProperties = {
 
 export function ReelFrame({
   reelNumeral,
+  barLabel,
   meta,
   accentColor = '#c9a45f',
   metaColor = '#8a6f3f',
@@ -81,7 +88,7 @@ export function ReelFrame({
           className="font-mono text-[10px]"
           style={{ letterSpacing: '.34em', color: accentColor }}
         >
-          ◈ PATCHWORK KINGDOM — REEL {reelNumeral}
+          ◈ PATCHWORK KINGDOM — {barLabel ?? `REEL ${reelNumeral}`}
         </span>
         {meta != null && (
           <span

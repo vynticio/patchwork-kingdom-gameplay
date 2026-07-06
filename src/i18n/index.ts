@@ -17,6 +17,16 @@ const translations = {
     setup_add_player: '+ Add Player',
     setup_remove_player: 'Remove',
     start_game: 'Enter the First Era →',
+    setup_how_title: 'How A Round Works',
+    setup_step_1_title: 'Choose a historical party',
+    setup_step_1_body: 'Take on the interests of Labor, Medicine, Industry, or Public Health for the dilemma at hand.',
+    setup_step_2_title: 'Predict what it advocated',
+    setup_step_2_body: 'Reason through your party\'s logic and vote on the position it actually took — then stake your confidence.',
+    setup_step_3_title: 'The record reveals itself',
+    setup_step_3_body: 'History resolves unconditionally. A structural patch is filed, the debt compounds, and the board grows.',
+    setup_hotseat_label: 'HOT-SEAT · 1–3 PLAYERS',
+    setup_pass_hint: 'Every player plays every dilemma. Pass the device when it\'s the next player\'s turn — the screen tells you whose seat it is.',
+    setup_reel_footnote: 'Reel I · The Gilded Age · 1875 awaits',
 
     // Era Intro
     era_label: 'Era',
@@ -343,6 +353,16 @@ const translations = {
     setup_add_player: '+ הוסף שחקן',
     setup_remove_player: 'הסר',
     start_game: 'פתח את העידן →',
+    setup_how_title: 'איך עובד סיבוב',
+    setup_step_1_title: 'בחרו סיעה היסטורית',
+    setup_step_1_body: 'קחו על עצמכם את האינטרסים של העבודה, הרפואה, התעשייה או בריאות הציבור בדילמה שעל הפרק.',
+    setup_step_2_title: 'נבאו במה היא דגלה',
+    setup_step_2_body: 'חשבו דרך ההיגיון של הסיעה שלכם והצביעו על העמדה שהיא באמת נקטה — ואז המרו על מידת הביטחון שלכם.',
+    setup_step_3_title: 'הרשומה נחשפת מעצמה',
+    setup_step_3_body: 'ההיסטוריה מוכרעת ללא תנאי. טלאי מבני מתויק, החוב מצטבר, והלוח גדל.',
+    setup_hotseat_label: 'הוט-סיט · 1–3 שחקנים',
+    setup_pass_hint: 'כל שחקן משחק בכל דילמה. העבירו את המכשיר כשמגיע תור השחקן הבא — המסך יגיד של מי הכיסא.',
+    setup_reel_footnote: 'סליל I · תור הזהב · 1875 מחכה',
 
     // Era Intro
     era_label: 'עידן',
