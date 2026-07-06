@@ -5,6 +5,16 @@
 * { box-sizing: border-box; }
 body { background-color: #08182d; margin: 0; }
 
+/* Background scroll-lock while a full-screen overlay is open (see useScrollLock).
+   Freezes html/body AND the app's <main> scroll container so only the overlay's
+   own scrollbar is visible — kills the "double scrollbar". overflow:hidden keeps
+   the current scroll position, so the frozen page doesn't jump.
+   `html.pk-scroll-locked main` outranks Tailwind's `.overflow-auto` on specificity,
+   so no !important is needed. */
+html.pk-scroll-locked,
+html.pk-scroll-locked body { overflow: hidden; }
+html.pk-scroll-locked main { overflow: hidden; }
+
 :root {
   --era-accent: #f59e0b;
   --era-accent-dim: #78350f;

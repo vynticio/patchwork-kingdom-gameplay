@@ -62,8 +62,15 @@ export function ReelFrame({
 }: ReelFrameProps) {
   const edge = `1px solid ${accentColor}`
 
+  // overflow-hidden is load-bearing, not cosmetic: the FilmGrain child is sized
+  // `inset:-40%` (oversized so its ken-burns jitter never exposes an edge). Without
+  // a clip here, that ~40% overhang bleeds past the frame and — on the body-scrolled
+  // cinematic screens (min-h-screen: PartyPick, PartyVote, PartyDeduction, DilemmaModal,
+  // PlayerSetup) — inflates the page's scroll height, producing a large dead zone of
+  // empty space (with the fixed backdrop showing through) below the real content.
+  // Clipping the grain to the frame box removes that phantom scroll everywhere.
   return (
-    <div className={className ? `relative ${className}` : 'relative'} {...divProps}>
+    <div className={className ? `relative overflow-hidden ${className}` : 'relative overflow-hidden'} {...divProps}>
       {backdrop}
 
       <FilmGrain />

@@ -27,29 +27,34 @@ export function PartyPick() {
     return (
       <div
         dir={dir}
-        className="fixed inset-0 z-10 flex flex-col items-center justify-center overflow-hidden"
+        // overflow-y-auto (not overflow-hidden) + overscroll-contain: a long player
+        // name or a zoomed-in viewport can still exceed the screen height, so this
+        // scrim must scroll in place rather than silently clipping its content.
+        className="fixed inset-0 z-10 overflow-y-auto overscroll-contain"
         style={{ backgroundColor: 'rgba(6, 4, 2, 0.96)', backdropFilter: 'blur(2px)' }}
       >
         <FilmGrain />
-        <div
-          className="relative font-mono text-[11px] uppercase mb-4"
-          style={{ letterSpacing: '.42em', color: '#c9a45f' }}
-        >
-          {t('pass_device_to')}
+        <div className="relative min-h-full flex flex-col items-center justify-center px-4 py-8">
+          <div
+            className="font-mono text-[11px] uppercase mb-4"
+            style={{ letterSpacing: '.42em', color: '#c9a45f' }}
+          >
+            {t('pass_device_to')}
+          </div>
+          <div
+            className="mb-8 animate-pk-up"
+            style={{ fontFamily: '"Playfair Display", serif', fontWeight: 800, fontSize: 'clamp(30px, 7vw, 46px)', color: currentVoter.color, textShadow: `0 0 34px ${currentVoter.color}55` }}
+          >
+            {currentVoter.name}
+          </div>
+          <button
+            onClick={() => dispatch({ type: 'PASS_CONFIRMED' })}
+            className="font-mono font-bold text-[13px] uppercase px-9 py-3.5"
+            style={{ background: '#f0b23c', color: '#1a1206', letterSpacing: '.22em' }}
+          >
+            {t('pass_ready')}
+          </button>
         </div>
-        <div
-          className="relative mb-8 animate-pk-up"
-          style={{ fontFamily: '"Playfair Display", serif', fontWeight: 800, fontSize: 'clamp(30px, 7vw, 46px)', color: currentVoter.color, textShadow: `0 0 34px ${currentVoter.color}55` }}
-        >
-          {currentVoter.name}
-        </div>
-        <button
-          onClick={() => dispatch({ type: 'PASS_CONFIRMED' })}
-          className="relative font-mono font-bold text-[13px] uppercase px-9 py-3.5"
-          style={{ background: '#f0b23c', color: '#1a1206', letterSpacing: '.22em' }}
-        >
-          {t('pass_ready')}
-        </button>
       </div>
     )
   }

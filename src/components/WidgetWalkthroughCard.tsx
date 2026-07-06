@@ -19,11 +19,14 @@ export function WidgetWalkthroughCard({
   if (!content) return null
 
   return (
-    <div className="bg-ink-900 border border-amber-500 p-6 max-w-xl mx-4 w-full">
-      <div className="font-mono text-xs text-amber-500 uppercase tracking-widest mb-2">
+    // Responsive: full width up to a readable cap, padding/title scale down on phones.
+    // No horizontal margin here — the overlay wrapper already provides the gutter, and
+    // `mx-4 w-full` together would overflow (100% + margins) and spawn a horizontal bar.
+    <div className="bg-ink-900 border border-amber-500 p-4 sm:p-6 w-full max-w-xl">
+      <div className="font-mono text-[11px] sm:text-xs text-amber-500 uppercase tracking-widest mb-2">
         📊 {t('widget_walkthrough_label')}
       </div>
-      <div className="font-mono text-xl font-bold text-white mb-4">{loc(widget.title)}</div>
+      <div className="font-mono text-lg sm:text-xl font-bold text-white mb-4 leading-snug">{loc(widget.title)}</div>
 
       <Section heading={t('widget_why')} body={loc(content.why)} />
       <Section heading={t('widget_how')} body={loc(content.how)} />

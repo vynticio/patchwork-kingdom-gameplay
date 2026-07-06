@@ -11,7 +11,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const showPartyBadge = PARTY_BADGE_PHASES.has(state.phase)
 
   return (
-    <div dir={dir} className="min-h-screen bg-ink-950 flex flex-col">
+    // Fixed-viewport shell: the outer element is exactly one screen tall and never
+    // scrolls itself, so <main> below is the SINGLE scroll region. min-h-screen here
+    // (with an unbounded main) let main grow past the viewport, which made the document
+    // scroll to reveal main AND main scroll internally — that was the double scrollbar.
+    <div dir={dir} className="h-[100dvh] overflow-hidden bg-ink-950 flex flex-col">
       <header className="border-b border-ink-700 bg-ink-900 px-4 py-2 flex items-center gap-4 flex-shrink-0">
         <div className="flex items-center gap-3 flex-1 min-w-0">
           <span className="font-mono text-amber-500 text-xs font-bold tracking-widest hidden sm:block">
@@ -51,7 +55,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
         </button>
       </header>
 
-      <main className="flex-1 overflow-auto">
+      {/* min-h-0 is essential: without it a flex child's min-height is `auto` (its
+          content size), so overflow-auto never bounds it. With it, main is capped to
+          the leftover space under the header and becomes the one true scroll region.
+          pb-14 clears the fixed TimelineFooter so the last content isn't hidden behind it. */}
+      <main className="flex-1 min-h-0 overflow-y-auto overscroll-contain pb-14">
         {children}
       </main>
     </div>

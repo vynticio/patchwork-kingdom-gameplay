@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useGame } from '../store/GameContext'
+import { useScrollLock } from '../hooks/useScrollLock'
 
 const TOTAL_STEPS = 5
 
@@ -14,8 +15,14 @@ export function WalkthroughModal({ onDone }: Props) {
   const isLast = step === TOTAL_STEPS
   const advance = () => isLast ? onDone() : setStep(s => s + 1)
 
+  useScrollLock(true)   // this modal is only mounted while open — freeze the page behind
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink-950/90 px-4">
+    // The overlay itself is the ONE scroll container so a wordy tutorial step scrolls
+    // in place on short viewports instead of clipping while the page behind scrolls
+    // unnoticed. overscroll-contain stops that scroll chaining past the edges.
+    <div className="fixed inset-0 z-50 overflow-y-auto overscroll-contain bg-ink-950/90 px-4">
+      <div className="min-h-full flex items-center justify-center py-8">
       <div className="bg-ink-900 border border-ink-700 w-full max-w-xl flex flex-col">
         {/* Header */}
         <div className="flex items-center justify-between px-5 pt-4 pb-2 border-b border-ink-700">
@@ -58,6 +65,7 @@ export function WalkthroughModal({ onDone }: Props) {
             {isLast ? t('walkthrough_done') : t('walkthrough_next')}
           </button>
         </div>
+      </div>
       </div>
     </div>
   )

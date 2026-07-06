@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useGame } from '../store/GameContext'
+import { useScrollLock } from '../hooks/useScrollLock'
 
 type View = 'guess' | 'gloss' | 'inference'
 
@@ -50,6 +51,9 @@ export function GlossaryQuiz() {
     [term],
   )
 
+  // Freeze the page behind — the quiz overlay is the only thing that scrolls.
+  useScrollLock(!!termId && !!term && !!player)
+
   if (!termId || !term || !player) return null
 
   const submitGuess = () => {
@@ -84,10 +88,15 @@ export function GlossaryQuiz() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 px-4"
+      // The overlay itself is the ONE scroll container (overflow-y-auto) so tall
+      // content on short/zoomed viewports scrolls in place instead of clipping while
+      // the page behind silently scrolls too. overscroll-contain stops that scroll
+      // from chaining into the page behind once it hits the top/bottom edge.
+      className="fixed inset-0 z-50 overflow-y-auto overscroll-contain bg-black/80 px-4"
       dir={state.language === 'he' ? 'rtl' : 'ltr'}
       onClick={close}
     >
+      <div className="min-h-full flex items-center justify-center py-8">
       <div
         className="w-full max-w-md bg-ink-900 border border-amber-700 p-6"
         onClick={e => e.stopPropagation()}
@@ -227,6 +236,7 @@ export function GlossaryQuiz() {
             )}
           </>
         )}
+      </div>
       </div>
     </div>
   )

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useGame } from '../store/GameContext'
+import { useScrollLock } from '../hooks/useScrollLock'
 import { gameData } from '../data/gameData'
 import { glossaryTermUnlockEra } from '../data/glossary'
 import { selectUnlockedGlossaryTermIds } from '../engine/selectors'
@@ -40,6 +41,8 @@ export function GlossaryPanel() {
 
   const understoodCount = Object.keys(termStates).length
 
+  useScrollLock(state.glossaryPanelOpen)   // freeze the page behind the drawer
+
   return (
     <div
       className={`fixed top-0 end-0 h-full w-full sm:w-80 bg-ink-900 border-s border-ink-700 z-40 flex flex-col transition-transform duration-300 ${
@@ -73,7 +76,7 @@ export function GlossaryPanel() {
       </div>
 
       {/* Grouped term list */}
-      <div className="flex-1 overflow-y-auto">
+      <div className="flex-1 overflow-y-auto overscroll-contain">
         {groups.map(({ eraIdx, ids }) => {
           const era = eraList[eraIdx]
           const known = ids.filter(id => termStates[id]).length

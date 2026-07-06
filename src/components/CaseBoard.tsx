@@ -1,4 +1,5 @@
 import { useGame } from '../store/GameContext'
+import { useScrollLock } from '../hooks/useScrollLock'
 import { PATCH_DEPENDENCIES, ERA_ORDER_ALL } from '../data/patches'
 import { FilmGrain } from './cinematic'
 
@@ -58,6 +59,8 @@ function stripTrailingParen(title: string): string {
 
 export function CaseBoard() {
   const { state, actions, t, loc, eraList, patchNameById } = useGame()
+
+  useScrollLock(state.caseBoardOpen)   // freeze the page behind the fullscreen board
 
   if (!state.caseBoardOpen) return null
 
@@ -177,7 +180,7 @@ export function CaseBoard() {
       </div>
 
       {/* ── Horizontally scrollable board ── */}
-      <div className="relative z-10 flex-1 overflow-auto">
+      <div className="relative z-10 flex-1 overflow-auto overscroll-contain">
         <div className="relative" style={{ width: FIELD_W + FIELD_PAD * 2 }}>
 
           {/* Era column headers */}

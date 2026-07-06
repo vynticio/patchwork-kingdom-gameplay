@@ -1,8 +1,11 @@
 import { useGame } from '../store/GameContext'
+import { useScrollLock } from '../hooks/useScrollLock'
 import { MetricsPanel } from './MetricsPanel'
 
 export function MiniDashboard() {
   const { state, actions, t, loc, activePatchDetails } = useGame()
+
+  useScrollLock(state.miniDashboardOpen)   // freeze the page behind the panel
 
   if (!state.miniDashboardOpen) return null
 
@@ -17,7 +20,7 @@ export function MiniDashboard() {
       {/* Panel — anchored above the toggle button, bottom-start */}
       <div
         className="fixed z-50 bg-ink-900 border border-ink-700 shadow-2xl
-                   inset-x-2 bottom-[44px] max-h-[70vh] overflow-y-auto rounded-t-lg
+                   inset-x-2 bottom-[44px] max-h-[70vh] overflow-y-auto overscroll-contain rounded-t-lg
                    sm:inset-x-auto sm:start-4 sm:w-72 sm:max-h-none sm:overflow-visible sm:rounded-none"
         onClick={e => e.stopPropagation()}
       >
