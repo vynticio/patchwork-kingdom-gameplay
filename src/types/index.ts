@@ -7,7 +7,12 @@ export type PartyId = 'labor_consumer' | 'medical_profession' | 'private_industr
 export interface Party {
   id: PartyId
   name: LS
+  /** Short constituency sub-label, e.g. "Workers & Patients" (cinematic party cards). */
+  subLabel: LS
   description: LS
+  /** Neutral structural-interest phrase for the "On this dilemma →" hint.
+   *  Deliberately NOT the party's advocated option — that would spoil the vote. */
+  interestHint: LS
   color: string
   icon: string
   svg?: string   // path under /public, e.g. '/assets/parties/labor_consumer.svg'
