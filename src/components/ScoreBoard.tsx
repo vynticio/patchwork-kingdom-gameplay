@@ -58,7 +58,7 @@ function paperFor(surface: string): PaperStyle {
 function SheetLabel({ paper, children }: { paper: PaperStyle; children: React.ReactNode }) {
   return (
     <div
-      className="font-mono text-[10px] uppercase pb-2"
+      className="pk-section-head font-mono text-[10px] uppercase pb-2"
       style={{ letterSpacing: '.26em', color: paper.label, borderBottom: `1px solid ${paper.rule}` }}
     >
       {children}
@@ -151,7 +151,7 @@ export function ScoreBoard() {
             <div className="flex flex-wrap items-start justify-between gap-3 mb-7 animate-pk-up">
               <div>
                 <div
-                  className="font-mono text-[11px] uppercase"
+                  className="pk-section-head font-mono text-[11px] uppercase"
                   style={{ letterSpacing: '.34em', color: 'var(--pk-accent2, var(--pk-accent))' }}
                 >
                   {t('era_complete')}
@@ -177,7 +177,7 @@ export function ScoreBoard() {
             <div className="flex flex-col lg:flex-row gap-6 mb-8">
               {/* Main case sheet */}
               <div
-                className="flex-1 p-6 sm:p-7"
+                className="pk-surface flex-1 p-6 sm:p-7"
                 style={{ ...sheetBase, transform: 'rotate(-.5deg)' }}
               >
                 <SheetLabel paper={paper}>{t('verdict_positions')}</SheetLabel>
@@ -202,7 +202,7 @@ export function ScoreBoard() {
                           pos.enacted ? (
                             <div
                               key={pos.partyId}
-                              className="relative flex flex-wrap gap-x-2.5 gap-y-0.5 items-baseline px-2 py-2.5 -mx-2 my-0.5"
+                              className="pk-rule relative flex flex-wrap gap-x-2.5 gap-y-0.5 items-baseline px-2 py-2.5 -mx-2 my-0.5"
                               style={{ background: 'rgba(180,40,50,.08)', borderBottom: `1px dashed ${paper.dashed}` }}
                             >
                               <span className="text-[13px] font-bold flex-1 min-w-[10ch]">
@@ -216,7 +216,7 @@ export function ScoreBoard() {
                           ) : (
                             <div
                               key={pos.partyId}
-                              className="flex flex-wrap gap-x-2.5 gap-y-0.5 items-baseline py-2"
+                              className="pk-rule flex flex-wrap gap-x-2.5 gap-y-0.5 items-baseline py-2"
                               style={{ borderBottom: `1px dashed ${paper.dashed}` }}
                             >
                               <span className="text-[13px] font-semibold flex-1 min-w-[10ch]">
@@ -230,7 +230,7 @@ export function ScoreBoard() {
                         )
                       ) : (
                         <div
-                          className="relative flex flex-wrap gap-x-2.5 gap-y-0.5 items-baseline px-2 py-2.5 -mx-2 my-0.5"
+                          className="pk-rule relative flex flex-wrap gap-x-2.5 gap-y-0.5 items-baseline px-2 py-2.5 -mx-2 my-0.5"
                           style={{ background: 'rgba(180,40,50,.08)', borderBottom: `1px dashed ${paper.dashed}` }}
                         >
                           <span className="text-[13px] font-bold flex-1 min-w-[10ch]" style={{ color: paper.muted }}>
@@ -294,11 +294,11 @@ export function ScoreBoard() {
 
                 {eraVerdicts.length > 0 && (
                   <div
-                    className="p-4"
+                    className="pk-surface p-4"
                     style={{ ...sheetBase, transform: 'rotate(-1.5deg)' }}
                   >
                     <div
-                      className="font-mono text-[10px] uppercase font-semibold"
+                      className="pk-section-head font-mono text-[10px] uppercase font-semibold"
                       style={{ letterSpacing: '.2em', color: STAMP_RED }}
                     >
                       ⚠ {t('verdict_ledger')}
@@ -337,7 +337,7 @@ export function ScoreBoard() {
 
             {/* ── Standings — the analysts' dossier table ─────────────────── */}
             <div
-              className="p-6 sm:p-7 mb-8"
+              className="pk-surface p-6 sm:p-7 mb-8"
               style={{ ...sheetBase, transform: 'rotate(.4deg)' }}
             >
               <SheetLabel paper={paper}>{t('verdict_standings')}</SheetLabel>
@@ -382,7 +382,7 @@ export function ScoreBoard() {
             {worldComparison && (
               <div className="mb-8">
                 <div
-                  className="font-mono text-[11px] uppercase mb-3"
+                  className="pk-section-head font-mono text-[11px] uppercase mb-3"
                   style={{ letterSpacing: '.28em', color: 'var(--pk-accent2, var(--pk-accent))' }}
                 >
                   ◈ {t('verdict_world')}
@@ -391,7 +391,7 @@ export function ScoreBoard() {
                   {worldComparison.entries.map((entry, i) => (
                     <div
                       key={i}
-                      className="flex-1 p-4"
+                      className="pk-surface flex-1 p-4"
                       style={{ ...sheetBase, transform: `rotate(${i % 2 === 0 ? -0.5 : 0.6}deg)` }}
                     >
                       <div className="flex justify-between items-baseline gap-2">
@@ -412,7 +412,7 @@ export function ScoreBoard() {
             {/* ── Close File · Advance ────────────────────────────────────── */}
             <button
               onClick={() => dispatch({ type: 'NEXT_ERA' })}
-              className="w-full font-mono font-bold text-[13px] uppercase py-4 transition-opacity hover:opacity-85"
+              className="pk-btn-primary w-full font-mono font-bold text-[13px] uppercase py-4 transition-opacity hover:opacity-85"
               style={{
                 background: 'var(--pk-accent)',
                 color: 'var(--pk-bg)',
