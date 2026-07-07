@@ -13,9 +13,19 @@ import type { EraId } from './gameData'
  *
  * Not wired into any screen yet — later restyle tasks consume it.
  */
+export type MediumKind =
+  | 'engraving'
+  | 'newsprint'
+  | 'federal'
+  | 'greenbar'
+  | 'desktop'
+  | 'modern'
+
 export interface EraTheme {
   /** Human-readable name of the era's visual medium. */
   medium: string
+  /** Discriminated medium, drives `<MediumChrome>`. Always `pk-m-${kind}`. */
+  kind: MediumKind
   /**
    * CSS class that paints the era's *medium* — the texture/chrome that makes the
    * era read as its own artifact (steel engraving, newsprint, federal form,
@@ -50,6 +60,7 @@ export const ERA_THEMES: Record<EraId, EraTheme> = {
   // I · 1875–1891 — steel-engraving film plate (sepia photogravure)
   E_GILDED: {
     medium: 'Steel-engraving film plate',
+    kind: 'engraving',
     mediumClass: 'pk-m-engraving',
     bg: '#0b0805',
     surface: '#15100a',
@@ -65,6 +76,7 @@ export const ERA_THEMES: Record<EraId, EraTheme> = {
   // II · 1910–1921 — muckraker newsprint (broadsheet columns, rubber stamps)
   E_PROGRESSIVE: {
     medium: 'Muckraker newsprint',
+    kind: 'newsprint',
     mediumClass: 'pk-m-newsprint',
     bg: '#e4ddca',
     surface: '#ece6d4',
@@ -79,6 +91,7 @@ export const ERA_THEMES: Record<EraId, EraTheme> = {
   // III · 1929–1945 — stamped federal form (manila case folder, engraved seals)
   E_NEW_DEAL: {
     medium: 'Stamped federal form',
+    kind: 'federal',
     mediumClass: 'pk-m-federal',
     bg: '#d7cbad',
     surface: '#e0d6bc',
@@ -94,6 +107,7 @@ export const ERA_THEMES: Record<EraId, EraTheme> = {
   // IV · 1960–1968 — mainframe green-bar printout (tractor-feed, ASCII bars)
   E_GREAT_SOCIETY: {
     medium: 'Mainframe green-bar printout',
+    kind: 'greenbar',
     mediumClass: 'pk-m-greenbar',
     bg: '#dae7cd',
     surface: '#edf3e6',
@@ -108,6 +122,7 @@ export const ERA_THEMES: Record<EraId, EraTheme> = {
   // V · 1973–1993 — early-90s desktop OS (teal desktop, silver bevel chrome)
   E_MANAGED_CARE: {
     medium: 'Early-90s desktop OS',
+    kind: 'desktop',
     mediumClass: 'pk-m-desktop',
     bg: '#0f8a8a',
     surface: '#c3c3c3',
@@ -123,6 +138,7 @@ export const ERA_THEMES: Record<EraId, EraTheme> = {
   // VI · 2009–2020 — modern web dashboard (white cards, soft shadows)
   E_ACA_ERA: {
     medium: 'Modern web dashboard',
+    kind: 'modern',
     mediumClass: 'pk-m-modern',
     bg: '#f1f5f9',
     surface: '#ffffff',
@@ -166,4 +182,13 @@ export function eraThemeVars(eraId: string): CSSProperties {
  */
 export function eraMediumClass(eraId: string): string {
   return (ERA_THEMES[eraId as EraId] ?? ERA_THEMES.E_GILDED).mediumClass
+}
+
+/**
+ * The era's `MediumKind` discriminator (see `EraTheme.kind`). Use this to
+ * `switch` exhaustively in chrome components instead of string-matching
+ * `mediumClass`. Falls back to the Gilded engraving for unknown ids.
+ */
+export function mediumKind(eraId: string): MediumKind {
+  return (ERA_THEMES[eraId as EraId] ?? ERA_THEMES.E_GILDED).kind
 }
