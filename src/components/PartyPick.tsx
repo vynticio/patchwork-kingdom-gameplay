@@ -93,7 +93,7 @@ export function PartyPick() {
 
           {/* Header: eyebrow + headline + now-choosing chip */}
           <div
-            className="font-mono text-[11px] uppercase"
+            className="pk-section-head font-mono text-[11px] uppercase"
             style={{ letterSpacing: '.42em', color: 'var(--pk-accent2, var(--pk-accent))' }}
           >
             {t('party_pick_eyebrow')}
@@ -161,7 +161,7 @@ export function PartyPick() {
                 <button
                   key={p.id}
                   onClick={() => setSelected(p.id)}
-                  className="relative text-start p-5 transition-all duration-150"
+                  className="pk-surface relative text-start p-5 transition-all duration-150"
                   style={cardStyle}
                   aria-pressed={isSelected}
                 >
@@ -206,7 +206,7 @@ export function PartyPick() {
                     {loc(p.description)}
                   </div>
                   <div
-                    className="font-mono text-[11px] pt-2.5"
+                    className="pk-rule font-mono text-[11px] pt-2.5"
                     style={{ borderTop: `1px solid ${inkMix(16)}`, color: inkMix(55) }}
                   >
                     {t('party_pick_on_dilemma')}{' '}
@@ -219,7 +219,7 @@ export function PartyPick() {
 
           {/* Footer: note + Represent CTA */}
           <div
-            className="flex flex-wrap items-center gap-4 pt-4"
+            className="pk-rule flex flex-wrap items-center gap-4 pt-4"
             style={{ borderTop: `1px solid ${inkMix(16)}` }}
           >
             <span className="text-[11px]" style={{ color: inkMix(55) }}>
@@ -228,7 +228,7 @@ export function PartyPick() {
             <button
               onClick={() => selected && dispatch({ type: 'SELECT_PARTY_FOR_DILEMMA', playerId: currentVoter.id, partyId: selected })}
               disabled={!selected}
-              className="ms-auto font-mono font-bold text-[13px] uppercase px-8 py-3.5 disabled:opacity-30 transition-opacity"
+              className="pk-btn-primary ms-auto font-mono font-bold text-[13px] uppercase px-8 py-3.5 disabled:opacity-30 transition-opacity"
               style={{
                 background: 'var(--pk-accent)',
                 color: 'var(--pk-bg)',
