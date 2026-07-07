@@ -16,6 +16,14 @@ import type { EraId } from './gameData'
 export interface EraTheme {
   /** Human-readable name of the era's visual medium. */
   medium: string
+  /**
+   * CSS class that paints the era's *medium* — the texture/chrome that makes the
+   * era read as its own artifact (steel engraving, newsprint, federal form,
+   * green-bar printout, 90s desktop OS, modern web). Applied to a themed
+   * screen's root alongside `eraThemeVars(id)`. Defined in `styles/mediums.css`;
+   * self-contained (paints via ::before/::after so no inner markup is needed).
+   */
+  mediumClass: string
   /** Screen background. */
   bg: string
   /** Card / panel surface. */
@@ -42,6 +50,7 @@ export const ERA_THEMES: Record<EraId, EraTheme> = {
   // I · 1875–1891 — steel-engraving film plate (sepia photogravure)
   E_GILDED: {
     medium: 'Steel-engraving film plate',
+    mediumClass: 'pk-m-engraving',
     bg: '#0b0805',
     surface: '#15100a',
     inkText: '#e8dcc4',
@@ -56,6 +65,7 @@ export const ERA_THEMES: Record<EraId, EraTheme> = {
   // II · 1910–1921 — muckraker newsprint (broadsheet columns, rubber stamps)
   E_PROGRESSIVE: {
     medium: 'Muckraker newsprint',
+    mediumClass: 'pk-m-newsprint',
     bg: '#e4ddca',
     surface: '#ece6d4',
     inkText: '#221c12',
@@ -69,6 +79,7 @@ export const ERA_THEMES: Record<EraId, EraTheme> = {
   // III · 1929–1945 — stamped federal form (manila case folder, engraved seals)
   E_NEW_DEAL: {
     medium: 'Stamped federal form',
+    mediumClass: 'pk-m-federal',
     bg: '#d7cbad',
     surface: '#e0d6bc',
     inkText: '#2a241a',
@@ -83,6 +94,7 @@ export const ERA_THEMES: Record<EraId, EraTheme> = {
   // IV · 1960–1968 — mainframe green-bar printout (tractor-feed, ASCII bars)
   E_GREAT_SOCIETY: {
     medium: 'Mainframe green-bar printout',
+    mediumClass: 'pk-m-greenbar',
     bg: '#dae7cd',
     surface: '#edf3e6',
     inkText: '#1e2a1c',
@@ -96,6 +108,7 @@ export const ERA_THEMES: Record<EraId, EraTheme> = {
   // V · 1973–1993 — early-90s desktop OS (teal desktop, silver bevel chrome)
   E_MANAGED_CARE: {
     medium: 'Early-90s desktop OS',
+    mediumClass: 'pk-m-desktop',
     bg: '#0f8a8a',
     surface: '#c3c3c3',
     inkText: '#000000',
@@ -110,6 +123,7 @@ export const ERA_THEMES: Record<EraId, EraTheme> = {
   // VI · 2009–2020 — modern web dashboard (white cards, soft shadows)
   E_ACA_ERA: {
     medium: 'Modern web dashboard',
+    mediumClass: 'pk-m-modern',
     bg: '#f1f5f9',
     surface: '#ffffff',
     inkText: '#0f172a',
@@ -143,4 +157,13 @@ export function eraThemeVars(eraId: string): CSSProperties {
     '--pk-font-display': theme.fontDisplay ?? '"Playfair Display", serif',
     '--pk-radius': theme.radius,
   } as CSSProperties
+}
+
+/**
+ * The era's medium CSS class (see `EraTheme.mediumClass`). Apply on the same
+ * root that receives `eraThemeVars(id)` — the two together render the era in the
+ * medium of its own time. Falls back to the Gilded engraving for unknown ids.
+ */
+export function eraMediumClass(eraId: string): string {
+  return (ERA_THEMES[eraId as EraId] ?? ERA_THEMES.E_GILDED).mediumClass
 }

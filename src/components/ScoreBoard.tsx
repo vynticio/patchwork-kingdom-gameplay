@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react'
 import { useGame } from '../store/GameContext'
 import { Layout } from './Layout'
 import { ReelFrame } from './cinematic'
-import { eraThemeVars, ERA_THEMES } from '../data/eraThemes'
+import { eraThemeVars, eraMediumClass, ERA_THEMES } from '../data/eraThemes'
 import type { EraId } from '../data/gameData'
 import { eraMeta } from '../data/eraMeta'
 import { getMetricConfig } from '../data/metrics'
@@ -122,7 +122,7 @@ export function ScoreBoard() {
     <Layout>
       <div
         dir={dir}
-        className="min-h-full"
+        className={`min-h-full ${eraMediumClass(currentEra.id)}`}
         style={{
           ...eraThemeVars(currentEra.id),
           background: 'var(--pk-bg)',

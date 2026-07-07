@@ -1,0 +1,106 @@
+/* ═══ Per-era visual mediums ═══════════════════════════════════════════════
+   The v2 cinematic thesis: each era is rendered in the medium of its own time.
+   Every themed screen already switches colour + font per era via
+   eraThemeVars(id); these classes add the missing texture/chrome layer that
+   makes an era read as its own artifact — steel engraving, muckraker
+   newsprint, a stamped federal form, a green-bar mainframe printout, an
+   early-90s desktop OS, and a modern web dashboard.
+
+   Apply one class (from EraTheme.mediumClass / eraMediumClass(id)) on the same
+   root that receives eraThemeVars(id). Self-contained: the medium paints via
+   ::before (texture, behind content) and, where the medium needs foreground
+   chrome, ::after — no inner markup required. Both pseudos are
+   pointer-events:none and, being earlier in tree order than the screen's
+   ReelFrame content, always paint beneath it. Colours are literal to each
+   medium (the "period ink"), deliberately not driven by --pk-* vars. */
+
+.pk-m-engraving,
+.pk-m-newsprint,
+.pk-m-federal,
+.pk-m-greenbar,
+.pk-m-desktop,
+.pk-m-modern {
+  position: relative;
+}
+
+.pk-m-engraving::before,
+.pk-m-newsprint::before,
+.pk-m-federal::before,
+.pk-m-greenbar::before,
+.pk-m-modern::before,
+.pk-m-greenbar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* I · Gilded — steel-engraving film plate.
+   Dark base (from --pk-bg) + ReelFrame's own grain already sell the plate;
+   add fine vertical burin hatching and a warm plate glow, kept faint. */
+.pk-m-engraving::before {
+  background:
+    repeating-linear-gradient(90deg, rgba(201, 164, 95, .05) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at 50% -5%, rgba(240, 178, 60, .07), transparent 60%);
+  mix-blend-mode: screen;
+  opacity: .7;
+}
+
+/* II · Progressive — muckraker newsprint.
+   Cream paper (--pk-bg) + two hairline broadsheet column rules + ink speckle. */
+.pk-m-newsprint::before {
+  background:
+    linear-gradient(90deg,
+      transparent 33.1%, rgba(34, 28, 18, .13) 33.1%, rgba(34, 28, 18, .13) 33.35%, transparent 33.35%,
+      transparent 66.6%, rgba(34, 28, 18, .13) 66.6%, rgba(34, 28, 18, .13) 66.85%, transparent 66.85%),
+    radial-gradient(rgba(34, 28, 18, .06) .5px, transparent .6px);
+  background-size: auto, 4px 4px;
+  opacity: .6;
+}
+
+/* III · New Deal — stamped federal form.
+   Buff paper (--pk-bg) + ruled form lines + a red left-margin rule. */
+.pk-m-federal::before {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 27px, rgba(42, 36, 26, .09) 27px 28px),
+    linear-gradient(90deg, transparent 46px, rgba(143, 44, 34, .55) 46px 47px, transparent 47px);
+  opacity: .55;
+}
+
+/* IV · Great Society — mainframe green-bar printout.
+   Alternating 26px bars edge-to-edge + tractor-feed sprocket strips (::after)
+   down both margins. Bars are opaque period ink; content prints on top. */
+.pk-m-greenbar::before {
+  background:
+    linear-gradient(#cad8ba, #cad8ba) left / 26px 100% no-repeat,
+    linear-gradient(#cad8ba, #cad8ba) right / 26px 100% no-repeat,
+    repeating-linear-gradient(0deg, #dae7cd 0 26px, #edf3e6 26px 52px);
+}
+.pk-m-greenbar::after {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 22px, rgba(0, 0, 0, .5) 22px 24px) left / 26px 100% no-repeat,
+    repeating-linear-gradient(0deg, transparent 0 22px, rgba(0, 0, 0, .5) 22px 24px) right / 26px 100% no-repeat;
+  opacity: .5;
+}
+
+/* V · Managed Care — early-90s desktop OS.
+   Teal desktop (--pk-bg) framed by a raised silver window bevel: light on the
+   top/left, shadow on the bottom/right (the era's Win3.x/95 chrome). */
+.pk-m-desktop {
+  box-shadow:
+    inset 2px 2px 0 #dfdfdf,
+    inset -2px -2px 0 #404040,
+    inset 4px 4px 0 #ffffff,
+    inset -4px -4px 0 #808080;
+}
+
+/* VI · ACA — modern web dashboard.
+   Slate base (--pk-bg) + a soft brand-blue glow and a faint dot grid. */
+.pk-m-modern::before {
+  background:
+    radial-gradient(ellipse at 50% -10%, rgba(37, 99, 235, .07), transparent 55%),
+    radial-gradient(rgba(15, 23, 42, .045) 1px, transparent 1.2px);
+  background-size: auto, 22px 22px;
+  opacity: .85;
+}

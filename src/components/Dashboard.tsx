@@ -5,7 +5,7 @@ import { MetricPanelWithPatches } from './widgets/MetricPanelWithPatches'
 import { MetricTrajectoryWidget } from './widgets/MetricTrajectoryWidget'
 import { Layout } from './Layout'
 import { ReelFrame } from './cinematic'
-import { eraThemeVars, ERA_THEMES } from '../data/eraThemes'
+import { eraThemeVars, eraMediumClass, ERA_THEMES } from '../data/eraThemes'
 import type { EraId } from '../data/gameData'
 import { toRoman } from '../utils/roman'
 
@@ -61,7 +61,7 @@ export function Dashboard() {
           color: 'var(--pk-ink)',
           fontFamily: 'var(--pk-font-body)',
         }}
-        className="min-h-full"
+        className={`min-h-full ${eraMediumClass(themeEraId)}`}
       >
         <ReelFrame
           reelNumeral={toRoman(themeIdx + 1)}

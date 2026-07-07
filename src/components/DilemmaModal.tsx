@@ -6,7 +6,7 @@ import { getMetricConfig } from '../data/metrics'
 import { scoreVote, scorePartyVote } from '../engine/scoring'
 import { getDilemmaImagePath } from '../utils/assetPaths'
 import { ReelFrame } from './cinematic'
-import { eraThemeVars, ERA_THEMES } from '../data/eraThemes'
+import { eraThemeVars, eraMediumClass, ERA_THEMES } from '../data/eraThemes'
 import type { EraId } from '../data/gameData'
 import { toRoman } from '../utils/roman'
 import type { StakeLevel } from '../types'
@@ -38,7 +38,7 @@ function RevealScreen() {
   return (
     <div
       dir={dir}
-      className="min-h-screen"
+      className={`min-h-screen ${eraMediumClass(currentEra.id)}`}
       style={{
         ...eraThemeVars(currentEra.id),
         background: 'var(--pk-bg)',
