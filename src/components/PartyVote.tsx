@@ -113,7 +113,7 @@ export function PartyVote() {
 
           {/* Positions on the floor — option cards */}
           <div
-            className="font-mono text-[10px] uppercase mb-3"
+            className="pk-section-head font-mono text-[10px] uppercase mb-3"
             style={{ letterSpacing: '.28em', color: 'var(--pk-accent2, var(--pk-accent))' }}
           >
             {t('vote_positions_label')}
@@ -126,7 +126,7 @@ export function PartyVote() {
                   key={optId}
                   onClick={() => setSelected(optId)}
                   aria-pressed={isSelected}
-                  className="text-start p-5 transition-all duration-150"
+                  className="pk-surface text-start p-5 transition-all duration-150"
                   style={
                     isSelected
                       ? {
@@ -176,7 +176,7 @@ export function PartyVote() {
 
           {/* ── Stake your credibility (Engagement Layer · Instrument 1) ───── */}
           <div
-            className={`p-4 sm:p-5 mb-7 transition-opacity ${selected ? 'opacity-100' : 'opacity-50 pointer-events-none'}`}
+            className={`pk-surface p-4 sm:p-5 mb-7 transition-opacity ${selected ? 'opacity-100' : 'opacity-50 pointer-events-none'}`}
             style={{
               border: `1px solid ${inkMix(selected ? 20 : 12)}`,
               background: 'var(--pk-surface)',
@@ -184,7 +184,7 @@ export function PartyVote() {
             }}
           >
             <div
-              className="font-mono text-[10px] uppercase mb-1"
+              className="pk-section-head font-mono text-[10px] uppercase mb-1"
               style={{ letterSpacing: '.28em', color: 'var(--pk-accent2, var(--pk-accent))' }}
             >
               ◆ {t('stake_prompt')}
@@ -205,7 +205,7 @@ export function PartyVote() {
                     key={lvl}
                     onClick={() => setStake(lvl)}
                     aria-pressed={isSel}
-                    className="p-3 text-center transition-all duration-150"
+                    className="pk-surface p-3 text-center transition-all duration-150"
                     style={
                       isSel
                         ? {
@@ -255,7 +255,7 @@ export function PartyVote() {
 
           {/* Footer: player-turn chip + hot-seat hint + CTAs */}
           <div
-            className="flex flex-wrap items-center gap-x-4 gap-y-3 pt-4"
+            className="pk-rule flex flex-wrap items-center gap-x-4 gap-y-3 pt-4"
             style={{ borderTop: `1px solid ${inkMix(16)}` }}
           >
             <span className="flex items-center gap-2">
@@ -293,7 +293,7 @@ export function PartyVote() {
               <button
                 onClick={handleVote}
                 disabled={!selected || !stake}
-                className="font-mono font-bold text-[13px] uppercase px-8 py-3.5 disabled:opacity-30 transition-opacity"
+                className="pk-btn-primary font-mono font-bold text-[13px] uppercase px-8 py-3.5 disabled:opacity-30 transition-opacity"
                 style={{
                   background: 'var(--pk-accent)',
                   color: 'var(--pk-bg)',

@@ -68,7 +68,7 @@ export function PartyDeduction() {
 
           {/* "Think like your party" question panel */}
           <div
-            className="mt-4 p-5 sm:p-6 animate-pk-up"
+            className="pk-surface mt-4 p-5 sm:p-6 animate-pk-up"
             style={{
               border: `1px solid ${inkMix(20)}`,
               background: 'var(--pk-surface)',
@@ -76,7 +76,7 @@ export function PartyDeduction() {
             }}
           >
             <div
-              className="font-mono text-[10px] uppercase"
+              className="pk-section-head font-mono text-[10px] uppercase"
               style={{ letterSpacing: '.28em', color: 'var(--pk-accent2, var(--pk-accent))' }}
             >
               {t('deduction_prompt_intro')}
@@ -104,7 +104,7 @@ export function PartyDeduction() {
                   key={opt.thesis_id}
                   onClick={() => setSelected(opt.thesis_id)}
                   aria-pressed={isSelected}
-                  className="w-full text-start p-4 sm:p-5 transition-all duration-150"
+                  className="pk-surface w-full text-start p-4 sm:p-5 transition-all duration-150"
                   style={
                     isSelected
                       ? {
@@ -138,7 +138,7 @@ export function PartyDeduction() {
               dispatch({ type: 'SUBMIT_PARTY_DEDUCTION', playerId: player.id, partyId, optionId: selected })
             }
             disabled={!selected}
-            className="w-full font-mono font-bold text-[13px] uppercase py-3.5 disabled:opacity-30 transition-opacity"
+            className="pk-btn-primary w-full font-mono font-bold text-[13px] uppercase py-3.5 disabled:opacity-30 transition-opacity"
             style={{
               background: 'var(--pk-accent)',
               color: 'var(--pk-bg)',
