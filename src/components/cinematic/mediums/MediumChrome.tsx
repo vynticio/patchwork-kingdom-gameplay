@@ -3,12 +3,17 @@ import type { MediumKind } from '../../../data/eraThemes'
 import { DesktopWindow } from './DesktopWindow'
 import { NewsprintMasthead } from './NewsprintMasthead'
 import { FederalFolder } from './FederalFolder'
+import { GreenbarShell } from './GreenbarShell'
 
 // `caption`'s meaning is chrome-specific per `kind`: in `DesktopWindow` it's the
 // title-bar subtitle text; in `NewsprintMasthead` it's specifically a year/date
 // used in the dateline row (e.g. "Situation Report · 1915"); in `FederalFolder`
 // it's the case/file number line next to the seal (e.g. "FILE №2 · 1943"), while
-// `title` there is the protruding folder tab's file label.
+// `title` there is the protruding folder tab's file label; in `GreenbarShell`
+// it's the run/date reference shown in the print header line and beside the
+// boxed heading (e.g. "Job 0965 · Page 001"), while `title` there is the report
+// label shown in the big VT323 heading and reused as the ASCII section band's
+// label.
 export interface ChromeOpts { title?: string; caption?: string; menu?: string[] }
 export interface ChromeParts {
   frameless: boolean; hasTitlebar: boolean; hasMenubar: boolean
@@ -44,6 +49,8 @@ export function MediumChrome(
   if (kind === 'federal') {
     return <FederalFolder title={title} caption={caption}>{children}</FederalFolder>
   }
-  // greenbar: not yet implemented (Task 13) — pass-through.
+  if (kind === 'greenbar') {
+    return <GreenbarShell title={title} caption={caption}>{children}</GreenbarShell>
+  }
   return <>{children}</>
 }
