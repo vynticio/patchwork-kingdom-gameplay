@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import type { MediumKind } from '../../../data/eraThemes'
+import { DesktopWindow } from './DesktopWindow'
 
 export interface ChromeOpts { title?: string; caption?: string; menu?: string[] }
 export interface ChromeParts {
@@ -25,7 +26,11 @@ export function MediumChrome(
 ) {
   const p = chromeParts(kind, { title, caption, menu })
   if (p.frameless) return <>{children}</>          // engraving / modern: no extra frame
-  // desktop/newsprint/federal/greenbar delegate to their sub-chrome (Tasks 10–13),
-  // each of which wraps {children}. Start as a pass-through; fill in per task.
+  // desktop/newsprint/federal/greenbar delegate to their sub-chrome (Tasks 10–13).
+  // Dispatch directly on `kind` — simpler than routing through chromeParts' booleans.
+  if (kind === 'desktop') {
+    return <DesktopWindow caption={caption} menu={menu}>{children}</DesktopWindow>
+  }
+  // newsprint/federal/greenbar: not yet implemented (Tasks 11–13) — pass-through.
   return <>{children}</>
 }
