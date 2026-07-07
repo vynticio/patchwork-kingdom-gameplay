@@ -2,10 +2,13 @@ import type { ReactNode } from 'react'
 import type { MediumKind } from '../../../data/eraThemes'
 import { DesktopWindow } from './DesktopWindow'
 import { NewsprintMasthead } from './NewsprintMasthead'
+import { FederalFolder } from './FederalFolder'
 
 // `caption`'s meaning is chrome-specific per `kind`: in `DesktopWindow` it's the
 // title-bar subtitle text; in `NewsprintMasthead` it's specifically a year/date
-// used in the dateline row (e.g. "Situation Report · 1915").
+// used in the dateline row (e.g. "Situation Report · 1915"); in `FederalFolder`
+// it's the case/file number line next to the seal (e.g. "FILE №2 · 1943"), while
+// `title` there is the protruding folder tab's file label.
 export interface ChromeOpts { title?: string; caption?: string; menu?: string[] }
 export interface ChromeParts {
   frameless: boolean; hasTitlebar: boolean; hasMenubar: boolean
@@ -38,6 +41,9 @@ export function MediumChrome(
   if (kind === 'newsprint') {
     return <NewsprintMasthead caption={caption} title={title}>{children}</NewsprintMasthead>
   }
-  // federal/greenbar: not yet implemented (Tasks 12–13) — pass-through.
+  if (kind === 'federal') {
+    return <FederalFolder title={title} caption={caption}>{children}</FederalFolder>
+  }
+  // greenbar: not yet implemented (Task 13) — pass-through.
   return <>{children}</>
 }
