@@ -32,3 +32,7 @@ Ground truth = `~/Downloads/Patchwork Kingdom - Cinematic Screens (All Eras).htm
 1200px canvas is a REFERENCE width — all implementation must be responsive (see the plan at docs/plans/2026-07-07-cinematic-all-eras-full-fidelity.md).
 
 This decoded file supersedes an older `design_handoff_cinematic_screens_v2/*.dc.html` reference if one is ever found elsewhere in the repo — this file wins.
+
+## Preview reskin helper
+
+Paste `preview-apply.js` into the Preview console, then call `__pkApply('desktop')` etc. to preview any medium's chrome without playing through. Re-run at each `preview_resize` breakpoint.
