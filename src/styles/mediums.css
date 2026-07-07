@@ -104,3 +104,46 @@
   background-size: auto, 22px 22px;
   opacity: .85;
 }
+
+/* ─── Per-medium inner-surface styling (Phase 3) — targets the Phase 1 semantic
+   hooks (pk-surface, pk-section-head, pk-btn-primary, pk-rule, pk-figure) via
+   .pk-m-<medium> descendant selectors. These hooks appear on all six themed
+   screens (Dashboard + its widgets, PartyPick, PartyVote, PartyDeduction,
+   DilemmaModal, ScoreBoard), and every one of those screens already carries
+   eraMediumClass(currentEra.id) on its own root, so this CSS is live on all
+   of them today — not just Dashboard. !important is necessary on `background`
+   declarations here: pk-surface elements set background inline (var(--pk-surface)),
+   which otherwise always wins over this class selector's specificity. It is also
+   necessary on the `color` declarations for pk-section-head and pk-figure below:
+   both hooks set `color: var(--pk-accent2, var(--pk-accent))` / `var(--pk-ink, …)`
+   inline (confirmed via live DOM inspection), so an unqualified class-selector
+   `color` would be silently ignored the same way `background` would be. Same
+   story for pk-btn-primary, which sets `color: var(--pk-bg)` inline. The same
+   trap also catches `border-color` on pk-surface: Dashboard.tsx's docket cards,
+   every WidgetCard/MetricPanelWithPatches surface, and most pk-surface cards on
+   PartyPick/PartyVote/PartyDeduction/DilemmaModal set a border color inline
+   (either `borderColor: var(--pk-accent)`/`var(--pk-ink)`/`accentColor + '40'`,
+   or the full `border: '1px solid ...'` shorthand), so the literal two-tone
+   bevel colors below need `!important` too. That full inline `border` shorthand
+   on PartyPick/PartyVote/PartyDeduction/DilemmaModal also sets border-width and
+   border-style inline (typically `1px solid`), which is why border-width and
+   border-style below are given `!important` too. border-width/border-style are
+   declared as explicit longhands (not folded into a `border: 2px solid !important`
+   shorthand) because a shorthand's `!important` would also reset border-color to
+   `currentColor !important`, clobbering the separately-declared border-color rule
+   below it — not because shorthand `!important` is inherently weaker against
+   inline styles (it isn't: any `!important` author declaration, shorthand or
+   longhand, always beats a non-important inline style regardless of specificity).
+   border-radius also needs `!important`: every pk-surface card sets
+   `borderRadius: 'var(--pk-radius, 0px)'` inline, and being inline-set via a CSS
+   custom property does NOT exempt it from the cascade — inline still always wins
+   over a non-!important class rule regardless of what value the property
+   resolves to. This rule's border-radius:0 currently happens to match the
+   desktop era's --pk-radius value ('0px'), which is why the bug was invisible
+   without `!important` — but that's a coincidence of the current theme data,
+   not a structural exemption, so `!important` is required here too. ────────── */
+
+.pk-m-desktop .pk-surface { background:#fff !important; border-width:2px !important; border-style:solid !important; border-color:#808080 #fff #fff #808080 !important; border-radius:0 !important; }
+.pk-m-desktop .pk-btn-primary { background:#c3c3c3 !important; color:#000 !important; border:2px solid; border-color:#fff #404040 #404040 #fff; }
+.pk-m-desktop .pk-section-head { color:#000080 !important; }
+.pk-m-desktop .pk-figure { color:#000 !important; }
