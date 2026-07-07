@@ -13,7 +13,7 @@ import { toRoman } from '../utils/roman'
 function SectionHeading({ children }: { children: React.ReactNode }) {
   return (
     <div
-      className="font-mono text-[11px] uppercase mb-3"
+      className="pk-section-head font-mono text-[11px] uppercase mb-3"
       style={{ letterSpacing: '.28em', color: 'var(--pk-accent2, var(--pk-accent))' }}
     >
       ◈ {children}
@@ -74,7 +74,7 @@ export function Dashboard() {
             <div className="flex flex-wrap items-end justify-between gap-3 mb-5">
               <div>
                 <div
-                  className="font-mono text-[11px] uppercase"
+                  className="pk-section-head font-mono text-[11px] uppercase"
                   style={{ letterSpacing: '.42em', color: 'var(--pk-accent2, var(--pk-accent))' }}
                 >
                   {t('dashboard_title')}
@@ -126,7 +126,7 @@ export function Dashboard() {
               {!isReviewing && isCatalystNext && (
                 <button
                   onClick={() => dispatch({ type: 'OPEN_CATALYST' })}
-                  className="font-mono font-bold px-4 py-2 text-xs tracking-wider uppercase transition-opacity hover:opacity-85"
+                  className="pk-btn-primary font-mono font-bold px-4 py-2 text-xs tracking-wider uppercase transition-opacity hover:opacity-85"
                   style={primaryBtnStyle}
                 >
                   {t('proceed_to_catalyst')} →
@@ -136,7 +136,7 @@ export function Dashboard() {
                 hasPartyContent ? (
                   <button
                     onClick={() => dispatch({ type: 'START_PARTY_PICK' })}
-                    className="font-mono font-bold px-4 py-2 text-xs tracking-wider uppercase transition-opacity hover:opacity-85"
+                    className="pk-btn-primary font-mono font-bold px-4 py-2 text-xs tracking-wider uppercase transition-opacity hover:opacity-85"
                     style={primaryBtnStyle}
                   >
                     {t('start_dilemma_cta')} →
@@ -179,7 +179,7 @@ export function Dashboard() {
                     return (
                       <div
                         key={entry.key}
-                        className="border px-3.5 py-3"
+                        className="pk-surface border px-3.5 py-3"
                         style={{
                           borderRadius: 'var(--pk-radius, 0px)',
                           borderColor: isNext ? 'var(--pk-accent)' : 'var(--pk-ink)',

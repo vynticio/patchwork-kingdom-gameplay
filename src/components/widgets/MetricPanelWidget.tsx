@@ -61,7 +61,7 @@ function MetricCard({ id, label, color, goodHigh }: {
         </span>
       </div>
       <div
-        className="font-bold leading-none mt-2 mb-1.5"
+        className="pk-figure font-bold leading-none mt-2 mb-1.5"
         style={{
           fontFamily: 'var(--pk-font-display, "Playfair Display", serif)',
           fontSize: 30,
