@@ -4,8 +4,8 @@ import { useGame } from '../store/GameContext'
 import { parties } from '../data/playerConfig'
 import type { PartyId } from '../types'
 import { getDilemmaImagePath, hideImageContainerOnError } from '../utils/assetPaths'
-import { ReelFrame, FilmGrain } from './cinematic'
-import { eraThemeVars, eraMediumClass, ERA_THEMES } from '../data/eraThemes'
+import { ReelFrame, FilmGrain, MediumChrome } from './cinematic'
+import { eraThemeVars, eraMediumClass, ERA_THEMES, mediumKind } from '../data/eraThemes'
 import type { EraId } from '../data/gameData'
 import { toRoman } from '../utils/roman'
 
@@ -21,6 +21,12 @@ export function PartyPick() {
 
   const theme = ERA_THEMES[currentEra.id as EraId] ?? ERA_THEMES.E_GILDED
   const selectedParty = parties.find(p => p.id === selected) ?? null
+  // The four bespoke chrome components each reserve their own top clearance below
+  // the reel bar internally. Only the frameless mediums (engraving/modern), which
+  // render this content directly with no chrome wrapper, still need this screen's
+  // own padding to clear the reel bar. See Dashboard.tsx for the same pattern.
+  const kind = mediumKind(currentEra.id)
+  const isFramelessMedium = kind === 'engraving' || kind === 'modern'
 
   // ── Pass-device scrim — film-dark interstitial between hot-seat players ──
   if (state.showPassScreen) {
@@ -77,7 +83,12 @@ export function PartyPick() {
         accentColor={theme.accent2 ?? theme.accent}
         className="min-h-screen"
       >
-        <div className="relative max-w-4xl mx-auto px-4 pt-14 pb-28 sm:px-6">
+        <MediumChrome
+          kind={kind}
+          caption={t('party_pick_meta', { year: currentDilemma.year })}
+          title={loc(currentDilemma.topic)}
+        >
+        <div className={`relative max-w-4xl mx-auto px-4 ${isFramelessMedium ? 'pt-14' : 'pt-0'} pb-28 sm:px-6`}>
           {/* Dilemma scene band */}
           <div
             className="mb-5 overflow-hidden aspect-[21/9]"
@@ -242,6 +253,7 @@ export function PartyPick() {
             </button>
           </div>
         </div>
+        </MediumChrome>
       </ReelFrame>
     </div>
   )

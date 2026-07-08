@@ -43,8 +43,13 @@ export function FederalFolder({ title, caption, children }: FederalFolderProps) 
           `children` in the content area below remains exposed. */}
       <div
         aria-hidden="true"
-        className="absolute top-0 left-3 sm:left-8"
+        className="absolute left-3 sm:left-8"
         style={{
+          // `top` (not the Tailwind `top-0` utility) so this reserves the same
+          // reel-bar clearance as every other chrome — position:absolute escapes
+          // the parent's paddingTop, so the offset must be set explicitly here
+          // or this tab collides with ReelFrame's reel bar (see constants.ts).
+          top: CHROME_TOP_CLEARANCE,
           maxWidth: 'calc(100% - 88px)',
           background: SURFACE,
           border: `1px solid ${INK}`,
@@ -61,12 +66,13 @@ export function FederalFolder({ title, caption, children }: FederalFolderProps) 
         </span>
       </div>
 
-      {/* Engraved seal — decorative departmental stamp, opposite the tab. */}
+      {/* Engraved seal — decorative departmental stamp, opposite the tab. Same
+          explicit-`top` reasoning as the folder tab above. */}
       <svg
         aria-hidden="true"
         viewBox="0 0 96 96"
-        className="absolute top-1 right-2 sm:top-2 sm:right-6"
-        style={{ width: 60, height: 60, transform: 'rotate(-8deg)', opacity: 0.85 }}
+        className="absolute right-2 sm:right-6"
+        style={{ top: CHROME_TOP_CLEARANCE + 4, width: 60, height: 60, transform: 'rotate(-8deg)', opacity: 0.85 }}
       >
         <circle cx="48" cy="48" r="42" fill="none" stroke={ACCENT} strokeWidth="2" />
         <circle cx="48" cy="48" r="34" fill="none" stroke={ACCENT} strokeWidth="1" strokeDasharray="2 3" />
