@@ -124,7 +124,7 @@ export function ScoreBoard() {
     <Layout>
       <div
         dir={dir}
-        className={`min-h-full ${eraMediumClass(currentEra.id)}`}
+        className={`min-h-screen ${eraMediumClass(currentEra.id)}`}
         style={{
           ...eraThemeVars(currentEra.id),
           background: 'var(--pk-bg)',
@@ -136,7 +136,7 @@ export function ScoreBoard() {
           reelNumeral={toRoman(state.currentEraIndex + 1)}
           meta={t('verdict_meta', { years: currentEra.years })}
           accentColor={theme.accent2 ?? theme.accent}
-          className="min-h-full"
+          className="min-h-screen"
         >
           {/* Dossier felt wash under the sheets */}
           <div
