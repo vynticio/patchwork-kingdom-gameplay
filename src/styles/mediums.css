@@ -339,3 +339,106 @@
 .pk-m-greenbar .pk-surface { background:#edf3e6 !important; border-width:1px !important; border-style:solid !important; border-color:#1e2a1c !important; }
 .pk-m-greenbar .pk-section-head::before { content:"== "; }
 .pk-m-greenbar .pk-section-head::after  { content:" =="; }
+
+/* VI · ACA — modern web dashboard inner surfaces. Audited the same six screens
+   plus WidgetCard/MetricPanelWithPatches (same grep as prior blocks). This medium
+   is the one case in the whole file where two separate redundancy questions had
+   to be investigated from scratch rather than assumed from precedent, because
+   ERA_THEMES.E_ACA_ERA is the only theme whose `surface` is already literally
+   `#ffffff` and whose `radius` is already `'12px'` (every other era is `'0px'`).
+   Findings:
+   - pk-surface background: every card sets `background: var(--pk-surface)`
+     inline, or a `color-mix()`/`linear-gradient()` built from that same var
+     (DilemmaModal's danger callout, PartyPick's selected-party gradient, the
+     win-green result row, etc). Confirmed live via `getComputedStyle` on six
+     different pk-surface cards on the Dashboard: `background-color` already
+     resolves to `rgb(255, 255, 255)` with zero CSS from this file — because
+     `ERA_THEMES.E_ACA_ERA.surface` is literally `'#ffffff'`, so `var(--pk-surface)`
+     already equals the plan's `#fff` target for the plain case. Unlike every
+     prior medium (where the literal override value differs from the raw
+     `--pk-surface`), adding `background:#fff !important` here would not just be
+     redundant — it would be actively wrong: it would flatten every intentional
+     tinted variant (the 9% danger-mix callout, the party-color gradient, the
+     win-green mix, the accent-mix on selected options) to flat white, deleting
+     a real visual distinction the components already draw correctly through the
+     variable cascade. So `background` is omitted entirely, for correctness, not
+     just brevity.
+   - pk-surface border-radius: every card sets `borderRadius: var(--pk-radius,
+     0px)` inline. `ERA_THEMES.E_ACA_ERA.radius` is `'12px'` — the plan's exact
+     target value — so this is the same "already resolves to what we'd write"
+     situation as border-radius on every *other* medium (all of which are
+     already `'0px'` and get no override), except here the shared value is
+     `12px` instead of `0px`. Because this property is inline on nearly every
+     card across all six screens (unlike, say, `pk-figure`'s single-call-site
+     font-family in the greenbar block), this was verified live and broadly,
+     not assumed from one element: `getComputedStyle` on Dashboard cards
+     (docket cards, WidgetCard-based metric panels, the chart panel) all report
+     `border-radius: 12px` with no CSS from this file, and the primary CTA
+     button (`.pk-btn-primary`, same `borderRadius: var(--pk-radius, 0px)`
+     pattern) reports the same. So `border-radius` is omitted on both
+     `.pk-surface` and `.pk-btn-primary` below — see the reciprocal note on
+     `ERA_THEMES.E_ACA_ERA.radius` in eraThemes.ts recording this coupling.
+   - pk-surface border-color: unlike background/radius, this one *is* genuinely
+     contested — cards set `borderColor` (Dashboard docket/WidgetCard) or the
+     full `border: 1px solid <color>` shorthand (PartyPick/PartyVote/
+     PartyDeduction/DilemmaModal) to `var(--pk-accent)`, `var(--pk-ink)`-mixes,
+     org/party accent colors, or `var(--pk-danger)`-mixes — never the plan's
+     flat `#e2e8f0`. So `border-color` needs `!important`. border-width and
+     border-style are declared as a longhand, NOT via a `border: ... !important`
+     shorthand (the established clobber reason: a shorthand `!important` would
+     reset `border-color` to `currentColor !important` too) — but unlike every
+     prior medium, border-width/style themselves are NOT re-declared here: every
+     inline occurrence found in the audit already hardcodes literal `1px solid`
+     (either directly in the `border` shorthand string, or via Tailwind's plain
+     `.border` utility class, which is 1px solid by default) — there is no
+     component on this medium that varies width or style, so, applying the same
+     "verify before declaring" discipline used for background/radius above,
+     those two longhands would be pure no-ops and are omitted; only
+     `border-color` is set.
+   - box-shadow: left off `.pk-surface` (no `!important`), matching the
+     newsprint/federal precedent — PartyPick/PartyVote/PartyDeduction/
+     DilemmaModal only set an inline `boxShadow` in their `isSelected` branch
+     (an accent-color glow), so an unqualified rule here paints the soft card
+     shadow on every unselected card while losing gracefully to the inline
+     glow on the selected one.
+   - pk-btn-primary: sets `background`/`color`/`borderRadius` inline (confirmed
+     by reading every call site — PartyDeduction, PartyVote, Dashboard's
+     `primaryBtnStyle`, DilemmaModal, PartyPick, ScoreBoard) but never an inline
+     `box-shadow`, so `box-shadow` below needs no `!important`. border-radius
+     is a real, needed override here, not a redundant one: the inline
+     `borderRadius: var(--pk-radius, 0px)` already resolves to `12px` (same as
+     `.pk-surface`), but the plan deliberately specifies a *different* button
+     radius (`10px`) — a smaller radius than the card is a common modern-UI
+     distinction (buttons read slightly less rounded than the cards they sit
+     on). That 2px gap is intentional design, not noise, so it needs its own
+     `!important` override rather than being folded into the "already matches"
+     omission used for `.pk-surface` above.
+   - pk-section-head: every occurrence sets `color: var(--pk-accent2,
+     var(--pk-accent))` inline. `ERA_THEMES.E_ACA_ERA.accent2` is `'#7c3aed'`
+     (purple) — confirmed live via `getComputedStyle` on three different
+     section heads on the Dashboard, all reporting `rgb(124, 58, 237)` before
+     this rule is added. This is a real, needed override, not a redundant one:
+     the design calls for the brand-blue `accent` (`#2563eb`) on section labels,
+     not the purple secondary accent, so `color` needs `!important`. No inline
+     `letter-spacing` is ever set on this hook (only Tailwind `uppercase`/
+     `text-[…]` size utilities), so `letter-spacing` needs no `!important`.
+   - ScoreBoard `.pk-surface-sheet` box-shadow: `sheetBase` (ScoreBoard.tsx
+     line 114-119) sets an unconditional inline `boxShadow: '0 20px 40px -12px
+     rgba(0,0,0,.55)'` designed to lift an opaque paper sheet off a busy
+     backdrop — confirmed still present (and still needing an override) on this
+     medium the same way it did for newsprint/federal. Against this medium's
+     clean white cards, that heavy dark drop-shadow reads as a black smudge
+     rather than the crisp, shallow elevation a modern dashboard card should
+     have, so it is replaced with a lighter shadow scoped to the narrower
+     `.pk-surface-sheet` hook (kept additive alongside `.pk-surface`, same as
+     every prior medium, so PartyPick/PartyVote/PartyDeduction's selection glow
+     on plain `.pk-surface` cards is untouched).
+   (#e2e8f0 mirrors a neutral slate-200 card border, #7c3aed is
+   `ERA_THEMES.E_ACA_ERA.accent2` — kept as a literal here per this file's
+   existing convention for period/medium-literal colors, not read from
+   `--pk-accent2` directly since the design intent is to override *away* from
+   it, not reuse it.) */
+.pk-m-modern .pk-surface { border-color:#e2e8f0 !important; box-shadow:0 1px 3px rgba(15,23,42,.08); }
+.pk-m-modern .pk-surface-sheet { box-shadow:0 8px 24px rgba(15,23,42,.12) !important; }
+.pk-m-modern .pk-btn-primary { border-radius:10px !important; box-shadow:0 1px 2px rgba(37,99,235,.35); }
+.pk-m-modern .pk-section-head { color:#2563eb !important; letter-spacing:.06em; }

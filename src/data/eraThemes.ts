@@ -148,7 +148,11 @@ export const ERA_THEMES: Record<EraId, EraTheme> = {
     danger: '#dc2626',
     fontBody: '-apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif',
     fontDisplay: '-apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif',
-    radius: '12px',
+    radius: '12px', // depended on by .pk-surface / .pk-btn-primary in mediums.css — both already
+    // render at 12px via the inline `borderRadius: var(--pk-radius, 0px)` cascade, so
+    // .pk-m-modern has no explicit border-radius rule of its own (see mediums.css's
+    // .pk-m-modern comment). Also the only era whose `surface` (#ffffff) needs no
+    // explicit .pk-surface background override for the same reason.
   },
 }
 
