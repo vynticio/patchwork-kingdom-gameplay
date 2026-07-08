@@ -83,7 +83,7 @@ export function TimelineFooter() {
         {/* Case Board dock tab */}
         <button
           onClick={() => actions.toggleCaseBoard()}
-          className="flex items-center gap-1 font-mono text-[10px] px-2 py-1 border transition-opacity hover:opacity-80"
+          className="flex items-center justify-center gap-1 font-mono text-[10px] min-h-[44px] min-w-[44px] px-2 py-1 sm:min-h-0 sm:min-w-0 border transition-opacity hover:opacity-80"
           style={{
             background: 'linear-gradient(180deg,#1e1206,#140d06)',
             borderColor: '#7a5a1f',

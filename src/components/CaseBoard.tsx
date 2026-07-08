@@ -215,7 +215,17 @@ export function CaseBoard() {
       </div>
 
       {/* ── Horizontally scrollable board ── */}
-      <div className="relative z-10 flex-1 overflow-auto overscroll-contain">
+      <div className="relative z-10 flex-1 min-h-0">
+        {/* Scroll affordance — fixed edge fade hinting there's more board off-screen */}
+        <div
+          className="absolute inset-y-0 right-0 w-10 pointer-events-none z-20"
+          style={{ background: 'linear-gradient(90deg, transparent, rgba(10,7,3,.65))' }}
+          aria-hidden
+        />
+        <div
+          className="relative h-full overflow-auto overscroll-contain"
+          style={{ WebkitOverflowScrolling: 'touch' } as React.CSSProperties}
+        >
         <div className="relative" style={{ width: FIELD_W + FIELD_PAD * 2 }}>
 
           {/* Era column headers */}
@@ -489,6 +499,7 @@ export function CaseBoard() {
               })
             )}
           </div>
+        </div>
         </div>
       </div>
     </div>
