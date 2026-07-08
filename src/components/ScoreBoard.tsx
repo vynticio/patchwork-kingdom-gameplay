@@ -1,8 +1,9 @@
 import type { CSSProperties } from 'react'
 import { useGame } from '../store/GameContext'
 import { Layout } from './Layout'
-import { ReelFrame } from './cinematic'
+import { ReelFrame, MediumChrome } from './cinematic'
 import { eraThemeVars, eraMediumClass, ERA_THEMES } from '../data/eraThemes'
+import { useMediumChromeInfo } from '../hooks/useMediumChromeInfo'
 import type { EraId } from '../data/gameData'
 import { eraMeta } from '../data/eraMeta'
 import { getMetricConfig } from '../data/metrics'
@@ -101,6 +102,7 @@ export function ScoreBoard() {
   const dir = state.language === 'he' ? 'rtl' : 'ltr'
   const meta = eraMeta[currentEra.id]
   const heroPath = meta?.media.heroImagePath
+  const { kind, isFramelessMedium } = useMediumChromeInfo(currentEra.id)
 
   // Finding: era theme_description — era-level, already seen at ERA_INTRO, zero
   // spoiler risk; reads as the era's closing verdict.
@@ -146,7 +148,12 @@ export function ScoreBoard() {
             }}
           />
 
-          <div className="relative max-w-4xl mx-auto px-4 pt-14 pb-14 sm:px-6">
+          <MediumChrome
+            kind={kind}
+            caption={t('verdict_meta', { years: currentEra.years })}
+            title={t('verdict_title')}
+          >
+          <div className={`relative max-w-4xl mx-auto px-4 ${isFramelessMedium ? 'pt-14' : 'pt-0'} pb-14 sm:px-6`}>
             {/* ── Case-file header ─────────────────────────────────────────── */}
             <div className="flex flex-wrap items-start justify-between gap-3 mb-7 animate-pk-up">
               <div>
@@ -423,6 +430,7 @@ export function ScoreBoard() {
               {t('verdict_close_file')} · {isLastEra ? t('game_over_title') : t('next_era')} →
             </button>
           </div>
+          </MediumChrome>
         </ReelFrame>
       </div>
     </Layout>
