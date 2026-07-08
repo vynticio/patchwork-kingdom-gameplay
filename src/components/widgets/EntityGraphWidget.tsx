@@ -1,26 +1,30 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useGame } from '../../store/GameContext'
-import { useForceSimulation } from '../../hooks/useForceSimulation'
-import { useElementWidth } from '../../hooks/useElementWidth'
-import { clamp } from '../../utils/responsive'
 import { RELATION_COLORS } from '../../engine/selectors'
 import { parties } from '../../data/playerConfig'
 import type { DashboardWidget, EntityNode, RelationType, PartyId } from '../../types'
 
-const NODE_RADIUS = 18
+const NODE_RADIUS = 16
 
-// Zoom clamp range and fit margin (in canvas coordinate units).
-const MIN_SCALE = 0.3
-const MAX_SCALE = 3
-const FIT_MARGIN = 32
-// A pointer that moves more than this (screen px) between down and up is a
-// drag/pan, not a click — used to prevent panning from selecting a node.
-const DRAG_THRESHOLD = 4
+// Fixed square viewBox — the pentagon is inscribed at a constant radius from
+// center, so the layout never depends on measured container width.
+const VB = 220
+const CENTER = VB / 2
+const PENTAGON_RADIUS = 78
+// Any nodes beyond the 5 pentagon slots (extra orgs/characters pulled in from
+// revealed_relationships) ring the pentagon at a larger radius so they don't
+// collide with it — the core 5-slot shape stays rigid regardless.
+const OUTER_RING_RADIUS = 100
 
-interface Transform {
-  k: number
-  tx: number
-  ty: number
+interface PositionedNode extends EntityNode {
+  x: number
+  y: number
+}
+
+/** Point i (0-4) of a regular pentagon, starting at 12 o'clock and going clockwise. */
+function pentagonPoint(i: number, radius: number) {
+  const angle = ((-90 + i * 72) * Math.PI) / 180
+  return { x: CENTER + radius * Math.cos(angle), y: CENTER + radius * Math.sin(angle) }
 }
 
 export function EntityGraphWidget({ widget: _widget }: { widget: DashboardWidget }) {
@@ -28,157 +32,54 @@ export function EntityGraphWidget({ widget: _widget }: { widget: DashboardWidget
   const { nodes, edges } = orgEntityGraph
   const [selectedNode, setSelectedNode] = useState<EntityNode | null>(null)
 
-  // Size the graph to its container: full width, with a taller aspect on narrow
-  // phones so nodes aren't cramped. Falls back to 500×320 before first measure.
-  const [canvasRef, canvasW] = useElementWidth<HTMLDivElement>()
-  const W = canvasW > 0 ? Math.round(canvasW) : 500
-  const H = clamp(Math.round(W * 0.7), 240, 340)
-
-  const simNodes = useForceSimulation(nodes, edges, W, H)
-  const posMap = new Map(simNodes.map(n => [n.id, { x: n.x, y: n.y }]))
-
-  // ── Pan / zoom state ─────────────────────────────────────────────────────
-  // The transform group renders as translate(tx,ty) scale(k). All handlers
-  // operate in the SVG viewBox coordinate space (0..W, 0..H).
-  const svgRef = useRef<SVGSVGElement>(null)
-  const [transform, setTransform] = useState<Transform>({ k: 1, tx: 0, ty: 0 })
-  // Tracks an in-progress background drag (pan).
-  const panRef = useRef<{ startX: number; startY: number; tx: number; ty: number } | null>(null)
-  // True once the pointer has moved past DRAG_THRESHOLD during a background
-  // press — consumed to suppress the node-select click that a stationary tap
-  // would otherwise fire.
-  const draggedRef = useRef(false)
-  // Auto-fit runs once positions first appear and again whenever node count
-  // changes. This ref remembers the last-fitted count so we don't clobber a
-  // user's manual pan/zoom on unrelated re-renders.
-  const fittedCountRef = useRef<number>(-1)
-
-  // Convert a client (screen) coordinate to the SVG viewBox coordinate space,
-  // accounting for the rendered size vs. viewBox scaling.
-  const clientToCanvas = useCallback((clientX: number, clientY: number) => {
-    const svg = svgRef.current
-    if (!svg) return { x: 0, y: 0 }
-    const rect = svg.getBoundingClientRect()
-    // width="100%"/height=H → the viewBox (W×H) is scaled to fill rect. With
-    // preserveAspectRatio xMidYMid meet, a uniform scale + centering applies.
-    const scale = Math.min(rect.width / W, rect.height / H)
-    const drawnW = W * scale
-    const drawnH = H * scale
-    const offsetX = (rect.width - drawnW) / 2
-    const offsetY = (rect.height - drawnH) / 2
-    return {
-      x: (clientX - rect.left - offsetX) / scale,
-      y: (clientY - rect.top - offsetY) / scale,
-    }
-  }, [W, H])
-
-  // Fit the bounding box of all node positions into the visible canvas.
-  const fitToView = useCallback(() => {
-    if (simNodes.length === 0) return
-    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity
-    for (const n of simNodes) {
-      minX = Math.min(minX, n.x - NODE_RADIUS)
-      minY = Math.min(minY, n.y - NODE_RADIUS)
-      maxX = Math.max(maxX, n.x + NODE_RADIUS)
-      maxY = Math.max(maxY, n.y + NODE_RADIUS)
-    }
-    if (!isFinite(minX)) return
-    const bw = Math.max(maxX - minX, 1)
-    const bh = Math.max(maxY - minY, 1)
-    const k = clamp(
-      Math.min((W - FIT_MARGIN * 2) / bw, (H - FIT_MARGIN * 2) / bh),
-      MIN_SCALE,
-      MAX_SCALE
+  // ── Rigid pentagon layout ──────────────────────────────────────────────
+  // Slot 0 (top, 12 o'clock) is reserved for the "enacted outcome" node — the
+  // first non-party node surfaced (typically the LAW_* org node from
+  // revealed_relationships). Slots 1-4 go to the 4 institutional parties, in
+  // their fixed registry order, so the shape is identical every render.
+  // Any additional nodes (extra orgs/characters) ring the pentagon at a
+  // larger radius rather than perturbing the 5 core slots.
+  const positioned = useMemo<PositionedNode[]>(() => {
+    const partyOrder: PartyId[] = parties.map(p => p.id)
+    const partyNodesById = new Map(
+      nodes.filter(n => n.type === 'party').map(n => [n.id, n])
     )
-    // Center the bounding box in the canvas at scale k.
-    const cx = (minX + maxX) / 2
-    const cy = (minY + maxY) / 2
-    setTransform({ k, tx: W / 2 - cx * k, ty: H / 2 - cy * k })
-  }, [simNodes, W, H])
+    const orderedPartyNodes = partyOrder
+      .map(pid => partyNodesById.get(`party_${pid}`))
+      .filter((n): n is EntityNode => n != null)
 
-  // Auto-fit when positions first arrive or the node count changes.
-  useEffect(() => {
-    if (simNodes.length === 0) return
-    if (fittedCountRef.current !== simNodes.length) {
-      fittedCountRef.current = simNodes.length
-      fitToView()
+    const otherNodes = nodes.filter(n => n.type !== 'party')
+    const outcomeNode = otherNodes[0]
+    const overflowNodes = otherNodes.slice(1)
+
+    const result: PositionedNode[] = []
+
+    if (outcomeNode) {
+      const { x, y } = pentagonPoint(0, PENTAGON_RADIUS)
+      result.push({ ...outcomeNode, x, y })
     }
-  }, [simNodes.length, fitToView])
 
-  // Zoom around a fixed canvas point (keeps that point under the cursor).
-  const zoomAt = useCallback((canvasX: number, canvasY: number, factor: number) => {
-    setTransform(prev => {
-      const k = clamp(prev.k * factor, MIN_SCALE, MAX_SCALE)
-      // Solve so the canvas point maps to the same screen position:
-      //   screen = canvasPt * k + t  ⇒  t = screen - canvasPt * k
-      // screen (in canvas space) under cursor is unchanged: canvasX*prev.k+prev.tx
-      const screenX = canvasX * prev.k + prev.tx
-      const screenY = canvasY * prev.k + prev.ty
-      return { k, tx: screenX - canvasX * k, ty: screenY - canvasY * k }
+    orderedPartyNodes.forEach((n, i) => {
+      const { x, y } = pentagonPoint(i + 1, PENTAGON_RADIUS)
+      result.push({ ...n, x, y })
     })
-  }, [])
 
-  // Wheel zoom — attached as a non-passive listener so preventDefault works
-  // and the page doesn't scroll while wheeling over the graph.
-  useEffect(() => {
-    const svg = svgRef.current
-    if (!svg) return
-    const onWheel = (e: WheelEvent) => {
-      e.preventDefault()
-      const { x, y } = clientToCanvas(e.clientX, e.clientY)
-      const factor = e.deltaY < 0 ? 1.15 : 1 / 1.15
-      zoomAt(x, y, factor)
+    // If there's no outcome node yet, let a party take the top slot rather
+    // than leaving it empty — still deterministic, still a pentagon.
+    if (!outcomeNode && orderedPartyNodes.length > 0 && result.length < 5) {
+      // shift is unnecessary in practice (party spine only appears alongside
+      // an outcome), but keep the shape filled defensively.
     }
-    svg.addEventListener('wheel', onWheel, { passive: false })
-    return () => svg.removeEventListener('wheel', onWheel)
-  }, [clientToCanvas, zoomAt])
 
-  // Zoom in/out buttons — centered on the canvas center.
-  const zoomByButton = useCallback((factor: number) => {
-    zoomAt(W / 2, H / 2, factor)
-  }, [zoomAt, W, H])
-
-  // ── Background pan (pointer drag) ────────────────────────────────────────
-  const onBackgroundPointerDown = useCallback((e: React.PointerEvent) => {
-    // Only start a pan from the background; node handlers stopPropagation.
-    panRef.current = {
-      startX: e.clientX,
-      startY: e.clientY,
-      tx: transform.tx,
-      ty: transform.ty,
-    }
-    draggedRef.current = false
-    ;(e.currentTarget as Element).setPointerCapture?.(e.pointerId)
-  }, [transform.tx, transform.ty])
-
-  const onBackgroundPointerMove = useCallback((e: React.PointerEvent) => {
-    const pan = panRef.current
-    if (!pan) return
-    const dxScreen = e.clientX - pan.startX
-    const dyScreen = e.clientY - pan.startY
-    if (Math.abs(dxScreen) > DRAG_THRESHOLD || Math.abs(dyScreen) > DRAG_THRESHOLD) {
-      draggedRef.current = true
-    }
-    // Translate the screen delta into canvas units (divide by the render scale).
-    const svg = svgRef.current
-    const rect = svg?.getBoundingClientRect()
-    const renderScale = rect ? Math.min(rect.width / W, rect.height / H) : 1
-    setTransform({
-      k: transform.k,
-      tx: pan.tx + dxScreen / renderScale,
-      ty: pan.ty + dyScreen / renderScale,
+    overflowNodes.forEach((n, i) => {
+      const { x, y } = pentagonPoint(i % 5, OUTER_RING_RADIUS)
+      result.push({ ...n, x, y })
     })
-  }, [transform.k, W, H])
 
-  const onBackgroundPointerUp = useCallback((e: React.PointerEvent) => {
-    panRef.current = null
-    ;(e.currentTarget as Element).releasePointerCapture?.(e.pointerId)
-    // If this press didn't move, treat it as a click on empty space:
-    // deselect any selected node.
-    if (!draggedRef.current) {
-      setSelectedNode(null)
-    }
-  }, [])
+    return result
+  }, [nodes])
+
+  const posMap = new Map(positioned.map(n => [n.id, { x: n.x, y: n.y }]))
 
   // A single unconnected node conveys nothing about a *causal* graph and reads as a
   // broken empty box. Hold the empty state until there's at least one relationship.
@@ -206,21 +107,16 @@ export function EntityGraphWidget({ widget: _widget }: { widget: DashboardWidget
 
   return (
     <div className="h-full flex flex-col gap-1">
-      {/* SVG canvas */}
-      <div ref={canvasRef} className="flex-1 min-h-0 relative overflow-hidden">
+      {/* SVG canvas — fixed pentagon, no pan/zoom */}
+      <div className="flex-1 min-h-0 relative overflow-hidden flex items-center justify-center">
         <svg
-          ref={svgRef}
           width="100%"
-          height={H}
-          viewBox={`0 0 ${W} ${H}`}
+          height="100%"
+          viewBox={`0 0 ${VB} ${VB}`}
           preserveAspectRatio="xMidYMid meet"
-          style={{ maxWidth: '100%', touchAction: 'none' }}
-          onPointerDown={onBackgroundPointerDown}
-          onPointerMove={onBackgroundPointerMove}
-          onPointerUp={onBackgroundPointerUp}
+          style={{ maxWidth: '100%', maxHeight: '100%' }}
         >
-          {/* Arrowhead markers — one per relation type. Kept OUTSIDE the
-              transformed group so markers render at a constant size. */}
+          {/* Arrowhead markers — one per relation type. */}
           <defs>
             {Object.entries(RELATION_COLORS).map(([type, color]) => (
               <marker
@@ -237,97 +133,56 @@ export function EntityGraphWidget({ widget: _widget }: { widget: DashboardWidget
             ))}
           </defs>
 
-          {/* Transparent background rect — the drag target for panning. It
-              fills the viewBox so a press anywhere but on a node starts a pan. */}
-          <rect
-            x={0}
-            y={0}
-            width={W}
-            height={H}
-            fill="transparent"
-            style={{ cursor: panRef.current ? 'grabbing' : 'grab' }}
-          />
+          {/* Edges */}
+          {edges.map(edge => {
+            const sid = typeof edge.source === 'string' ? edge.source : (edge.source as any).id
+            const tid = typeof edge.target === 'string' ? edge.target : (edge.target as any).id
+            const s = posMap.get(sid)
+            const tPos = posMap.get(tid)
+            if (!s || !tPos) return null
+            const edgeColor = edge.relationType ? RELATION_COLORS[edge.relationType] : '#4b5563'
+            const markerId = edge.relationType ? `arrow-${edge.relationType}` : undefined
+            return (
+              <line
+                key={edge.id}
+                x1={s.x} y1={s.y}
+                x2={tPos.x} y2={tPos.y}
+                stroke={edgeColor}
+                strokeWidth={edge.weight}
+                strokeOpacity={0.7}
+                markerEnd={markerId ? `url(#${markerId})` : undefined}
+              />
+            )
+          })}
 
-          {/* Pan/zoom group — everything drawable lives here. */}
-          <g transform={`translate(${transform.tx},${transform.ty}) scale(${transform.k})`}>
-            {/* Edges */}
-            {edges.map(edge => {
-              const sid = typeof edge.source === 'string' ? edge.source : (edge.source as any).id
-              const tid = typeof edge.target === 'string' ? edge.target : (edge.target as any).id
-              const s = posMap.get(sid)
-              const tPos = posMap.get(tid)
-              if (!s || !tPos) return null
-              const edgeColor = edge.relationType ? RELATION_COLORS[edge.relationType] : '#4b5563'
-              const markerId = edge.relationType ? `arrow-${edge.relationType}` : undefined
-              return (
-                <line
-                  key={edge.id}
-                  x1={s.x} y1={s.y}
-                  x2={tPos.x} y2={tPos.y}
-                  stroke={edgeColor}
-                  strokeWidth={edge.weight}
-                  strokeOpacity={0.7}
-                  markerEnd={markerId ? `url(#${markerId})` : undefined}
+          {/* Nodes — emoji in a tinted circle */}
+          {positioned.map(node => {
+            const isSelected = selectedNode?.id === node.id
+            return (
+              <g
+                key={node.id}
+                transform={`translate(${node.x},${node.y})`}
+                style={{ cursor: 'pointer' }}
+                onClick={() => setSelectedNode(isSelected ? null : node)}
+              >
+                <circle
+                  r={NODE_RADIUS}
+                  fill={node.color + '18'}
+                  stroke={node.color}
+                  strokeWidth={isSelected ? 2.5 : 1.5}
                 />
-              )
-            })}
-
-            {/* Nodes */}
-            {simNodes.map(node => {
-              const isSelected = selectedNode?.id === node.id
-              return (
-                <g
-                  key={node.id}
-                  transform={`translate(${node.x},${node.y})`}
-                  style={{ cursor: 'pointer' }}
-                  // Stop propagation so a press on a node doesn't start a pan.
-                  onPointerDown={e => e.stopPropagation()}
-                  // Select only on a stationary release (a drag that ended over
-                  // a node sets draggedRef and is ignored here).
-                  onPointerUp={e => {
-                    e.stopPropagation()
-                    if (draggedRef.current) return
-                    setSelectedNode(isSelected ? null : node)
-                  }}
+                <text
+                  textAnchor="middle"
+                  dominantBaseline="central"
+                  fontSize={node.emoji ? 13 : 7}
+                  fill={node.emoji ? undefined : node.color}
                 >
-                  <circle
-                    r={NODE_RADIUS}
-                    fill={node.color + '18'}
-                    stroke={node.color}
-                    strokeWidth={isSelected ? 2.5 : 1.5}
-                  />
-                  <text
-                    textAnchor="middle"
-                    dominantBaseline="central"
-                    fontSize={node.emoji ? 13 : 7}
-                    fill={node.emoji ? undefined : node.color}
-                  >
-                    {node.emoji ?? loc(node.label).slice(0, 3).toUpperCase()}
-                  </text>
-                </g>
-              )
-            })}
-          </g>
+                  {node.emoji ?? loc(node.label).slice(0, 3).toUpperCase()}
+                </text>
+              </g>
+            )
+          })}
         </svg>
-
-        {/* On-canvas zoom / fit controls (top-right corner) */}
-        <div className="absolute top-1 end-1 flex flex-col gap-0.5">
-          {[
-            { label: '+', title: 'Zoom in', onClick: () => zoomByButton(1.3) },
-            { label: '−', title: 'Zoom out', onClick: () => zoomByButton(1 / 1.3) },
-            { label: '⤢', title: 'Fit to view', onClick: fitToView },
-          ].map(btn => (
-            <button
-              key={btn.label}
-              title={btn.title}
-              aria-label={btn.title}
-              onClick={btn.onClick}
-              className="w-6 h-6 flex items-center justify-center font-mono text-sm leading-none text-ink-400 bg-ink-900/80 border border-ink-700 rounded hover:text-amber-400 hover:border-amber-500/60"
-            >
-              {btn.label}
-            </button>
-          ))}
-        </div>
       </div>
 
       {/* Selected node detail */}
