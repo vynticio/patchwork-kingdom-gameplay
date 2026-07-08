@@ -4,8 +4,8 @@ import { WidgetCard } from './widgets/WidgetCard'
 import { MetricPanelWithPatches } from './widgets/MetricPanelWithPatches'
 import { MetricTrajectoryWidget } from './widgets/MetricTrajectoryWidget'
 import { Layout } from './Layout'
-import { ReelFrame } from './cinematic'
-import { eraThemeVars, eraMediumClass, ERA_THEMES } from '../data/eraThemes'
+import { ReelFrame, MediumChrome } from './cinematic'
+import { eraThemeVars, eraMediumClass, ERA_THEMES, mediumKind } from '../data/eraThemes'
 import type { EraId } from '../data/gameData'
 import { toRoman } from '../utils/roman'
 
@@ -45,6 +45,12 @@ export function Dashboard() {
   const themeEraId = viewingEra.id
   const themeIdx = state.viewingEraIndex ?? state.currentEraIndex
   const theme = ERA_THEMES[themeEraId as EraId] ?? ERA_THEMES.E_GILDED
+  // The four bespoke chrome components (DesktopWindow/NewsprintMasthead/FederalFolder/
+  // GreenbarShell) each reserve their own top clearance below the reel bar internally.
+  // Only the frameless mediums (engraving/modern), which render this content directly
+  // with no chrome wrapper, still need this screen's own padding to clear the reel bar.
+  const kind = mediumKind(themeEraId)
+  const isFramelessMedium = kind === 'engraving' || kind === 'modern'
 
   const primaryBtnStyle: CSSProperties = {
     background: 'var(--pk-accent)',
@@ -61,15 +67,20 @@ export function Dashboard() {
           color: 'var(--pk-ink)',
           fontFamily: 'var(--pk-font-body)',
         }}
-        className={`min-h-full ${eraMediumClass(themeEraId)}`}
+        className={`min-h-screen ${eraMediumClass(themeEraId)}`}
       >
         <ReelFrame
           reelNumeral={toRoman(themeIdx + 1)}
           meta={`${t('dash_meta_situation', { years: viewingEra.years })} / ${theme.medium.toUpperCase()}`}
           accentColor={theme.accent2 ?? theme.accent}
-          className="min-h-full"
+          className="min-h-screen"
         >
-          <div className="relative px-4 pt-12 pb-14 sm:px-6">
+          <MediumChrome
+            kind={kind}
+            caption={t('dash_meta_situation', { years: viewingEra.years })}
+            title={loc(viewingEra.name)}
+          >
+          <div className={`relative px-4 ${isFramelessMedium ? 'pt-12' : 'pt-0'} pb-14 sm:px-6`}>
             {/* ── Screen header: eyebrow + era headline + case status ─────────── */}
             <div className="flex flex-wrap items-end justify-between gap-3 mb-5">
               <div>
@@ -246,6 +257,7 @@ export function Dashboard() {
               ))}
             </div>
           </div>
+          </MediumChrome>
         </ReelFrame>
       </div>
     </Layout>

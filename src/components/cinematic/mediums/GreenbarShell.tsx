@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { CHROME_TOP_CLEARANCE } from './constants'
 
 /**
  * GreenbarShell — the mainframe-computer-printout chrome for the Great
@@ -48,7 +49,7 @@ export function GreenbarShell({ title, caption, children }: GreenbarShellProps) 
     <div className="absolute inset-0 flex flex-col" style={{ color: INK, fontFamily: MONO }}>
       {/* Print-header chrome — decorative; hidden from assistive tech. Only
           `children` in the content region below remains exposed. */}
-      <div aria-hidden="true" className="flex-shrink-0 pt-3 sm:pt-4" style={{ paddingInline: 34 }}>
+      <div aria-hidden="true" className="flex-shrink-0" style={{ paddingInline: 34, paddingTop: CHROME_TOP_CLEARANCE }}>
         <div
           title={`Patchwork Kingdom /// IBM System/360 /// ${runLabel}`}
           className="truncate text-[9px] sm:text-[10px]"

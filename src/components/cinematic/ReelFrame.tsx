@@ -22,6 +22,19 @@ import { FilmGrain } from './FilmGrain'
  * overlay, they are not text-flow content and do not mirror with reading
  * direction.
  */
+/**
+ * Height of the reel top bar (`◈ PATCHWORK KINGDOM — REEL …`), in px. The bar is
+ * `position: absolute; top: 0` and spans this height inside every `ReelFrame`.
+ *
+ * Any chrome rendered as a `ReelFrame` child that positions its own header at
+ * `top: 0` (e.g. the per-medium chrome components in `./mediums/`) must reserve
+ * at least this much top clearance, or its header text collides with the reel
+ * bar's brand text. Chrome components should add a small buffer on top of this
+ * (see `CHROME_TOP_CLEARANCE` in `./mediums/constants.ts`) rather than using
+ * this raw value directly.
+ */
+export const REEL_BAR_HEIGHT = 52
+
 export interface ReelFrameProps extends HTMLAttributes<HTMLDivElement> {
   /** Roman numeral (or other label) shown after "REEL" in the top bar. */
   reelNumeral: string
@@ -87,7 +100,7 @@ export function ReelFrame({
           top: 0,
           insetInlineStart: 0,
           insetInlineEnd: 0,
-          height: 52,
+          height: REEL_BAR_HEIGHT,
           background: 'linear-gradient(180deg,#050403,transparent)',
           display: 'flex',
           alignItems: 'flex-start',

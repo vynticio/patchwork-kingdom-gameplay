@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { CHROME_TOP_CLEARANCE } from './constants'
 
 /**
  * FederalFolder — the stamped-government-form / manila-case-folder chrome
@@ -37,7 +38,7 @@ export function FederalFolder({ title, caption, children }: FederalFolderProps) 
   const captionLabel = caption ?? 'FORM PWK-2 (REV. 1940)'
 
   return (
-    <div className="absolute inset-0 flex flex-col pt-6 sm:pt-8" style={{ color: INK }}>
+    <div className="absolute inset-0 flex flex-col" style={{ color: INK, paddingTop: CHROME_TOP_CLEARANCE }}>
       {/* Folder tab — decorative chrome; hidden from assistive tech. Only
           `children` in the content area below remains exposed. */}
       <div

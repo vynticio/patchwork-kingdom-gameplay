@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { CHROME_TOP_CLEARANCE } from './constants'
 
 /**
  * NewsprintMasthead — the muckraker-newspaper chrome for the Progressive era.
@@ -34,8 +35,8 @@ export function NewsprintMasthead({ title, caption, children }: NewsprintMasthea
           remains exposed. */}
       <div
         aria-hidden="true"
-        className="flex-shrink-0 px-4 pt-4 pb-3 sm:px-8 sm:pt-6 text-center"
-        style={{ borderBottom: `3px double ${INK}` }}
+        className="flex-shrink-0 px-4 pb-3 sm:px-8 text-center"
+        style={{ borderBottom: `3px double ${INK}`, paddingTop: CHROME_TOP_CLEARANCE }}
       >
         <div
           className="text-[9px] sm:text-[10px]"

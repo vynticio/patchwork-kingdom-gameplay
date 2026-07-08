@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { CHROME_TOP_CLEARANCE } from './constants'
 
 /**
  * DesktopWindow — the 90s-desktop-OS window chrome for the Managed Care era.
@@ -38,7 +39,7 @@ export function DesktopWindow({ caption, menu, children }: DesktopWindowProps) {
         className="hidden sm:block"
         style={{
           position: 'absolute',
-          top: 16,
+          top: CHROME_TOP_CLEARANCE,
           left: 16,
           width: 64,
           textAlign: 'center',
@@ -64,8 +65,9 @@ export function DesktopWindow({ caption, menu, children }: DesktopWindowProps) {
           full-bleed below `sm`, generous insets at `sm` and up); inline
           style handles the exact bevel/background colors. */}
       <div
-        className="absolute top-2 left-2 right-2 bottom-11 sm:top-9 sm:left-9 sm:right-9 sm:bottom-[52px] flex flex-col"
+        className="absolute left-2 right-2 bottom-11 sm:left-9 sm:right-9 sm:bottom-[52px] flex flex-col"
         style={{
+          top: CHROME_TOP_CLEARANCE,
           border: '2px solid',
           borderColor: '#dfdfdf #404040 #404040 #dfdfdf',
           background: '#c3c3c3',
