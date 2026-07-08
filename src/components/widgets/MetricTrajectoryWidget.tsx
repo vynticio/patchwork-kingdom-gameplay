@@ -29,7 +29,7 @@ export function MetricTrajectoryWidget() {
 
   return (
     <div
-      className="break-inside-avoid mb-3 border flex flex-col overflow-hidden"
+      className="pk-surface break-inside-avoid mb-3 border flex flex-col overflow-hidden"
       style={{
         borderColor: ACCENT + '40',
         background: 'var(--pk-surface, #0c0a09)',
