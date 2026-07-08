@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useGame } from '../store/GameContext'
-import { ReelFrame, DilemmaHero } from './cinematic'
-import { eraThemeVars, eraMediumClass, ERA_THEMES } from '../data/eraThemes'
+import { ReelFrame, DilemmaHero, MediumChrome } from './cinematic'
+import { eraThemeVars, eraMediumClass, ERA_THEMES, mediumKind } from '../data/eraThemes'
 import type { EraId } from '../data/gameData'
 import { toRoman } from '../utils/roman'
 import { getDilemmaImagePath } from '../utils/assetPaths'
@@ -25,6 +25,13 @@ export function PartyDeduction() {
   }
 
   const theme = ERA_THEMES[currentEra.id as EraId] ?? ERA_THEMES.E_GILDED
+  // The four bespoke chrome components each reserve their own top clearance below
+  // the reel bar internally. Only the frameless mediums (engraving/modern), which
+  // render this content directly with no chrome wrapper, still need this screen's
+  // own padding to clear the reel bar. See Dashboard.tsx / PartyPick.tsx for the
+  // same pattern.
+  const kind = mediumKind(currentEra.id)
+  const isFramelessMedium = kind === 'engraving' || kind === 'modern'
 
   return (
     <div
@@ -43,7 +50,12 @@ export function PartyDeduction() {
         accentColor={theme.accent2 ?? theme.accent}
         className="min-h-screen"
       >
-        <div className="relative max-w-3xl mx-auto px-4 pt-14 pb-28 sm:px-6">
+        <MediumChrome
+          kind={kind}
+          caption={t('dilemma_deduction_meta', { year: currentDilemma.year })}
+          title={loc(currentDilemma.topic)}
+        >
+        <div className={`relative max-w-3xl mx-auto px-4 ${isFramelessMedium ? 'pt-14' : 'pt-0'} pb-28 sm:px-6`}>
           <DilemmaHero
             imageSrc={getDilemmaImagePath(currentDilemma.id)}
             imageFilter={theme.heroFilter}
@@ -149,6 +161,7 @@ export function PartyDeduction() {
             {t('deduction_confirm')}
           </button>
         </div>
+        </MediumChrome>
       </ReelFrame>
     </div>
   )
