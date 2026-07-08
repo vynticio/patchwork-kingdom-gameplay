@@ -9,7 +9,7 @@ const translations = {
 
     // Landing / Player Setup
     setup_tagline: 'A Causal History of American Healthcare',
-    setup_pitch_1: 'Six eras. Fifteen real decisions. One system that no one designed.',
+    setup_pitch_1: 'Six eras. Fifteen real decisions. One system no one designed.',
     setup_pitch_2: 'Each turn, a genuine historical dilemma is presented — a moment where the outcome was contested. You choose a historical party, think through their logic, then vote on what that party actually advocated. The historical record then reveals itself, unconditionally.',
     setup_pitch_3: 'You are scored on how well you understand your party\'s structural position — not on changing history. The patches accumulate. The structural debt compounds. By the end, you will understand why the system is the way it is.',
     setup_players_label: 'WHO\'S PLAYING?',
