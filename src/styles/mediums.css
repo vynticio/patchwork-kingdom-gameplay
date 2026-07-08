@@ -1,0 +1,444 @@
+/* ═══ Per-era visual mediums ═══════════════════════════════════════════════
+   The v2 cinematic thesis: each era is rendered in the medium of its own time.
+   Every themed screen already switches colour + font per era via
+   eraThemeVars(id); these classes add the missing texture/chrome layer that
+   makes an era read as its own artifact — steel engraving, muckraker
+   newsprint, a stamped federal form, a green-bar mainframe printout, an
+   early-90s desktop OS, and a modern web dashboard.
+
+   Apply one class (from EraTheme.mediumClass / eraMediumClass(id)) on the same
+   root that receives eraThemeVars(id). Self-contained: the medium paints via
+   ::before (texture, behind content) and, where the medium needs foreground
+   chrome, ::after — no inner markup required. Both pseudos are
+   pointer-events:none and, being earlier in tree order than the screen's
+   ReelFrame content, always paint beneath it. Colours are literal to each
+   medium (the "period ink"), deliberately not driven by --pk-* vars. */
+
+.pk-m-engraving,
+.pk-m-newsprint,
+.pk-m-federal,
+.pk-m-greenbar,
+.pk-m-desktop,
+.pk-m-modern {
+  position: relative;
+}
+
+.pk-m-engraving::before,
+.pk-m-newsprint::before,
+.pk-m-federal::before,
+.pk-m-greenbar::before,
+.pk-m-modern::before,
+.pk-m-greenbar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* I · Gilded — steel-engraving film plate.
+   Dark base (from --pk-bg) + ReelFrame's own grain already sell the plate;
+   add fine vertical burin hatching and a warm plate glow, kept faint. */
+.pk-m-engraving::before {
+  background:
+    repeating-linear-gradient(90deg, rgba(201, 164, 95, .05) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at 50% -5%, rgba(240, 178, 60, .07), transparent 60%);
+  mix-blend-mode: screen;
+  opacity: .7;
+}
+
+/* II · Progressive — muckraker newsprint.
+   Cream paper (--pk-bg) + two hairline broadsheet column rules + ink speckle. */
+.pk-m-newsprint::before {
+  background:
+    linear-gradient(90deg,
+      transparent 33.1%, rgba(34, 28, 18, .13) 33.1%, rgba(34, 28, 18, .13) 33.35%, transparent 33.35%,
+      transparent 66.6%, rgba(34, 28, 18, .13) 66.6%, rgba(34, 28, 18, .13) 66.85%, transparent 66.85%),
+    radial-gradient(rgba(34, 28, 18, .06) .5px, transparent .6px);
+  background-size: auto, 4px 4px;
+  opacity: .6;
+}
+
+/* III · New Deal — stamped federal form.
+   Buff paper (--pk-bg) + ruled form lines + a red left-margin rule. */
+.pk-m-federal::before {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 27px, rgba(42, 36, 26, .09) 27px 28px),
+    linear-gradient(90deg, transparent 46px, rgba(143, 44, 34, .55) 46px 47px, transparent 47px);
+  opacity: .55;
+}
+
+/* IV · Great Society — mainframe green-bar printout.
+   Alternating 26px bars edge-to-edge + tractor-feed sprocket strips (::after)
+   down both margins. Bars are opaque period ink; content prints on top. */
+.pk-m-greenbar::before {
+  background:
+    linear-gradient(#cad8ba, #cad8ba) left / 26px 100% no-repeat,
+    linear-gradient(#cad8ba, #cad8ba) right / 26px 100% no-repeat,
+    repeating-linear-gradient(0deg, #dae7cd 0 26px, #edf3e6 26px 52px);
+}
+.pk-m-greenbar::after {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 22px, rgba(0, 0, 0, .5) 22px 24px) left / 26px 100% no-repeat,
+    repeating-linear-gradient(0deg, transparent 0 22px, rgba(0, 0, 0, .5) 22px 24px) right / 26px 100% no-repeat;
+  opacity: .5;
+}
+
+/* V · Managed Care — early-90s desktop OS.
+   Teal desktop (--pk-bg) framed by a raised silver window bevel: light on the
+   top/left, shadow on the bottom/right (the era's Win3.x/95 chrome). */
+.pk-m-desktop {
+  box-shadow:
+    inset 2px 2px 0 #dfdfdf,
+    inset -2px -2px 0 #404040,
+    inset 4px 4px 0 #ffffff,
+    inset -4px -4px 0 #808080;
+}
+
+/* VI · ACA — modern web dashboard.
+   Slate base (--pk-bg) + a soft brand-blue glow and a faint dot grid. */
+.pk-m-modern::before {
+  background:
+    radial-gradient(ellipse at 50% -10%, rgba(37, 99, 235, .07), transparent 55%),
+    radial-gradient(rgba(15, 23, 42, .045) 1px, transparent 1.2px);
+  background-size: auto, 22px 22px;
+  opacity: .85;
+}
+
+/* ─── Per-medium inner-surface styling (Phase 3) — targets the Phase 1 semantic
+   hooks (pk-surface, pk-section-head, pk-btn-primary, pk-rule, pk-figure) via
+   .pk-m-<medium> descendant selectors. These hooks appear on all six themed
+   screens (Dashboard + its widgets, PartyPick, PartyVote, PartyDeduction,
+   DilemmaModal, ScoreBoard), and every one of those screens already carries
+   eraMediumClass(currentEra.id) on its own root, so this CSS is live on all
+   of them today — not just Dashboard. !important is necessary on `background`
+   declarations here: pk-surface elements set background inline (var(--pk-surface)),
+   which otherwise always wins over this class selector's specificity. It is also
+   necessary on the `color` declarations for pk-section-head and pk-figure below:
+   both hooks set `color: var(--pk-accent2, var(--pk-accent))` / `var(--pk-ink, …)`
+   inline (confirmed via live DOM inspection), so an unqualified class-selector
+   `color` would be silently ignored the same way `background` would be. Same
+   story for pk-btn-primary, which sets `color: var(--pk-bg)` inline. The same
+   trap also catches `border-color` on pk-surface: Dashboard.tsx's docket cards,
+   every WidgetCard/MetricPanelWithPatches surface, and most pk-surface cards on
+   PartyPick/PartyVote/PartyDeduction/DilemmaModal set a border color inline
+   (either `borderColor: var(--pk-accent)`/`var(--pk-ink)`/`accentColor + '40'`,
+   or the full `border: '1px solid ...'` shorthand), so the literal two-tone
+   bevel colors below need `!important` too. That full inline `border` shorthand
+   on PartyPick/PartyVote/PartyDeduction/DilemmaModal also sets border-width and
+   border-style inline (typically `1px solid`), which is why border-width and
+   border-style below are given `!important` too. border-width/border-style are
+   declared as explicit longhands (not folded into a `border: 2px solid !important`
+   shorthand) because a shorthand's `!important` would also reset border-color to
+   `currentColor !important`, clobbering the separately-declared border-color rule
+   below it — not because shorthand `!important` is inherently weaker against
+   inline styles (it isn't: any `!important` author declaration, shorthand or
+   longhand, always beats a non-important inline style regardless of specificity).
+   border-radius also needs `!important`: every pk-surface card sets
+   `borderRadius: 'var(--pk-radius, 0px)'` inline, and being inline-set via a CSS
+   custom property does NOT exempt it from the cascade — inline still always wins
+   over a non-!important class rule regardless of what value the property
+   resolves to. This rule's border-radius:0 currently happens to match the
+   desktop era's --pk-radius value ('0px'), which is why the bug was invisible
+   without `!important` — but that's a coincidence of the current theme data,
+   not a structural exemption, so `!important` is required here too. ────────── */
+
+.pk-m-desktop .pk-surface { background:#fff !important; border-width:2px !important; border-style:solid !important; border-color:#808080 #fff #fff #808080 !important; border-radius:0 !important; }
+.pk-m-desktop .pk-btn-primary { background:#c3c3c3 !important; color:#000 !important; border:2px solid; border-color:#fff #404040 #404040 #fff; }
+.pk-m-desktop .pk-section-head { color:#000080 !important; }
+.pk-m-desktop .pk-figure { color:#000 !important; }
+
+/* II · Progressive — muckraker newsprint inner surfaces. Audited the same six
+   screens (Dashboard, PartyPick, PartyVote, PartyDeduction, DilemmaModal,
+   ScoreBoard) plus WidgetCard/MetricPanelWithPatches. Findings:
+   - pk-surface: every card except ScoreBoard's "sheet" cards sets `background:
+     var(--pk-surface)` inline (or a color-mix()/linear-gradient() built from
+     it), so `background` needs `!important` here. PartyPick/PartyVote/
+     PartyDeduction/DilemmaModal cards set the full `border: 1px solid <color>`
+     shorthand inline (border-width + border-style + border-color together);
+     Dashboard's era-docket cards set `borderColor`/`borderStyle` inline as
+     separate longhands (conditionally dashed for sealed entries); WidgetCard/
+     MetricPanelWithPatches set only `borderColor` inline and get border-width
+     from Tailwind's `.border` utility class (a plain stylesheet rule, which
+     this class selector already outranks on specificity, so no `!important`
+     needed there — but it's harmless to include since the value doesn't
+     change). ScoreBoard's sheet cards (`sheetBase`) set neither `border` nor
+     any Tailwind `border` class at all — they're borderless "paper" cards
+     styled entirely by box-shadow, so this rule is what gives them a border
+     for the first time on this medium. Because border-width/style/color are
+     contested by inline styles on at least one screen each, all three get
+     `!important`, as explicit longhands per the shorthand-vs-clobber rule
+     (never fold width/style/color into a `border: … !important` shorthand
+     when border-color also needs its own `!important` declaration — a
+     shorthand's `!important` resets every sub-property, including resetting
+     color to `currentColor !important`). border-radius is not overridden:
+     every pk-surface card sets `borderRadius: var(--pk-radius, 0px)` inline,
+     and the Progressive era's `--pk-radius` is already `'0px'` (see
+     eraThemes.ts), so there is nothing to contest — adding `!important` here
+     would be a no-op copied from the desktop block without justification.
+   - pk-section-head: every occurrence sets `color` inline (`var(--pk-accent2,
+     var(--pk-accent))`, `var(--pk-danger)`, `paper.label`, or `STAMP_RED`), so
+     `color` needs `!important`. ScoreBoard's `SheetLabel` additionally sets
+     `borderBottom: '1px solid ...'` inline — the only inline border-bottom
+     in this hook — so border-bottom-width/style/color need `!important` too,
+     again as longhands rather than the `border-bottom` shorthand, for the
+     same clobber reason as pk-surface above. `padding-bottom` is never set
+     inline (only via a Tailwind `pb-*`/`mb-*` class), and this class
+     selector's specificity already beats a single utility class, so it needs
+     no `!important`.
+   - img filter (halftone grade): DilemmaModal's pinned photo, ScoreBoard's
+     hero photo, and DilemmaHero's photo (used by PartyVote + PartyDeduction)
+     all render a real `<img>` with an inline `style={{ filter: ... }}` set to
+     the era's `theme.heroFilter` (a sepia/saturate grade) — confirmed by
+     reading DilemmaHero.tsx line 43 and the three call sites in
+     DilemmaModal.tsx, ScoreBoard.tsx, and PartyVote.tsx/PartyDeduction.tsx.
+     PartyPick's dilemma-scene `<img>` is the only one of the five with no
+     inline filter. Because a majority of on-screen `<img>` elements DO carry
+     a contested inline `filter`, this rule needs `!important` to reliably
+     grey down every hero photo on this medium, not just PartyPick's.
+   - box-shadow on ScoreBoard: ScoreBoard's `sheetBase` (ScoreBoard.tsx line
+     114-119) additionally sets a heavy inline `boxShadow: '0 20px 40px -12px
+     rgba(0,0,0,.55)'` on every pk-surface card on that screen, designed to
+     sell an opaque "raised paper" look against `paper.bg`'s solid fill. Once
+     `background` above is forced transparent, that same shadow has no fill
+     to visually anchor to and reads as a dark smudge floating over the
+     newsprint texture instead of a lifted sheet — confirmed by screenshotting
+     the live ERA_SCORE_BOARD screen. Suppressed below; the 1px ink border
+     plus the page's own column-rule/speckle texture is enough to sell "paper"
+     on this medium without a shadow. This suppression is scoped to a narrower
+     `.pk-surface-sheet` hook (added only to ScoreBoard's 4 `sheetBase` cards:
+     ScoreBoard.tsx lines 180, 297, 340, 394) rather than the shared
+     `.pk-surface` class, because PartyDeduction.tsx:113, PartyVote.tsx:135,
+     and PartyVote.tsx:214 all use `.pk-surface` too and set their own,
+     legitimate inline `boxShadow: '0 0 <n>px -<n>px var(--pk-accent)'`
+     selection-glow on the player's chosen option/stake — killing box-shadow
+     on all of `.pk-surface` would silently remove that "your pick registered"
+     cue on this medium. `.pk-surface-sheet` is additive (kept alongside
+     `.pk-surface`, not replacing it), so those cards keep every other
+     newsprint `.pk-surface` rule (background/border) and only opt out of
+     the shadow.
+   (Note: #221c12 / #a3202c mirror ERA_THEMES.E_PROGRESSIVE's `inkText` /
+   `accent` in eraThemes.ts — kept as literals here rather than reading the
+   CSS custom properties, consistent with this file's existing convention of
+   period-literal medium colors, not `--pk-*` values.) */
+.pk-m-newsprint .pk-surface { background:transparent !important; border-width:1px !important; border-style:solid !important; border-color:#221c12 !important; }
+.pk-m-newsprint .pk-surface-sheet { box-shadow:none !important; }
+.pk-m-newsprint .pk-section-head { border-bottom-width:3px !important; border-bottom-style:double !important; border-bottom-color:#221c12 !important; padding-bottom:4px; color:#a3202c !important; }
+.pk-m-newsprint img { filter: grayscale(1) contrast(1.15) brightness(1.02) !important; }
+
+/* III · New Deal — stamped federal form inner surfaces. Audited the same six
+   screens plus WidgetCard/MetricPanelWithPatches (same grep as the newsprint
+   audit above). Findings:
+   - pk-surface: every card sets `background: var(--pk-surface)` inline (or a
+     color-mix()/linear-gradient() built from it), so `background` needs
+     `!important`. Every occurrence also sets a full inline `border: 1px solid
+     <color>` shorthand (Dashboard docket cards, DilemmaModal record/debt/
+     patch sections, PartyDeduction's intro panel + reasoning-option cards,
+     PartyVote's option/stake/summary cards, PartyPick's party cards,
+     WidgetCard/MetricPanelWithPatches), so border-width/style/color are
+     contested everywhere and need `!important` — declared as explicit
+     longhands (never folded into a `border: … !important` shorthand) for the
+     same clobber reason documented in the desktop/newsprint blocks above:
+     a shorthand's `!important` would reset border-color to `currentColor
+     !important` too. border-radius is not overridden: every card sets
+     `borderRadius: var(--pk-radius, 0px)` inline and this era's --pk-radius
+     is already '0px' (see eraThemes.ts E_NEW_DEAL), so there is nothing to
+     contest.
+   - box-shadow / selection-glow interaction (the risk this task calls out
+     explicitly): PartyPick's party cards (PartyPick.tsx:152), PartyVote's
+     option cards (PartyVote.tsx:135) and stake cards (PartyVote.tsx:214),
+     and PartyDeduction's reasoning cards (PartyDeduction.tsx:113) each set
+     an inline `boxShadow: '0 0 <n>px -<n>px <accent>'` ONLY in their
+     `isSelected`/`isSel` branch — the unselected branch of every one of
+     those four cards sets no inline box-shadow at all (confirmed by reading
+     all four style objects). Because inline styles always outrank a
+     non-!important class-selector declaration regardless of specificity,
+     leaving this rule's box-shadow WITHOUT `!important` gets both outcomes
+     for free: unselected cards (which have no competing inline box-shadow)
+     receive the stamped double-inset-ring seal below; selected cards keep
+     their inline accent-color selection glow untouched, since the inline
+     declaration wins over the class rule whenever both target the same
+     element. This is the same embossed-seal box-shadow used for ScoreBoard's
+     sheet cards below, kept unqualified specifically so it loses gracefully
+     to a real inline box-shadow when one is present, rather than clobbering
+     it — no `:not([aria-pressed="true"])` escape hatch needed.
+   - ScoreBoard sheet cards are the one exception: `sheetBase` (ScoreBoard.tsx
+     line 114-119) sets an inline `boxShadow: '0 20px 40px -12px
+     rgba(0,0,0,.55)'` UNCONDITIONALLY (not selection-gated — every sheet
+     card on that screen always carries it), so the graceful-loss trick above
+     does not reach them: an unqualified box-shadow rule would always lose to
+     that unconditional inline drop-shadow and the stamped seal would never
+     show on ScoreBoard. Following the newsprint block's precedent, this is
+     resolved via the existing narrower `.pk-surface-sheet` hook (already
+     present on ScoreBoard's 4 `sheetBase` cards: ScoreBoard.tsx lines 180,
+     297, 340, 394) with `!important`, scoped away from the plain `.pk-surface`
+     selection cards above so their glow logic is untouched.
+   - pk-section-head: every occurrence sets `color` inline (`var(--pk-accent2,
+     var(--pk-accent))` or `paper.label`), so `color` needs `!important`.
+   (#e0d6bc / #2a241a / #8f2c22 mirror ERA_THEMES.E_NEW_DEAL's `surface` /
+   `inkText` / `accent2` in eraThemes.ts — kept as literals here, consistent
+   with this file's existing convention of period-literal medium colors.) */
+.pk-m-federal .pk-surface { background:#e0d6bc !important; border-width:1px !important; border-style:solid !important; border-color:#2a241a !important; box-shadow: inset 0 0 0 3px #e0d6bc, inset 0 0 0 4px #8f2c22; }
+.pk-m-federal .pk-surface-sheet { box-shadow: inset 0 0 0 3px #e0d6bc, inset 0 0 0 4px #8f2c22 !important; }
+.pk-m-federal .pk-section-head { color:#8f2c22 !important; letter-spacing:.2em; }
+
+/* IV · Great Society — mainframe green-bar printout inner surfaces. Audited the
+   same six screens plus WidgetCard/MetricPanelWithPatches (same grep as prior
+   blocks). Findings:
+   - pk-surface: every card sets `background: var(--pk-surface)` inline (or a
+     color-mix()/linear-gradient() built from it), so `background` needs
+     `!important`, same as every prior medium. PartyPick/PartyVote/
+     PartyDeduction/DilemmaModal cards set the full `border: 1px solid <color>`
+     shorthand inline; Dashboard's docket cards and WidgetCard/
+     MetricPanelWithPatches set `borderColor` inline with border-width coming
+     from a plain `.border` Tailwind utility (a stylesheet rule this class
+     selector already outranks, so no `!important` strictly required there,
+     but included anyway for uniformity with the contested cases). So
+     border-width/style/color all need `!important`, declared as explicit
+     longhands per the shorthand-vs-clobber rule established in the prior
+     three blocks (a shorthand `!important` would reset border-color to
+     `currentColor !important`). border-radius is not overridden: every card
+     sets `borderRadius: var(--pk-radius, 0px)` inline and this era's
+     `--pk-radius` is already '0px' (eraThemes.ts E_GREAT_SOCIETY), so there
+     is nothing to contest. No box-shadow is added: this medium's flat,
+     opaque printed bars (painted by `.pk-m-greenbar::before`) don't call for
+     a raised/embossed treatment the way the federal seal or newsprint paper
+     did, and the plan's starting CSS doesn't include one either. Leaving
+     box-shadow alone also means the unconditional inline shadow on
+     ScoreBoard's `.pk-surface-sheet` cards (ScoreBoard.tsx `sheetBase`) and
+     the conditional inline selection-glow on PartyPick/PartyVote/
+     PartyDeduction/DilemmaModal (set only in their `isSelected` branch) both
+     pass through untouched, exactly as on the desktop medium.
+   - pk-section-head: the ASCII banner brackets are added via `::before`/
+     `::after` generated `content`, not by setting a literal `color` or any
+     property a component could set inline — `content` cannot be set via a
+     React inline `style` object at all (it isn't a recognized CSSProperties
+     value in that position the way `color`/`background` are), and no
+     component here sets one, so there is no inline value to lose to and no
+     `!important` is needed for these two declarations. Accessibility: the
+     `== `/` ==` text is decorative banner styling, not information — modern
+     screen readers (VoiceOver, NVDA, JAWS) do not announce `::before`/
+     `::after` `content` by default without an explicit ARIA role, and none
+     of the `pk-section-head` elements are marked `aria-hidden` in a way this
+     changes, so no additional ARIA is required.
+   - pk-figure font-family: investigated whether `font-family: VT323,
+     monospace` needs an explicit rule. `MetricPanelWidget.tsx`'s `.pk-figure`
+     div sets `fontFamily: 'var(--pk-font-display, "Playfair Display",
+     serif)'` inline — that inline value is itself a `var()` reference, not a
+     literal font stack, so it resolves through the cascade at compute time
+     rather than freezing a value at render time. `eraThemeVars()`
+     (eraThemes.ts) sets `--pk-font-display: theme.fontDisplay` on the same
+     root the medium class lives on, and `ERA_THEMES.E_GREAT_SOCIETY.
+     fontDisplay` is already `'VT323, monospace'` (eraThemes.ts line 118).
+     So `.pk-figure` already renders in VT323 on this medium via the existing
+     variable cascade, with zero CSS needed here — confirmed live via
+     `getComputedStyle` (see verification below) rather than by inspection
+     alone. Adding `.pk-m-greenbar .pk-figure { font-family: VT323,
+     monospace; }` would be a redundant literal duplicate of what the
+     variable already resolves to, so it is deliberately omitted. */
+.pk-m-greenbar .pk-surface { background:#edf3e6 !important; border-width:1px !important; border-style:solid !important; border-color:#1e2a1c !important; }
+.pk-m-greenbar .pk-section-head::before { content:"== "; }
+.pk-m-greenbar .pk-section-head::after  { content:" =="; }
+
+/* VI · ACA — modern web dashboard inner surfaces. Audited the same six screens
+   plus WidgetCard/MetricPanelWithPatches (same grep as prior blocks). This medium
+   is the one case in the whole file where two separate redundancy questions had
+   to be investigated from scratch rather than assumed from precedent, because
+   ERA_THEMES.E_ACA_ERA is the only theme whose `surface` is already literally
+   `#ffffff` and whose `radius` is already `'12px'` (every other era is `'0px'`).
+   Findings:
+   - pk-surface background: every card sets `background: var(--pk-surface)`
+     inline, or a `color-mix()`/`linear-gradient()` built from that same var
+     (DilemmaModal's danger callout, PartyPick's selected-party gradient, the
+     win-green result row, etc). Confirmed live via `getComputedStyle` on six
+     different pk-surface cards on the Dashboard: `background-color` already
+     resolves to `rgb(255, 255, 255)` with zero CSS from this file — because
+     `ERA_THEMES.E_ACA_ERA.surface` is literally `'#ffffff'`, so `var(--pk-surface)`
+     already equals the plan's `#fff` target for the plain case. Unlike every
+     prior medium (where the literal override value differs from the raw
+     `--pk-surface`), adding `background:#fff !important` here would not just be
+     redundant — it would be actively wrong: it would flatten every intentional
+     tinted variant (the 9% danger-mix callout, the party-color gradient, the
+     win-green mix, the accent-mix on selected options) to flat white, deleting
+     a real visual distinction the components already draw correctly through the
+     variable cascade. So `background` is omitted entirely, for correctness, not
+     just brevity.
+   - pk-surface border-radius: every card sets `borderRadius: var(--pk-radius,
+     0px)` inline. `ERA_THEMES.E_ACA_ERA.radius` is `'12px'` — the plan's exact
+     target value — so this is the same "already resolves to what we'd write"
+     situation as border-radius on every *other* medium (all of which are
+     already `'0px'` and get no override), except here the shared value is
+     `12px` instead of `0px`. Because this property is inline on nearly every
+     card across all six screens (unlike, say, `pk-figure`'s single-call-site
+     font-family in the greenbar block), this was verified live and broadly,
+     not assumed from one element: `getComputedStyle` on Dashboard cards
+     (docket cards, WidgetCard-based metric panels, the chart panel) all report
+     `border-radius: 12px` with no CSS from this file, and the primary CTA
+     button (`.pk-btn-primary`, same `borderRadius: var(--pk-radius, 0px)`
+     pattern) reports the same. So `border-radius` is omitted on both
+     `.pk-surface` and `.pk-btn-primary` below — see the reciprocal note on
+     `ERA_THEMES.E_ACA_ERA.radius` in eraThemes.ts recording this coupling.
+   - pk-surface border-color: unlike background/radius, this one *is* genuinely
+     contested — cards set `borderColor` (Dashboard docket/WidgetCard) or the
+     full `border: 1px solid <color>` shorthand (PartyPick/PartyVote/
+     PartyDeduction/DilemmaModal) to `var(--pk-accent)`, `var(--pk-ink)`-mixes,
+     org/party accent colors, or `var(--pk-danger)`-mixes — never the plan's
+     flat `#e2e8f0`. So `border-color` needs `!important`. border-width and
+     border-style are declared as a longhand, NOT via a `border: ... !important`
+     shorthand (the established clobber reason: a shorthand `!important` would
+     reset `border-color` to `currentColor !important` too) — but unlike every
+     prior medium, border-width/style themselves are NOT re-declared here: every
+     inline occurrence found in the audit already hardcodes literal `1px solid`
+     (either directly in the `border` shorthand string, or via Tailwind's plain
+     `.border` utility class, which is 1px solid by default) — there is no
+     component on this medium that varies width or style, so, applying the same
+     "verify before declaring" discipline used for background/radius above,
+     those two longhands would be pure no-ops and are omitted; only
+     `border-color` is set.
+   - box-shadow: left off `.pk-surface` (no `!important`), matching the
+     newsprint/federal precedent — PartyPick/PartyVote/PartyDeduction/
+     DilemmaModal only set an inline `boxShadow` in their `isSelected` branch
+     (an accent-color glow), so an unqualified rule here paints the soft card
+     shadow on every unselected card while losing gracefully to the inline
+     glow on the selected one.
+   - pk-btn-primary: sets `background`/`color`/`borderRadius` inline (confirmed
+     by reading every call site — PartyDeduction, PartyVote, Dashboard's
+     `primaryBtnStyle`, DilemmaModal, PartyPick, ScoreBoard) but never an inline
+     `box-shadow`, so `box-shadow` below needs no `!important`. border-radius
+     is a real, needed override here, not a redundant one: the inline
+     `borderRadius: var(--pk-radius, 0px)` already resolves to `12px` (same as
+     `.pk-surface`), but the plan deliberately specifies a *different* button
+     radius (`10px`) — a smaller radius than the card is a common modern-UI
+     distinction (buttons read slightly less rounded than the cards they sit
+     on). That 2px gap is intentional design, not noise, so it needs its own
+     `!important` override rather than being folded into the "already matches"
+     omission used for `.pk-surface` above.
+   - pk-section-head: every occurrence sets `color: var(--pk-accent2,
+     var(--pk-accent))` inline. `ERA_THEMES.E_ACA_ERA.accent2` is `'#7c3aed'`
+     (purple) — confirmed live via `getComputedStyle` on three different
+     section heads on the Dashboard, all reporting `rgb(124, 58, 237)` before
+     this rule is added. This is a real, needed override, not a redundant one:
+     the design calls for the brand-blue `accent` (`#2563eb`) on section labels,
+     not the purple secondary accent, so `color` needs `!important`. No inline
+     `letter-spacing` is ever set on this hook (only Tailwind `uppercase`/
+     `text-[…]` size utilities), so `letter-spacing` needs no `!important`.
+   - ScoreBoard `.pk-surface-sheet` box-shadow: `sheetBase` (ScoreBoard.tsx
+     line 114-119) sets an unconditional inline `boxShadow: '0 20px 40px -12px
+     rgba(0,0,0,.55)'` designed to lift an opaque paper sheet off a busy
+     backdrop — confirmed still present (and still needing an override) on this
+     medium the same way it did for newsprint/federal. Against this medium's
+     clean white cards, that heavy dark drop-shadow reads as a black smudge
+     rather than the crisp, shallow elevation a modern dashboard card should
+     have, so it is replaced with a lighter shadow scoped to the narrower
+     `.pk-surface-sheet` hook (kept additive alongside `.pk-surface`, same as
+     every prior medium, so PartyPick/PartyVote/PartyDeduction's selection glow
+     on plain `.pk-surface` cards is untouched).
+   (#e2e8f0 mirrors a neutral slate-200 card border, #7c3aed is
+   `ERA_THEMES.E_ACA_ERA.accent2` — kept as a literal here per this file's
+   existing convention for period/medium-literal colors, not read from
+   `--pk-accent2` directly since the design intent is to override *away* from
+   it, not reuse it.) */
+.pk-m-modern .pk-surface { border-color:#e2e8f0 !important; box-shadow:0 1px 3px rgba(15,23,42,.08); }
+.pk-m-modern .pk-surface-sheet { box-shadow:0 8px 24px rgba(15,23,42,.12) !important; }
+.pk-m-modern .pk-btn-primary { border-radius:10px !important; box-shadow:0 1px 2px rgba(37,99,235,.35); }
+.pk-m-modern .pk-section-head { color:#2563eb !important; letter-spacing:.06em; }

@@ -35,7 +35,7 @@ export function MetricPanelWithPatches({ metricWidget, patchWidgets }: {
   // never overflow a fixed track and cover the card below it.
   return (
     <div
-      className="break-inside-avoid mb-3 border flex flex-col"
+      className="pk-surface break-inside-avoid mb-3 border flex flex-col"
       style={{
         borderColor: ACCENT + '40',
         background: 'var(--pk-surface, #0c0a09)',

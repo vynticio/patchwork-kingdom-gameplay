@@ -5,8 +5,9 @@ import { parties } from '../data/playerConfig'
 import { getMetricConfig } from '../data/metrics'
 import { scoreVote, scorePartyVote } from '../engine/scoring'
 import { getDilemmaImagePath } from '../utils/assetPaths'
-import { ReelFrame } from './cinematic'
-import { eraThemeVars, ERA_THEMES } from '../data/eraThemes'
+import { ReelFrame, MediumChrome } from './cinematic'
+import { eraThemeVars, eraMediumClass, ERA_THEMES } from '../data/eraThemes'
+import { useMediumChromeInfo } from '../hooks/useMediumChromeInfo'
 import type { EraId } from '../data/gameData'
 import { toRoman } from '../utils/roman'
 import type { StakeLevel } from '../types'
@@ -29,6 +30,7 @@ function RevealScreen() {
   const theme = ERA_THEMES[currentEra.id as EraId] ?? ERA_THEMES.E_GILDED
   const dir = state.language === 'he' ? 'rtl' : 'ltr'
   const winningOption = currentDilemma.options[truth.historical_choice_id]
+  const { kind, isFramelessMedium } = useMediumChromeInfo(currentEra.id)
 
   const sectionLabelStyle = {
     letterSpacing: '.28em',
@@ -38,7 +40,7 @@ function RevealScreen() {
   return (
     <div
       dir={dir}
-      className="min-h-screen"
+      className={`min-h-screen ${eraMediumClass(currentEra.id)}`}
       style={{
         ...eraThemeVars(currentEra.id),
         background: 'var(--pk-bg)',
@@ -52,7 +54,12 @@ function RevealScreen() {
         accentColor={theme.accent2 ?? theme.accent}
         className="min-h-screen"
       >
-        <div className="relative max-w-4xl mx-auto px-4 pt-14 pb-16 sm:px-6">
+        <MediumChrome
+          kind={kind}
+          caption={t('dilemma_reveal_meta', { year: currentDilemma.year })}
+          title={loc(currentDilemma.topic)}
+        >
+        <div className={`relative max-w-4xl mx-auto px-4 ${isFramelessMedium ? 'pt-14' : 'pt-0'} pb-16 sm:px-6`}>
 
           {/* ── Hero: era-graded photo, seal, reveal headline ──────────── */}
           <div
@@ -124,14 +131,14 @@ function RevealScreen() {
 
           {/* ── The Record — narrative in the aged-document look ───────── */}
           <section
-            className="mb-5 p-5 sm:p-6 animate-pk-up"
+            className="pk-surface mb-5 p-5 sm:p-6 animate-pk-up"
             style={{
               border: `1px solid color-mix(in srgb, var(--pk-accent) 40%, transparent)`,
               background: 'var(--pk-surface)',
               borderRadius: 'var(--pk-radius, 0px)',
             }}
           >
-            <div className="font-mono text-[10px] sm:text-[11px] uppercase mb-2.5" style={sectionLabelStyle}>
+            <div className="pk-section-head font-mono text-[10px] sm:text-[11px] uppercase mb-2.5" style={sectionLabelStyle}>
               ✦ {t('reveal_the_record')}
             </div>
             <p
@@ -144,7 +151,7 @@ function RevealScreen() {
 
           {/* ── Structural Debt Applied ────────────────────────────────── */}
           <section
-            className="mb-6 p-5 sm:p-6"
+            className="pk-surface mb-6 p-5 sm:p-6"
             style={{
               border: `1px solid color-mix(in srgb, var(--pk-danger) 45%, transparent)`,
               background: 'color-mix(in srgb, var(--pk-danger) 9%, var(--pk-surface))',
@@ -152,7 +159,7 @@ function RevealScreen() {
             }}
           >
             <div
-              className="font-mono text-[10px] sm:text-[11px] uppercase mb-2"
+              className="pk-section-head font-mono text-[10px] sm:text-[11px] uppercase mb-2"
               style={{ letterSpacing: '.28em', color: 'var(--pk-danger)' }}
             >
               ⚠ {t('structural_debt_label')}
@@ -200,7 +207,7 @@ function RevealScreen() {
           {/* ── Party Positions grid (winner flagged ✓ WON) ────────────── */}
           {hasPartyPositions && (
             <section className="mb-6">
-              <div className="font-mono text-[10px] sm:text-[11px] uppercase mb-3" style={sectionLabelStyle}>
+              <div className="pk-section-head font-mono text-[10px] sm:text-[11px] uppercase mb-3" style={sectionLabelStyle}>
                 ◈ {t('reveal_party_positions')}
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -212,7 +219,7 @@ function RevealScreen() {
                   return (
                     <div
                       key={party.id}
-                      className="p-4"
+                      className="pk-surface p-4"
                       style={
                         isWinner
                           ? {
@@ -271,7 +278,7 @@ function RevealScreen() {
 
           {/* ── Player Judgments ───────────────────────────────────────── */}
           <section className="mb-6">
-            <div className="font-mono text-[10px] sm:text-[11px] uppercase mb-3" style={sectionLabelStyle}>
+            <div className="pk-section-head font-mono text-[10px] sm:text-[11px] uppercase mb-3" style={sectionLabelStyle}>
               {t('reveal_player_results')}
             </div>
             <div className="flex flex-col gap-2">
@@ -312,7 +319,7 @@ function RevealScreen() {
                 return (
                   <div
                     key={player.id}
-                    className="p-3"
+                    className="pk-surface p-3"
                     style={{
                       border: `1px solid ${inkMix(18)}`,
                       background: 'var(--pk-surface)',
@@ -390,8 +397,8 @@ function RevealScreen() {
 
           {/* ── Replay-as-another-party (unscored — core mechanic, kept) ─ */}
           {hasPartyPositions && !state.replayingPlayerId && (
-            <div className="pt-5 mb-6" style={{ borderTop: `1px solid ${inkMix(16)}` }}>
-              <div className="font-mono text-[10px] uppercase mb-3" style={sectionLabelStyle}>
+            <div className="pk-rule pt-5 mb-6" style={{ borderTop: `1px solid ${inkMix(16)}` }}>
+              <div className="pk-section-head font-mono text-[10px] uppercase mb-3" style={sectionLabelStyle}>
                 {t('replay_label')}
               </div>
               {state.players.slice(0, state.defaultPlayerCount).map(player => {
@@ -427,7 +434,7 @@ function RevealScreen() {
           {/* ── Advance CTA ────────────────────────────────────────────── */}
           <button
             onClick={actions.advanceFromReveal}
-            className="w-full font-mono font-bold text-[13px] uppercase py-4 transition-opacity hover:opacity-90"
+            className="pk-btn-primary w-full font-mono font-bold text-[13px] uppercase py-4 transition-opacity hover:opacity-90"
             style={{
               background: 'var(--pk-accent)',
               color: 'var(--pk-bg)',
@@ -438,6 +445,7 @@ function RevealScreen() {
             {isLastDilemma ? t('end_era') : t('reveal_enter_record')} →
           </button>
         </div>
+        </MediumChrome>
       </ReelFrame>
     </div>
   )

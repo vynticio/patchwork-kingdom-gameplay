@@ -32,7 +32,7 @@ export function WidgetCard({ widget }: { widget: DashboardWidget }) {
 
   return (
     <div
-      className={`${heightClasses[widget.size] ?? 'h-[168px]'} break-inside-avoid mb-3 border flex flex-col overflow-hidden`}
+      className={`pk-surface ${heightClasses[widget.size] ?? 'h-[168px]'} break-inside-avoid mb-3 border flex flex-col overflow-hidden`}
       style={{
         borderColor: accentColor + '40',
         background: 'var(--pk-surface, #0c0a09)',

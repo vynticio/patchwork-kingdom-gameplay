@@ -224,6 +224,21 @@ font-mono           used for ALL text in this project (no sans-serif)
 
 ---
 
+## Per-Era Visual Mediums (cinematic redesign)
+
+Each era is rendered in the visual **medium of its own time**. This is a layered system on top of the shared cinematic chrome (`ReelFrame`) — do not confuse the layers:
+
+1. **Colour/font tokens** — `eraThemeVars(eraId)` returns the era's `--pk-*` CSS custom properties (`--pk-bg`, `--pk-surface`, `--pk-ink`, `--pk-accent`, `--pk-accent2`, `--pk-danger`, `--pk-font-body`, `--pk-font-display`, `--pk-radius`) from `ERA_THEMES` in `src/data/eraThemes.ts`. Spread onto each themed screen's root `<div>`.
+2. **Texture class** — `eraMediumClass(eraId)` returns the era's `pk-m-*` class (`pk-m-engraving|newsprint|federal|greenbar|desktop|modern`), applied on that same root. The class paints the era's background texture via `::before`/`::after` (green-bar stripes, newsprint columns, etc.) and — via `.pk-m-<medium> .pk-<hook>` descendant rules — restyles the inner **semantic hooks** below. All medium CSS lives in `src/styles/mediums.css` (imported at the top of `index.css`).
+3. **Semantic inner-surface hooks** (Phase 1) — plain, medium-agnostic class names added on the shared screens so `mediums.css` can target inner surfaces per medium without per-era markup: `pk-surface` (cards/panels), `pk-section-head` (`◈ SECTION` labels), `pk-btn-primary` (primary CTAs), `pk-rule` (horizontal dividers), `pk-figure` (large `/100` metric numbers), plus `pk-surface-sheet` (ScoreBoard's non-interactive "filed sheet" cards, scoped separately so a medium can override their box-shadow without touching selection-glow cards). **Inline `style` always beats a class selector**, so any property a component sets inline (`background`, `color`, `border-*`, `box-shadow`) needs `!important` in `mediums.css` — see the exhaustive audit comments in that file before editing.
+4. **Outer chrome** — `MediumKind` (typed union) drives `<MediumChrome kind={mediumKind(eraId)} caption title>` (from `./cinematic`), which wraps a screen's content and renders the era's bespoke frame: `DesktopWindow` (Managed Care 90s OS window+taskbar), `NewsprintMasthead` (Progressive), `FederalFolder` (New Deal), `GreenbarShell` (Great Society). `engraving` (Gilded) and `modern` (ACA) are **frameless** — `MediumChrome` renders `children` bare. All four chrome components live in `src/components/cinematic/mediums/`.
+
+**Consuming screens** (Dashboard, PartyPick, PartyVote, PartyDeduction, DilemmaModal, ScoreBoard) all use `useMediumChromeInfo(eraId)` → `{ kind, isFramelessMedium }` and wrap content in `<MediumChrome>`. Because framed chrome renders content in an `absolute inset-0` layer, the screen root **must** use `min-h-screen` (not `min-h-full`, which collapses to 0 and makes content unreachable). Frameless mediums keep the screen's own top padding to clear the reel bar; framed mediums zero it (the chrome provides clearance via `CHROME_TOP_CLEARANCE` in `cinematic/mediums/constants.ts`, derived from `ReelFrame`'s `REEL_BAR_HEIGHT`).
+
+**Invariants:** metric colours (Federal `#3b82f6`, Labor `#10b981`, Private `#f59e0b`, Debt `#f43f5e`) and entity-graph `RELATION_COLORS` are **data legends** — never override them per-medium. The **Start screen** (`PlayerSetup`) and **Case Board** (`CaseBoard`) are deliberately medium-invariant. Design ground truth: `docs/handoff/cinematic-all-eras/source.decoded.html` (badge ids `#start`, `#board`, `#e{0-5}-{dash,party,dil,rec,ver}`). QA helper: paste `docs/handoff/cinematic-all-eras/preview-apply.js` in the console and call `__pkApply('desktop')` to reskin the live screen's CSS to any medium (note: this only swaps CSS class + vars — it does NOT render the real `<MediumChrome>` chrome components, which need genuine game state; verify chrome by actually reaching the era).
+
+---
+
 ## Known Issues
 
 1. **`CharacterEvolution.deduction_challenge`** — still referenced in `selectCharactersForCurrentEra` (unrelated to the entity graph, which no longer references it as of the recap redesign — see `docs/plans/2026-07-01-entity-graph-recap-intent.md`). Once all eras migrate to `party_deductions`, this field and that selector reference can be removed.
@@ -240,7 +255,7 @@ See `docs/plans/2026-05-19-03-track-b-data-extension.md` for the full research p
 
 1. Add the era object to `gameData.timeline.eras` following the `Era` type shape.
 2. Append the era ID to `eraOrder` at the correct position.
-3. Add `eraMeta[eraId]` in `src/data/eraMeta.ts` (icon + accentColor).
+3. Add `eraMeta[eraId]` in `src/data/eraMeta.ts` (icon + accentColor), AND an `ERA_THEMES[eraId]` entry in `src/data/eraThemes.ts` (`kind`/`mediumClass` + colour/font/radius tokens) — pick or add a `MediumKind`; if it's a new medium, also add its `.pk-m-<kind>` texture + inner-surface rules in `src/styles/mediums.css` and (if framed) a chrome component in `src/components/cinematic/mediums/`. See "Per-Era Visual Mediums" above.
 4. For characters appearing in the new era: add `evolution_history[eraId]`. Deduction options must only reference patches from **prior** eras.
 5. **Reflect the change in the entity graph.** The graph is a *derived view of content* — any new era, dilemma, or actor must show up in it: complete `party_positions` for all four parties (drives derived alignment + the party dossier), author `revealed_relationships` for new stances, and add any new actor to `orgs.ts` with an `interest` line. Run `bun scripts/verify-entity-graph.ts` after any content change — it fails loudly on missing interests, dangling edges, or absent party nodes. This content⇄graph parity is a standing invariant — see `docs/plans/2026-07-01-entity-graph-recap-intent.md`.
 6. **Run the content-invariant verifier.** `bun scripts/verify-content.ts` enforces: every dilemma has non-empty `revealed_relationships`; every `is_correct_if_patch_present` references a strictly-earlier-era patch; no chart-year value conflicts; and patch-graph `requires`/`enables` integrity. Run it alongside `verify-entity-graph.ts` after any content change.

@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { useGame } from '../store/GameContext'
-import { ReelFrame, DilemmaHero } from './cinematic'
-import { eraThemeVars, ERA_THEMES } from '../data/eraThemes'
+import { ReelFrame, DilemmaHero, MediumChrome } from './cinematic'
+import { eraThemeVars, eraMediumClass, ERA_THEMES } from '../data/eraThemes'
+import { useMediumChromeInfo } from '../hooks/useMediumChromeInfo'
 import type { EraId } from '../data/gameData'
 import { toRoman } from '../utils/roman'
 import { getDilemmaImagePath } from '../utils/assetPaths'
@@ -25,11 +26,17 @@ export function PartyDeduction() {
   }
 
   const theme = ERA_THEMES[currentEra.id as EraId] ?? ERA_THEMES.E_GILDED
+  // The four bespoke chrome components each reserve their own top clearance below
+  // the reel bar internally. Only the frameless mediums (engraving/modern), which
+  // render this content directly with no chrome wrapper, still need this screen's
+  // own padding to clear the reel bar. See Dashboard.tsx / PartyPick.tsx for the
+  // same pattern.
+  const { kind, isFramelessMedium } = useMediumChromeInfo(currentEra.id)
 
   return (
     <div
       dir={dir}
-      className="min-h-screen"
+      className={`min-h-screen ${eraMediumClass(currentEra.id)}`}
       style={{
         ...eraThemeVars(currentEra.id),
         background: 'var(--pk-bg)',
@@ -43,7 +50,12 @@ export function PartyDeduction() {
         accentColor={theme.accent2 ?? theme.accent}
         className="min-h-screen"
       >
-        <div className="relative max-w-3xl mx-auto px-4 pt-14 pb-28 sm:px-6">
+        <MediumChrome
+          kind={kind}
+          caption={t('dilemma_deduction_meta', { year: currentDilemma.year })}
+          title={loc(currentDilemma.topic)}
+        >
+        <div className={`relative max-w-3xl mx-auto px-4 ${isFramelessMedium ? 'pt-14' : 'pt-0'} pb-28 sm:px-6`}>
           <DilemmaHero
             imageSrc={getDilemmaImagePath(currentDilemma.id)}
             imageFilter={theme.heroFilter}
@@ -68,7 +80,7 @@ export function PartyDeduction() {
 
           {/* "Think like your party" question panel */}
           <div
-            className="mt-4 p-5 sm:p-6 animate-pk-up"
+            className="pk-surface mt-4 p-5 sm:p-6 animate-pk-up"
             style={{
               border: `1px solid ${inkMix(20)}`,
               background: 'var(--pk-surface)',
@@ -76,7 +88,7 @@ export function PartyDeduction() {
             }}
           >
             <div
-              className="font-mono text-[10px] uppercase"
+              className="pk-section-head font-mono text-[10px] uppercase"
               style={{ letterSpacing: '.28em', color: 'var(--pk-accent2, var(--pk-accent))' }}
             >
               {t('deduction_prompt_intro')}
@@ -104,7 +116,7 @@ export function PartyDeduction() {
                   key={opt.thesis_id}
                   onClick={() => setSelected(opt.thesis_id)}
                   aria-pressed={isSelected}
-                  className="w-full text-start p-4 sm:p-5 transition-all duration-150"
+                  className="pk-surface w-full text-start p-4 sm:p-5 transition-all duration-150"
                   style={
                     isSelected
                       ? {
@@ -138,7 +150,7 @@ export function PartyDeduction() {
               dispatch({ type: 'SUBMIT_PARTY_DEDUCTION', playerId: player.id, partyId, optionId: selected })
             }
             disabled={!selected}
-            className="w-full font-mono font-bold text-[13px] uppercase py-3.5 disabled:opacity-30 transition-opacity"
+            className="pk-btn-primary w-full font-mono font-bold text-[13px] uppercase py-3.5 disabled:opacity-30 transition-opacity"
             style={{
               background: 'var(--pk-accent)',
               color: 'var(--pk-bg)',
@@ -149,6 +161,7 @@ export function PartyDeduction() {
             {t('deduction_confirm')}
           </button>
         </div>
+        </MediumChrome>
       </ReelFrame>
     </div>
   )
