@@ -115,7 +115,7 @@ export const ERA_THEMES: Record<EraId, EraTheme> = {
     accent: '#2f7d32',
     danger: '#a83232',
     fontBody: '"IBM Plex Mono", monospace',
-    fontDisplay: 'VT323, monospace',
+    fontDisplay: 'VT323, monospace', // depended on by .pk-figure in mediums.css (no explicit font-family rule for greenbar — see mediums.css's .pk-m-greenbar comment)
     radius: '0px',
     heroFilter: 'saturate(.8) contrast(1.08) brightness(.85)',
   },

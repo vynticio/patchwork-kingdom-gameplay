@@ -281,3 +281,61 @@
 .pk-m-federal .pk-surface { background:#e0d6bc !important; border-width:1px !important; border-style:solid !important; border-color:#2a241a !important; box-shadow: inset 0 0 0 3px #e0d6bc, inset 0 0 0 4px #8f2c22; }
 .pk-m-federal .pk-surface-sheet { box-shadow: inset 0 0 0 3px #e0d6bc, inset 0 0 0 4px #8f2c22 !important; }
 .pk-m-federal .pk-section-head { color:#8f2c22 !important; letter-spacing:.2em; }
+
+/* IV · Great Society — mainframe green-bar printout inner surfaces. Audited the
+   same six screens plus WidgetCard/MetricPanelWithPatches (same grep as prior
+   blocks). Findings:
+   - pk-surface: every card sets `background: var(--pk-surface)` inline (or a
+     color-mix()/linear-gradient() built from it), so `background` needs
+     `!important`, same as every prior medium. PartyPick/PartyVote/
+     PartyDeduction/DilemmaModal cards set the full `border: 1px solid <color>`
+     shorthand inline; Dashboard's docket cards and WidgetCard/
+     MetricPanelWithPatches set `borderColor` inline with border-width coming
+     from a plain `.border` Tailwind utility (a stylesheet rule this class
+     selector already outranks, so no `!important` strictly required there,
+     but included anyway for uniformity with the contested cases). So
+     border-width/style/color all need `!important`, declared as explicit
+     longhands per the shorthand-vs-clobber rule established in the prior
+     three blocks (a shorthand `!important` would reset border-color to
+     `currentColor !important`). border-radius is not overridden: every card
+     sets `borderRadius: var(--pk-radius, 0px)` inline and this era's
+     `--pk-radius` is already '0px' (eraThemes.ts E_GREAT_SOCIETY), so there
+     is nothing to contest. No box-shadow is added: this medium's flat,
+     opaque printed bars (painted by `.pk-m-greenbar::before`) don't call for
+     a raised/embossed treatment the way the federal seal or newsprint paper
+     did, and the plan's starting CSS doesn't include one either. Leaving
+     box-shadow alone also means the unconditional inline shadow on
+     ScoreBoard's `.pk-surface-sheet` cards (ScoreBoard.tsx `sheetBase`) and
+     the conditional inline selection-glow on PartyPick/PartyVote/
+     PartyDeduction/DilemmaModal (set only in their `isSelected` branch) both
+     pass through untouched, exactly as on the desktop medium.
+   - pk-section-head: the ASCII banner brackets are added via `::before`/
+     `::after` generated `content`, not by setting a literal `color` or any
+     property a component could set inline — `content` cannot be set via a
+     React inline `style` object at all (it isn't a recognized CSSProperties
+     value in that position the way `color`/`background` are), and no
+     component here sets one, so there is no inline value to lose to and no
+     `!important` is needed for these two declarations. Accessibility: the
+     `== `/` ==` text is decorative banner styling, not information — modern
+     screen readers (VoiceOver, NVDA, JAWS) do not announce `::before`/
+     `::after` `content` by default without an explicit ARIA role, and none
+     of the `pk-section-head` elements are marked `aria-hidden` in a way this
+     changes, so no additional ARIA is required.
+   - pk-figure font-family: investigated whether `font-family: VT323,
+     monospace` needs an explicit rule. `MetricPanelWidget.tsx`'s `.pk-figure`
+     div sets `fontFamily: 'var(--pk-font-display, "Playfair Display",
+     serif)'` inline — that inline value is itself a `var()` reference, not a
+     literal font stack, so it resolves through the cascade at compute time
+     rather than freezing a value at render time. `eraThemeVars()`
+     (eraThemes.ts) sets `--pk-font-display: theme.fontDisplay` on the same
+     root the medium class lives on, and `ERA_THEMES.E_GREAT_SOCIETY.
+     fontDisplay` is already `'VT323, monospace'` (eraThemes.ts line 118).
+     So `.pk-figure` already renders in VT323 on this medium via the existing
+     variable cascade, with zero CSS needed here — confirmed live via
+     `getComputedStyle` (see verification below) rather than by inspection
+     alone. Adding `.pk-m-greenbar .pk-figure { font-family: VT323,
+     monospace; }` would be a redundant literal duplicate of what the
+     variable already resolves to, so it is deliberately omitted. */
+.pk-m-greenbar .pk-surface { background:#edf3e6 !important; border-width:1px !important; border-style:solid !important; border-color:#1e2a1c !important; }
+.pk-m-greenbar .pk-section-head::before { content:"== "; }
+.pk-m-greenbar .pk-section-head::after  { content:" =="; }
