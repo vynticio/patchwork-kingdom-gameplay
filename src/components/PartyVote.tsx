@@ -5,7 +5,8 @@ import { STAKE_TABLE } from '../engine/scoring'
 import type { StakeLevel } from '../types'
 import { GlossaryText } from '../utils/glossary'
 import { ReelFrame, DilemmaHero, MediumChrome } from './cinematic'
-import { eraThemeVars, eraMediumClass, ERA_THEMES, mediumKind } from '../data/eraThemes'
+import { eraThemeVars, eraMediumClass, ERA_THEMES } from '../data/eraThemes'
+import { useMediumChromeInfo } from '../hooks/useMediumChromeInfo'
 import type { EraId } from '../data/gameData'
 import { toRoman } from '../utils/roman'
 import { getDilemmaImagePath } from '../utils/assetPaths'
@@ -34,8 +35,7 @@ export function PartyVote() {
   // render this content directly with no chrome wrapper, still need this screen's
   // own padding to clear the reel bar. See Dashboard.tsx / PartyPick.tsx for the
   // same pattern.
-  const kind = mediumKind(currentEra.id)
-  const isFramelessMedium = kind === 'engraving' || kind === 'modern'
+  const { kind, isFramelessMedium } = useMediumChromeInfo(currentEra.id)
 
   const handleVote = () => {
     if (!selected || !stake) return

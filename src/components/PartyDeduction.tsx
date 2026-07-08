@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { useGame } from '../store/GameContext'
 import { ReelFrame, DilemmaHero, MediumChrome } from './cinematic'
-import { eraThemeVars, eraMediumClass, ERA_THEMES, mediumKind } from '../data/eraThemes'
+import { eraThemeVars, eraMediumClass, ERA_THEMES } from '../data/eraThemes'
+import { useMediumChromeInfo } from '../hooks/useMediumChromeInfo'
 import type { EraId } from '../data/gameData'
 import { toRoman } from '../utils/roman'
 import { getDilemmaImagePath } from '../utils/assetPaths'
@@ -30,8 +31,7 @@ export function PartyDeduction() {
   // render this content directly with no chrome wrapper, still need this screen's
   // own padding to clear the reel bar. See Dashboard.tsx / PartyPick.tsx for the
   // same pattern.
-  const kind = mediumKind(currentEra.id)
-  const isFramelessMedium = kind === 'engraving' || kind === 'modern'
+  const { kind, isFramelessMedium } = useMediumChromeInfo(currentEra.id)
 
   return (
     <div

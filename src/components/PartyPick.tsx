@@ -5,7 +5,8 @@ import { parties } from '../data/playerConfig'
 import type { PartyId } from '../types'
 import { getDilemmaImagePath, hideImageContainerOnError } from '../utils/assetPaths'
 import { ReelFrame, FilmGrain, MediumChrome } from './cinematic'
-import { eraThemeVars, eraMediumClass, ERA_THEMES, mediumKind } from '../data/eraThemes'
+import { eraThemeVars, eraMediumClass, ERA_THEMES } from '../data/eraThemes'
+import { useMediumChromeInfo } from '../hooks/useMediumChromeInfo'
 import type { EraId } from '../data/gameData'
 import { toRoman } from '../utils/roman'
 
@@ -25,8 +26,7 @@ export function PartyPick() {
   // the reel bar internally. Only the frameless mediums (engraving/modern), which
   // render this content directly with no chrome wrapper, still need this screen's
   // own padding to clear the reel bar. See Dashboard.tsx for the same pattern.
-  const kind = mediumKind(currentEra.id)
-  const isFramelessMedium = kind === 'engraving' || kind === 'modern'
+  const { kind, isFramelessMedium } = useMediumChromeInfo(currentEra.id)
 
   // ── Pass-device scrim — film-dark interstitial between hot-seat players ──
   if (state.showPassScreen) {

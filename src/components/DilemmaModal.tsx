@@ -5,8 +5,9 @@ import { parties } from '../data/playerConfig'
 import { getMetricConfig } from '../data/metrics'
 import { scoreVote, scorePartyVote } from '../engine/scoring'
 import { getDilemmaImagePath } from '../utils/assetPaths'
-import { ReelFrame } from './cinematic'
+import { ReelFrame, MediumChrome } from './cinematic'
 import { eraThemeVars, eraMediumClass, ERA_THEMES } from '../data/eraThemes'
+import { useMediumChromeInfo } from '../hooks/useMediumChromeInfo'
 import type { EraId } from '../data/gameData'
 import { toRoman } from '../utils/roman'
 import type { StakeLevel } from '../types'
@@ -29,6 +30,7 @@ function RevealScreen() {
   const theme = ERA_THEMES[currentEra.id as EraId] ?? ERA_THEMES.E_GILDED
   const dir = state.language === 'he' ? 'rtl' : 'ltr'
   const winningOption = currentDilemma.options[truth.historical_choice_id]
+  const { kind, isFramelessMedium } = useMediumChromeInfo(currentEra.id)
 
   const sectionLabelStyle = {
     letterSpacing: '.28em',
@@ -52,7 +54,12 @@ function RevealScreen() {
         accentColor={theme.accent2 ?? theme.accent}
         className="min-h-screen"
       >
-        <div className="relative max-w-4xl mx-auto px-4 pt-14 pb-16 sm:px-6">
+        <MediumChrome
+          kind={kind}
+          caption={t('dilemma_reveal_meta', { year: currentDilemma.year })}
+          title={loc(currentDilemma.topic)}
+        >
+        <div className={`relative max-w-4xl mx-auto px-4 ${isFramelessMedium ? 'pt-14' : 'pt-0'} pb-16 sm:px-6`}>
 
           {/* ── Hero: era-graded photo, seal, reveal headline ──────────── */}
           <div
@@ -438,6 +445,7 @@ function RevealScreen() {
             {isLastDilemma ? t('end_era') : t('reveal_enter_record')} →
           </button>
         </div>
+        </MediumChrome>
       </ReelFrame>
     </div>
   )
