@@ -147,3 +147,81 @@
 .pk-m-desktop .pk-btn-primary { background:#c3c3c3 !important; color:#000 !important; border:2px solid; border-color:#fff #404040 #404040 #fff; }
 .pk-m-desktop .pk-section-head { color:#000080 !important; }
 .pk-m-desktop .pk-figure { color:#000 !important; }
+
+/* II · Progressive — muckraker newsprint inner surfaces. Audited the same six
+   screens (Dashboard, PartyPick, PartyVote, PartyDeduction, DilemmaModal,
+   ScoreBoard) plus WidgetCard/MetricPanelWithPatches. Findings:
+   - pk-surface: every card except ScoreBoard's "sheet" cards sets `background:
+     var(--pk-surface)` inline (or a color-mix()/linear-gradient() built from
+     it), so `background` needs `!important` here. PartyPick/PartyVote/
+     PartyDeduction/DilemmaModal cards set the full `border: 1px solid <color>`
+     shorthand inline (border-width + border-style + border-color together);
+     Dashboard's era-docket cards set `borderColor`/`borderStyle` inline as
+     separate longhands (conditionally dashed for sealed entries); WidgetCard/
+     MetricPanelWithPatches set only `borderColor` inline and get border-width
+     from Tailwind's `.border` utility class (a plain stylesheet rule, which
+     this class selector already outranks on specificity, so no `!important`
+     needed there — but it's harmless to include since the value doesn't
+     change). ScoreBoard's sheet cards (`sheetBase`) set neither `border` nor
+     any Tailwind `border` class at all — they're borderless "paper" cards
+     styled entirely by box-shadow, so this rule is what gives them a border
+     for the first time on this medium. Because border-width/style/color are
+     contested by inline styles on at least one screen each, all three get
+     `!important`, as explicit longhands per the shorthand-vs-clobber rule
+     (never fold width/style/color into a `border: … !important` shorthand
+     when border-color also needs its own `!important` declaration — a
+     shorthand's `!important` resets every sub-property, including resetting
+     color to `currentColor !important`). border-radius is not overridden:
+     every pk-surface card sets `borderRadius: var(--pk-radius, 0px)` inline,
+     and the Progressive era's `--pk-radius` is already `'0px'` (see
+     eraThemes.ts), so there is nothing to contest — adding `!important` here
+     would be a no-op copied from the desktop block without justification.
+   - pk-section-head: every occurrence sets `color` inline (`var(--pk-accent2,
+     var(--pk-accent))`, `var(--pk-danger)`, `paper.label`, or `STAMP_RED`), so
+     `color` needs `!important`. ScoreBoard's `SheetLabel` additionally sets
+     `borderBottom: '1px solid ...'` inline — the only inline border-bottom
+     in this hook — so border-bottom-width/style/color need `!important` too,
+     again as longhands rather than the `border-bottom` shorthand, for the
+     same clobber reason as pk-surface above. `padding-bottom` is never set
+     inline (only via a Tailwind `pb-*`/`mb-*` class), and this class
+     selector's specificity already beats a single utility class, so it needs
+     no `!important`.
+   - img filter (halftone grade): DilemmaModal's pinned photo, ScoreBoard's
+     hero photo, and DilemmaHero's photo (used by PartyVote + PartyDeduction)
+     all render a real `<img>` with an inline `style={{ filter: ... }}` set to
+     the era's `theme.heroFilter` (a sepia/saturate grade) — confirmed by
+     reading DilemmaHero.tsx line 43 and the three call sites in
+     DilemmaModal.tsx, ScoreBoard.tsx, and PartyVote.tsx/PartyDeduction.tsx.
+     PartyPick's dilemma-scene `<img>` is the only one of the five with no
+     inline filter. Because a majority of on-screen `<img>` elements DO carry
+     a contested inline `filter`, this rule needs `!important` to reliably
+     grey down every hero photo on this medium, not just PartyPick's.
+   - box-shadow on ScoreBoard: ScoreBoard's `sheetBase` (ScoreBoard.tsx line
+     114-119) additionally sets a heavy inline `boxShadow: '0 20px 40px -12px
+     rgba(0,0,0,.55)'` on every pk-surface card on that screen, designed to
+     sell an opaque "raised paper" look against `paper.bg`'s solid fill. Once
+     `background` above is forced transparent, that same shadow has no fill
+     to visually anchor to and reads as a dark smudge floating over the
+     newsprint texture instead of a lifted sheet — confirmed by screenshotting
+     the live ERA_SCORE_BOARD screen. Suppressed below; the 1px ink border
+     plus the page's own column-rule/speckle texture is enough to sell "paper"
+     on this medium without a shadow. This suppression is scoped to a narrower
+     `.pk-surface-sheet` hook (added only to ScoreBoard's 4 `sheetBase` cards:
+     ScoreBoard.tsx lines 180, 297, 340, 394) rather than the shared
+     `.pk-surface` class, because PartyDeduction.tsx:113, PartyVote.tsx:135,
+     and PartyVote.tsx:214 all use `.pk-surface` too and set their own,
+     legitimate inline `boxShadow: '0 0 <n>px -<n>px var(--pk-accent)'`
+     selection-glow on the player's chosen option/stake — killing box-shadow
+     on all of `.pk-surface` would silently remove that "your pick registered"
+     cue on this medium. `.pk-surface-sheet` is additive (kept alongside
+     `.pk-surface`, not replacing it), so those cards keep every other
+     newsprint `.pk-surface` rule (background/border) and only opt out of
+     the shadow.
+   (Note: #221c12 / #a3202c mirror ERA_THEMES.E_PROGRESSIVE's `inkText` /
+   `accent` in eraThemes.ts — kept as literals here rather than reading the
+   CSS custom properties, consistent with this file's existing convention of
+   period-literal medium colors, not `--pk-*` values.) */
+.pk-m-newsprint .pk-surface { background:transparent !important; border-width:1px !important; border-style:solid !important; border-color:#221c12 !important; }
+.pk-m-newsprint .pk-surface-sheet { box-shadow:none !important; }
+.pk-m-newsprint .pk-section-head { border-bottom-width:3px !important; border-bottom-style:double !important; border-bottom-color:#221c12 !important; padding-bottom:4px; color:#a3202c !important; }
+.pk-m-newsprint img { filter: grayscale(1) contrast(1.15) brightness(1.02) !important; }

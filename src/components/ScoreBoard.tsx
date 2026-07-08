@@ -177,7 +177,7 @@ export function ScoreBoard() {
             <div className="flex flex-col lg:flex-row gap-6 mb-8">
               {/* Main case sheet */}
               <div
-                className="pk-surface flex-1 p-6 sm:p-7"
+                className="pk-surface pk-surface-sheet flex-1 p-6 sm:p-7"
                 style={{ ...sheetBase, transform: 'rotate(-.5deg)' }}
               >
                 <SheetLabel paper={paper}>{t('verdict_positions')}</SheetLabel>
@@ -294,7 +294,7 @@ export function ScoreBoard() {
 
                 {eraVerdicts.length > 0 && (
                   <div
-                    className="pk-surface p-4"
+                    className="pk-surface pk-surface-sheet p-4"
                     style={{ ...sheetBase, transform: 'rotate(-1.5deg)' }}
                   >
                     <div
@@ -337,7 +337,7 @@ export function ScoreBoard() {
 
             {/* ── Standings — the analysts' dossier table ─────────────────── */}
             <div
-              className="pk-surface p-6 sm:p-7 mb-8"
+              className="pk-surface pk-surface-sheet p-6 sm:p-7 mb-8"
               style={{ ...sheetBase, transform: 'rotate(.4deg)' }}
             >
               <SheetLabel paper={paper}>{t('verdict_standings')}</SheetLabel>
@@ -391,7 +391,7 @@ export function ScoreBoard() {
                   {worldComparison.entries.map((entry, i) => (
                     <div
                       key={i}
-                      className="pk-surface flex-1 p-4"
+                      className="pk-surface pk-surface-sheet flex-1 p-4"
                       style={{ ...sheetBase, transform: `rotate(${i % 2 === 0 ? -0.5 : 0.6}deg)` }}
                     >
                       <div className="flex justify-between items-baseline gap-2">
