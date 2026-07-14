@@ -52,16 +52,72 @@ export function desktopChromeConfig(p: Omit<DesktopWindowProps, 'children'>) {
   }
 }
 
+/** Shared navy title bar — used by both the normal window and the modal card. */
+function TitleBar({ titleText, glyphs }: { titleText: string; glyphs: string[] }) {
+  return (
+    <div
+      aria-hidden="true"
+      style={{
+        height: 26,
+        flexShrink: 0,
+        background: 'linear-gradient(90deg,#000080,#1084d0)',
+        color: '#fff',
+        fontWeight: 700,
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        padding: '0 4px 0 7px',
+        gap: 8,
+      }}
+    >
+      <span
+        title={titleText}
+        className="truncate"
+        style={{
+          overflow: 'hidden',
+          textOverflow: 'ellipsis',
+          whiteSpace: 'nowrap',
+          fontSize: 12,
+          minWidth: 0,
+        }}
+      >
+        {titleText}
+      </span>
+      <div style={{ display: 'flex', gap: 3, flexShrink: 0 }}>
+        {glyphs.map((glyph) => (
+          <div
+            key={glyph}
+            style={{
+              width: 18,
+              height: 16,
+              background: '#c3c3c3',
+              border: '1px solid',
+              borderColor: '#fff #404040 #404040 #fff',
+              color: '#000',
+              textAlign: 'center',
+              lineHeight: '14px',
+              fontSize: 11,
+            }}
+          >
+            {glyph}
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 export function DesktopWindow(props: DesktopWindowProps) {
   const { children } = props
   const cfg = desktopChromeConfig(props)
 
   return (
     <div className="absolute inset-0">
-      {/* Desktop icon — hidden below sm. Purely decorative chrome — hidden
-          from assistive tech; only `children` in the content area below
-          remains exposed. */}
-      {cfg.desktopIcon && (
+      {/* Desktop icon — hidden below sm, and never shown in modal mode (a
+          modal dialog doesn't have its own desktop icon). Purely decorative
+          chrome — hidden from assistive tech; only `children` in the
+          content area below remains exposed. */}
+      {cfg.desktopIcon && !cfg.modal && (
         <div
           aria-hidden="true"
           className="hidden sm:block"
@@ -90,101 +146,151 @@ export function DesktopWindow(props: DesktopWindowProps) {
         </div>
       )}
 
-      {/* The window — Tailwind handles the responsive inset margins (near
-          full-bleed below `sm`, generous insets at `sm` and up); inline
-          style handles the exact bevel/background colors. */}
-      <div
-        className="absolute left-2 right-2 bottom-11 sm:left-9 sm:right-9 sm:bottom-[52px] flex flex-col"
-        style={{
-          top: CHROME_TOP_CLEARANCE,
-          border: '2px solid',
-          borderColor: '#dfdfdf #404040 #404040 #dfdfdf',
-          background: '#c3c3c3',
-        }}
-      >
-        {/* Title bar — decorative, hidden from assistive tech (see aria-hidden note above) */}
-        <div
-          aria-hidden="true"
-          style={{
-            height: 26,
-            flexShrink: 0,
-            background: 'linear-gradient(90deg,#000080,#1084d0)',
-            color: '#fff',
-            fontWeight: 700,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            padding: '0 4px 0 7px',
-            gap: 8,
-          }}
-        >
-          <span
-            title={cfg.titleText}
-            className="truncate"
-            style={{
-              overflow: 'hidden',
-              textOverflow: 'ellipsis',
-              whiteSpace: 'nowrap',
-              fontSize: 12,
-              minWidth: 0,
-            }}
-          >
-            {cfg.titleText}
-          </span>
-          <div style={{ display: 'flex', gap: 3, flexShrink: 0 }}>
-            {cfg.glyphs.map((glyph) => (
-              <div
-                key={glyph}
-                style={{
-                  width: 18,
-                  height: 16,
-                  background: '#c3c3c3',
-                  border: '1px solid',
-                  borderColor: '#fff #404040 #404040 #fff',
-                  color: '#000',
-                  textAlign: 'center',
-                  lineHeight: '14px',
-                  fontSize: 11,
-                }}
-              >
-                {glyph}
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Menu bar — decorative, non-interactive */}
-        {cfg.showMenu && (
+      {cfg.modal ? (
+        <>
+          {/* Dimmed parent — a decorative, content-less copy of the window
+              shell with a grey (inactive) title bar, positioned exactly
+              like the normal window. */}
           <div
             aria-hidden="true"
-            className="flex-wrap"
+            className="absolute left-2 right-2 bottom-11 sm:left-9 sm:right-9 sm:bottom-[52px] flex flex-col"
             style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              gap: 14,
-              fontSize: 11,
-              padding: '5px 8px',
-              borderBottom: '1px solid #808080',
-              flexShrink: 0,
-              color: '#000',
+              top: CHROME_TOP_CLEARANCE,
+              border: '2px solid',
+              borderColor: '#dfdfdf #404040 #404040 #dfdfdf',
+              background: '#c3c3c3',
+              opacity: 0.5,
             }}
           >
-            {cfg.menuWords.map((word) => (
-              <span key={word}>
-                <u>{word[0]}</u>
-                {word.slice(1)}
-              </span>
-            ))}
+            <div
+              style={{
+                height: 26,
+                flexShrink: 0,
+                background: 'linear-gradient(90deg,#7a7a7a,#a9a9a9)',
+                color: '#fff',
+                fontWeight: 700,
+                display: 'flex',
+                alignItems: 'center',
+                padding: '0 4px 0 7px',
+                fontSize: 12,
+              }}
+            >
+              {cfg.titleText}
+            </div>
           </div>
-        )}
 
-        {/* Content area */}
-        <div style={{ padding: '14px 16px', overflow: 'auto', flex: 1, minHeight: 0 }}>
-          {children}
+          {/* Modal card — centered "Decision Required" dialog, floating
+              over the dimmed parent. */}
+          <div
+            className="absolute flex flex-col"
+            style={{
+              top: CHROME_TOP_CLEARANCE + 60,
+              left: '50%',
+              transform: 'translateX(-50%)',
+              width: '100%',
+              maxWidth: 'min(760px, calc(100% - 32px))',
+              background: '#c3c3c3',
+              border: '2px solid',
+              borderColor: '#dfdfdf #404040 #404040 #dfdfdf',
+              boxShadow: '6px 6px 0 rgba(0,0,0,.35)',
+            }}
+          >
+            <TitleBar titleText={cfg.titleText} glyphs={cfg.glyphs} />
+            <div style={{ padding: '18px 22px', overflow: 'auto' }}>{children}</div>
+          </div>
+        </>
+      ) : (
+        /* The window — Tailwind handles the responsive inset margins (near
+            full-bleed below `sm`, generous insets at `sm` and up); inline
+            style handles the exact bevel/background colors. */
+        <div
+          className="absolute left-2 right-2 bottom-11 sm:left-9 sm:right-9 sm:bottom-[52px] flex flex-col"
+          style={{
+            top: CHROME_TOP_CLEARANCE,
+            border: '2px solid',
+            borderColor: '#dfdfdf #404040 #404040 #dfdfdf',
+            background: '#c3c3c3',
+          }}
+        >
+          <TitleBar titleText={cfg.titleText} glyphs={cfg.glyphs} />
+
+          {/* Tab strip — decorative chrome, e.g. "Verdict / World / Ledger" */}
+          {cfg.tabs && cfg.tabs.length > 0 && (
+            <div
+              aria-hidden="true"
+              style={{ display: 'flex', gap: 2, padding: '8px 10px 0', flexShrink: 0 }}
+            >
+              {cfg.tabs.map((tab) =>
+                tab.active ? (
+                  <div
+                    key={tab.label}
+                    style={{
+                      background: '#c3c3c3',
+                      border: '2px solid',
+                      borderColor: '#fff #808080 #c3c3c3 #fff',
+                      borderBottom: 'none',
+                      fontWeight: 700,
+                      position: 'relative',
+                      top: 1,
+                      padding: '5px 14px',
+                      fontSize: 11,
+                      color: '#000',
+                    }}
+                  >
+                    {tab.label}
+                  </div>
+                ) : (
+                  <div
+                    key={tab.label}
+                    style={{
+                      background: '#b0b0b0',
+                      border: '2px solid',
+                      borderColor: '#dfdfdf #808080 #808080 #dfdfdf',
+                      color: '#404040',
+                      padding: '5px 14px',
+                      fontSize: 11,
+                    }}
+                  >
+                    {tab.label}
+                  </div>
+                )
+              )}
+            </div>
+          )}
+
+          {/* Menu bar — decorative, non-interactive */}
+          {cfg.showMenu && (
+            <div
+              aria-hidden="true"
+              className="flex-wrap"
+              style={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                gap: 14,
+                fontSize: 11,
+                padding: '5px 8px',
+                borderBottom: '1px solid #808080',
+                flexShrink: 0,
+                color: '#000',
+              }}
+            >
+              {cfg.menuWords.map((word) => (
+                <span key={word}>
+                  <u>{word[0]}</u>
+                  {word.slice(1)}
+                </span>
+              ))}
+            </div>
+          )}
+
+          {/* Content area */}
+          <div style={{ padding: '14px 16px', overflow: 'auto', flex: 1, minHeight: 0 }}>
+            {children}
+          </div>
         </div>
-      </div>
+      )}
 
-      {/* Taskbar — decorative chrome */}
+      {/* Taskbar — decorative chrome, always present regardless of modal mode */}
       <div
         aria-hidden="true"
         style={{
