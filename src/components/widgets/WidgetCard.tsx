@@ -25,14 +25,20 @@ const sourceColors: Record<string, string> = {
   system: '#10b981',
 }
 
-export function WidgetCard({ widget }: { widget: DashboardWidget }) {
+export function WidgetCard({ widget, fullWidth = false }: { widget: DashboardWidget; fullWidth?: boolean }) {
   const { loc, t, dispatch } = useGame()
   const accentColor = sourceColors[widget.sourceType] ?? '#6b7280'
   const hasWalkthrough = widgetHasWalkthrough(widget)
 
+  // fullWidth cards live OUTSIDE the masonry (their own row) — no break-inside/mb, and a
+  // taller fixed height so wide content (e.g. the entity graph + its side panel) has room.
+  const sizeClass = fullWidth
+    ? 'h-[400px] sm:h-[440px]'
+    : `${heightClasses[widget.size] ?? 'h-[168px]'} break-inside-avoid mb-3`
+
   return (
     <div
-      className={`pk-surface ${heightClasses[widget.size] ?? 'h-[168px]'} break-inside-avoid mb-3 border flex flex-col overflow-hidden`}
+      className={`pk-surface ${sizeClass} border flex flex-col overflow-hidden`}
       style={{
         borderColor: accentColor + '40',
         background: 'var(--pk-surface, #0c0a09)',

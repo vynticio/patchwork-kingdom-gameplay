@@ -23,15 +23,22 @@ function SectionHeading({ children }: { children: React.ReactNode }) {
 }
 
 export function Dashboard() {
-  const { state, currentDilemma, dispatch, t, loc, viewingEra, eraDocket } = useGame()
+  const { state, currentDilemma, dispatch, t, loc, viewingEra, eraDocket, orgEntityGraph } = useGame()
   const { dashboardWidgets } = state
   const metricWidget = dashboardWidgets.find(w => w.type === 'metric_panel')
   const patchWidgets = dashboardWidgets.filter(w => w.type === 'patch_card')
+  // The entity graph renders full-width in its own row (below), not in the masonry.
+  const entityWidget = dashboardWidgets.find(w => w.type === 'entity_graph')
+  // An org that already appears as a node in the entity graph must NOT also show as its
+  // own org_card in the masonry (graph node ids for orgs are `org_<entityId>`).
+  const graphNodeIds = new Set(orgEntityGraph.nodes.map(n => n.id))
   // catalyst_card widgets surface as violet signal cards on the Case Board (opened
   // from the 📌 tab in the bottom bar) — not in this grid.
-  const otherWidgets = dashboardWidgets.filter(w =>
-    w.type !== 'metric_panel' && w.type !== 'patch_card' && w.type !== 'catalyst_card'
-  )
+  const otherWidgets = dashboardWidgets.filter(w => {
+    if (w.type === 'metric_panel' || w.type === 'patch_card' || w.type === 'catalyst_card' || w.type === 'entity_graph') return false
+    if (w.type === 'org_card' && w.orgData && graphNodeIds.has(`org_${w.orgData.entityId}`)) return false
+    return true
+  })
   const isReviewing = state.viewingEraIndex !== null
 
   // CTA depends on the current event: a catalyst (surveyed at era start) gets a "Continue"
@@ -250,6 +257,12 @@ export function Dashboard() {
                 break-inside-avoid so it never splits across a column or covers a
                 neighbour as widgets are added. ─────────────────────────────────── */}
             <SectionHeading>{t('dash_live_metrics')}</SectionHeading>
+            {/* Entity graph — full-width row (needs horizontal room for its side detail panel). */}
+            {entityWidget && (
+              <div className="mb-3">
+                <WidgetCard widget={entityWidget} fullWidth />
+              </div>
+            )}
             <div className="columns-1 sm:columns-2 xl:columns-3 gap-3">
               {metricWidget && (
                 <MetricPanelWithPatches metricWidget={metricWidget} patchWidgets={patchWidgets} />

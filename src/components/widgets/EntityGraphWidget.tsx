@@ -4,17 +4,20 @@ import { RELATION_COLORS } from '../../engine/selectors'
 import { parties } from '../../data/playerConfig'
 import type { DashboardWidget, EntityNode, RelationType, PartyId } from '../../types'
 
-const NODE_RADIUS = 16
+const NODE_RADIUS = 15
 
 // Fixed square viewBox — the pentagon is inscribed at a constant radius from
-// center, so the layout never depends on measured container width.
-const VB = 220
+// center, so the layout never depends on measured container width. The radii
+// are chosen so even the outer ring (radius + node) clears the viewBox edge
+// (OUTER_RING_RADIUS + NODE_RADIUS = 114 < CENTER 120) — nothing clips.
+const VB = 240
 const CENTER = VB / 2
-const PENTAGON_RADIUS = 78
+const PENTAGON_RADIUS = 66
 // Any nodes beyond the 5 pentagon slots (extra orgs/characters pulled in from
-// revealed_relationships) ring the pentagon at a larger radius so they don't
-// collide with it — the core 5-slot shape stays rigid regardless.
-const OUTER_RING_RADIUS = 100
+// revealed_relationships) ring the pentagon at a larger radius, spaced evenly
+// by their own count and angularly offset from the pentagon slots so they never
+// sit on top of a core node or each other — the core 5-slot shape stays rigid.
+const OUTER_RING_RADIUS = 99
 
 interface PositionedNode extends EntityNode {
   x: number
@@ -71,8 +74,12 @@ export function EntityGraphWidget({ widget: _widget }: { widget: DashboardWidget
       // an outcome), but keep the shape filled defensively.
     }
 
+    // Even outer ring, offset 36° so overflow nodes interleave with (never sit
+    // radially on top of) the inner pentagon slots, and never overlap each other.
     overflowNodes.forEach((n, i) => {
-      const { x, y } = pentagonPoint(i % 5, OUTER_RING_RADIUS)
+      const angle = ((-90 + 36 + (360 / overflowNodes.length) * i) * Math.PI) / 180
+      const x = CENTER + OUTER_RING_RADIUS * Math.cos(angle)
+      const y = CENTER + OUTER_RING_RADIUS * Math.sin(angle)
       result.push({ ...n, x, y })
     })
 
@@ -106,7 +113,9 @@ export function EntityGraphWidget({ widget: _widget }: { widget: DashboardWidget
   const nodeById = new Map(nodes.map(n => [n.id, n]))
 
   return (
-    <div className="h-full flex flex-col gap-1">
+    <div className="h-full flex flex-row gap-2">
+      {/* Graph column — SVG + legend; the detail panel sits BESIDE it (see below). */}
+      <div className="flex-1 min-h-0 flex flex-col gap-1">
       {/* SVG canvas — fixed pentagon, no pan/zoom */}
       <div className="flex-1 min-h-0 relative overflow-hidden flex items-center justify-center">
         <svg
@@ -167,15 +176,16 @@ export function EntityGraphWidget({ widget: _widget }: { widget: DashboardWidget
               >
                 <circle
                   r={NODE_RADIUS}
-                  fill={node.color + '18'}
-                  stroke={node.color}
-                  strokeWidth={isSelected ? 2.5 : 1.5}
+                  fill={node.color}
+                  stroke={isSelected ? '#ffffff' : '#00000055'}
+                  strokeWidth={isSelected ? 3 : 1.5}
                 />
                 <text
                   textAnchor="middle"
                   dominantBaseline="central"
                   fontSize={node.emoji ? 13 : 7}
-                  fill={node.emoji ? undefined : node.color}
+                  fontWeight={700}
+                  fill={node.emoji ? undefined : '#ffffff'}
                 >
                   {node.emoji ?? loc(node.label).slice(0, 3).toUpperCase()}
                 </text>
@@ -184,109 +194,6 @@ export function EntityGraphWidget({ widget: _widget }: { widget: DashboardWidget
           })}
         </svg>
       </div>
-
-      {/* Selected node detail */}
-      {selectedNode && (() => {
-        // Find all edges touching this node
-        const relatedEdges = edges.filter(edge => {
-          const sid = typeof edge.source === 'string' ? edge.source : (edge.source as any).id
-          const tid = typeof edge.target === 'string' ? edge.target : (edge.target as any).id
-          return sid === selectedNode.id || tid === selectedNode.id
-        })
-        return (
-          <div
-            className="border-t px-2 py-1.5 flex items-start gap-2 flex-shrink-0"
-            style={{ borderColor: selectedNode.color + '40' }}
-          >
-            <span className="text-sm flex-shrink-0 mt-0.5">
-              {selectedNode.emoji ?? '●'}
-            </span>
-            <div className="min-w-0 flex-1">
-              <div className="font-mono text-xs font-bold truncate" style={{ color: 'var(--pk-ink, #ffffff)' }}>
-                {loc(selectedNode.label)}
-              </div>
-              <div className="font-mono text-[10px] text-ink-500 uppercase tracking-widest">
-                {selectedNode.type}
-              </div>
-              {selectedNode.sublabel && (
-                <div className="font-mono text-[10px] text-ink-400 mt-0.5">
-                  {loc(selectedNode.sublabel)}
-                </div>
-              )}
-              {relatedEdges.length > 0 && (
-                <div className="mt-1 border-t border-ink-800 pt-1">
-                  <div className="font-mono text-[10px] text-ink-500 uppercase tracking-widest mb-0.5">
-                    {t('entity_relationships_label')}
-                  </div>
-                  <div className="flex flex-col gap-0.5">
-                    {relatedEdges.map(edge => {
-                      const sid = typeof edge.source === 'string' ? edge.source : (edge.source as any).id
-                      const tid = typeof edge.target === 'string' ? edge.target : (edge.target as any).id
-                      const isSource = sid === selectedNode.id
-                      const otherId = isSource ? tid : sid
-                      const otherNode = nodeById.get(otherId)
-                      const otherLabel = otherNode ? loc(otherNode.label) : otherId
-                      const relationLabel = edge.relationType
-                        ? t(('relation_' + edge.relationType) as any)
-                        : '—'
-                      const edgeColor = edge.relationType ? RELATION_COLORS[edge.relationType] : '#4b5563'
-                      return (
-                        <div key={edge.id} className="flex items-center gap-1 font-mono text-[10px]">
-                          <span style={{ color: edgeColor }}>{relationLabel}</span>
-                          <span className="text-ink-600">{isSource ? '→' : '←'}</span>
-                          <span className="text-ink-400 truncate">{otherLabel}</span>
-                        </div>
-                      )
-                    })}
-                  </div>
-                </div>
-              )}
-              {selectedNode.type === 'party' && (() => {
-                const partyId = selectedNode.id.replace('party_', '') as PartyId
-                const timeline = partyDossiers[partyId] ?? []
-                if (timeline.length === 0) return null
-                const partyLabel = (pid: PartyId) => {
-                  const p = parties.find(x => x.id === pid)
-                  return p ? loc(p.name) : pid
-                }
-                return (
-                  <div className="mt-1 border-t border-ink-800 pt-1">
-                    <div className="font-mono text-[10px] text-ink-500 uppercase tracking-widest mb-0.5">
-                      {t('entity_dossier_label')}
-                    </div>
-                    <div className="flex flex-col gap-1 max-h-32 overflow-y-auto">
-                      {timeline.map(entry => (
-                        <div key={entry.dilemmaId} className="font-mono text-[10px]">
-                          <div className="text-ink-300 truncate">{loc(entry.topic)}</div>
-                          <div className="text-ink-500 truncate">
-                            {entry.allies.length > 0 && (
-                              <span className="text-emerald-500">
-                                {t('entity_dossier_with')} {entry.allies.map(partyLabel).join(', ')}
-                              </span>
-                            )}
-                            {entry.allies.length > 0 && entry.opponents.length > 0 && ' · '}
-                            {entry.opponents.length > 0 && (
-                              <span className="text-rose-400">
-                                {t('entity_dossier_against')} {entry.opponents.map(partyLabel).join(', ')}
-                              </span>
-                            )}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )
-              })()}
-            </div>
-            <button
-              className="ms-auto font-mono text-xs text-ink-600 hover:text-ink-400 flex-shrink-0"
-              onClick={() => setSelectedNode(null)}
-            >
-              ✕
-            </button>
-          </div>
-        )
-      })()}
 
       {/* Legend — relation types actually present in current edges */}
       <div className="flex gap-2 px-1 pb-1 flex-shrink-0 flex-wrap items-center">
@@ -305,6 +212,112 @@ export function EntityGraphWidget({ widget: _widget }: { widget: DashboardWidget
           {nodes.length}n · {edges.length}e
         </span>
       </div>
+      </div>{/* end graph column */}
+
+      {/* Selected node detail — opens BESIDE the graph (side panel), not a bottom bar. */}
+      {selectedNode && (() => {
+        // Find all edges touching this node
+        const relatedEdges = edges.filter(edge => {
+          const sid = typeof edge.source === 'string' ? edge.source : (edge.source as any).id
+          const tid = typeof edge.target === 'string' ? edge.target : (edge.target as any).id
+          return sid === selectedNode.id || tid === selectedNode.id
+        })
+        return (
+          <aside
+            className="w-40 sm:w-56 flex-shrink-0 overflow-y-auto ps-2 border-s"
+            style={{ borderColor: selectedNode.color + '40' }}
+          >
+            <div className="flex items-start gap-2">
+              <span className="text-sm flex-shrink-0 mt-0.5">
+                {selectedNode.emoji ?? '●'}
+              </span>
+              <div className="min-w-0 flex-1">
+                <div className="font-mono text-xs font-bold break-words" style={{ color: 'var(--pk-ink, #ffffff)' }}>
+                  {loc(selectedNode.label)}
+                </div>
+                <div className="font-mono text-[10px] text-ink-500 uppercase tracking-widest">
+                  {selectedNode.type}
+                </div>
+              </div>
+              <button
+                className="font-mono text-xs text-ink-600 hover:text-ink-400 flex-shrink-0"
+                onClick={() => setSelectedNode(null)}
+              >
+                ✕
+              </button>
+            </div>
+            {selectedNode.sublabel && (
+              <div className="font-mono text-[10px] text-ink-400 mt-1">
+                {loc(selectedNode.sublabel)}
+              </div>
+            )}
+            {relatedEdges.length > 0 && (
+              <div className="mt-2 border-t border-ink-800 pt-1.5">
+                <div className="font-mono text-[10px] text-ink-500 uppercase tracking-widest mb-0.5">
+                  {t('entity_relationships_label')}
+                </div>
+                <div className="flex flex-col gap-0.5">
+                  {relatedEdges.map(edge => {
+                    const sid = typeof edge.source === 'string' ? edge.source : (edge.source as any).id
+                    const tid = typeof edge.target === 'string' ? edge.target : (edge.target as any).id
+                    const isSource = sid === selectedNode.id
+                    const otherId = isSource ? tid : sid
+                    const otherNode = nodeById.get(otherId)
+                    const otherLabel = otherNode ? loc(otherNode.label) : otherId
+                    const relationLabel = edge.relationType
+                      ? t(('relation_' + edge.relationType) as any)
+                      : '—'
+                    const edgeColor = edge.relationType ? RELATION_COLORS[edge.relationType] : '#4b5563'
+                    return (
+                      <div key={edge.id} className="flex items-center gap-1 font-mono text-[10px]">
+                        <span style={{ color: edgeColor }}>{relationLabel}</span>
+                        <span className="text-ink-600">{isSource ? '→' : '←'}</span>
+                        <span className="text-ink-400 truncate">{otherLabel}</span>
+                      </div>
+                    )
+                  })}
+                </div>
+              </div>
+            )}
+            {selectedNode.type === 'party' && (() => {
+              const partyId = selectedNode.id.replace('party_', '') as PartyId
+              const timeline = partyDossiers[partyId] ?? []
+              if (timeline.length === 0) return null
+              const partyLabel = (pid: PartyId) => {
+                const p = parties.find(x => x.id === pid)
+                return p ? loc(p.name) : pid
+              }
+              return (
+                <div className="mt-2 border-t border-ink-800 pt-1.5">
+                  <div className="font-mono text-[10px] text-ink-500 uppercase tracking-widest mb-0.5">
+                    {t('entity_dossier_label')}
+                  </div>
+                  <div className="flex flex-col gap-1">
+                    {timeline.map(entry => (
+                      <div key={entry.dilemmaId} className="font-mono text-[10px]">
+                        <div className="text-ink-300">{loc(entry.topic)}</div>
+                        <div className="text-ink-500">
+                          {entry.allies.length > 0 && (
+                            <span className="text-emerald-500">
+                              {t('entity_dossier_with')} {entry.allies.map(partyLabel).join(', ')}
+                            </span>
+                          )}
+                          {entry.allies.length > 0 && entry.opponents.length > 0 && ' · '}
+                          {entry.opponents.length > 0 && (
+                            <span className="text-rose-400">
+                              {t('entity_dossier_against')} {entry.opponents.map(partyLabel).join(', ')}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )
+            })()}
+          </aside>
+        )
+      })()}
     </div>
   )
 }
