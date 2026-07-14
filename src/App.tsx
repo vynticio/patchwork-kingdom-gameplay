@@ -22,6 +22,7 @@ import { PartyPick }             from './components/PartyPick'
 import { PartyDeduction }        from './components/PartyDeduction'
 import { PartyVote }             from './components/PartyVote'
 import { TimelineFooter }        from './components/TimelineFooter'
+import { DevEraSwitcher }        from './components/DevEraSwitcher'
 import type { GamePhase }        from './types'
 
 
@@ -95,6 +96,7 @@ function GameRouter() {
       <CaseBoard />
       <WidgetWalkthroughOverlay />
       <TimelineFooter />
+      <DevEraSwitcher />
     </>
   )
 }
