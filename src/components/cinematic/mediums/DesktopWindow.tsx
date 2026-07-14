@@ -15,51 +15,80 @@ import { CHROME_TOP_CLEARANCE } from './constants'
  * ellipsis instead of overflowing, the menu bar wraps, and the taskbar's
  * clock chip is hidden to save space.
  */
+export type DesktopButtons = 'both' | 'close' | 'none'
+export interface DesktopTab { label: string; active?: boolean }
 export interface DesktopWindowProps {
-  caption?: string
-  menu?: string[]
+  caption?: string          // legacy fallback subtitle (kept for non-desktop callers)
+  title?: string            // literal title-bar text; overrides the templated caption
+  showMenu?: boolean        // default false — only the dashboard sets true
+  menu?: string[]           // menu words when showMenu (defaults to DEFAULT_MENU)
+  buttons?: DesktopButtons  // default 'both'
+  desktopIcon?: boolean     // default false — only the dashboard sets true
+  clock?: string            // default '10:40 AM'
+  modal?: boolean           // default false — accept the prop but no-op for now (Task 2 implements rendering)
+  tabs?: DesktopTab[]        // optional tab strip — accept the prop but no-op for now (Task 2 implements rendering)
   children: ReactNode
 }
 
 const DEFAULT_MENU = ['File', 'Edit', 'View', 'Report', 'Help']
 
-export function DesktopWindow({ caption, menu, children }: DesktopWindowProps) {
-  const menuWords = menu && menu.length > 0 ? menu : DEFAULT_MENU
-  const titleText = caption
-    ? `Patchwork Kingdom — ${caption} [Managed Care]`
-    : 'Patchwork Kingdom [Managed Care]'
+export function desktopChromeConfig(p: Omit<DesktopWindowProps, 'children'>) {
+  const titleText = p.title
+    ? p.title
+    : p.caption
+      ? `Patchwork Kingdom — ${p.caption} [Managed Care]`
+      : 'Patchwork Kingdom [Managed Care]'
+  const buttons = p.buttons ?? 'both'
+  const glyphs = buttons === 'none' ? [] : buttons === 'close' ? ['✕'] : ['_', '✕']
+  return {
+    titleText,
+    showMenu: p.showMenu ?? false,
+    menuWords: p.menu && p.menu.length ? p.menu : DEFAULT_MENU,
+    buttons, glyphs,
+    desktopIcon: p.desktopIcon ?? false,
+    clock: p.clock ?? '10:40 AM',
+    modal: p.modal ?? false,
+    tabs: p.tabs,
+  }
+}
+
+export function DesktopWindow(props: DesktopWindowProps) {
+  const { children } = props
+  const cfg = desktopChromeConfig(props)
 
   return (
     <div className="absolute inset-0">
       {/* Desktop icon — hidden below sm. Purely decorative chrome — hidden
           from assistive tech; only `children` in the content area below
           remains exposed. */}
-      <div
-        aria-hidden="true"
-        className="hidden sm:block"
-        style={{
-          position: 'absolute',
-          top: CHROME_TOP_CLEARANCE,
-          left: 16,
-          width: 64,
-          textAlign: 'center',
-          color: '#fff',
-          textShadow: '1px 1px #000',
-        }}
-      >
+      {cfg.desktopIcon && (
         <div
+          aria-hidden="true"
+          className="hidden sm:block"
           style={{
-            width: 32,
-            height: 28,
-            margin: '0 auto',
-            background: '#dfdfdf',
-            border: '1px solid #fff',
-            borderRightColor: '#404040',
-            borderBottomColor: '#404040',
+            position: 'absolute',
+            top: CHROME_TOP_CLEARANCE,
+            left: 16,
+            width: 64,
+            textAlign: 'center',
+            color: '#fff',
+            textShadow: '1px 1px #000',
           }}
-        />
-        <div style={{ fontSize: 10, marginTop: 4 }}>Case Files</div>
-      </div>
+        >
+          <div
+            style={{
+              width: 32,
+              height: 28,
+              margin: '0 auto',
+              background: '#dfdfdf',
+              border: '1px solid #fff',
+              borderRightColor: '#404040',
+              borderBottomColor: '#404040',
+            }}
+          />
+          <div style={{ fontSize: 10, marginTop: 4 }}>Case Files</div>
+        </div>
+      )}
 
       {/* The window — Tailwind handles the responsive inset margins (near
           full-bleed below `sm`, generous insets at `sm` and up); inline
@@ -90,7 +119,7 @@ export function DesktopWindow({ caption, menu, children }: DesktopWindowProps) {
           }}
         >
           <span
-            title={titleText}
+            title={cfg.titleText}
             className="truncate"
             style={{
               overflow: 'hidden',
@@ -100,10 +129,10 @@ export function DesktopWindow({ caption, menu, children }: DesktopWindowProps) {
               minWidth: 0,
             }}
           >
-            {titleText}
+            {cfg.titleText}
           </span>
           <div style={{ display: 'flex', gap: 3, flexShrink: 0 }}>
-            {['_', '✕'].map((glyph) => (
+            {cfg.glyphs.map((glyph) => (
               <div
                 key={glyph}
                 style={{
@@ -125,27 +154,29 @@ export function DesktopWindow({ caption, menu, children }: DesktopWindowProps) {
         </div>
 
         {/* Menu bar — decorative, non-interactive */}
-        <div
-          aria-hidden="true"
-          className="flex-wrap"
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            gap: 14,
-            fontSize: 11,
-            padding: '5px 8px',
-            borderBottom: '1px solid #808080',
-            flexShrink: 0,
-            color: '#000',
-          }}
-        >
-          {menuWords.map((word) => (
-            <span key={word}>
-              <u>{word[0]}</u>
-              {word.slice(1)}
-            </span>
-          ))}
-        </div>
+        {cfg.showMenu && (
+          <div
+            aria-hidden="true"
+            className="flex-wrap"
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              gap: 14,
+              fontSize: 11,
+              padding: '5px 8px',
+              borderBottom: '1px solid #808080',
+              flexShrink: 0,
+              color: '#000',
+            }}
+          >
+            {cfg.menuWords.map((word) => (
+              <span key={word}>
+                <u>{word[0]}</u>
+                {word.slice(1)}
+              </span>
+            ))}
+          </div>
+        )}
 
         {/* Content area */}
         <div style={{ padding: '14px 16px', overflow: 'auto', flex: 1, minHeight: 0 }}>
@@ -204,7 +235,7 @@ export function DesktopWindow({ caption, menu, children }: DesktopWindowProps) {
             color: '#000',
           }}
         >
-          10:40 AM
+          {cfg.clock}
         </div>
       </div>
     </div>

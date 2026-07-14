@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import type { MediumKind } from '../../../data/eraThemes'
-import { DesktopWindow } from './DesktopWindow'
+import { DesktopWindow, type DesktopWindowProps } from './DesktopWindow'
 import { NewsprintMasthead } from './NewsprintMasthead'
 import { FederalFolder } from './FederalFolder'
 import { GreenbarShell } from './GreenbarShell'
@@ -33,15 +33,15 @@ export function chromeParts(kind: MediumKind, _o: ChromeOpts): ChromeParts {
 }
 
 export function MediumChrome(
-  { kind, title, caption, menu, children }:
-  ChromeOpts & { kind: MediumKind; children: ReactNode },
+  { kind, title, caption, menu, desktop, children }:
+  ChromeOpts & { kind: MediumKind; desktop?: Omit<DesktopWindowProps, 'children'>; children: ReactNode },
 ) {
   const p = chromeParts(kind, { title, caption, menu })
   if (p.frameless) return <>{children}</>          // engraving / modern: no extra frame
   // desktop/newsprint/federal/greenbar delegate to their sub-chrome (Tasks 10–13).
   // Dispatch directly on `kind` — simpler than routing through chromeParts' booleans.
   if (kind === 'desktop') {
-    return <DesktopWindow caption={caption} menu={menu}>{children}</DesktopWindow>
+    return <DesktopWindow caption={caption} menu={menu} {...desktop}>{children}</DesktopWindow>
   }
   if (kind === 'newsprint') {
     return <NewsprintMasthead caption={caption} title={title}>{children}</NewsprintMasthead>
