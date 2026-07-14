@@ -102,7 +102,7 @@ export function ScoreBoard() {
   const dir = state.language === 'he' ? 'rtl' : 'ltr'
   const meta = eraMeta[currentEra.id]
   const heroPath = meta?.media.heroImagePath
-  const { kind, isFramelessMedium } = useMediumChromeInfo(currentEra.id)
+  const { kind, isFramelessMedium, rootHeightClass, reelHeightClass } = useMediumChromeInfo(currentEra.id)
 
   // Finding: era theme_description — era-level, already seen at ERA_INTRO, zero
   // spoiler risk; reads as the era's closing verdict.
@@ -124,7 +124,7 @@ export function ScoreBoard() {
     <Layout>
       <div
         dir={dir}
-        className={`min-h-screen ${eraMediumClass(currentEra.id)}`}
+        className={`${rootHeightClass} ${eraMediumClass(currentEra.id)}`}
         style={{
           ...eraThemeVars(currentEra.id),
           background: 'var(--pk-bg)',
@@ -136,7 +136,7 @@ export function ScoreBoard() {
           reelNumeral={toRoman(state.currentEraIndex + 1)}
           meta={t('verdict_meta', { years: currentEra.years })}
           accentColor={theme.accent2 ?? theme.accent}
-          className="min-h-screen"
+          className={reelHeightClass}
         >
           {/* Dossier felt wash under the sheets */}
           <div

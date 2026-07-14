@@ -30,7 +30,7 @@ function RevealScreen() {
   const theme = ERA_THEMES[currentEra.id as EraId] ?? ERA_THEMES.E_GILDED
   const dir = state.language === 'he' ? 'rtl' : 'ltr'
   const winningOption = currentDilemma.options[truth.historical_choice_id]
-  const { kind, isFramelessMedium } = useMediumChromeInfo(currentEra.id)
+  const { kind, isFramelessMedium, rootHeightClass, reelHeightClass } = useMediumChromeInfo(currentEra.id)
 
   const sectionLabelStyle = {
     letterSpacing: '.28em',
@@ -40,7 +40,7 @@ function RevealScreen() {
   return (
     <div
       dir={dir}
-      className={`min-h-screen ${eraMediumClass(currentEra.id)}`}
+      className={`${rootHeightClass} ${eraMediumClass(currentEra.id)}`}
       style={{
         ...eraThemeVars(currentEra.id),
         background: 'var(--pk-bg)',
@@ -52,7 +52,7 @@ function RevealScreen() {
         reelNumeral={toRoman(state.currentEraIndex + 1)}
         meta={t('dilemma_reveal_meta', { year: currentDilemma.year })}
         accentColor={theme.accent2 ?? theme.accent}
-        className="min-h-screen"
+        className={reelHeightClass}
       >
         <MediumChrome
           kind={kind}

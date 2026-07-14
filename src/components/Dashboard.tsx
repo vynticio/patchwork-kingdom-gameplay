@@ -50,7 +50,7 @@ export function Dashboard() {
   // GreenbarShell) each reserve their own top clearance below the reel bar internally.
   // Only the frameless mediums (engraving/modern), which render this content directly
   // with no chrome wrapper, still need this screen's own padding to clear the reel bar.
-  const { kind, isFramelessMedium } = useMediumChromeInfo(themeEraId)
+  const { kind, isFramelessMedium, rootHeightClass, reelHeightClass } = useMediumChromeInfo(themeEraId)
 
   const primaryBtnStyle: CSSProperties = {
     background: 'var(--pk-accent)',
@@ -67,13 +67,13 @@ export function Dashboard() {
           color: 'var(--pk-ink)',
           fontFamily: 'var(--pk-font-body)',
         }}
-        className={`min-h-screen ${eraMediumClass(themeEraId)}`}
+        className={`${rootHeightClass} ${eraMediumClass(themeEraId)}`}
       >
         <ReelFrame
           reelNumeral={toRoman(themeIdx + 1)}
           meta={`${t('dash_meta_situation', { years: viewingEra.years })} / ${theme.medium.toUpperCase()}`}
           accentColor={theme.accent2 ?? theme.accent}
-          className="min-h-screen"
+          className={reelHeightClass}
         >
           <MediumChrome
             kind={kind}

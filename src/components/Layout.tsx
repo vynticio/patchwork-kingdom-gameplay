@@ -59,7 +59,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           content size), so overflow-auto never bounds it. With it, main is capped to
           the leftover space under the header and becomes the one true scroll region.
           pb-14 clears the fixed TimelineFooter so the last content isn't hidden behind it. */}
-      <main className="flex-1 min-h-0 overflow-y-auto overscroll-contain pb-14">
+      <main className="flex-1 min-h-0 overflow-y-auto overscroll-contain pb-14 flex flex-col">
         {children}
       </main>
     </div>

@@ -31,12 +31,12 @@ export function PartyDeduction() {
   // render this content directly with no chrome wrapper, still need this screen's
   // own padding to clear the reel bar. See Dashboard.tsx / PartyPick.tsx for the
   // same pattern.
-  const { kind, isFramelessMedium } = useMediumChromeInfo(currentEra.id)
+  const { kind, isFramelessMedium, rootHeightClass, reelHeightClass } = useMediumChromeInfo(currentEra.id)
 
   return (
     <div
       dir={dir}
-      className={`min-h-screen ${eraMediumClass(currentEra.id)}`}
+      className={`${rootHeightClass} ${eraMediumClass(currentEra.id)}`}
       style={{
         ...eraThemeVars(currentEra.id),
         background: 'var(--pk-bg)',
@@ -48,7 +48,7 @@ export function PartyDeduction() {
         reelNumeral={toRoman(state.currentEraIndex + 1)}
         meta={t('dilemma_deduction_meta', { year: currentDilemma.year })}
         accentColor={theme.accent2 ?? theme.accent}
-        className="min-h-screen"
+        className={reelHeightClass}
       >
         <MediumChrome
           kind={kind}

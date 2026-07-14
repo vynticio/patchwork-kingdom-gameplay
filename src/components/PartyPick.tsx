@@ -26,7 +26,7 @@ export function PartyPick() {
   // the reel bar internally. Only the frameless mediums (engraving/modern), which
   // render this content directly with no chrome wrapper, still need this screen's
   // own padding to clear the reel bar. See Dashboard.tsx for the same pattern.
-  const { kind, isFramelessMedium } = useMediumChromeInfo(currentEra.id)
+  const { kind, isFramelessMedium, rootHeightClass, reelHeightClass } = useMediumChromeInfo(currentEra.id)
 
   // ── Pass-device scrim — film-dark interstitial between hot-seat players ──
   if (state.showPassScreen) {
@@ -69,7 +69,7 @@ export function PartyPick() {
   return (
     <div
       dir={dir}
-      className={`min-h-screen ${eraMediumClass(currentEra.id)}`}
+      className={`${rootHeightClass} ${eraMediumClass(currentEra.id)}`}
       style={{
         ...eraThemeVars(currentEra.id),
         background: 'var(--pk-bg)',
@@ -81,7 +81,7 @@ export function PartyPick() {
         reelNumeral={toRoman(state.currentEraIndex + 1)}
         meta={t('party_pick_meta', { year: currentDilemma.year })}
         accentColor={theme.accent2 ?? theme.accent}
-        className="min-h-screen"
+        className={reelHeightClass}
       >
         <MediumChrome
           kind={kind}

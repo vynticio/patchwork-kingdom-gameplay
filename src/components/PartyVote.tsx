@@ -35,7 +35,7 @@ export function PartyVote() {
   // render this content directly with no chrome wrapper, still need this screen's
   // own padding to clear the reel bar. See Dashboard.tsx / PartyPick.tsx for the
   // same pattern.
-  const { kind, isFramelessMedium } = useMediumChromeInfo(currentEra.id)
+  const { kind, isFramelessMedium, rootHeightClass, reelHeightClass } = useMediumChromeInfo(currentEra.id)
 
   const handleVote = () => {
     if (!selected || !stake) return
@@ -57,7 +57,7 @@ export function PartyVote() {
   return (
     <div
       dir={dir}
-      className={`min-h-screen ${eraMediumClass(currentEra.id)}`}
+      className={`${rootHeightClass} ${eraMediumClass(currentEra.id)}`}
       style={{
         ...eraThemeVars(currentEra.id),
         background: 'var(--pk-bg)',
@@ -69,7 +69,7 @@ export function PartyVote() {
         reelNumeral={toRoman(state.currentEraIndex + 1)}
         meta={t('dilemma_vote_meta', { year: currentDilemma.year })}
         accentColor={theme.accent2 ?? theme.accent}
-        className="min-h-screen"
+        className={reelHeightClass}
       >
         <MediumChrome
           kind={kind}

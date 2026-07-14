@@ -19,7 +19,9 @@ export function DevEraSwitcher() {
   return (
     <div
       dir="ltr"
-      className="fixed bottom-3 start-3 z-[60] font-mono text-[11px] select-none"
+      // z-20: above normal screen content but BELOW every overlay/popup (z-30+),
+      // so modals and walkthroughs always sit on top of this dev-only panel.
+      className="fixed bottom-3 start-3 z-20 font-mono text-[11px] select-none"
       style={{ maxWidth: '15rem' }}
     >
       <button
