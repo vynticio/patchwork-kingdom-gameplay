@@ -84,6 +84,77 @@ function withCatalystCheckpoint(baseState: GameState, eventIndex: number): GameS
   return { ...baseState, checkpoints: { ...baseState.checkpoints, [evt.key]: snap } };
 }
 
+// ─── Dev era-jump reconstruction ─────────────────────────────────────────────
+/** Rebuild the accumulated world (metrics, patches, dashboard widgets, chart data)
+ *  as it would stand on arriving at `targetEraIndex`, by replaying the *historical*
+ *  outcome of every era strictly before it. Used only by DEV_JUMP_TO_ERA — it does
+ *  not score players (dev jumps are unscored). Widgets for the target era itself are
+ *  intentionally left out so the normal ADVANCE_FROM_ERA_INTRO flow adds them. */
+function reconstructWorldUpToEra(state: GameState, targetEraIndex: number) {
+  let macroMetrics = { ...initialState.macroMetrics };
+  let activePatchIds: string[] = [];
+  const dashboardWidgets: DashboardWidget[] = [...initialState.dashboardWidgets];
+  const chartData: GameState['chartData'] = Object.fromEntries(
+    Object.entries(state.chartData).map(([k, v]) => [k, [...v]]),
+  );
+  const addWidget = (w: DashboardWidget) => {
+    if (!dashboardWidgets.some(x => x.id === w.id)) dashboardWidgets.push(w);
+  };
+
+  for (let eraIndex = 0; eraIndex < targetEraIndex; eraIndex++) {
+    const eraId = state.eraOrder[eraIndex];
+    const era = gameData.timeline.eras[eraId];
+    if (!era) continue;
+
+    for (const [chartId, chart] of Object.entries(era.era_dashboard.historical_charts)) {
+      addWidget({
+        id: `widget_chart_${chartId}`, type: 'stat_chart', title: chart.chart_title,
+        description: chart.axis_y_label, sourceId: chartId, sourceType: 'chart',
+        unlockedAtEraIndex: eraIndex, size: 'large', chartData: { chartId, eraId },
+      });
+    }
+    for (const ent of Object.values(institutionalEntities)) {
+      const presence = ent.presence[eraId];
+      if (!presence) continue;
+      addWidget({
+        id: `widget_org_${ent.id}_${eraId}`, type: 'org_card', title: ent.name,
+        description: presence.blurb, sourceId: ent.id, sourceType: 'character',
+        unlockedAtEraIndex: eraIndex, size: 'medium',
+        orgData: { entityId: ent.id, eraId, kind: ent.kind, emoji: ent.emoji, role: presence.role },
+      });
+    }
+    for (const catalyst of Object.values(era.catalyst_events)) {
+      addWidget({
+        id: `widget_catalyst_${catalyst.id}`, type: 'catalyst_card', title: catalyst.title,
+        description: catalyst.narrative_context, sourceId: catalyst.id, sourceType: 'catalyst',
+        unlockedAtEraIndex: eraIndex, size: 'medium',
+        catalystData: { year: catalyst.year, catalystId: catalyst.id },
+      });
+      if (catalyst.graph_progression_update) {
+        const { target_chart_id, new_data_points } = catalyst.graph_progression_update;
+        chartData[target_chart_id] = [...(chartData[target_chart_id] ?? []), ...new_data_points];
+      }
+    }
+    for (const dilemma of Object.values(era.dilemmas)) {
+      const truth = dilemma.historical_truth_node;
+      if (!truth) continue;
+      const debt = truth.structural_debt_generated;
+      macroMetrics = applyMetrics(macroMetrics, debt.metrics_modifiers);
+      if (!activePatchIds.includes(debt.patch_id)) activePatchIds.push(debt.patch_id);
+      addWidget({
+        id: `widget_patch_${debt.patch_id}`, type: 'patch_card', title: debt.patch_name,
+        description: truth.narrative_reveal, sourceId: debt.patch_id, sourceType: 'patch',
+        unlockedAtEraIndex: eraIndex, size: 'medium',
+        patchData: {
+          patch_id: debt.patch_id, metrics_modifiers: debt.metrics_modifiers,
+          penalty_points: debt.penalty_points,
+        },
+      });
+    }
+  }
+  return { macroMetrics, activePatchIds, dashboardWidgets, chartData };
+}
+
 // ─── Action Types ──────────────────────────────────────────────────────────────
 export type GameAction =
   | { type: 'SET_LANGUAGE'; lang: 'en' | 'he' }
@@ -119,7 +190,10 @@ export type GameAction =
   | { type: 'SKIP_GATED_DILEMMA' }
   | { type: 'RESTART_GAME' }
   | { type: 'OPEN_CATALYST' }
-  | { type: 'REWIND_TO_CATALYST'; catalystId: string };
+  | { type: 'REWIND_TO_CATALYST'; catalystId: string }
+  /** DEV-ONLY (gated by DEV_ERA_SWITCHER_ENABLED): jump straight to an era's intro,
+   *  reconstructing the accumulated world (patches, metrics, widgets) from all prior eras. */
+  | { type: 'DEV_JUMP_TO_ERA'; eraIndex: number };
 
 // ─── Reducer ───────────────────────────────────────────────────────────────────
 export function gameReducer(state: GameState, action: GameAction): GameState {
@@ -595,6 +669,43 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         replayingPlayerId: null,
         phase: 'CATALYST_GATE',
         // checkpoints map intentionally preserved (can rewind again)
+      };
+    }
+
+    case 'DEV_JUMP_TO_ERA': {
+      const target = Math.max(0, Math.min(action.eraIndex, state.eraOrder.length - 1));
+      const players = state.players.length
+        ? state.players
+        : ['Dev A', 'Dev B'].map((name, i) => ({
+            id: `P${i + 1}`,
+            name,
+            score: 0,
+            color: playerColors[i],
+            termStates: {} as Record<string, 'understood' | 'mastered'>,
+            lexiconWrongTermIds: [] as string[],
+          }));
+      const world = reconstructWorldUpToEra(state, target);
+      return {
+        ...state,
+        ...world,
+        macroMetricsPrev: {},
+        players,
+        currentEraIndex: target,
+        currentEraEvents: buildEraEvents(state.eraOrder[target]),
+        currentEraEventIndex: 0,
+        viewingEraIndex: null,
+        walkthroughQueue: [],
+        walkthroughBatchTotal: 0,
+        activeWidgetWalkthroughId: null,
+        currentVotes: [],
+        votingPlayerIndex: 0,
+        votesScored: false,
+        showPassScreen: false,
+        characterAnswers: {},
+        deductionResults: {},
+        dilemmaPartyChoices: {},
+        replayingPlayerId: null,
+        phase: 'ERA_INTRO',
       };
     }
 
