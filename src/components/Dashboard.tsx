@@ -27,8 +27,11 @@ export function Dashboard() {
   const { dashboardWidgets } = state
   const metricWidget = dashboardWidgets.find(w => w.type === 'metric_panel')
   const patchWidgets = dashboardWidgets.filter(w => w.type === 'patch_card')
-  // The entity graph renders full-width in its own row (below), not in the masonry.
-  const entityWidget = dashboardWidgets.find(w => w.type === 'entity_graph')
+  // The entity graph renders full-width in its own row (below), not in the masonry — but only
+  // once there's something to show (≥2 nodes AND ≥1 edge, matching the widget's own "causal
+  // graph" threshold). Before then it would just be an empty box, so we omit it entirely.
+  const hasEntityGraph = orgEntityGraph.nodes.length >= 2 && orgEntityGraph.edges.length > 0
+  const entityWidget = hasEntityGraph ? dashboardWidgets.find(w => w.type === 'entity_graph') : undefined
   // An org that already appears as a node in the entity graph must NOT also show as its
   // own org_card in the masonry (graph node ids for orgs are `org_<entityId>`).
   const graphNodeIds = new Set(orgEntityGraph.nodes.map(n => n.id))
