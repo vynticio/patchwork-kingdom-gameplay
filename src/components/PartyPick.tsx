@@ -5,8 +5,9 @@ import { parties } from '../data/playerConfig'
 import type { PartyId } from '../types'
 import { getDilemmaImagePath, hideImageContainerOnError } from '../utils/assetPaths'
 import { ReelFrame, FilmGrain, MediumChrome } from './cinematic'
+import { DesktopRadioList } from './cinematic/mediums'
 import { eraThemeVars, eraMediumClass, ERA_THEMES } from '../data/eraThemes'
-import { useMediumChromeInfo } from '../hooks/useMediumChromeInfo'
+import { useStandaloneScreenHeight } from '../hooks/useStandaloneScreenHeight'
 import type { EraId } from '../data/gameData'
 import { toRoman } from '../utils/roman'
 
@@ -26,22 +27,8 @@ export function PartyPick() {
   // the reel bar internally. Only the frameless mediums (engraving/modern), which
   // render this content directly with no chrome wrapper, still need this screen's
   // own padding to clear the reel bar. See Dashboard.tsx for the same pattern.
-  const { kind, isFramelessMedium, rootHeightClass: hookRootHeightClass, reelHeightClass } = useMediumChromeInfo(currentEra.id)
+  const { kind, isFramelessMedium, rootHeightClass, reelHeightClass } = useStandaloneScreenHeight(currentEra.id)
   const isDesktop = kind === 'desktop'
-  // PartyPick renders standalone — it is NOT wrapped in <Layout> (unlike Dashboard/
-  // ScoreBoard/GameOver). The shared hook's framed-medium rootHeightClass
-  // ('flex-1 min-h-0 flex flex-col') assumes an ambient flex parent with a bounded
-  // height — Layout's <main> — to anchor to; without one the root collapses to 0
-  // height and the whole screen renders invisibly (pre-existing bug, not introduced
-  // here — see commit a2350ba, which applied this hook to PartyPick/PartyVote/
-  // PartyDeduction/DilemmaModal without any of them having a <Layout> ancestor).
-  // Adding <Layout> here would pull in its header bar for every era, violating the
-  // "non-desktop path unchanged" constraint, so instead: only for the desktop
-  // medium, give the root its own explicit viewport height instead of relying on an
-  // ambient flex ancestor. Frameless mediums are untouched (min-h-screen is already
-  // self-sufficient); non-desktop framed mediums (newsprint/federal/greenbar) keep
-  // the hook's value as-is — out of this task's scope.
-  const rootHeightClass = isDesktop ? 'h-[100dvh] flex flex-col overflow-hidden' : hookRootHeightClass
 
   // ── Pass-device scrim — film-dark interstitial between hot-seat players ──
   if (state.showPassScreen) {
@@ -259,66 +246,40 @@ export function PartyPick() {
 
           {/* Party selection: desktop radio-list vs. 2×2 card grid */}
           {isDesktop ? (
-            <div
-              style={{ background: '#fff', border: '2px solid', borderColor: '#808080 #fff #fff #808080', padding: 10 }}
+            <DesktopRadioList
               className="mb-6"
-            >
-              {parties.map(p => {
-                const isSelected = selected === p.id
-                return (
-                  <button
-                    key={p.id}
-                    onClick={() => setSelected(p.id)}
-                    aria-pressed={isSelected}
-                    className="w-full text-start flex items-start gap-3 px-2.5 py-2.5"
-                    style={{
-                      background: isSelected ? '#000080' : 'transparent',
-                      color: isSelected ? '#fff' : '#000',
-                      margin: '0 -2px',
-                      width: 'calc(100% + 4px)',
-                    }}
-                  >
-                    <span
-                      aria-hidden="true"
-                      style={{
-                        marginTop: 4,
-                        flexShrink: 0,
-                        width: 14,
-                        height: 14,
-                        borderRadius: '50%',
-                        border: '2px solid',
-                        borderColor: '#808080 #fff #fff #808080',
-                        background: '#fff',
-                        boxShadow: isSelected ? 'inset 0 0 0 3px #000080' : undefined,
-                      }}
+              items={parties}
+              getKey={p => p.id}
+              isSelected={p => selected === p.id}
+              onSelect={p => setSelected(p.id)}
+              renderRow={(p, isSelected) => (
+                <>
+                  {p.svg ? (
+                    <img
+                      src={p.svg}
+                      alt=""
+                      className="w-6 h-6 flex-shrink-0"
+                      onError={(e) => { (e.target as HTMLImageElement).style.display = 'none' }}
                     />
-                    {p.svg ? (
-                      <img
-                        src={p.svg}
-                        alt=""
-                        className="w-6 h-6 flex-shrink-0"
-                        onError={(e) => { (e.target as HTMLImageElement).style.display = 'none' }}
-                      />
-                    ) : (
-                      <span className="text-[20px] leading-none flex-shrink-0">{p.icon}</span>
-                    )}
-                    <div className="min-w-0">
-                      <div style={{ fontSize: 14 }}>
-                        <span className="font-bold">{loc(p.name)}</span>
-                        {' — '}
-                        <span style={{ color: isSelected ? '#cddcf5' : '#666' }}>{loc(p.subLabel)}</span>
-                      </div>
-                      <div
-                        className="text-[11px] mt-0.5"
-                        style={{ color: isSelected ? '#fff' : '#666' }}
-                      >
-                        {loc(p.interestHint)}
-                      </div>
+                  ) : (
+                    <span className="text-[20px] leading-none flex-shrink-0">{p.icon}</span>
+                  )}
+                  <div className="min-w-0">
+                    <div style={{ fontSize: 14 }}>
+                      <span className="font-bold">{loc(p.name)}</span>
+                      {' — '}
+                      <span style={{ color: isSelected ? '#cddcf5' : '#666' }}>{loc(p.subLabel)}</span>
                     </div>
-                  </button>
-                )
-              })}
-            </div>
+                    <div
+                      className="text-[11px] mt-0.5"
+                      style={{ color: isSelected ? '#fff' : '#666' }}
+                    >
+                      {loc(p.interestHint)}
+                    </div>
+                  </div>
+                </>
+              )}
+            />
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
               {parties.map(p => {

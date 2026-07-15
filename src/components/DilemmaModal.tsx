@@ -8,7 +8,7 @@ import { getDilemmaImagePath } from '../utils/assetPaths'
 import { ReelFrame, MediumChrome } from './cinematic'
 import { DesktopFieldset } from './cinematic/mediums'
 import { eraThemeVars, eraMediumClass, ERA_THEMES } from '../data/eraThemes'
-import { useMediumChromeInfo } from '../hooks/useMediumChromeInfo'
+import { useStandaloneScreenHeight } from '../hooks/useStandaloneScreenHeight'
 import type { EraId } from '../data/gameData'
 import { toRoman } from '../utils/roman'
 import type { StakeLevel } from '../types'
@@ -31,11 +31,8 @@ function RevealScreen() {
   const theme = ERA_THEMES[currentEra.id as EraId] ?? ERA_THEMES.E_GILDED
   const dir = state.language === 'he' ? 'rtl' : 'ltr'
   const winningOption = currentDilemma.options[truth.historical_choice_id]
-  const { kind, isFramelessMedium, rootHeightClass: hookRootHeightClass, reelHeightClass } = useMediumChromeInfo(currentEra.id)
+  const { kind, isFramelessMedium, rootHeightClass, reelHeightClass } = useStandaloneScreenHeight(currentEra.id)
   const isDesktop = kind === 'desktop'
-  // Desktop-only root height fix — see PartyPick.tsx's fuller explanation
-  // (this screen has no <Layout> ancestor either; CLAUDE.md "Known Issues" #4).
-  const rootHeightClass = isDesktop ? 'h-[100dvh] flex flex-col overflow-hidden' : hookRootHeightClass
   const debtTotal = Object.values(debt.metrics_modifiers).reduce((sum: number, v) => sum + (Number(v) || 0), 0)
   const signedDebtTotal = `${debtTotal > 0 ? '+' : debtTotal < 0 ? '−' : ''}${Math.abs(debtTotal)}`
 

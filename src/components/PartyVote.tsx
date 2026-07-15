@@ -5,8 +5,9 @@ import { STAKE_TABLE } from '../engine/scoring'
 import type { StakeLevel } from '../types'
 import { GlossaryText } from '../utils/glossary'
 import { ReelFrame, DilemmaHero, MediumChrome } from './cinematic'
+import { DesktopRadioList } from './cinematic/mediums'
 import { eraThemeVars, eraMediumClass, ERA_THEMES } from '../data/eraThemes'
-import { useMediumChromeInfo } from '../hooks/useMediumChromeInfo'
+import { useStandaloneScreenHeight } from '../hooks/useStandaloneScreenHeight'
 import type { EraId } from '../data/gameData'
 import { toRoman } from '../utils/roman'
 import { getDilemmaImagePath, hideImageContainerOnError } from '../utils/assetPaths'
@@ -35,11 +36,8 @@ export function PartyVote() {
   // render this content directly with no chrome wrapper, still need this screen's
   // own padding to clear the reel bar. See Dashboard.tsx / PartyPick.tsx for the
   // same pattern.
-  const { kind, isFramelessMedium, rootHeightClass: hookRootHeightClass, reelHeightClass } = useMediumChromeInfo(currentEra.id)
+  const { kind, isFramelessMedium, rootHeightClass, reelHeightClass } = useStandaloneScreenHeight(currentEra.id)
   const isDesktop = kind === 'desktop'
-  // Desktop-only root height fix — see PartyPick.tsx's fuller explanation
-  // (this screen has no <Layout> ancestor either; CLAUDE.md "Known Issues" #4).
-  const rootHeightClass = isDesktop ? 'h-[100dvh] flex flex-col overflow-hidden' : hookRootHeightClass
 
   const handleVote = () => {
     if (!selected || !stake) return
@@ -216,54 +214,26 @@ export function PartyVote() {
             </div>
           )}
           {isDesktop ? (
-            <div
-              style={{ background: '#fff', border: '2px solid', borderColor: '#808080 #fff #fff #808080', padding: 10 }}
+            <DesktopRadioList
               className="mb-7"
-            >
-              {Object.entries(currentDilemma.options).map(([optId, opt]) => {
-                const isSelected = selected === optId
-                return (
-                  <button
-                    key={optId}
-                    onClick={() => setSelected(optId)}
-                    aria-pressed={isSelected}
-                    className="w-full text-start flex items-start gap-3 px-2.5 py-2.5"
-                    style={{
-                      background: isSelected ? '#000080' : 'transparent',
-                      color: isSelected ? '#fff' : '#000',
-                      margin: '0 -2px',
-                      width: 'calc(100% + 4px)',
-                    }}
+              items={Object.entries(currentDilemma.options)}
+              getKey={([optId]) => optId}
+              isSelected={([optId]) => selected === optId}
+              onSelect={([optId]) => setSelected(optId)}
+              renderRow={([, opt], isSelected) => (
+                <div className="min-w-0">
+                  <div className="font-bold" style={{ fontSize: 14 }}>
+                    {loc(opt.title)}
+                  </div>
+                  <div
+                    className="text-[11px] mt-0.5"
+                    style={{ color: isSelected ? '#fff' : '#666' }}
                   >
-                    <span
-                      aria-hidden="true"
-                      style={{
-                        marginTop: 4,
-                        flexShrink: 0,
-                        width: 14,
-                        height: 14,
-                        borderRadius: '50%',
-                        border: '2px solid',
-                        borderColor: '#808080 #fff #fff #808080',
-                        background: '#fff',
-                        boxShadow: isSelected ? 'inset 0 0 0 3px #000080' : undefined,
-                      }}
-                    />
-                    <div className="min-w-0">
-                      <div className="font-bold" style={{ fontSize: 14 }}>
-                        {loc(opt.title)}
-                      </div>
-                      <div
-                        className="text-[11px] mt-0.5"
-                        style={{ color: isSelected ? '#fff' : '#666' }}
-                      >
-                        {loc(opt.represented_interest)}
-                      </div>
-                    </div>
-                  </button>
-                )
-              })}
-            </div>
+                    {loc(opt.represented_interest)}
+                  </div>
+                </div>
+              )}
+            />
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-7">
               {Object.entries(currentDilemma.options).map(([optId, opt], i) => {

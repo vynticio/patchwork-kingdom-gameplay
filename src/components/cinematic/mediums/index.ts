@@ -1,3 +1,5 @@
 export { MediumChrome, chromeParts } from './MediumChrome'
 export type { ChromeOpts, ChromeParts } from './MediumChrome'
 export { DesktopFieldset } from './DesktopFieldset'
+export { DesktopRadioList } from './DesktopRadioList'
+export type { DesktopRadioListProps } from './DesktopRadioList'
