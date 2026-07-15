@@ -135,8 +135,12 @@ export function ScoreBoard() {
     rule: '#808080',
     dashed: '#c0c0c0',
   }
+  // NOTE: no `background` here — the `.pk-m-desktop .pk-surface` rule in
+  // mediums.css sets `background:#fff !important`, which always wins over a
+  // plain inline style regardless of specificity. White is the correct,
+  // established flat 90s-OS panel background (same as every other desktop
+  // surface via that class) — an inline background here would be dead code.
   const desktopSheetBase: CSSProperties = {
-    background: '#c3c3c3',
     color: '#000',
     border: '2px solid',
     borderColor: '#808080 #fff #fff #808080',
