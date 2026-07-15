@@ -454,6 +454,7 @@ const translations = {
     desktop_ver_tab_verdict: 'Verdict',
     desktop_ver_tab_world: 'World',
     desktop_ver_tab_ledger: 'Ledger',
+    desktop_ver_advance: 'Advance To {era} →',
   },
   he: {
     // App
@@ -908,6 +909,7 @@ const translations = {
     desktop_ver_tab_verdict: 'פסק דין',
     desktop_ver_tab_world: 'עולם',
     desktop_ver_tab_ledger: 'פנקס',
+    desktop_ver_advance: 'המשך אל {era} ←',
   },
 } as const;
 

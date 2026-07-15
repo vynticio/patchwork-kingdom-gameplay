@@ -90,7 +90,7 @@ function EnactedStamp({ label }: { label: string }) {
 }
 
 export function ScoreBoard() {
-  const { state, dispatch, t, loc, currentEra, sortedPlayers, isLastEra, eraVerdicts } = useGame()
+  const { state, dispatch, t, loc, currentEra, sortedPlayers, isLastEra, eraVerdicts, eraList } = useGame()
 
   // Scores can be negative (the addPoints floor was removed). Clamp ONLY the bar geometry —
   // both here and at the width numerator below — the raw score TEXT (line ~49) must stay
@@ -257,15 +257,32 @@ export function ScoreBoard() {
                             <div
                               key={pos.partyId}
                               className="pk-rule relative flex flex-wrap gap-x-2.5 gap-y-0.5 items-baseline px-2 py-2.5 -mx-2 my-0.5"
-                              style={{ background: 'rgba(180,40,50,.08)', borderBottom: `1px dashed ${dp.dashed}` }}
+                              style={{
+                                background: isDesktop ? '#ffe8cc' : 'rgba(180,40,50,.08)',
+                                borderBottom: `1px dashed ${dp.dashed}`,
+                              }}
                             >
                               <span className="text-[13px] font-bold flex-1 min-w-[10ch]">
                                 {pos.partyIcon} {loc(pos.partyName)}
+                                {isDesktop && (
+                                  <span
+                                    className="inline-block"
+                                    style={{
+                                      background: '#ffe8cc',
+                                      color: '#c00000',
+                                      fontWeight: 700,
+                                      padding: '1px 6px',
+                                      marginInlineStart: '6px',
+                                    }}
+                                  >
+                                    [{t('verdict_enacted')}]
+                                  </span>
+                                )}
                               </span>
                               <span className="text-xs font-semibold" style={{ color: dp.ink }}>
                                 → {loc(pos.optionTitle)}
                               </span>
-                              <EnactedStamp label={t('verdict_enacted')} />
+                              {!isDesktop && <EnactedStamp label={t('verdict_enacted')} />}
                             </div>
                           ) : (
                             <div
@@ -285,13 +302,30 @@ export function ScoreBoard() {
                       ) : (
                         <div
                           className="pk-rule relative flex flex-wrap gap-x-2.5 gap-y-0.5 items-baseline px-2 py-2.5 -mx-2 my-0.5"
-                          style={{ background: 'rgba(180,40,50,.08)', borderBottom: `1px dashed ${dp.dashed}` }}
+                          style={{
+                            background: isDesktop ? '#ffe8cc' : 'rgba(180,40,50,.08)',
+                            borderBottom: `1px dashed ${dp.dashed}`,
+                          }}
                         >
                           <span className="text-[13px] font-bold flex-1 min-w-[10ch]" style={{ color: dp.muted }}>
                             {t('verdict_enacted_outcome')}
+                            {isDesktop && (
+                              <span
+                                className="inline-block"
+                                style={{
+                                  background: '#ffe8cc',
+                                  color: '#c00000',
+                                  fontWeight: 700,
+                                  padding: '1px 6px',
+                                  marginInlineStart: '6px',
+                                }}
+                              >
+                                [{t('verdict_enacted')}]
+                              </span>
+                            )}
                           </span>
                           <span className="text-xs font-semibold">→ {loc(v.enactedOptionTitle)}</span>
-                          <EnactedStamp label={t('verdict_enacted')} />
+                          {!isDesktop && <EnactedStamp label={t('verdict_enacted')} />}
                         </div>
                       )}
                     </div>
@@ -480,18 +514,31 @@ export function ScoreBoard() {
             )}
 
             {/* ── Close File · Advance ────────────────────────────────────── */}
-            <button
-              onClick={() => dispatch({ type: 'NEXT_ERA' })}
-              className="pk-btn-primary w-full font-mono font-bold text-[13px] uppercase py-4 transition-opacity hover:opacity-85"
-              style={{
-                background: 'var(--pk-accent)',
-                color: 'var(--pk-bg)',
-                letterSpacing: '.24em',
-                borderRadius: 'var(--pk-radius, 0px)',
-              }}
-            >
-              {t('verdict_close_file')} · {isLastEra ? t('game_over_title') : t('next_era')} →
-            </button>
+            {isDesktop ? (
+              <button
+                onClick={() => dispatch({ type: 'NEXT_ERA' })}
+                className="pk-btn-primary w-full font-mono font-bold text-[13px] uppercase py-4 transition-opacity hover:opacity-85"
+              >
+                {isLastEra
+                  ? t('game_over_title')
+                  : t('desktop_ver_advance', {
+                      era: eraList[state.currentEraIndex + 1] ? loc(eraList[state.currentEraIndex + 1].name) : t('next_era'),
+                    })}
+              </button>
+            ) : (
+              <button
+                onClick={() => dispatch({ type: 'NEXT_ERA' })}
+                className="pk-btn-primary w-full font-mono font-bold text-[13px] uppercase py-4 transition-opacity hover:opacity-85"
+                style={{
+                  background: 'var(--pk-accent)',
+                  color: 'var(--pk-bg)',
+                  letterSpacing: '.24em',
+                  borderRadius: 'var(--pk-radius, 0px)',
+                }}
+              >
+                {t('verdict_close_file')} · {isLastEra ? t('game_over_title') : t('next_era')} →
+              </button>
+            )}
           </div>
           </MediumChrome>
         </ReelFrame>
