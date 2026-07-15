@@ -366,6 +366,9 @@ const translations = {
     // Cinematic record reveal
     reveal_the_record: 'The Record',
     reveal_patch_line: 'Patch {patch} · permanent · −{penalty} penalty',
+    desktop_rec_title: 'Historical Record — File #1 ({year})',
+    desktop_rec_headline: 'The Record Is Sealed.',
+    desktop_rec_debt: 'Structural Debt Applied · {total}',
     reveal_enter_record: 'Enter Into The Record',
     // Credibility stake (Engagement Layer · Instrument 1)
     stake_prompt: 'Stake your credibility',
@@ -807,6 +810,9 @@ const translations = {
     // Cinematic record reveal
     reveal_the_record: 'הרשומה',
     reveal_patch_line: 'טלאי {patch} · קבוע · קנס −{penalty}',
+    desktop_rec_title: 'רשומה היסטורית — תיק מס׳ 1 ({year})',
+    desktop_rec_headline: 'הרשומה נחתמה.',
+    desktop_rec_debt: 'חוב מבני שהוחל · {total}',
     reveal_enter_record: 'הוסף לרשומה ההיסטורית',
     // Credibility stake (Engagement Layer · Instrument 1)
     stake_prompt: 'המר על האמינות שלך',

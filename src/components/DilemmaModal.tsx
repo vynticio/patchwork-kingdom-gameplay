@@ -6,6 +6,7 @@ import { getMetricConfig } from '../data/metrics'
 import { scoreVote, scorePartyVote } from '../engine/scoring'
 import { getDilemmaImagePath } from '../utils/assetPaths'
 import { ReelFrame, MediumChrome } from './cinematic'
+import { DesktopFieldset } from './cinematic/mediums'
 import { eraThemeVars, eraMediumClass, ERA_THEMES } from '../data/eraThemes'
 import { useMediumChromeInfo } from '../hooks/useMediumChromeInfo'
 import type { EraId } from '../data/gameData'
@@ -30,12 +31,267 @@ function RevealScreen() {
   const theme = ERA_THEMES[currentEra.id as EraId] ?? ERA_THEMES.E_GILDED
   const dir = state.language === 'he' ? 'rtl' : 'ltr'
   const winningOption = currentDilemma.options[truth.historical_choice_id]
-  const { kind, isFramelessMedium, rootHeightClass, reelHeightClass } = useMediumChromeInfo(currentEra.id)
+  const { kind, isFramelessMedium, rootHeightClass: hookRootHeightClass, reelHeightClass } = useMediumChromeInfo(currentEra.id)
+  const isDesktop = kind === 'desktop'
+  // Desktop-only root height fix — see PartyPick.tsx's fuller explanation
+  // (this screen has no <Layout> ancestor either; CLAUDE.md "Known Issues" #4).
+  const rootHeightClass = isDesktop ? 'h-[100dvh] flex flex-col overflow-hidden' : hookRootHeightClass
+  const debtTotal = Object.values(debt.metrics_modifiers).reduce((sum: number, v) => sum + (Number(v) || 0), 0)
+  const signedDebtTotal = `${debtTotal > 0 ? '+' : debtTotal < 0 ? '−' : ''}${Math.abs(debtTotal)}`
 
   const sectionLabelStyle = {
     letterSpacing: '.28em',
     color: 'var(--pk-accent2, var(--pk-accent))',
   } as const
+
+  // Party Positions / Player Judgments / World Comparison / Replay / Advance —
+  // shared between the non-desktop single-column stack and the desktop
+  // right-hand column (Task 11 only relocates this block; Task 12 restyles
+  // its internals for the desktop medium).
+  const revealSideContent = (
+    <>
+      {/* ── Party Positions grid (winner flagged ✓ WON) ────────────── */}
+      {hasPartyPositions && (
+        <section className="mb-6">
+          <div className="pk-section-head font-mono text-[10px] sm:text-[11px] uppercase mb-3" style={sectionLabelStyle}>
+            ◈ {t('reveal_party_positions')}
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {parties.map(party => {
+              const pos = currentDilemma.party_positions?.[party.id]
+              if (!pos) return null
+              const isWinner = pos.advocated_option_id === truth.historical_choice_id
+              const optionTitle = currentDilemma.options[pos.advocated_option_id]?.title
+              return (
+                <div
+                  key={party.id}
+                  className="pk-surface p-4"
+                  style={
+                    isWinner
+                      ? {
+                          border: `1px solid ${WIN_GREEN}`,
+                          background: `color-mix(in srgb, ${WIN_GREEN} 10%, var(--pk-surface))`,
+                          boxShadow: `0 0 22px -6px color-mix(in srgb, ${WIN_GREEN} 50%, transparent)`,
+                          borderRadius: 'var(--pk-radius, 0px)',
+                        }
+                      : {
+                          border: `1px solid ${inkMix(18)}`,
+                          background: 'var(--pk-surface)',
+                          borderRadius: 'var(--pk-radius, 0px)',
+                        }
+                  }
+                >
+                  <div className="flex items-center gap-2 mb-1">
+                    <span>{party.icon}</span>
+                    <span
+                      className="font-mono text-[11px] font-bold uppercase"
+                      style={{ letterSpacing: '.1em', color: party.color }}
+                    >
+                      {loc(party.name)}
+                    </span>
+                    {isWinner && (
+                      <span
+                        className="font-mono text-[10px] font-bold ms-auto"
+                        style={{ color: WIN_GREEN }}
+                      >
+                        ✓ {t('reveal_won')}
+                      </span>
+                    )}
+                  </div>
+                  {optionTitle && (
+                    <div
+                      className="text-sm font-bold mb-1"
+                      style={{
+                        fontFamily: 'var(--pk-font-display)',
+                        color: isWinner ? 'var(--pk-ink)' : inkMix(80),
+                      }}
+                    >
+                      {loc(optionTitle)}
+                    </div>
+                  )}
+                  <div
+                    className="font-mono text-xs leading-relaxed"
+                    style={{ color: inkMix(isWinner ? 75 : 60) }}
+                  >
+                    {loc(pos.rationale)}
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+        </section>
+      )}
+
+      {/* ── Player Judgments ───────────────────────────────────────── */}
+      <section className="mb-6">
+        <div className="pk-section-head font-mono text-[10px] sm:text-[11px] uppercase mb-3" style={sectionLabelStyle}>
+          {t('reveal_player_results')}
+        </div>
+        <div className="flex flex-col gap-2">
+          {state.players.slice(0, state.defaultPlayerCount).map(player => {
+            const vote    = state.currentVotes.find(v => v.playerId === player.id)
+            const partyId = state.dilemmaPartyChoices[player.id]
+            const party   = partyId ? parties.find(p => p.id === partyId) : null
+            const skipped = vote?.choiceId === '__SKIP__'
+
+            let correct = false
+            if (!skipped && vote) {
+              if (hasPartyPositions && partyId) {
+                const partyPos = currentDilemma.party_positions?.[partyId]
+                correct = partyPos ? vote.choiceId === partyPos.advocated_option_id : false
+              } else {
+                correct = vote.choiceId === truth.historical_choice_id
+              }
+            }
+
+            // Actual credibility delta — scaled by the player's stake and the era's
+            // mastery curve (Engagement Layer · Instruments 1 & 2). Matches the reducer.
+            const stake: StakeLevel = vote?.confidence ?? 'commit'
+            const voteDelta = (!skipped && vote)
+              ? (hasPartyPositions && partyId
+                  ? scorePartyVote(vote, currentDilemma.party_positions?.[partyId], debt, state.currentEraIndex)
+                  : scoreVote(vote, truth, state.currentEraIndex))
+              : 0
+            const masteryEra = state.currentEraIndex >= 3
+
+            // Deduction outcome — recorded at submit time so the player finally
+            // learns whether their structural reasoning was right (and why).
+            const ded = state.deductionResults[player.id]
+            const challenge = partyId ? currentDilemma.party_deductions?.[partyId] : undefined
+            const correctOption = ded?.correctOptionId && challenge
+              ? challenge.options.find(o => o.thesis_id === ded.correctOptionId)
+              : undefined
+
+            return (
+              <div
+                key={player.id}
+                className="pk-surface p-3"
+                style={{
+                  border: `1px solid ${inkMix(18)}`,
+                  background: 'var(--pk-surface)',
+                  borderRadius: 'var(--pk-radius, 0px)',
+                }}
+              >
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                  <div
+                    className="w-2.5 h-2.5 rounded-full flex-shrink-0"
+                    style={{ backgroundColor: player.color, boxShadow: `0 0 8px ${player.color}` }}
+                  />
+                  <span className="font-mono text-sm flex-1" style={{ color: inkMix(90) }}>
+                    {player.name}
+                  </span>
+                  {party && (
+                    <span className="font-mono text-xs" title={loc(party.name)}>{party.icon}</span>
+                  )}
+                  {ded && (
+                    <span
+                      className="font-mono text-[11px] font-bold"
+                      style={{ color: ded.correct ? WIN_GREEN : 'var(--pk-danger)' }}
+                    >
+                      {t('reveal_deduction_label')} {ded.correct ? `✓ +${ded.points}` : '✗ +0'}
+                    </span>
+                  )}
+                  {skipped ? (
+                    <span className="font-mono text-xs uppercase" style={{ color: inkMix(45) }}>
+                      {t('skipped')}
+                    </span>
+                  ) : (
+                    <span className="flex items-center gap-1.5">
+                      <span
+                        className="font-mono text-[9px] px-1 py-0.5 uppercase tracking-wide"
+                        style={{
+                          border: `1px solid ${inkMix(25)}`,
+                          color: inkMix(55),
+                          borderRadius: 'var(--pk-radius, 0px)',
+                        }}
+                      >
+                        {STAKE_BADGE[stake]}
+                      </span>
+                      {correct ? (
+                        <span className="font-mono text-[11px] font-bold" style={{ color: WIN_GREEN }}>
+                          {t('reveal_vote_label')} ✓ +{voteDelta}
+                          {masteryEra && (
+                            <span style={{ color: 'var(--pk-accent2, var(--pk-accent))' }}>
+                              {' '}★{t('mastery_bonus_label')}
+                            </span>
+                          )}
+                        </span>
+                      ) : (
+                        <span className="font-mono text-[11px] font-bold" style={{ color: 'var(--pk-danger)' }}>
+                          {t('reveal_vote_label')} ✗ {voteDelta}
+                        </span>
+                      )}
+                    </span>
+                  )}
+                </div>
+                {ded && !ded.correct && correctOption && (
+                  <div className="font-mono text-xs mt-2 ps-5 leading-relaxed" style={{ color: inkMix(60) }}>
+                    <span style={{ color: WIN_GREEN }}>{t('reveal_correct_was')}</span>{' '}
+                    {loc(correctOption.text)}
+                  </div>
+                )}
+              </div>
+            )
+          })}
+        </div>
+      </section>
+
+      {/* ── World comparison ───────────────────────────────────────── */}
+      {truth.world_comparison && (
+        <WorldComparison comparison={truth.world_comparison} />
+      )}
+
+      {/* ── Replay-as-another-party (unscored — core mechanic, kept) ─ */}
+      {hasPartyPositions && !state.replayingPlayerId && (
+        <div className="pk-rule pt-5 mb-6" style={{ borderTop: `1px solid ${inkMix(16)}` }}>
+          <div className="pk-section-head font-mono text-[10px] uppercase mb-3" style={sectionLabelStyle}>
+            {t('replay_label')}
+          </div>
+          {state.players.slice(0, state.defaultPlayerCount).map(player => {
+            const usedPartyId = state.dilemmaPartyChoices[player.id]
+            const otherParties = parties.filter(p => p.id !== usedPartyId)
+            return (
+              <div key={player.id} className="mb-3">
+                <div className="font-mono text-xs mb-1.5" style={{ color: inkMix(60) }}>
+                  {player.name}: {t('replay_try_other_party')}
+                </div>
+                <div className="flex gap-2 flex-wrap">
+                  {otherParties.map(p => (
+                    <button
+                      key={p.id}
+                      onClick={() => dispatch({ type: 'REPLAY_DILEMMA_AS_PARTY', playerId: player.id, partyId: p.id })}
+                      className="font-mono text-xs px-3 py-1.5 transition-colors"
+                      style={{
+                        border: `1px solid ${inkMix(25)}`,
+                        color: p.color,
+                        borderRadius: 'var(--pk-radius, 0px)',
+                      }}
+                    >
+                      {p.icon} {loc(p.name)}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )
+          })}
+        </div>
+      )}
+
+      {/* ── Advance CTA ────────────────────────────────────────────── */}
+      <button
+        onClick={actions.advanceFromReveal}
+        className="pk-btn-primary w-full font-mono font-bold text-[13px] uppercase py-4 transition-opacity hover:opacity-90"
+        style={{
+          background: 'var(--pk-accent)',
+          color: 'var(--pk-bg)',
+          letterSpacing: '.24em',
+          borderRadius: 'var(--pk-radius, 0px)',
+        }}
+      >
+        {isLastDilemma ? t('end_era') : t('reveal_enter_record')} →
+      </button>
+    </>
+  )
 
   return (
     <div
@@ -58,9 +314,83 @@ function RevealScreen() {
           kind={kind}
           caption={t('dilemma_reveal_meta', { year: currentDilemma.year })}
           title={loc(currentDilemma.topic)}
+          desktop={isDesktop ? { title: t('desktop_rec_title', { year: currentDilemma.year }), buttons: 'none', showMenu: false } : undefined}
         >
         <div className={`relative max-w-4xl mx-auto px-4 ${isFramelessMedium ? 'pt-14' : 'pt-0'} pb-16 sm:px-6`}>
+        {isDesktop ? (
+        <div className="flex flex-col lg:flex-row gap-4">
+          {/* LEFT column — flat hero, headline, finding prose, debt fieldset */}
+          <div className="lg:flex-[1.5] min-w-0">
+            <div
+              className="overflow-hidden mb-3"
+              style={{ height: 180, border: '2px solid', borderColor: '#808080 #fff #fff #808080' }}
+            >
+              <img
+                src={getDilemmaImagePath(currentDilemma.id)}
+                alt=""
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <h2
+              className="font-bold m-0 mb-3"
+              style={{
+                fontFamily: 'var(--pk-font-display)',
+                fontSize: 24,
+                lineHeight: 1.2,
+                color: 'var(--pk-ink)',
+              }}
+            >
+              {hasPartyPositions ? t('reveal_what_won') : t('what_happened')} — {t('desktop_rec_headline')}
+            </h2>
+            <div
+              className="mb-4"
+              style={{
+                background: '#fff',
+                border: '2px solid',
+                borderColor: '#808080 #fff #fff #808080',
+                padding: '12px 14px',
+              }}
+            >
+              <p className="text-sm m-0" style={{ lineHeight: 1.7, color: '#000' }}>
+                <GlossaryText text={loc(truth.narrative_reveal)} />
+              </p>
+            </div>
+            <DesktopFieldset
+              legend={<span style={{ color: '#c00000' }}>⚠ {t('desktop_rec_debt', { total: signedDebtTotal })}</span>}
+              style={{ borderColor: '#c00000 #ffaaaa #ffaaaa #c00000', background: '#ffe0e0' }}
+            >
+              <div className="flex flex-col gap-2">
+                {Object.entries(debt.metrics_modifiers).map(([k, v]) => {
+                  const cfg = getMetricConfig(k)
+                  const label = cfg ? loc(cfg.label) : k.replace(/_/g, ' ')
+                  const val = v as number
+                  return (
+                    <div key={k} className="flex items-center gap-2.5 font-mono text-[13px]">
+                      <span
+                        className="w-2 h-2 rounded-full flex-shrink-0"
+                        style={{ backgroundColor: cfg?.color ?? '#f43f5e' }}
+                      />
+                      <span className="flex-1" style={{ color: '#333' }}>{label}</span>
+                      <span
+                        className="font-bold"
+                        style={{ color: val > 0 ? '#0a7a3d' : '#c00000' }}
+                      >
+                        {val > 0 ? '▲ +' : '▼ '}{val}
+                      </span>
+                    </div>
+                  )
+                })}
+              </div>
+            </DesktopFieldset>
+          </div>
 
+          {/* RIGHT column — party positions / player judgments / world comparison / replay / advance, relocated as-is (Task 12 restyles internals) */}
+          <div className="lg:w-[330px] lg:flex-none min-w-0">
+            {revealSideContent}
+          </div>
+        </div>
+        ) : (
+        <>
           {/* ── Hero: era-graded photo, seal, reveal headline ──────────── */}
           <div
             className="relative h-[240px] sm:h-[300px] overflow-hidden mb-6"
@@ -204,246 +534,9 @@ function RevealScreen() {
             </div>
           </section>
 
-          {/* ── Party Positions grid (winner flagged ✓ WON) ────────────── */}
-          {hasPartyPositions && (
-            <section className="mb-6">
-              <div className="pk-section-head font-mono text-[10px] sm:text-[11px] uppercase mb-3" style={sectionLabelStyle}>
-                ◈ {t('reveal_party_positions')}
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {parties.map(party => {
-                  const pos = currentDilemma.party_positions?.[party.id]
-                  if (!pos) return null
-                  const isWinner = pos.advocated_option_id === truth.historical_choice_id
-                  const optionTitle = currentDilemma.options[pos.advocated_option_id]?.title
-                  return (
-                    <div
-                      key={party.id}
-                      className="pk-surface p-4"
-                      style={
-                        isWinner
-                          ? {
-                              border: `1px solid ${WIN_GREEN}`,
-                              background: `color-mix(in srgb, ${WIN_GREEN} 10%, var(--pk-surface))`,
-                              boxShadow: `0 0 22px -6px color-mix(in srgb, ${WIN_GREEN} 50%, transparent)`,
-                              borderRadius: 'var(--pk-radius, 0px)',
-                            }
-                          : {
-                              border: `1px solid ${inkMix(18)}`,
-                              background: 'var(--pk-surface)',
-                              borderRadius: 'var(--pk-radius, 0px)',
-                            }
-                      }
-                    >
-                      <div className="flex items-center gap-2 mb-1">
-                        <span>{party.icon}</span>
-                        <span
-                          className="font-mono text-[11px] font-bold uppercase"
-                          style={{ letterSpacing: '.1em', color: party.color }}
-                        >
-                          {loc(party.name)}
-                        </span>
-                        {isWinner && (
-                          <span
-                            className="font-mono text-[10px] font-bold ms-auto"
-                            style={{ color: WIN_GREEN }}
-                          >
-                            ✓ {t('reveal_won')}
-                          </span>
-                        )}
-                      </div>
-                      {optionTitle && (
-                        <div
-                          className="text-sm font-bold mb-1"
-                          style={{
-                            fontFamily: 'var(--pk-font-display)',
-                            color: isWinner ? 'var(--pk-ink)' : inkMix(80),
-                          }}
-                        >
-                          {loc(optionTitle)}
-                        </div>
-                      )}
-                      <div
-                        className="font-mono text-xs leading-relaxed"
-                        style={{ color: inkMix(isWinner ? 75 : 60) }}
-                      >
-                        {loc(pos.rationale)}
-                      </div>
-                    </div>
-                  )
-                })}
-              </div>
-            </section>
-          )}
-
-          {/* ── Player Judgments ───────────────────────────────────────── */}
-          <section className="mb-6">
-            <div className="pk-section-head font-mono text-[10px] sm:text-[11px] uppercase mb-3" style={sectionLabelStyle}>
-              {t('reveal_player_results')}
-            </div>
-            <div className="flex flex-col gap-2">
-              {state.players.slice(0, state.defaultPlayerCount).map(player => {
-                const vote    = state.currentVotes.find(v => v.playerId === player.id)
-                const partyId = state.dilemmaPartyChoices[player.id]
-                const party   = partyId ? parties.find(p => p.id === partyId) : null
-                const skipped = vote?.choiceId === '__SKIP__'
-
-                let correct = false
-                if (!skipped && vote) {
-                  if (hasPartyPositions && partyId) {
-                    const partyPos = currentDilemma.party_positions?.[partyId]
-                    correct = partyPos ? vote.choiceId === partyPos.advocated_option_id : false
-                  } else {
-                    correct = vote.choiceId === truth.historical_choice_id
-                  }
-                }
-
-                // Actual credibility delta — scaled by the player's stake and the era's
-                // mastery curve (Engagement Layer · Instruments 1 & 2). Matches the reducer.
-                const stake: StakeLevel = vote?.confidence ?? 'commit'
-                const voteDelta = (!skipped && vote)
-                  ? (hasPartyPositions && partyId
-                      ? scorePartyVote(vote, currentDilemma.party_positions?.[partyId], debt, state.currentEraIndex)
-                      : scoreVote(vote, truth, state.currentEraIndex))
-                  : 0
-                const masteryEra = state.currentEraIndex >= 3
-
-                // Deduction outcome — recorded at submit time so the player finally
-                // learns whether their structural reasoning was right (and why).
-                const ded = state.deductionResults[player.id]
-                const challenge = partyId ? currentDilemma.party_deductions?.[partyId] : undefined
-                const correctOption = ded?.correctOptionId && challenge
-                  ? challenge.options.find(o => o.thesis_id === ded.correctOptionId)
-                  : undefined
-
-                return (
-                  <div
-                    key={player.id}
-                    className="pk-surface p-3"
-                    style={{
-                      border: `1px solid ${inkMix(18)}`,
-                      background: 'var(--pk-surface)',
-                      borderRadius: 'var(--pk-radius, 0px)',
-                    }}
-                  >
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-                      <div
-                        className="w-2.5 h-2.5 rounded-full flex-shrink-0"
-                        style={{ backgroundColor: player.color, boxShadow: `0 0 8px ${player.color}` }}
-                      />
-                      <span className="font-mono text-sm flex-1" style={{ color: inkMix(90) }}>
-                        {player.name}
-                      </span>
-                      {party && (
-                        <span className="font-mono text-xs" title={loc(party.name)}>{party.icon}</span>
-                      )}
-                      {ded && (
-                        <span
-                          className="font-mono text-[11px] font-bold"
-                          style={{ color: ded.correct ? WIN_GREEN : 'var(--pk-danger)' }}
-                        >
-                          {t('reveal_deduction_label')} {ded.correct ? `✓ +${ded.points}` : '✗ +0'}
-                        </span>
-                      )}
-                      {skipped ? (
-                        <span className="font-mono text-xs uppercase" style={{ color: inkMix(45) }}>
-                          {t('skipped')}
-                        </span>
-                      ) : (
-                        <span className="flex items-center gap-1.5">
-                          <span
-                            className="font-mono text-[9px] px-1 py-0.5 uppercase tracking-wide"
-                            style={{
-                              border: `1px solid ${inkMix(25)}`,
-                              color: inkMix(55),
-                              borderRadius: 'var(--pk-radius, 0px)',
-                            }}
-                          >
-                            {STAKE_BADGE[stake]}
-                          </span>
-                          {correct ? (
-                            <span className="font-mono text-[11px] font-bold" style={{ color: WIN_GREEN }}>
-                              {t('reveal_vote_label')} ✓ +{voteDelta}
-                              {masteryEra && (
-                                <span style={{ color: 'var(--pk-accent2, var(--pk-accent))' }}>
-                                  {' '}★{t('mastery_bonus_label')}
-                                </span>
-                              )}
-                            </span>
-                          ) : (
-                            <span className="font-mono text-[11px] font-bold" style={{ color: 'var(--pk-danger)' }}>
-                              {t('reveal_vote_label')} ✗ {voteDelta}
-                            </span>
-                          )}
-                        </span>
-                      )}
-                    </div>
-                    {ded && !ded.correct && correctOption && (
-                      <div className="font-mono text-xs mt-2 ps-5 leading-relaxed" style={{ color: inkMix(60) }}>
-                        <span style={{ color: WIN_GREEN }}>{t('reveal_correct_was')}</span>{' '}
-                        {loc(correctOption.text)}
-                      </div>
-                    )}
-                  </div>
-                )
-              })}
-            </div>
-          </section>
-
-          {/* ── World comparison ───────────────────────────────────────── */}
-          {truth.world_comparison && (
-            <WorldComparison comparison={truth.world_comparison} />
-          )}
-
-          {/* ── Replay-as-another-party (unscored — core mechanic, kept) ─ */}
-          {hasPartyPositions && !state.replayingPlayerId && (
-            <div className="pk-rule pt-5 mb-6" style={{ borderTop: `1px solid ${inkMix(16)}` }}>
-              <div className="pk-section-head font-mono text-[10px] uppercase mb-3" style={sectionLabelStyle}>
-                {t('replay_label')}
-              </div>
-              {state.players.slice(0, state.defaultPlayerCount).map(player => {
-                const usedPartyId = state.dilemmaPartyChoices[player.id]
-                const otherParties = parties.filter(p => p.id !== usedPartyId)
-                return (
-                  <div key={player.id} className="mb-3">
-                    <div className="font-mono text-xs mb-1.5" style={{ color: inkMix(60) }}>
-                      {player.name}: {t('replay_try_other_party')}
-                    </div>
-                    <div className="flex gap-2 flex-wrap">
-                      {otherParties.map(p => (
-                        <button
-                          key={p.id}
-                          onClick={() => dispatch({ type: 'REPLAY_DILEMMA_AS_PARTY', playerId: player.id, partyId: p.id })}
-                          className="font-mono text-xs px-3 py-1.5 transition-colors"
-                          style={{
-                            border: `1px solid ${inkMix(25)}`,
-                            color: p.color,
-                            borderRadius: 'var(--pk-radius, 0px)',
-                          }}
-                        >
-                          {p.icon} {loc(p.name)}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                )
-              })}
-            </div>
-          )}
-
-          {/* ── Advance CTA ────────────────────────────────────────────── */}
-          <button
-            onClick={actions.advanceFromReveal}
-            className="pk-btn-primary w-full font-mono font-bold text-[13px] uppercase py-4 transition-opacity hover:opacity-90"
-            style={{
-              background: 'var(--pk-accent)',
-              color: 'var(--pk-bg)',
-              letterSpacing: '.24em',
-              borderRadius: 'var(--pk-radius, 0px)',
-            }}
-          >
-            {isLastDilemma ? t('end_era') : t('reveal_enter_record')} →
-          </button>
+          {revealSideContent}
+        </>
+        )}
         </div>
         </MediumChrome>
       </ReelFrame>
