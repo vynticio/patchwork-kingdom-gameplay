@@ -369,6 +369,10 @@ const translations = {
     desktop_rec_title: 'Historical Record — File #1 ({year})',
     desktop_rec_headline: 'The Record Is Sealed.',
     desktop_rec_debt: 'Structural Debt Applied · {total}',
+    desktop_rec_positions: 'Party Positions',
+    desktop_rec_enacted: 'ENACTED',
+    desktop_rec_judgments: 'Player Judgments',
+    desktop_rec_save: 'Save To Record',
     reveal_enter_record: 'Enter Into The Record',
     // Credibility stake (Engagement Layer · Instrument 1)
     stake_prompt: 'Stake your credibility',
@@ -813,6 +817,10 @@ const translations = {
     desktop_rec_title: 'רשומה היסטורית — תיק מס׳ 1 ({year})',
     desktop_rec_headline: 'הרשומה נחתמה.',
     desktop_rec_debt: 'חוב מבני שהוחל · {total}',
+    desktop_rec_positions: 'עמדות המפלגות',
+    desktop_rec_enacted: 'התקבל',
+    desktop_rec_judgments: 'הכרעות השחקנים',
+    desktop_rec_save: 'שמור לרשומה',
     reveal_enter_record: 'הוסף לרשומה ההיסטורית',
     // Credibility stake (Engagement Layer · Instrument 1)
     stake_prompt: 'המר על האמינות שלך',

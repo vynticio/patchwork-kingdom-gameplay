@@ -44,125 +44,206 @@ function RevealScreen() {
     color: 'var(--pk-accent2, var(--pk-accent))',
   } as const
 
-  // Party Positions / Player Judgments / World Comparison / Replay / Advance —
-  // shared between the non-desktop single-column stack and the desktop
-  // right-hand column (Task 11 only relocates this block; Task 12 restyles
-  // its internals for the desktop medium).
-  const revealSideContent = (
-    <>
-      {/* ── Party Positions grid (winner flagged ✓ WON) ────────────── */}
-      {hasPartyPositions && (
-        <section className="mb-6">
-          <div className="pk-section-head font-mono text-[10px] sm:text-[11px] uppercase mb-3" style={sectionLabelStyle}>
-            ◈ {t('reveal_party_positions')}
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {parties.map(party => {
+  // Party Positions — desktop renders a compact fieldset list (no rationale,
+  // navy "ENACTED" highlight); non-desktop keeps the existing 2-column card
+  // grid with rationale text and a green "✓ WON" badge, byte-for-byte.
+  const partyPositionsSection = hasPartyPositions && (
+    isDesktop ? (
+      <section className="mb-6">
+        <DesktopFieldset legend={t('desktop_rec_positions')}>
+          <div className="flex flex-col">
+            {parties.map((party, i, arr) => {
               const pos = currentDilemma.party_positions?.[party.id]
               if (!pos) return null
               const isWinner = pos.advocated_option_id === truth.historical_choice_id
               const optionTitle = currentDilemma.options[pos.advocated_option_id]?.title
+              const isLast = i === arr.length - 1
               return (
                 <div
                   key={party.id}
-                  className="pk-surface p-4"
-                  style={
-                    isWinner
-                      ? {
-                          border: `1px solid ${WIN_GREEN}`,
-                          background: `color-mix(in srgb, ${WIN_GREEN} 10%, var(--pk-surface))`,
-                          boxShadow: `0 0 22px -6px color-mix(in srgb, ${WIN_GREEN} 50%, transparent)`,
-                          borderRadius: 'var(--pk-radius, 0px)',
-                        }
-                      : {
-                          border: `1px solid ${inkMix(18)}`,
-                          background: 'var(--pk-surface)',
-                          borderRadius: 'var(--pk-radius, 0px)',
-                        }
-                  }
+                  className="flex items-center gap-2 px-1.5 py-1.5 font-mono text-[12px]"
+                  style={{
+                    borderBottom: isLast ? 'none' : '1px dotted #c0c0c0',
+                    background: isWinner ? '#000080' : 'transparent',
+                    color: isWinner ? '#fff' : '#000',
+                  }}
                 >
-                  <div className="flex items-center gap-2 mb-1">
-                    <span>{party.icon}</span>
-                    <span
-                      className="font-mono text-[11px] font-bold uppercase"
-                      style={{ letterSpacing: '.1em', color: party.color }}
-                    >
-                      {loc(party.name)}
+                  <span>{party.icon}</span>
+                  <span className="font-bold uppercase" style={{ color: isWinner ? '#fff' : party.color }}>
+                    {loc(party.name)}
+                  </span>
+                  {isWinner && (
+                    <span className="font-bold" style={{ color: '#ffb0b0' }}>
+                      [{t('desktop_rec_enacted')}]
                     </span>
-                    {isWinner && (
-                      <span
-                        className="font-mono text-[10px] font-bold ms-auto"
-                        style={{ color: WIN_GREEN }}
-                      >
-                        ✓ {t('reveal_won')}
-                      </span>
-                    )}
-                  </div>
-                  {optionTitle && (
-                    <div
-                      className="text-sm font-bold mb-1"
-                      style={{
-                        fontFamily: 'var(--pk-font-display)',
-                        color: isWinner ? 'var(--pk-ink)' : inkMix(80),
-                      }}
-                    >
-                      {loc(optionTitle)}
-                    </div>
                   )}
-                  <div
-                    className="font-mono text-xs leading-relaxed"
-                    style={{ color: inkMix(isWinner ? 75 : 60) }}
-                  >
-                    {loc(pos.rationale)}
-                  </div>
+                  {optionTitle && (
+                    <span className="ms-auto text-end">{loc(optionTitle)}</span>
+                  )}
                 </div>
               )
             })}
           </div>
-        </section>
-      )}
-
-      {/* ── Player Judgments ───────────────────────────────────────── */}
+        </DesktopFieldset>
+      </section>
+    ) : (
       <section className="mb-6">
         <div className="pk-section-head font-mono text-[10px] sm:text-[11px] uppercase mb-3" style={sectionLabelStyle}>
-          {t('reveal_player_results')}
+          ◈ {t('reveal_party_positions')}
         </div>
-        <div className="flex flex-col gap-2">
-          {state.players.slice(0, state.defaultPlayerCount).map(player => {
-            const vote    = state.currentVotes.find(v => v.playerId === player.id)
-            const partyId = state.dilemmaPartyChoices[player.id]
-            const party   = partyId ? parties.find(p => p.id === partyId) : null
-            const skipped = vote?.choiceId === '__SKIP__'
-
-            let correct = false
-            if (!skipped && vote) {
-              if (hasPartyPositions && partyId) {
-                const partyPos = currentDilemma.party_positions?.[partyId]
-                correct = partyPos ? vote.choiceId === partyPos.advocated_option_id : false
-              } else {
-                correct = vote.choiceId === truth.historical_choice_id
-              }
-            }
-
-            // Actual credibility delta — scaled by the player's stake and the era's
-            // mastery curve (Engagement Layer · Instruments 1 & 2). Matches the reducer.
-            const stake: StakeLevel = vote?.confidence ?? 'commit'
-            const voteDelta = (!skipped && vote)
-              ? (hasPartyPositions && partyId
-                  ? scorePartyVote(vote, currentDilemma.party_positions?.[partyId], debt, state.currentEraIndex)
-                  : scoreVote(vote, truth, state.currentEraIndex))
-              : 0
-            const masteryEra = state.currentEraIndex >= 3
-
-            // Deduction outcome — recorded at submit time so the player finally
-            // learns whether their structural reasoning was right (and why).
-            const ded = state.deductionResults[player.id]
-            const challenge = partyId ? currentDilemma.party_deductions?.[partyId] : undefined
-            const correctOption = ded?.correctOptionId && challenge
-              ? challenge.options.find(o => o.thesis_id === ded.correctOptionId)
-              : undefined
-
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {parties.map(party => {
+            const pos = currentDilemma.party_positions?.[party.id]
+            if (!pos) return null
+            const isWinner = pos.advocated_option_id === truth.historical_choice_id
+            const optionTitle = currentDilemma.options[pos.advocated_option_id]?.title
             return (
+              <div
+                key={party.id}
+                className="pk-surface p-4"
+                style={
+                  isWinner
+                    ? {
+                        border: `1px solid ${WIN_GREEN}`,
+                        background: `color-mix(in srgb, ${WIN_GREEN} 10%, var(--pk-surface))`,
+                        boxShadow: `0 0 22px -6px color-mix(in srgb, ${WIN_GREEN} 50%, transparent)`,
+                        borderRadius: 'var(--pk-radius, 0px)',
+                      }
+                    : {
+                        border: `1px solid ${inkMix(18)}`,
+                        background: 'var(--pk-surface)',
+                        borderRadius: 'var(--pk-radius, 0px)',
+                      }
+                }
+              >
+                <div className="flex items-center gap-2 mb-1">
+                  <span>{party.icon}</span>
+                  <span
+                    className="font-mono text-[11px] font-bold uppercase"
+                    style={{ letterSpacing: '.1em', color: party.color }}
+                  >
+                    {loc(party.name)}
+                  </span>
+                  {isWinner && (
+                    <span
+                      className="font-mono text-[10px] font-bold ms-auto"
+                      style={{ color: WIN_GREEN }}
+                    >
+                      ✓ {t('reveal_won')}
+                    </span>
+                  )}
+                </div>
+                {optionTitle && (
+                  <div
+                    className="text-sm font-bold mb-1"
+                    style={{
+                      fontFamily: 'var(--pk-font-display)',
+                      color: isWinner ? 'var(--pk-ink)' : inkMix(80),
+                    }}
+                  >
+                    {loc(optionTitle)}
+                  </div>
+                )}
+                <div
+                  className="font-mono text-xs leading-relaxed"
+                  style={{ color: inkMix(isWinner ? 75 : 60) }}
+                >
+                  {loc(pos.rationale)}
+                </div>
+              </div>
+            )
+          })}
+        </div>
+      </section>
+    )
+  )
+
+  // Player Judgments — the per-player scoring computation (correct / voteDelta /
+  // skipped / stake / deduction result) is derived ONCE per player in this single
+  // map; only the returned JSX branches on `isDesktop`, so neither medium can
+  // drift from the other's notion of "correct" or its point delta.
+  const judgedPlayers = state.players.slice(0, state.defaultPlayerCount).map(player => {
+    const vote    = state.currentVotes.find(v => v.playerId === player.id)
+    const partyId = state.dilemmaPartyChoices[player.id]
+    const party   = partyId ? parties.find(p => p.id === partyId) : null
+    const skipped = vote?.choiceId === '__SKIP__'
+
+    let correct = false
+    if (!skipped && vote) {
+      if (hasPartyPositions && partyId) {
+        const partyPos = currentDilemma.party_positions?.[partyId]
+        correct = partyPos ? vote.choiceId === partyPos.advocated_option_id : false
+      } else {
+        correct = vote.choiceId === truth.historical_choice_id
+      }
+    }
+
+    // Actual credibility delta — scaled by the player's stake and the era's
+    // mastery curve (Engagement Layer · Instruments 1 & 2). Matches the reducer.
+    const stake: StakeLevel = vote?.confidence ?? 'commit'
+    const voteDelta = (!skipped && vote)
+      ? (hasPartyPositions && partyId
+          ? scorePartyVote(vote, currentDilemma.party_positions?.[partyId], debt, state.currentEraIndex)
+          : scoreVote(vote, truth, state.currentEraIndex))
+      : 0
+    const masteryEra = state.currentEraIndex >= 3
+
+    // Deduction outcome — recorded at submit time so the player finally
+    // learns whether their structural reasoning was right (and why).
+    const ded = state.deductionResults[player.id]
+    const challenge = partyId ? currentDilemma.party_deductions?.[partyId] : undefined
+    const correctOption = ded?.correctOptionId && challenge
+      ? challenge.options.find(o => o.thesis_id === ded.correctOptionId)
+      : undefined
+
+    return { player, party, skipped, correct, stake, voteDelta, masteryEra, ded, correctOption }
+  })
+
+  const playerJudgmentsSection = (
+    <section className="mb-6">
+      {isDesktop ? (
+        <DesktopFieldset legend={t('desktop_rec_judgments')}>
+          <div className="flex flex-col">
+            {judgedPlayers.map(({ player, skipped, correct, stake, voteDelta }, i) => {
+              const isLast = i === judgedPlayers.length - 1
+              return (
+                <div
+                  key={player.id}
+                  className="flex items-center gap-2 px-1.5 py-1.5 font-mono text-[12px]"
+                  style={{ borderBottom: isLast ? 'none' : '1px dotted #c0c0c0' }}
+                >
+                  <div
+                    className="w-2 h-2 rounded-full flex-shrink-0"
+                    style={{ backgroundColor: player.color }}
+                  />
+                  <span className="flex-1" style={{ color: '#000' }}>{player.name}</span>
+                  {!skipped && (
+                    <span
+                      className="text-[9px] px-1 py-0.5 uppercase tracking-wide"
+                      style={{ border: '1px solid #808080', color: '#333' }}
+                    >
+                      {STAKE_BADGE[stake]}
+                    </span>
+                  )}
+                  {skipped ? (
+                    <span className="uppercase" style={{ color: '#666' }}>{t('skipped')}</span>
+                  ) : correct ? (
+                    <span className="font-bold" style={{ color: '#0a7a3d' }}>✓ +{voteDelta}</span>
+                  ) : (
+                    <span className="font-bold" style={{ color: '#c00000' }}>✗ {voteDelta}</span>
+                  )}
+                </div>
+              )
+            })}
+          </div>
+        </DesktopFieldset>
+      ) : (
+        <>
+          <div className="pk-section-head font-mono text-[10px] sm:text-[11px] uppercase mb-3" style={sectionLabelStyle}>
+            {t('reveal_player_results')}
+          </div>
+          <div className="flex flex-col gap-2">
+            {judgedPlayers.map(({ player, party, skipped, correct, stake, voteDelta, masteryEra, ded, correctOption }) => (
               <div
                 key={player.id}
                 className="pk-surface p-3"
@@ -231,10 +312,39 @@ function RevealScreen() {
                   </div>
                 )}
               </div>
-            )
-          })}
-        </div>
-      </section>
+            ))}
+          </div>
+        </>
+      )}
+    </section>
+  )
+
+  const advanceButton = (
+    <button
+      onClick={actions.advanceFromReveal}
+      className="pk-btn-primary w-full font-mono font-bold text-[13px] uppercase py-4 transition-opacity hover:opacity-90"
+      style={{
+        background: 'var(--pk-accent)',
+        color: 'var(--pk-bg)',
+        letterSpacing: '.24em',
+        borderRadius: 'var(--pk-radius, 0px)',
+      }}
+    >
+      {isDesktop
+        ? (isLastDilemma ? t('end_era') : t('desktop_rec_save'))
+        : (isLastDilemma ? t('end_era') : t('reveal_enter_record'))} →
+    </button>
+  )
+
+  // Party Positions / Player Judgments / World Comparison / Replay / Advance —
+  // shared between the non-desktop single-column stack and the desktop
+  // right-hand column (Task 11 relocates this block; Task 12 forks the
+  // positions/judgments/advance pieces for the desktop medium above, while
+  // World Comparison + Replay stay a single shared implementation).
+  const revealSideContent = (
+    <>
+      {partyPositionsSection}
+      {playerJudgmentsSection}
 
       {/* ── World comparison ───────────────────────────────────────── */}
       {truth.world_comparison && (
@@ -277,19 +387,7 @@ function RevealScreen() {
         </div>
       )}
 
-      {/* ── Advance CTA ────────────────────────────────────────────── */}
-      <button
-        onClick={actions.advanceFromReveal}
-        className="pk-btn-primary w-full font-mono font-bold text-[13px] uppercase py-4 transition-opacity hover:opacity-90"
-        style={{
-          background: 'var(--pk-accent)',
-          color: 'var(--pk-bg)',
-          letterSpacing: '.24em',
-          borderRadius: 'var(--pk-radius, 0px)',
-        }}
-      >
-        {isLastDilemma ? t('end_era') : t('reveal_enter_record')} →
-      </button>
+      {advanceButton}
     </>
   )
 
