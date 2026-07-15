@@ -323,136 +323,203 @@ export function PartyVote() {
           )}
 
           {/* ── Stake your credibility (Engagement Layer · Instrument 1) ───── */}
-          <div
-            className={`pk-surface p-4 sm:p-5 mb-7 transition-opacity ${selected ? 'opacity-100' : 'opacity-50 pointer-events-none'}`}
-            style={{
-              border: `1px solid ${inkMix(selected ? 20 : 12)}`,
-              background: 'var(--pk-surface)',
-              borderRadius: 'var(--pk-radius, 0px)',
-            }}
-          >
+          {isDesktop ? (
             <div
-              className="pk-section-head font-mono text-[10px] uppercase mb-1"
-              style={{ letterSpacing: '.28em', color: 'var(--pk-accent2, var(--pk-accent))' }}
+              className={`mb-7 flex flex-wrap items-center gap-3 transition-opacity ${selected ? 'opacity-100' : 'opacity-50 pointer-events-none'}`}
             >
-              ◆ {t('stake_prompt')}
+              <label
+                htmlFor="pk-desktop-stake-select"
+                className="font-bold"
+                style={{ fontSize: 13, color: 'var(--pk-ink)' }}
+              >
+                {t('desktop_stake_label')}
+              </label>
+              <select
+                id="pk-desktop-stake-select"
+                value={stake ?? 'commit'}
+                onChange={e => setStake(e.target.value as StakeLevel)}
+                style={{
+                  fontFamily: 'inherit',
+                  border: '2px solid',
+                  borderColor: '#808080 #fff #fff #808080',
+                  padding: '3px 6px',
+                  background: '#fff',
+                  color: '#000',
+                }}
+              >
+                {STAKE_ORDER.map(lvl => (
+                  <option key={lvl} value={lvl}>
+                    {stakeMeta[lvl].label} ×{STAKE_TABLE[lvl].reward}
+                  </option>
+                ))}
+              </select>
+              <span
+                className="font-mono text-[11px] uppercase ms-2"
+                style={{ letterSpacing: '.14em', color: 'var(--pk-accent2, var(--pk-accent))' }}
+              >
+                {t('desktop_players_turn', { name: player.name })}
+              </span>
+              {isMasteryEra && (
+                <span
+                  className="font-mono text-[10px]"
+                  style={{ color: 'var(--pk-accent2, var(--pk-accent))' }}
+                >
+                  ★ {t('mastery_era_note')}
+                </span>
+              )}
             </div>
-            <div className="font-mono text-[11px] mb-3" style={{ color: inkMix(55) }}>
-              {t('stake_hint')}
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-              {STAKE_ORDER.map(lvl => {
-                const tbl = STAKE_TABLE[lvl]
-                const win = Math.round(20 * tbl.reward * (1 + 0.2 * state.currentEraIndex))
-                const isSel = stake === lvl
-                // Spec: middle segment (Commit) reads as the visual default —
-                // emphasized border only; never pre-selected.
-                const isDefaultEmphasis = stake === null && lvl === 'commit'
-                return (
-                  <button
-                    key={lvl}
-                    onClick={() => setStake(lvl)}
-                    aria-pressed={isSel}
-                    className="pk-surface p-3 text-center transition-all duration-150"
-                    style={
-                      isSel
-                        ? {
-                            border: '1px solid var(--pk-accent)',
-                            background: 'color-mix(in srgb, var(--pk-accent) 12%, var(--pk-surface))',
-                            boxShadow: '0 0 22px -8px var(--pk-accent)',
-                            borderRadius: 'var(--pk-radius, 0px)',
-                          }
-                        : {
-                            border: `1px solid ${isDefaultEmphasis ? inkMix(45) : inkMix(18)}`,
-                            background: 'var(--pk-surface)',
-                            borderRadius: 'var(--pk-radius, 0px)',
-                          }
-                    }
-                  >
-                    <div
-                      style={{
-                        fontFamily: 'var(--pk-font-display)',
-                        fontSize: 18,
-                        fontWeight: 700,
-                        color: isSel ? 'var(--pk-accent)' : 'var(--pk-ink)',
-                      }}
-                    >
-                      {stakeMeta[lvl].label}
-                    </div>
-                    <div className="font-mono text-[10px] mt-0.5" style={{ color: inkMix(50) }}>
-                      ×{tbl.reward} · {stakeMeta[lvl].sub}
-                    </div>
-                    <div className="font-mono text-[10px] mt-1">
-                      <span style={{ color: '#10b981' }}>+{win}</span>
-                      <span style={{ color: inkMix(35) }}> / </span>
-                      <span style={{ color: 'var(--pk-danger)' }}>×{tbl.penalty}</span>
-                    </div>
-                  </button>
-                )
-              })}
-            </div>
-            {isMasteryEra && (
+          ) : (
+            <div
+              className={`pk-surface p-4 sm:p-5 mb-7 transition-opacity ${selected ? 'opacity-100' : 'opacity-50 pointer-events-none'}`}
+              style={{
+                border: `1px solid ${inkMix(selected ? 20 : 12)}`,
+                background: 'var(--pk-surface)',
+                borderRadius: 'var(--pk-radius, 0px)',
+              }}
+            >
               <div
-                className="font-mono text-[10px] mt-3"
-                style={{ color: 'var(--pk-accent2, var(--pk-accent))' }}
+                className="pk-section-head font-mono text-[10px] uppercase mb-1"
+                style={{ letterSpacing: '.28em', color: 'var(--pk-accent2, var(--pk-accent))' }}
               >
-                ★ {t('mastery_era_note')}
+                ◆ {t('stake_prompt')}
               </div>
-            )}
-          </div>
+              <div className="font-mono text-[11px] mb-3" style={{ color: inkMix(55) }}>
+                {t('stake_hint')}
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                {STAKE_ORDER.map(lvl => {
+                  const tbl = STAKE_TABLE[lvl]
+                  const win = Math.round(20 * tbl.reward * (1 + 0.2 * state.currentEraIndex))
+                  const isSel = stake === lvl
+                  // Spec: middle segment (Commit) reads as the visual default —
+                  // emphasized border only; never pre-selected.
+                  const isDefaultEmphasis = stake === null && lvl === 'commit'
+                  return (
+                    <button
+                      key={lvl}
+                      onClick={() => setStake(lvl)}
+                      aria-pressed={isSel}
+                      className="pk-surface p-3 text-center transition-all duration-150"
+                      style={
+                        isSel
+                          ? {
+                              border: '1px solid var(--pk-accent)',
+                              background: 'color-mix(in srgb, var(--pk-accent) 12%, var(--pk-surface))',
+                              boxShadow: '0 0 22px -8px var(--pk-accent)',
+                              borderRadius: 'var(--pk-radius, 0px)',
+                            }
+                          : {
+                              border: `1px solid ${isDefaultEmphasis ? inkMix(45) : inkMix(18)}`,
+                              background: 'var(--pk-surface)',
+                              borderRadius: 'var(--pk-radius, 0px)',
+                            }
+                      }
+                    >
+                      <div
+                        style={{
+                          fontFamily: 'var(--pk-font-display)',
+                          fontSize: 18,
+                          fontWeight: 700,
+                          color: isSel ? 'var(--pk-accent)' : 'var(--pk-ink)',
+                        }}
+                      >
+                        {stakeMeta[lvl].label}
+                      </div>
+                      <div className="font-mono text-[10px] mt-0.5" style={{ color: inkMix(50) }}>
+                        ×{tbl.reward} · {stakeMeta[lvl].sub}
+                      </div>
+                      <div className="font-mono text-[10px] mt-1">
+                        <span style={{ color: '#10b981' }}>+{win}</span>
+                        <span style={{ color: inkMix(35) }}> / </span>
+                        <span style={{ color: 'var(--pk-danger)' }}>×{tbl.penalty}</span>
+                      </div>
+                    </button>
+                  )
+                })}
+              </div>
+              {isMasteryEra && (
+                <div
+                  className="font-mono text-[10px] mt-3"
+                  style={{ color: 'var(--pk-accent2, var(--pk-accent))' }}
+                >
+                  ★ {t('mastery_era_note')}
+                </div>
+              )}
+            </div>
+          )}
 
-          {/* Footer: player-turn chip + hot-seat hint + CTAs */}
-          <div
-            className="pk-rule flex flex-wrap items-center gap-x-4 gap-y-3 pt-4"
-            style={{ borderTop: `1px solid ${inkMix(16)}` }}
-          >
-            <span className="flex items-center gap-2">
-              <span
-                className="inline-block w-[9px] h-[9px] rounded-full"
-                style={{ background: player.color, boxShadow: `0 0 10px ${player.color}` }}
-              />
-              <span
-                className="font-mono text-[11px] uppercase"
-                style={{ letterSpacing: '.14em', color: inkMix(80) }}
-              >
-                {t('vote_player_turn', { name: player.name })}
-              </span>
-            </span>
-            {state.defaultPlayerCount >= 2 && (
-              <span className="font-mono text-[11px]" style={{ color: inkMix(45) }}>
-                {t('vote_hotseat_hint')}
-              </span>
-            )}
-            <span className="ms-auto flex items-center gap-3">
+          {/* Footer: player-turn chip + hot-seat hint + CTAs (desktop: Cancel / OK — Lock In) */}
+          {isDesktop ? (
+            <div className="pk-rule flex items-center gap-3 pt-4" style={{ borderTop: `1px solid ${inkMix(16)}` }}>
               {state.defaultPlayerCount >= 2 && (
                 <button
                   onClick={handleSkip}
-                  className="font-mono text-[12px] uppercase px-5 py-3.5 transition-colors"
-                  style={{
-                    border: `1px solid ${inkMix(30)}`,
-                    color: inkMix(65),
-                    letterSpacing: '.18em',
-                    borderRadius: 'var(--pk-radius, 0px)',
-                  }}
+                  className="pk-btn-primary font-mono font-bold text-[13px] px-6 py-2.5"
                 >
-                  {t('party_vote_skip')}
+                  {t('desktop_cancel')}
                 </button>
               )}
               <button
                 onClick={handleVote}
                 disabled={!selected || !stake}
-                className="pk-btn-primary font-mono font-bold text-[13px] uppercase px-8 py-3.5 disabled:opacity-30 transition-opacity"
-                style={{
-                  background: 'var(--pk-accent)',
-                  color: 'var(--pk-bg)',
-                  letterSpacing: '.22em',
-                  borderRadius: 'var(--pk-radius, 0px)',
-                }}
+                className="pk-btn-primary ms-auto font-mono font-bold text-[13px] px-6 py-2.5 disabled:opacity-40 disabled:cursor-not-allowed transition-opacity"
               >
-                {t('party_vote_confirm')}
+                {t('desktop_lock_in')}
               </button>
-            </span>
-          </div>
+            </div>
+          ) : (
+            <div
+              className="pk-rule flex flex-wrap items-center gap-x-4 gap-y-3 pt-4"
+              style={{ borderTop: `1px solid ${inkMix(16)}` }}
+            >
+              <span className="flex items-center gap-2">
+                <span
+                  className="inline-block w-[9px] h-[9px] rounded-full"
+                  style={{ background: player.color, boxShadow: `0 0 10px ${player.color}` }}
+                />
+                <span
+                  className="font-mono text-[11px] uppercase"
+                  style={{ letterSpacing: '.14em', color: inkMix(80) }}
+                >
+                  {t('vote_player_turn', { name: player.name })}
+                </span>
+              </span>
+              {state.defaultPlayerCount >= 2 && (
+                <span className="font-mono text-[11px]" style={{ color: inkMix(45) }}>
+                  {t('vote_hotseat_hint')}
+                </span>
+              )}
+              <span className="ms-auto flex items-center gap-3">
+                {state.defaultPlayerCount >= 2 && (
+                  <button
+                    onClick={handleSkip}
+                    className="font-mono text-[12px] uppercase px-5 py-3.5 transition-colors"
+                    style={{
+                      border: `1px solid ${inkMix(30)}`,
+                      color: inkMix(65),
+                      letterSpacing: '.18em',
+                      borderRadius: 'var(--pk-radius, 0px)',
+                    }}
+                  >
+                    {t('party_vote_skip')}
+                  </button>
+                )}
+                <button
+                  onClick={handleVote}
+                  disabled={!selected || !stake}
+                  className="pk-btn-primary font-mono font-bold text-[13px] uppercase px-8 py-3.5 disabled:opacity-30 transition-opacity"
+                  style={{
+                    background: 'var(--pk-accent)',
+                    color: 'var(--pk-bg)',
+                    letterSpacing: '.22em',
+                    borderRadius: 'var(--pk-radius, 0px)',
+                  }}
+                >
+                  {t('party_vote_confirm')}
+                </button>
+              </span>
+            </div>
+          )}
         </div>
         </MediumChrome>
       </ReelFrame>
