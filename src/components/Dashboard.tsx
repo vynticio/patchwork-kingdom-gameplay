@@ -379,80 +379,106 @@ export function Dashboard() {
               )}
             </div>
 
-            {/* ── Case Docket — the era's dilemma files ───────────────────────── */}
-            {!isReviewing && eraDocket.length > 0 && (
-              <div className="mb-6">
-                {!isDesktop && (
-                  <SectionHeading>
-                    {t('docket_heading')} — {eraDocket.length}
-                  </SectionHeading>
+            {isDesktop ? (
+              <>
+                {/* ── Row 1: System Metrics — full-width tile grid, first per handoff ── */}
+                {metricWidget && (
+                  <div className="mb-3">
+                    <DesktopFieldset legend={t('desktop_dash_legend_metrics')}>
+                      <DesktopMetricTiles macroMetrics={state.macroMetrics} loc={loc} />
+                    </DesktopFieldset>
+                  </div>
                 )}
-                {isDesktop ? (
-                  <DesktopFieldset legend={`${t('desktop_dash_legend_docket')} — ${eraDocket.length}`}>
-                    <div className="grid gap-2.5 sm:grid-cols-2 xl:grid-cols-3 mt-1">
+
+                {/* ── Row 2: National Health Spending (wide) beside Case Docket (narrow) ── */}
+                {(gdpSpendWidget || (!isReviewing && eraDocket.length > 0)) && (
+                  <div className="flex flex-col lg:flex-row gap-3 mb-3">
+                    {gdpSpendWidget && (
+                      <div className="lg:flex-[1.4]">
+                        <DesktopFieldset legend={t('desktop_dash_legend_spending')}>
+                          <WidgetCard widget={gdpSpendWidget} fullWidth />
+                        </DesktopFieldset>
+                      </div>
+                    )}
+                    {!isReviewing && eraDocket.length > 0 && (
+                      <div className="lg:w-[300px] lg:flex-none">
+                        <DesktopFieldset legend={`${t('desktop_dash_legend_docket')} — ${eraDocket.length}`}>
+                          <div className="grid gap-2.5 mt-1">
+                            {eraDocket.map((entry, i) => (
+                              <DocketCard key={entry.key} entry={entry} i={i} t={t} loc={loc} />
+                            ))}
+                          </div>
+                        </DesktopFieldset>
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {/* ── Row 3: Institutional Ties (Entity Graph) beside Structural Metrics
+                    (Era Trajectory) — roughly equal width on lg+. ─────────────────── */}
+                <div className="flex flex-col lg:flex-row gap-3 mb-3">
+                  {entityWidget && (
+                    <div className="lg:flex-1">
+                      <DesktopFieldset legend={t('desktop_dash_legend_entity')}>
+                        <WidgetCard widget={entityWidget} fullWidth />
+                      </DesktopFieldset>
+                    </div>
+                  )}
+                  <div className="lg:flex-1">
+                    <DesktopFieldset legend={t('desktop_dash_legend_trajectory')}>
+                      <MetricTrajectoryWidget />
+                    </DesktopFieldset>
+                  </div>
+                </div>
+
+                {/* ── Leftover widgets — no handoff equivalent, kept in the established
+                    masonry convention, placed after the structured rows above. ────── */}
+                {otherWidgets.length > 0 && (
+                  <div className="columns-1 sm:columns-2 xl:columns-3 gap-3">
+                    {otherWidgets.map(widget => (
+                      <WidgetCard key={widget.id} widget={widget} />
+                    ))}
+                  </div>
+                )}
+              </>
+            ) : (
+              <>
+                {/* ── Case Docket — the era's dilemma files ───────────────────────── */}
+                {!isReviewing && eraDocket.length > 0 && (
+                  <div className="mb-6">
+                    <SectionHeading>
+                      {t('docket_heading')} — {eraDocket.length}
+                    </SectionHeading>
+                    <div className="grid gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
                       {eraDocket.map((entry, i) => (
                         <DocketCard key={entry.key} entry={entry} i={i} t={t} loc={loc} />
                       ))}
                     </div>
-                  </DesktopFieldset>
-                ) : (
-                <div className="grid gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
-                  {eraDocket.map((entry, i) => (
-                    <DocketCard key={entry.key} entry={entry} i={i} t={t} loc={loc} />
+                  </div>
+                )}
+
+                {/* ── Widget masonry — uniform-width cards, natural heights, packed with no
+                    overlap. One column on phones, more as width allows. Each card is
+                    break-inside-avoid so it never splits across a column or covers a
+                    neighbour as widgets are added. ─────────────────────────────────── */}
+                <SectionHeading>{t('dash_live_metrics')}</SectionHeading>
+                {/* Entity graph — full-width row (needs horizontal room for its side detail panel). */}
+                {entityWidget && (
+                  <div className="mb-3">
+                    <WidgetCard widget={entityWidget} fullWidth />
+                  </div>
+                )}
+                <div className="columns-1 sm:columns-2 xl:columns-3 gap-3">
+                  {metricWidget && (
+                    <MetricPanelWithPatches metricWidget={metricWidget} patchWidgets={patchWidgets} />
+                  )}
+                  <MetricTrajectoryWidget />
+                  {otherWidgets.map(widget => (
+                    <WidgetCard key={widget.id} widget={widget} />
                   ))}
                 </div>
-                )}
-              </div>
+              </>
             )}
-
-            {/* ── Widget masonry — uniform-width cards, natural heights, packed with no
-                overlap. One column on phones, more as width allows. Each card is
-                break-inside-avoid so it never splits across a column or covers a
-                neighbour as widgets are added. ─────────────────────────────────── */}
-            {!isDesktop && <SectionHeading>{t('dash_live_metrics')}</SectionHeading>}
-            {/* Entity graph — full-width row (needs horizontal room for its side detail panel). */}
-            {entityWidget && (
-              <div className="mb-3">
-                {isDesktop ? (
-                  <DesktopFieldset legend={t('desktop_dash_legend_entity')}>
-                    <WidgetCard widget={entityWidget} fullWidth />
-                  </DesktopFieldset>
-                ) : (
-                  <WidgetCard widget={entityWidget} fullWidth />
-                )}
-              </div>
-            )}
-            {/* GDP-spending chart — desktop only, pulled out of the generic masonry into
-                its own fieldset so it isn't rendered twice. Not present until the
-                Managed Care catalyst (CE_HMO_ACT) that unlocks it has fired. */}
-            {isDesktop && gdpSpendWidget && (
-              <div className="mb-3">
-                <DesktopFieldset legend={t('desktop_dash_legend_spending')}>
-                  <WidgetCard widget={gdpSpendWidget} fullWidth />
-                </DesktopFieldset>
-              </div>
-            )}
-            <div className="columns-1 sm:columns-2 xl:columns-3 gap-3">
-              {metricWidget && (
-                isDesktop ? (
-                  <DesktopFieldset legend={t('desktop_dash_legend_metrics')} className="break-inside-avoid mb-3">
-                    <DesktopMetricTiles macroMetrics={state.macroMetrics} loc={loc} />
-                  </DesktopFieldset>
-                ) : (
-                  <MetricPanelWithPatches metricWidget={metricWidget} patchWidgets={patchWidgets} />
-                )
-              )}
-              {isDesktop ? (
-                <DesktopFieldset legend={t('desktop_dash_legend_trajectory')} className="break-inside-avoid mb-3">
-                  <MetricTrajectoryWidget />
-                </DesktopFieldset>
-              ) : (
-                <MetricTrajectoryWidget />
-              )}
-              {otherWidgets.map(widget => (
-                <WidgetCard key={widget.id} widget={widget} />
-              ))}
-            </div>
           </div>
           </MediumChrome>
         </ReelFrame>
