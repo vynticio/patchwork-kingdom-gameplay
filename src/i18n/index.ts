@@ -417,6 +417,15 @@ const translations = {
     trajectory_labor: 'Labor Protection',
     trajectory_market: 'Private Market',
     trajectory_debt: 'Structural Debt',
+
+    // Desktop medium (Managed Care) dashboard chrome
+    desktop_dash_title: 'Situation Report',
+    desktop_dash_h1: 'National Health System',
+    desktop_dash_status: 'Status as of {year}',
+    desktop_dash_legend_docket: 'Case Docket',
+    desktop_dash_legend_metrics: 'System Metrics',
+    desktop_dash_legend_trajectory: 'Structural Metrics — Era Trajectory',
+    desktop_dash_legend_entity: 'Institutional Ties — Entity Graph',
   },
   he: {
     // App
@@ -834,6 +843,15 @@ const translations = {
     trajectory_labor: 'הגנת עבודה',
     trajectory_market: 'שוק פרטי',
     trajectory_debt: 'חוב מבני',
+
+    // Desktop medium (Managed Care) dashboard chrome
+    desktop_dash_title: 'דוח מצב',
+    desktop_dash_h1: 'מערכת הבריאות הלאומית',
+    desktop_dash_status: 'מצב נכון ל-{year}',
+    desktop_dash_legend_docket: 'תיק המקרים',
+    desktop_dash_legend_metrics: 'מדדי המערכת',
+    desktop_dash_legend_trajectory: 'מדדים מבניים — מסלול העידן',
+    desktop_dash_legend_entity: 'קשרים מוסדיים — גרף ישויות',
   },
 } as const;
 
