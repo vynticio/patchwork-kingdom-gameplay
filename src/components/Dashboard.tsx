@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react'
 import { useGame } from '../store/GameContext'
 import { WidgetCard } from './widgets/WidgetCard'
 import { MetricPanelWithPatches } from './widgets/MetricPanelWithPatches'
+import { listMetrics } from '../data/metrics'
 import { MetricTrajectoryWidget } from './widgets/MetricTrajectoryWidget'
 import { Layout } from './Layout'
 import { ReelFrame, MediumChrome } from './cinematic'
@@ -94,6 +95,50 @@ function DocketCard({
   )
 }
 
+/**
+ * Desktop-only 4-up founder-metric tile grid — replaces `<MetricPanelWithPatches>`
+ * inside the System Metrics fieldset on the `desktop` medium (Managed Care). Deliberately
+ * drops the stacked structural-debt patch cards that `MetricPanelWithPatches` also renders;
+ * patches remain visible elsewhere (e.g. the Case Board), so nothing is lost, just not
+ * duplicated here — see handoff, which shows a clean 4-tile grid with no patch drawers.
+ */
+function DesktopMetricTiles({
+  macroMetrics,
+  loc,
+}: {
+  macroMetrics: Record<string, number>
+  loc: ReturnType<typeof useGame>['loc']
+}) {
+  const founders = listMetrics().filter(m => m.founder)
+  return (
+    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+      {founders.map(metric => {
+        const value = macroMetrics[metric.id] ?? 0
+        const clamped = Math.max(0, Math.min(100, value))
+        return (
+          <div
+            key={metric.id}
+            style={{ background: '#fff', border: '2px solid', borderColor: '#808080 #fff #fff #808080', padding: 9 }}
+          >
+            <div
+              className="font-mono uppercase truncate"
+              style={{ fontSize: 10, letterSpacing: '.1em', color: metric.color }}
+            >
+              {loc(metric.label)}
+            </div>
+            <div className="font-bold" style={{ fontSize: 29, lineHeight: 1.2, color: '#000' }}>
+              {Math.round(value)}
+            </div>
+            <div style={{ height: 14, border: '1px solid #808080', background: '#fff', marginTop: 4 }}>
+              <span style={{ display: 'block', height: '100%', width: `${clamped}%`, background: metric.color }} />
+            </div>
+          </div>
+        )
+      })}
+    </div>
+  )
+}
+
 export function Dashboard() {
   const { state, currentDilemma, dispatch, t, loc, viewingEra, eraDocket, orgEntityGraph } = useGame()
   const { dashboardWidgets } = state
@@ -107,13 +152,6 @@ export function Dashboard() {
   // An org that already appears as a node in the entity graph must NOT also show as its
   // own org_card in the masonry (graph node ids for orgs are `org_<entityId>`).
   const graphNodeIds = new Set(orgEntityGraph.nodes.map(n => n.id))
-  // catalyst_card widgets surface as violet signal cards on the Case Board (opened
-  // from the 📌 tab in the bottom bar) — not in this grid.
-  const otherWidgets = dashboardWidgets.filter(w => {
-    if (w.type === 'metric_panel' || w.type === 'patch_card' || w.type === 'catalyst_card' || w.type === 'entity_graph') return false
-    if (w.type === 'org_card' && w.orgData && graphNodeIds.has(`org_${w.orgData.entityId}`)) return false
-    return true
-  })
   const isReviewing = state.viewingEraIndex !== null
 
   // CTA depends on the current event: a catalyst (surveyed at era start) gets a "Continue"
@@ -134,6 +172,18 @@ export function Dashboard() {
   // with no chrome wrapper, still need this screen's own padding to clear the reel bar.
   const { kind, isFramelessMedium, rootHeightClass, reelHeightClass } = useMediumChromeInfo(themeEraId)
   const isDesktop = kind === 'desktop'
+
+  // On desktop, the GDP-spending chart widget is pulled out of the generic masonry
+  // into its own fieldset (see below) — it must not also render in `otherWidgets`.
+  const gdpSpendWidget = dashboardWidgets.find(w => w.type === 'stat_chart' && w.chartData?.chartId === 'CHART_HEALTH_SPEND_GDP')
+  // catalyst_card widgets surface as violet signal cards on the Case Board (opened
+  // from the 📌 tab in the bottom bar) — not in this grid.
+  const otherWidgets = dashboardWidgets.filter(w => {
+    if (w.type === 'metric_panel' || w.type === 'patch_card' || w.type === 'catalyst_card' || w.type === 'entity_graph') return false
+    if (w.type === 'org_card' && w.orgData && graphNodeIds.has(`org_${w.orgData.entityId}`)) return false
+    if (isDesktop && gdpSpendWidget && w.id === gdpSpendWidget.id) return false
+    return true
+  })
 
   // Desktop-medium "status as of {year}" line has no more-precise dated source
   // available on the era (no per-dashboard "as of" field exists on `Era`), so we
@@ -372,11 +422,21 @@ export function Dashboard() {
                 )}
               </div>
             )}
+            {/* GDP-spending chart — desktop only, pulled out of the generic masonry into
+                its own fieldset so it isn't rendered twice. Not present until the
+                Managed Care catalyst (CE_HMO_ACT) that unlocks it has fired. */}
+            {isDesktop && gdpSpendWidget && (
+              <div className="mb-3">
+                <DesktopFieldset legend={t('desktop_dash_legend_spending')}>
+                  <WidgetCard widget={gdpSpendWidget} fullWidth />
+                </DesktopFieldset>
+              </div>
+            )}
             <div className="columns-1 sm:columns-2 xl:columns-3 gap-3">
               {metricWidget && (
                 isDesktop ? (
                   <DesktopFieldset legend={t('desktop_dash_legend_metrics')} className="break-inside-avoid mb-3">
-                    <MetricPanelWithPatches metricWidget={metricWidget} patchWidgets={patchWidgets} />
+                    <DesktopMetricTiles macroMetrics={state.macroMetrics} loc={loc} />
                   </DesktopFieldset>
                 ) : (
                   <MetricPanelWithPatches metricWidget={metricWidget} patchWidgets={patchWidgets} />

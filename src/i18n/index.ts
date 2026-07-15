@@ -426,6 +426,7 @@ const translations = {
     desktop_dash_legend_metrics: 'System Metrics',
     desktop_dash_legend_trajectory: 'Structural Metrics — Era Trajectory',
     desktop_dash_legend_entity: 'Institutional Ties — Entity Graph',
+    desktop_dash_legend_spending: 'National Health Spending (% of GDP)',
   },
   he: {
     // App
@@ -852,6 +853,7 @@ const translations = {
     desktop_dash_legend_metrics: 'מדדי המערכת',
     desktop_dash_legend_trajectory: 'מדדים מבניים — מסלול העידן',
     desktop_dash_legend_entity: 'קשרים מוסדיים — גרף ישויות',
+    desktop_dash_legend_spending: 'הוצאות בריאות לאומיות (% מהתמ״ג)',
   },
 } as const;
 
