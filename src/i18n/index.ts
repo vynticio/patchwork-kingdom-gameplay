@@ -448,6 +448,12 @@ const translations = {
     desktop_dash_legend_trajectory: 'Structural Metrics — Era Trajectory',
     desktop_dash_legend_entity: 'Institutional Ties — Entity Graph',
     desktop_dash_legend_spending: 'National Health Spending (% of GDP)',
+
+    // Desktop medium (Managed Care) scoreboard chrome
+    desktop_ver_title: 'Case File Properties — {era}',
+    desktop_ver_tab_verdict: 'Verdict',
+    desktop_ver_tab_world: 'World',
+    desktop_ver_tab_ledger: 'Ledger',
   },
   he: {
     // App
@@ -896,6 +902,12 @@ const translations = {
     desktop_dash_legend_trajectory: 'מדדים מבניים — מסלול העידן',
     desktop_dash_legend_entity: 'קשרים מוסדיים — גרף ישויות',
     desktop_dash_legend_spending: 'הוצאות בריאות לאומיות (% מהתמ״ג)',
+
+    // Desktop medium (Managed Care) scoreboard chrome
+    desktop_ver_title: 'מאפייני תיק — {era}',
+    desktop_ver_tab_verdict: 'פסק דין',
+    desktop_ver_tab_world: 'עולם',
+    desktop_ver_tab_ledger: 'פנקס',
   },
 } as const;
 
