@@ -336,7 +336,7 @@ export function PartyVote() {
               </label>
               <select
                 id="pk-desktop-stake-select"
-                value={stake ?? 'commit'}
+                value={stake ?? ''}
                 onChange={e => setStake(e.target.value as StakeLevel)}
                 style={{
                   fontFamily: 'inherit',
@@ -347,6 +347,9 @@ export function PartyVote() {
                   color: '#000',
                 }}
               >
+                <option value="" disabled>
+                  {t('desktop_stake_placeholder')}
+                </option>
                 {STAKE_ORDER.map(lvl => (
                   <option key={lvl} value={lvl}>
                     {stakeMeta[lvl].label} ×{STAKE_TABLE[lvl].reward}
@@ -456,7 +459,7 @@ export function PartyVote() {
                   onClick={handleSkip}
                   className="pk-btn-primary font-mono font-bold text-[13px] px-6 py-2.5"
                 >
-                  {t('desktop_cancel')}
+                  {t('desktop_skip_vote')}
                 </button>
               )}
               <button
