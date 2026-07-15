@@ -326,6 +326,8 @@ const translations = {
     vote_party_subtitle: 'Predict your party — not the country.',
     party_vote_confirm: 'Cast This Prediction',
     party_vote_skip: 'Skip',
+    desktop_dil_title: 'Decision Required — File #1 ({year})',
+    desktop_dil_caption: '{topic}. {year}.',
     pass_device_to: 'Pass device to',
     pass_ready: 'Ready',
     // Cinematic dilemma screens (deduction + vote)
@@ -760,6 +762,8 @@ const translations = {
     vote_party_subtitle: 'נבא את המפלגה שלך — לא את המדינה.',
     party_vote_confirm: 'אשר הצבעה',
     party_vote_skip: 'דלג',
+    desktop_dil_title: 'נדרשת החלטה — תיק מס׳ 1 ({year})',
+    desktop_dil_caption: '{topic}. {year}.',
     pass_device_to: 'העבר מכשיר ל',
     pass_ready: 'מוכן',
     // Cinematic dilemma screens (deduction + vote)
