@@ -41,7 +41,7 @@ export function PartyPick() {
   // ambient flex ancestor. Frameless mediums are untouched (min-h-screen is already
   // self-sufficient); non-desktop framed mediums (newsprint/federal/greenbar) keep
   // the hook's value as-is — out of this task's scope.
-  const rootHeightClass = isDesktop ? 'h-[100dvh] flex flex-col' : hookRootHeightClass
+  const rootHeightClass = isDesktop ? 'h-[100dvh] flex flex-col overflow-hidden' : hookRootHeightClass
 
   // ── Pass-device scrim — film-dark interstitial between hot-seat players ──
   if (state.showPassScreen) {

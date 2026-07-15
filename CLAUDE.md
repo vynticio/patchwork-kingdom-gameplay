@@ -247,6 +247,8 @@ Each era is rendered in the visual **medium of its own time**. This is a layered
 
 3. **Party SVGs not yet created** — `public/assets/parties/` directory is seeded but empty. `PartyPick` falls back to emoji icons. SVG generation is in `docs/todo.md`.
 
+4. **`PartyPick.tsx`, `PartyVote.tsx`, `PartyDeduction.tsx`, and `DilemmaModal.tsx` render with no `<Layout>` ancestor** — unlike `Dashboard.tsx`/`ScoreBoard.tsx`/`GameOver.tsx`, which self-wrap in `<Layout>`. This means `useMediumChromeInfo`'s framed-medium `rootHeightClass` (`flex-1 min-h-0 flex flex-col`, which assumes an ambient bounded flex parent from `Layout`'s `<main>`) collapses to 0 height without one. As of this fix, `PartyPick.tsx` carries a local `isDesktop`-only stopgap override (`h-[100dvh] flex flex-col overflow-hidden`) rather than a systemic fix. The other three files still need the same treatment — or a proper fix wrapping them in `<Layout>`, or reworking the hook to not assume an ambient parent.
+
 ---
 
 ## Adding a New Era
