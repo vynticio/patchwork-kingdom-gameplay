@@ -319,7 +319,14 @@ function RevealScreen() {
     </section>
   )
 
-  const advanceButton = (
+  const advanceButton = isDesktop ? (
+    <button
+      onClick={actions.advanceFromReveal}
+      className="pk-btn-primary w-full font-mono font-bold text-[13px] uppercase py-4 transition-opacity hover:opacity-90"
+    >
+      {isLastDilemma ? t('end_era') : t('desktop_rec_save')} →
+    </button>
+  ) : (
     <button
       onClick={actions.advanceFromReveal}
       className="pk-btn-primary w-full font-mono font-bold text-[13px] uppercase py-4 transition-opacity hover:opacity-90"
@@ -330,9 +337,7 @@ function RevealScreen() {
         borderRadius: 'var(--pk-radius, 0px)',
       }}
     >
-      {isDesktop
-        ? (isLastDilemma ? t('end_era') : t('desktop_rec_save'))
-        : (isLastDilemma ? t('end_era') : t('reveal_enter_record'))} →
+      {isLastDilemma ? t('end_era') : t('reveal_enter_record')} →
     </button>
   )
 
