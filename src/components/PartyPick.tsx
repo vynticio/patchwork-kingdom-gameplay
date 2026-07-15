@@ -26,7 +26,22 @@ export function PartyPick() {
   // the reel bar internally. Only the frameless mediums (engraving/modern), which
   // render this content directly with no chrome wrapper, still need this screen's
   // own padding to clear the reel bar. See Dashboard.tsx for the same pattern.
-  const { kind, isFramelessMedium, rootHeightClass, reelHeightClass } = useMediumChromeInfo(currentEra.id)
+  const { kind, isFramelessMedium, rootHeightClass: hookRootHeightClass, reelHeightClass } = useMediumChromeInfo(currentEra.id)
+  const isDesktop = kind === 'desktop'
+  // PartyPick renders standalone — it is NOT wrapped in <Layout> (unlike Dashboard/
+  // ScoreBoard/GameOver). The shared hook's framed-medium rootHeightClass
+  // ('flex-1 min-h-0 flex flex-col') assumes an ambient flex parent with a bounded
+  // height — Layout's <main> — to anchor to; without one the root collapses to 0
+  // height and the whole screen renders invisibly (pre-existing bug, not introduced
+  // here — see commit a2350ba, which applied this hook to PartyPick/PartyVote/
+  // PartyDeduction/DilemmaModal without any of them having a <Layout> ancestor).
+  // Adding <Layout> here would pull in its header bar for every era, violating the
+  // "non-desktop path unchanged" constraint, so instead: only for the desktop
+  // medium, give the root its own explicit viewport height instead of relying on an
+  // ambient flex ancestor. Frameless mediums are untouched (min-h-screen is already
+  // self-sufficient); non-desktop framed mediums (newsprint/federal/greenbar) keep
+  // the hook's value as-is — out of this task's scope.
+  const rootHeightClass = isDesktop ? 'h-[100dvh] flex flex-col' : hookRootHeightClass
 
   // ── Pass-device scrim — film-dark interstitial between hot-seat players ──
   if (state.showPassScreen) {
@@ -87,146 +102,252 @@ export function PartyPick() {
           kind={kind}
           caption={t('party_pick_meta', { year: currentDilemma.year })}
           title={loc(currentDilemma.topic)}
+          desktop={isDesktop ? { title: t('desktop_party_title', { year: currentDilemma.year }) } : undefined}
         >
         <div className={`relative max-w-4xl mx-auto px-4 ${isFramelessMedium ? 'pt-14' : 'pt-0'} pb-28 sm:px-6`}>
-          {/* Dilemma scene band */}
-          <div
-            className="mb-5 overflow-hidden aspect-[21/9]"
-            style={{ border: `1px solid ${inkMix(20)}`, borderRadius: 'var(--pk-radius, 0px)' }}
-          >
-            <img
-              src={getDilemmaImagePath(currentDilemma.id)}
-              alt=""
-              className="w-full h-full object-cover animate-pk-ken"
-              onError={hideImageContainerOnError}
-            />
-          </div>
-
-          {/* Header: eyebrow + headline + now-choosing chip */}
-          <div
-            className="pk-section-head font-mono text-[11px] uppercase"
-            style={{ letterSpacing: '.42em', color: 'var(--pk-accent2, var(--pk-accent))' }}
-          >
-            {t('party_pick_eyebrow')}
-          </div>
-          <div className="flex flex-wrap items-end justify-between gap-4 mt-2">
-            <h1
-              className="font-bold m-0"
-              style={{
-                fontFamily: 'var(--pk-font-display)',
-                fontSize: 'clamp(26px, 5vw, 40px)',
-                lineHeight: 1.05,
-                color: 'var(--pk-ink)',
-                maxWidth: '22ch',
-              }}
-            >
-              {t('party_pick_headline')}
-            </h1>
-            <div
-              className="px-4 py-2.5 text-end"
-              style={{ border: '1px solid var(--pk-accent)', borderRadius: 'var(--pk-radius, 0px)' }}
-            >
-              <div
-                className="font-mono text-[10px] uppercase"
-                style={{ letterSpacing: '.2em', color: 'var(--pk-accent2, var(--pk-accent))' }}
-              >
-                {t('party_pick_now_choosing')}
-              </div>
-              <div className="flex items-center gap-2 mt-1 justify-end">
-                <span
-                  className="inline-block w-[9px] h-[9px] rounded-full"
-                  style={{ background: currentVoter.color, boxShadow: `0 0 10px ${currentVoter.color}` }}
-                />
-                <span style={{ fontFamily: 'var(--pk-font-display)', fontSize: 18, color: 'var(--pk-ink)' }}>
-                  {currentVoter.name}
-                </span>
-              </div>
-            </div>
-          </div>
-
-          {/* Intro line naming the featured dilemma */}
-          <p
-            className="text-[13px] leading-relaxed max-w-3xl"
-            style={{ color: inkMix(65), margin: '16px 0 22px' }}
-          >
-            {t('party_pick_intro', { dilemma: loc(currentDilemma.topic), year: currentDilemma.year })}
-          </p>
-
-          {/* 4 party cards — 2×2 grid, 1-col on mobile */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-            {parties.map(p => {
-              const isSelected = selected === p.id
-              const cardStyle: CSSProperties = isSelected
-                ? {
-                    border: `1px solid ${p.color}`,
-                    background: `linear-gradient(160deg, ${p.color}1f, var(--pk-surface))`,
-                    boxShadow: `0 0 30px -8px ${p.color}80`,
-                    borderRadius: 'var(--pk-radius, 0px)',
-                  }
-                : {
-                    border: `1px solid ${inkMix(18)}`,
-                    background: 'var(--pk-surface)',
-                    borderRadius: 'var(--pk-radius, 0px)',
-                  }
-              return (
-                <button
-                  key={p.id}
-                  onClick={() => setSelected(p.id)}
-                  className="pk-surface relative text-start p-5 transition-all duration-150"
-                  style={cardStyle}
-                  aria-pressed={isSelected}
+          {isDesktop ? (
+            <>
+              {/* Wizard header: navy "?" badge + headline + player subtitle */}
+              <div className="flex items-start gap-3 mb-5">
+                <div
+                  aria-hidden="true"
+                  style={{
+                    background: '#000080',
+                    color: '#fff',
+                    borderRadius: '50%',
+                    width: 34,
+                    height: 34,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    fontSize: 22,
+                    fontWeight: 700,
+                    flexShrink: 0,
+                  }}
                 >
-                  {isSelected && (
+                  ?
+                </div>
+                <div>
+                  <div
+                    className="font-bold"
+                    style={{ fontSize: 20, lineHeight: 1.2, color: 'var(--pk-ink)' }}
+                  >
+                    {t('desktop_party_headline')}
+                  </div>
+                  <div
+                    className="text-[12px] mt-1"
+                    style={{ color: inkMix(65) }}
+                  >
+                    {t('desktop_party_subtitle', { player: currentVoter.name })}
+                  </div>
+                </div>
+              </div>
+            </>
+          ) : (
+            <>
+              {/* Dilemma scene band */}
+              <div
+                className="mb-5 overflow-hidden aspect-[21/9]"
+                style={{ border: `1px solid ${inkMix(20)}`, borderRadius: 'var(--pk-radius, 0px)' }}
+              >
+                <img
+                  src={getDilemmaImagePath(currentDilemma.id)}
+                  alt=""
+                  className="w-full h-full object-cover animate-pk-ken"
+                  onError={hideImageContainerOnError}
+                />
+              </div>
+
+              {/* Header: eyebrow + headline + now-choosing chip */}
+              <div
+                className="pk-section-head font-mono text-[11px] uppercase"
+                style={{ letterSpacing: '.42em', color: 'var(--pk-accent2, var(--pk-accent))' }}
+              >
+                {t('party_pick_eyebrow')}
+              </div>
+              <div className="flex flex-wrap items-end justify-between gap-4 mt-2">
+                <h1
+                  className="font-bold m-0"
+                  style={{
+                    fontFamily: 'var(--pk-font-display)',
+                    fontSize: 'clamp(26px, 5vw, 40px)',
+                    lineHeight: 1.05,
+                    color: 'var(--pk-ink)',
+                    maxWidth: '22ch',
+                  }}
+                >
+                  {t('party_pick_headline')}
+                </h1>
+                <div
+                  className="px-4 py-2.5 text-end"
+                  style={{ border: '1px solid var(--pk-accent)', borderRadius: 'var(--pk-radius, 0px)' }}
+                >
+                  <div
+                    className="font-mono text-[10px] uppercase"
+                    style={{ letterSpacing: '.2em', color: 'var(--pk-accent2, var(--pk-accent))' }}
+                  >
+                    {t('party_pick_now_choosing')}
+                  </div>
+                  <div className="flex items-center gap-2 mt-1 justify-end">
                     <span
-                      className="absolute top-3 end-3.5 font-mono text-[9px] uppercase px-2 py-0.5"
-                      style={{ letterSpacing: '.14em', background: p.color, color: 'var(--pk-bg)' }}
-                    >
-                      {t('party_pick_selected')}
+                      className="inline-block w-[9px] h-[9px] rounded-full"
+                      style={{ background: currentVoter.color, boxShadow: `0 0 10px ${currentVoter.color}` }}
+                    />
+                    <span style={{ fontFamily: 'var(--pk-font-display)', fontSize: 18, color: 'var(--pk-ink)' }}>
+                      {currentVoter.name}
                     </span>
-                  )}
-                  <div className="flex items-center gap-3">
+                  </div>
+                </div>
+              </div>
+
+              {/* Intro line naming the featured dilemma */}
+              <p
+                className="text-[13px] leading-relaxed max-w-3xl"
+                style={{ color: inkMix(65), margin: '16px 0 22px' }}
+              >
+                {t('party_pick_intro', { dilemma: loc(currentDilemma.topic), year: currentDilemma.year })}
+              </p>
+            </>
+          )}
+
+          {/* Party selection: desktop radio-list vs. 2×2 card grid */}
+          {isDesktop ? (
+            <div
+              style={{ background: '#fff', border: '2px solid', borderColor: '#808080 #fff #fff #808080', padding: 10 }}
+              className="mb-6"
+            >
+              {parties.map(p => {
+                const isSelected = selected === p.id
+                return (
+                  <button
+                    key={p.id}
+                    onClick={() => setSelected(p.id)}
+                    aria-pressed={isSelected}
+                    className="w-full text-start flex items-start gap-3 px-2.5 py-2.5"
+                    style={{
+                      background: isSelected ? '#000080' : 'transparent',
+                      color: isSelected ? '#fff' : '#000',
+                      margin: '0 -2px',
+                      width: 'calc(100% + 4px)',
+                    }}
+                  >
+                    <span
+                      aria-hidden="true"
+                      style={{
+                        marginTop: 4,
+                        flexShrink: 0,
+                        width: 14,
+                        height: 14,
+                        borderRadius: '50%',
+                        border: '2px solid',
+                        borderColor: '#808080 #fff #fff #808080',
+                        background: '#fff',
+                        boxShadow: isSelected ? 'inset 0 0 0 3px #000080' : undefined,
+                      }}
+                    />
                     {p.svg ? (
                       <img
                         src={p.svg}
                         alt=""
-                        className="w-10 h-10"
+                        className="w-6 h-6 flex-shrink-0"
                         onError={(e) => { (e.target as HTMLImageElement).style.display = 'none' }}
                       />
                     ) : (
-                      <span className="text-[28px] leading-none">{p.icon}</span>
+                      <span className="text-[20px] leading-none flex-shrink-0">{p.icon}</span>
                     )}
-                    <div>
-                      <div
-                        className="font-bold"
-                        style={{ fontFamily: 'var(--pk-font-display)', fontSize: 19, color: 'var(--pk-ink)' }}
-                      >
-                        {loc(p.name)}
+                    <div className="min-w-0">
+                      <div style={{ fontSize: 14 }}>
+                        <span className="font-bold">{loc(p.name)}</span>
+                        {' — '}
+                        <span style={{ color: isSelected ? '#cddcf5' : '#666' }}>{loc(p.subLabel)}</span>
                       </div>
                       <div
-                        className="font-mono text-[10px] uppercase mt-0.5"
-                        style={{ letterSpacing: '.14em', color: p.color }}
+                        className="text-[11px] mt-0.5"
+                        style={{ color: isSelected ? '#fff' : '#666' }}
                       >
-                        {loc(p.subLabel)}
+                        {loc(p.interestHint)}
                       </div>
                     </div>
-                  </div>
-                  <div
-                    className="text-xs leading-relaxed"
-                    style={{ color: inkMix(isSelected ? 80 : 65), margin: '12px 0' }}
+                  </button>
+                )
+              })}
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+              {parties.map(p => {
+                const isSelected = selected === p.id
+                const cardStyle: CSSProperties = isSelected
+                  ? {
+                      border: `1px solid ${p.color}`,
+                      background: `linear-gradient(160deg, ${p.color}1f, var(--pk-surface))`,
+                      boxShadow: `0 0 30px -8px ${p.color}80`,
+                      borderRadius: 'var(--pk-radius, 0px)',
+                    }
+                  : {
+                      border: `1px solid ${inkMix(18)}`,
+                      background: 'var(--pk-surface)',
+                      borderRadius: 'var(--pk-radius, 0px)',
+                    }
+                return (
+                  <button
+                    key={p.id}
+                    onClick={() => setSelected(p.id)}
+                    className="pk-surface relative text-start p-5 transition-all duration-150"
+                    style={cardStyle}
+                    aria-pressed={isSelected}
                   >
-                    {loc(p.description)}
-                  </div>
-                  <div
-                    className="pk-rule font-mono text-[11px] pt-2.5"
-                    style={{ borderTop: `1px solid ${inkMix(16)}`, color: inkMix(55) }}
-                  >
-                    {t('party_pick_on_dilemma')}{' '}
-                    <span style={{ color: isSelected ? 'var(--pk-ink)' : inkMix(80) }}>{loc(p.interestHint)}</span>
-                  </div>
-                </button>
-              )
-            })}
-          </div>
+                    {isSelected && (
+                      <span
+                        className="absolute top-3 end-3.5 font-mono text-[9px] uppercase px-2 py-0.5"
+                        style={{ letterSpacing: '.14em', background: p.color, color: 'var(--pk-bg)' }}
+                      >
+                        {t('party_pick_selected')}
+                      </span>
+                    )}
+                    <div className="flex items-center gap-3">
+                      {p.svg ? (
+                        <img
+                          src={p.svg}
+                          alt=""
+                          className="w-10 h-10"
+                          onError={(e) => { (e.target as HTMLImageElement).style.display = 'none' }}
+                        />
+                      ) : (
+                        <span className="text-[28px] leading-none">{p.icon}</span>
+                      )}
+                      <div>
+                        <div
+                          className="font-bold"
+                          style={{ fontFamily: 'var(--pk-font-display)', fontSize: 19, color: 'var(--pk-ink)' }}
+                        >
+                          {loc(p.name)}
+                        </div>
+                        <div
+                          className="font-mono text-[10px] uppercase mt-0.5"
+                          style={{ letterSpacing: '.14em', color: p.color }}
+                        >
+                          {loc(p.subLabel)}
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      className="text-xs leading-relaxed"
+                      style={{ color: inkMix(isSelected ? 80 : 65), margin: '12px 0' }}
+                    >
+                      {loc(p.description)}
+                    </div>
+                    <div
+                      className="pk-rule font-mono text-[11px] pt-2.5"
+                      style={{ borderTop: `1px solid ${inkMix(16)}`, color: inkMix(55) }}
+                    >
+                      {t('party_pick_on_dilemma')}{' '}
+                      <span style={{ color: isSelected ? 'var(--pk-ink)' : inkMix(80) }}>{loc(p.interestHint)}</span>
+                    </div>
+                  </button>
+                )
+              })}
+            </div>
+          )}
 
           {/* Footer: note + Represent CTA */}
           <div
