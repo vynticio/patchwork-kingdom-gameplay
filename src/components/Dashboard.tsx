@@ -10,6 +10,7 @@ import { eraThemeVars, eraMediumClass, ERA_THEMES } from '../data/eraThemes'
 import { useMediumChromeInfo } from '../hooks/useMediumChromeInfo'
 import type { EraId } from '../data/gameData'
 import { toRoman } from '../utils/roman'
+import type { DocketEntry } from '../engine/selectors'
 
 /** Section header in the era's accent, prototype "◈ SECTION" treatment. */
 function SectionHeading({ children }: { children: React.ReactNode }) {
@@ -19,6 +20,76 @@ function SectionHeading({ children }: { children: React.ReactNode }) {
       style={{ letterSpacing: '.28em', color: 'var(--pk-accent2, var(--pk-accent))' }}
     >
       ◈ {children}
+    </div>
+  )
+}
+
+/**
+ * A single Case Docket entry card — file-number badge, NEXT UP / SEALED / ON
+ * RECORD status chip, and topic title. Shared verbatim between the desktop
+ * (wrapped in `<DesktopFieldset>`) and non-desktop (wrapped in
+ * `<SectionHeading>` + plain grid) branches — only the outer wrapper differs.
+ */
+function DocketCard({
+  entry,
+  i,
+  t,
+  loc,
+}: {
+  entry: DocketEntry
+  i: number
+  t: ReturnType<typeof useGame>['t']
+  loc: ReturnType<typeof useGame>['loc']
+}) {
+  const isNext = entry.status === 'next'
+  const isSealed = entry.status === 'sealed'
+  return (
+    <div
+      className="pk-surface border px-3.5 py-3"
+      style={{
+        borderRadius: 'var(--pk-radius, 0px)',
+        borderColor: isNext ? 'var(--pk-accent)' : 'var(--pk-ink)',
+        borderStyle: isSealed ? 'dashed' : 'solid',
+        background: 'var(--pk-surface)',
+        opacity: isSealed ? 0.6 : 1,
+        boxShadow: isNext ? '0 0 18px 0 color-mix(in srgb, var(--pk-accent) 35%, transparent)' : undefined,
+      }}
+    >
+      <div className="flex items-center justify-between gap-2">
+        <span
+          className="font-mono text-[10px]"
+          style={{ letterSpacing: '.18em', color: isNext ? 'var(--pk-accent)' : 'var(--pk-accent2, var(--pk-accent))' }}
+        >
+          {t('docket_file_no', { n: i + 1, year: entry.year })}
+        </span>
+        {isNext && (
+          <span
+            className="font-mono text-[9px] px-1.5 py-0.5"
+            style={{ background: 'var(--pk-accent)', color: 'var(--pk-bg)' }}
+          >
+            {t('docket_next_up')}
+          </span>
+        )}
+        {isSealed && (
+          <span className="font-mono text-[9px]" style={{ color: 'var(--pk-ink)', opacity: 0.55 }}>
+            {t('docket_sealed')}
+          </span>
+        )}
+        {entry.status === 'on_record' && (
+          <span
+            className="font-mono text-[9px] px-1.5 py-0.5 text-white"
+            style={{ background: '#1b6b3a' }}
+          >
+            {t('docket_on_record')}
+          </span>
+        )}
+      </div>
+      <div
+        className="font-bold mt-1.5 leading-snug"
+        style={{ fontFamily: 'var(--pk-font-display)', fontSize: 15, color: 'var(--pk-ink)' }}
+      >
+        {loc(entry.topic)}
+      </div>
     </div>
   )
 }
@@ -82,6 +153,15 @@ export function Dashboard() {
     borderRadius: 'var(--pk-radius, 0px)',
   }
 
+  // Case-status stat text (label + "N patches on record" value) — identical between
+  // the desktop and non-desktop header branches; only the wrapping box's border/
+  // background styling differs (90s-OS bevel vs. accent-border card), so only the
+  // text content is shared here rather than the whole stat-chip markup.
+  const casePatchStatusText =
+    state.activePatchIds.length === 0
+      ? t('dashboard_gathering')
+      : `${state.activePatchIds.length} ${t(state.activePatchIds.length === 1 ? 'dashboard_patch_one' : 'dashboard_patch_many')}`
+
   return (
     <Layout>
       <div
@@ -110,6 +190,9 @@ export function Dashboard() {
               DilemmaModal) — unified here, no content-shape reason for a smaller value. */}
           <div className={`relative px-4 ${isFramelessMedium ? 'pt-14' : 'pt-0'} pb-14 sm:px-6`}>
             {/* ── Screen header: eyebrow + era headline + case status ─────────── */}
+            {/* Case Docket "Indicators, {year}: ..." line (life exp./NHE/uninsured) is
+                deferred — requires new fields on Era/EraDashboard not yet in the type
+                (see plan Task 4). */}
             {isDesktop ? (
               <div className="flex flex-wrap items-end justify-between gap-3 mb-5">
                 <div>
@@ -147,9 +230,7 @@ export function Dashboard() {
                     {t('dash_case_status')}
                   </div>
                   <div className="mt-0.5" style={{ fontFamily: 'var(--pk-font-display)', fontSize: 15, color: '#000' }}>
-                    {state.activePatchIds.length === 0
-                      ? t('dashboard_gathering')
-                      : `${state.activePatchIds.length} ${t(state.activePatchIds.length === 1 ? 'dashboard_patch_one' : 'dashboard_patch_many')}`}
+                    {casePatchStatusText}
                   </div>
                 </div>
               </div>
@@ -197,9 +278,7 @@ export function Dashboard() {
                     className="mt-0.5"
                     style={{ fontFamily: 'var(--pk-font-display)', fontSize: 15, color: 'var(--pk-ink)' }}
                   >
-                    {state.activePatchIds.length === 0
-                      ? t('dashboard_gathering')
-                      : `${state.activePatchIds.length} ${t(state.activePatchIds.length === 1 ? 'dashboard_patch_one' : 'dashboard_patch_many')}`}
+                    {casePatchStatusText}
                   </div>
                 </div>
               </div>
@@ -261,118 +340,16 @@ export function Dashboard() {
                 {isDesktop ? (
                   <DesktopFieldset legend={`${t('desktop_dash_legend_docket')} — ${eraDocket.length}`}>
                     <div className="grid gap-2.5 sm:grid-cols-2 xl:grid-cols-3 mt-1">
-                      {eraDocket.map((entry, i) => {
-                        const isNext = entry.status === 'next'
-                        const isSealed = entry.status === 'sealed'
-                        return (
-                          <div
-                            key={entry.key}
-                            className="pk-surface border px-3.5 py-3"
-                            style={{
-                              borderRadius: 'var(--pk-radius, 0px)',
-                              borderColor: isNext ? 'var(--pk-accent)' : 'var(--pk-ink)',
-                              borderStyle: isSealed ? 'dashed' : 'solid',
-                              background: 'var(--pk-surface)',
-                              opacity: isSealed ? 0.6 : 1,
-                              boxShadow: isNext ? '0 0 18px 0 color-mix(in srgb, var(--pk-accent) 35%, transparent)' : undefined,
-                            }}
-                          >
-                            <div className="flex items-center justify-between gap-2">
-                              <span
-                                className="font-mono text-[10px]"
-                                style={{ letterSpacing: '.18em', color: isNext ? 'var(--pk-accent)' : 'var(--pk-accent2, var(--pk-accent))' }}
-                              >
-                                {t('docket_file_no', { n: i + 1, year: entry.year })}
-                              </span>
-                              {isNext && (
-                                <span
-                                  className="font-mono text-[9px] px-1.5 py-0.5"
-                                  style={{ background: 'var(--pk-accent)', color: 'var(--pk-bg)' }}
-                                >
-                                  {t('docket_next_up')}
-                                </span>
-                              )}
-                              {isSealed && (
-                                <span className="font-mono text-[9px]" style={{ color: 'var(--pk-ink)', opacity: 0.55 }}>
-                                  {t('docket_sealed')}
-                                </span>
-                              )}
-                              {entry.status === 'on_record' && (
-                                <span
-                                  className="font-mono text-[9px] px-1.5 py-0.5 text-white"
-                                  style={{ background: '#1b6b3a' }}
-                                >
-                                  {t('docket_on_record')}
-                                </span>
-                              )}
-                            </div>
-                            <div
-                              className="font-bold mt-1.5 leading-snug"
-                              style={{ fontFamily: 'var(--pk-font-display)', fontSize: 15, color: 'var(--pk-ink)' }}
-                            >
-                              {loc(entry.topic)}
-                            </div>
-                          </div>
-                        )
-                      })}
+                      {eraDocket.map((entry, i) => (
+                        <DocketCard key={entry.key} entry={entry} i={i} t={t} loc={loc} />
+                      ))}
                     </div>
                   </DesktopFieldset>
                 ) : (
                 <div className="grid gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
-                  {eraDocket.map((entry, i) => {
-                    const isNext = entry.status === 'next'
-                    const isSealed = entry.status === 'sealed'
-                    return (
-                      <div
-                        key={entry.key}
-                        className="pk-surface border px-3.5 py-3"
-                        style={{
-                          borderRadius: 'var(--pk-radius, 0px)',
-                          borderColor: isNext ? 'var(--pk-accent)' : 'var(--pk-ink)',
-                          borderStyle: isSealed ? 'dashed' : 'solid',
-                          background: 'var(--pk-surface)',
-                          opacity: isSealed ? 0.6 : 1,
-                          boxShadow: isNext ? '0 0 18px 0 color-mix(in srgb, var(--pk-accent) 35%, transparent)' : undefined,
-                        }}
-                      >
-                        <div className="flex items-center justify-between gap-2">
-                          <span
-                            className="font-mono text-[10px]"
-                            style={{ letterSpacing: '.18em', color: isNext ? 'var(--pk-accent)' : 'var(--pk-accent2, var(--pk-accent))' }}
-                          >
-                            {t('docket_file_no', { n: i + 1, year: entry.year })}
-                          </span>
-                          {isNext && (
-                            <span
-                              className="font-mono text-[9px] px-1.5 py-0.5"
-                              style={{ background: 'var(--pk-accent)', color: 'var(--pk-bg)' }}
-                            >
-                              {t('docket_next_up')}
-                            </span>
-                          )}
-                          {isSealed && (
-                            <span className="font-mono text-[9px]" style={{ color: 'var(--pk-ink)', opacity: 0.55 }}>
-                              {t('docket_sealed')}
-                            </span>
-                          )}
-                          {entry.status === 'on_record' && (
-                            <span
-                              className="font-mono text-[9px] px-1.5 py-0.5 text-white"
-                              style={{ background: '#1b6b3a' }}
-                            >
-                              {t('docket_on_record')}
-                            </span>
-                          )}
-                        </div>
-                        <div
-                          className="font-bold mt-1.5 leading-snug"
-                          style={{ fontFamily: 'var(--pk-font-display)', fontSize: 15, color: 'var(--pk-ink)' }}
-                        >
-                          {loc(entry.topic)}
-                        </div>
-                      </div>
-                    )
-                  })}
+                  {eraDocket.map((entry, i) => (
+                    <DocketCard key={entry.key} entry={entry} i={i} t={t} loc={loc} />
+                  ))}
                 </div>
                 )}
               </div>
