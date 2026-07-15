@@ -55,27 +55,74 @@ export function PartyPick() {
         style={{ backgroundColor: 'rgba(6, 4, 2, 0.96)', backdropFilter: 'blur(2px)' }}
       >
         <FilmGrain />
-        <div className="relative min-h-full flex flex-col items-center justify-center px-4 py-8">
-          <div
-            className="font-mono text-[11px] uppercase mb-4"
-            style={{ letterSpacing: '.42em', color: '#c9a45f' }}
-          >
-            {t('pass_device_to')}
+        {isDesktop ? (
+          <div className="relative min-h-full flex flex-col items-center justify-center px-4 py-8">
+            <div
+              className="w-full font-mono"
+              style={{ maxWidth: 440, background: '#c3c3c3', borderWidth: 2, borderStyle: 'solid', borderColor: '#dfdfdf #404040 #404040 #dfdfdf' }}
+            >
+              <div
+                className="flex items-center px-2 text-[12px]"
+                style={{ height: 26, background: 'linear-gradient(90deg,#000080,#1084d0)', color: '#fff' }}
+              >
+                Patchwork Kingdom — Pass The Device
+              </div>
+              <div className="flex flex-col items-center px-6 py-8">
+                <div className="text-[11px] uppercase mb-3" style={{ letterSpacing: '.2em', color: '#404040' }}>
+                  {t('pass_device_to')}
+                </div>
+                <div
+                  className="mb-6 flex items-center gap-2"
+                  style={{ fontSize: 22, fontWeight: 700, color: '#000' }}
+                >
+                  <span
+                    aria-hidden="true"
+                    className="inline-block w-[10px] h-[10px] rounded-full"
+                    style={{ background: currentVoter.color }}
+                  />
+                  {currentVoter.name}
+                </div>
+                <button
+                  onClick={() => dispatch({ type: 'PASS_CONFIRMED' })}
+                  className="font-mono font-bold text-[13px] px-8 py-2.5"
+                  style={{
+                    background: '#c3c3c3',
+                    color: '#000',
+                    borderWidth: 2,
+                    borderStyle: 'solid',
+                    borderColor: '#fff #404040 #404040 #fff',
+                    borderInlineStartColor: currentVoter.color,
+                    borderInlineStartWidth: 4,
+                  }}
+                >
+                  {t('pass_ready')}
+                </button>
+              </div>
+            </div>
           </div>
-          <div
-            className="mb-8 animate-pk-up"
-            style={{ fontFamily: '"Playfair Display", serif', fontWeight: 800, fontSize: 'clamp(30px, 7vw, 46px)', color: currentVoter.color, textShadow: `0 0 34px ${currentVoter.color}55` }}
-          >
-            {currentVoter.name}
+        ) : (
+          <div className="relative min-h-full flex flex-col items-center justify-center px-4 py-8">
+            <div
+              className="font-mono text-[11px] uppercase mb-4"
+              style={{ letterSpacing: '.42em', color: '#c9a45f' }}
+            >
+              {t('pass_device_to')}
+            </div>
+            <div
+              className="mb-8 animate-pk-up"
+              style={{ fontFamily: '"Playfair Display", serif', fontWeight: 800, fontSize: 'clamp(30px, 7vw, 46px)', color: currentVoter.color, textShadow: `0 0 34px ${currentVoter.color}55` }}
+            >
+              {currentVoter.name}
+            </div>
+            <button
+              onClick={() => dispatch({ type: 'PASS_CONFIRMED' })}
+              className="font-mono font-bold text-[13px] uppercase px-9 py-3.5"
+              style={{ background: '#f0b23c', color: '#1a1206', letterSpacing: '.22em' }}
+            >
+              {t('pass_ready')}
+            </button>
           </div>
-          <button
-            onClick={() => dispatch({ type: 'PASS_CONFIRMED' })}
-            className="font-mono font-bold text-[13px] uppercase px-9 py-3.5"
-            style={{ background: '#f0b23c', color: '#1a1206', letterSpacing: '.22em' }}
-          >
-            {t('pass_ready')}
-          </button>
-        </div>
+        )}
       </div>
     )
   }
@@ -349,30 +396,77 @@ export function PartyPick() {
             </div>
           )}
 
-          {/* Footer: note + Represent CTA */}
-          <div
-            className="pk-rule flex flex-wrap items-center gap-4 pt-4"
-            style={{ borderTop: `1px solid ${inkMix(16)}` }}
-          >
-            <span className="text-[11px]" style={{ color: inkMix(55) }}>
-              {t('party_pick_footer_note', { year: currentDilemma.year })}
-            </span>
-            <button
-              onClick={() => selected && dispatch({ type: 'SELECT_PARTY_FOR_DILEMMA', playerId: currentVoter.id, partyId: selected })}
-              disabled={!selected}
-              className="pk-btn-primary ms-auto font-mono font-bold text-[13px] uppercase px-8 py-3.5 disabled:opacity-30 transition-opacity"
-              style={{
-                background: 'var(--pk-accent)',
-                color: 'var(--pk-bg)',
-                letterSpacing: '.22em',
-                borderRadius: 'var(--pk-radius, 0px)',
-              }}
+          {/* Info strip (desktop only) — carries the context that party_pick_footer_note
+              gives on other mediums, since the desktop footer drops that text span. */}
+          {isDesktop && (
+            <div
+              className="mb-6 text-[12px]"
+              style={{ background: '#ffffe1', border: '1px solid #808080', padding: '9px 12px', color: '#404040' }}
             >
-              {selectedParty
-                ? t('party_pick_represent', { party: loc(selectedParty.name) })
-                : t('party_pick_confirm')}
-            </button>
-          </div>
+              {t('desktop_party_info', { year: currentDilemma.year })}
+            </div>
+          )}
+
+          {/* Footer: note + Represent CTA (non-desktop) / Back + Next (desktop) */}
+          {isDesktop ? (
+            <div className="pk-rule flex items-center gap-3 pt-4" style={{ borderTop: `1px solid ${inkMix(16)}` }}>
+              <button
+                disabled
+                className="font-mono font-bold text-[13px] px-6 py-2.5"
+                style={{
+                  background: '#c3c3c3',
+                  color: '#000',
+                  borderWidth: 2,
+                  borderStyle: 'solid',
+                  borderColor: '#fff #404040 #404040 #fff',
+                  opacity: 0.4,
+                  cursor: 'not-allowed',
+                }}
+              >
+                {t('desktop_back')}
+              </button>
+              <button
+                onClick={() => selected && dispatch({ type: 'SELECT_PARTY_FOR_DILEMMA', playerId: currentVoter.id, partyId: selected })}
+                disabled={!selected}
+                className="ms-auto font-mono font-bold text-[13px] px-6 py-2.5 disabled:opacity-40 disabled:cursor-not-allowed transition-opacity"
+                style={{
+                  background: '#c3c3c3',
+                  color: '#000',
+                  borderWidth: 2,
+                  borderStyle: 'solid',
+                  borderColor: '#fff #404040 #404040 #fff',
+                }}
+              >
+                {selectedParty
+                  ? t('desktop_party_next', { party: loc(selectedParty.name) })
+                  : t('desktop_party_next_empty')}
+              </button>
+            </div>
+          ) : (
+            <div
+              className="pk-rule flex flex-wrap items-center gap-4 pt-4"
+              style={{ borderTop: `1px solid ${inkMix(16)}` }}
+            >
+              <span className="text-[11px]" style={{ color: inkMix(55) }}>
+                {t('party_pick_footer_note', { year: currentDilemma.year })}
+              </span>
+              <button
+                onClick={() => selected && dispatch({ type: 'SELECT_PARTY_FOR_DILEMMA', playerId: currentVoter.id, partyId: selected })}
+                disabled={!selected}
+                className="pk-btn-primary ms-auto font-mono font-bold text-[13px] uppercase px-8 py-3.5 disabled:opacity-30 transition-opacity"
+                style={{
+                  background: 'var(--pk-accent)',
+                  color: 'var(--pk-bg)',
+                  letterSpacing: '.22em',
+                  borderRadius: 'var(--pk-radius, 0px)',
+                }}
+              >
+                {selectedParty
+                  ? t('party_pick_represent', { party: loc(selectedParty.name) })
+                  : t('party_pick_confirm')}
+              </button>
+            </div>
+          )}
         </div>
         </MediumChrome>
       </ReelFrame>
