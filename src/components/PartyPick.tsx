@@ -412,13 +412,8 @@ export function PartyPick() {
             <div className="pk-rule flex items-center gap-3 pt-4" style={{ borderTop: `1px solid ${inkMix(16)}` }}>
               <button
                 disabled
-                className="font-mono font-bold text-[13px] px-6 py-2.5"
+                className="pk-btn-primary font-mono font-bold text-[13px] px-6 py-2.5"
                 style={{
-                  background: '#c3c3c3',
-                  color: '#000',
-                  borderWidth: 2,
-                  borderStyle: 'solid',
-                  borderColor: '#fff #404040 #404040 #fff',
                   opacity: 0.4,
                   cursor: 'not-allowed',
                 }}
@@ -428,14 +423,7 @@ export function PartyPick() {
               <button
                 onClick={() => selected && dispatch({ type: 'SELECT_PARTY_FOR_DILEMMA', playerId: currentVoter.id, partyId: selected })}
                 disabled={!selected}
-                className="ms-auto font-mono font-bold text-[13px] px-6 py-2.5 disabled:opacity-40 disabled:cursor-not-allowed transition-opacity"
-                style={{
-                  background: '#c3c3c3',
-                  color: '#000',
-                  borderWidth: 2,
-                  borderStyle: 'solid',
-                  borderColor: '#fff #404040 #404040 #fff',
-                }}
+                className="pk-btn-primary ms-auto font-mono font-bold text-[13px] px-6 py-2.5 disabled:opacity-40 disabled:cursor-not-allowed transition-opacity"
               >
                 {selectedParty
                   ? t('desktop_party_next', { party: loc(selectedParty.name) })
