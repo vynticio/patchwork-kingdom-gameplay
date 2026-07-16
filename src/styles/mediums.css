@@ -225,6 +225,13 @@
 .pk-m-newsprint .pk-surface-sheet { box-shadow:none !important; }
 .pk-m-newsprint .pk-section-head { border-bottom-width:3px !important; border-bottom-style:double !important; border-bottom-color:#221c12 !important; padding-bottom:4px; color:#a3202c !important; }
 .pk-m-newsprint img { filter: grayscale(1) contrast(1.15) brightness(1.02) !important; }
+/* pk-btn-primary red plate (mock e1-party :1107, e1-dil :1135): every
+   pk-btn-primary call site sets background/color inline (var(--pk-accent)/
+   var(--pk-bg)), so both need `!important` to skin the CTA red here. Screens
+   that want a non-red CTA on this medium (rec's ink File-The-Story button,
+   ver's outline Close-File button) render WITHOUT the pk-btn-primary class.
+   Radius is already 0 for this era, so no radius override needed. */
+.pk-m-newsprint .pk-btn-primary { background:#a3202c !important; color:#f4ecd8 !important; }
 
 /* III · New Deal — stamped federal form inner surfaces. Audited the same six
    screens plus WidgetCard/MetricPanelWithPatches (same grep as the newsprint

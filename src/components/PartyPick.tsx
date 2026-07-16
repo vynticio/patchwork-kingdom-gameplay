@@ -340,7 +340,16 @@ export function PartyPick() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
               {parties.map(p => {
                 const isSelected = selected === p.id
-                const cardStyle: CSSProperties = isSelected
+                // On newsprint the .pk-m-newsprint .pk-surface !important rules own
+                // background + border, so selection can't ride inline border/bg here.
+                // Express it via outline (uncontested) + a child red-tint overlay
+                // below; the ink card border comes from CSS. Design Decision 11:
+                // selected = accent-red, party colour stays on the icon/sub-label.
+                const cardStyle: CSSProperties = isNewsprint
+                  ? isSelected
+                    ? { outline: '2.5px solid #a3202c', outlineOffset: '-2px' }
+                    : {}
+                  : isSelected
                   ? {
                       border: `1px solid ${p.color}`,
                       background: `linear-gradient(160deg, ${p.color}1f, var(--pk-surface))`,
@@ -360,10 +369,23 @@ export function PartyPick() {
                     style={cardStyle}
                     aria-pressed={isSelected}
                   >
+                    {/* Newsprint 5% red tint (mock :1103) — a child overlay so it
+                        doesn't fight the !important pk-surface background rule. */}
+                    {isNewsprint && isSelected && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-0 pointer-events-none"
+                        style={{ background: 'rgba(163,32,44,.05)' }}
+                      />
+                    )}
                     {isSelected && (
                       <span
                         className="absolute top-3 end-3.5 font-mono text-[9px] uppercase px-2 py-0.5"
-                        style={{ letterSpacing: '.14em', background: p.color, color: 'var(--pk-bg)' }}
+                        style={{
+                          letterSpacing: '.14em',
+                          background: isNewsprint ? '#a3202c' : p.color,
+                          color: isNewsprint ? '#f2e9d3' : 'var(--pk-bg)',
+                        }}
                       >
                         {t('party_pick_selected')}
                       </span>
@@ -402,10 +424,17 @@ export function PartyPick() {
                     </div>
                     <div
                       className="pk-rule font-mono text-[11px] pt-2.5"
-                      style={{ borderTop: `1px solid ${inkMix(16)}`, color: inkMix(55) }}
+                      style={{ borderTop: `1px solid ${inkMix(16)}`, color: isNewsprint ? '#a3202c' : inkMix(55) }}
                     >
                       {t('party_pick_on_dilemma')}{' '}
-                      <span style={{ color: isSelected ? 'var(--pk-ink)' : inkMix(80) }}>{loc(p.interestHint)}</span>
+                      <span
+                        style={{
+                          color: isNewsprint ? 'var(--pk-ink)' : isSelected ? 'var(--pk-ink)' : inkMix(80),
+                          fontWeight: isNewsprint ? 700 : undefined,
+                        }}
+                      >
+                        {loc(p.interestHint)}
+                      </span>
                     </div>
                   </button>
                 )
@@ -453,18 +482,25 @@ export function PartyPick() {
               style={{ borderTop: `1px solid ${inkMix(16)}` }}
             >
               <span className="text-[11px]" style={{ color: inkMix(55) }}>
-                {t('party_pick_footer_note', { year: currentDilemma.year })}
+                {isNewsprint
+                  ? t('newsprint_party_footer', { year: currentDilemma.year })
+                  : t('party_pick_footer_note', { year: currentDilemma.year })}
               </span>
               <button
                 onClick={() => selected && dispatch({ type: 'SELECT_PARTY_FOR_DILEMMA', playerId: currentVoter.id, partyId: selected })}
                 disabled={!selected}
                 className="pk-btn-primary ms-auto font-mono font-bold text-[13px] uppercase px-8 py-3.5 disabled:opacity-30 transition-opacity"
-                style={{
-                  background: 'var(--pk-accent)',
-                  color: 'var(--pk-bg)',
-                  letterSpacing: '.22em',
-                  borderRadius: 'var(--pk-radius, 0px)',
-                }}
+                // On newsprint the red-plate background/colour come from the
+                // .pk-m-newsprint .pk-btn-primary rule in mediums.css — setting
+                // them inline here would be dead code against its !important.
+                style={isNewsprint
+                  ? { letterSpacing: '.22em', borderRadius: 'var(--pk-radius, 0px)' }
+                  : {
+                      background: 'var(--pk-accent)',
+                      color: 'var(--pk-bg)',
+                      letterSpacing: '.22em',
+                      borderRadius: 'var(--pk-radius, 0px)',
+                    }}
               >
                 {selectedParty
                   ? t('party_pick_represent', { party: loc(selectedParty.name) })
