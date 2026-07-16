@@ -257,6 +257,8 @@ Two shared desktop-only primitives live in `src/components/cinematic/mediums/`: 
 
 4. **`PartyPick.tsx`, `PartyVote.tsx`, `PartyDeduction.tsx`, and `DilemmaModal.tsx` render with no `<Layout>` ancestor** — unlike `Dashboard.tsx`/`ScoreBoard.tsx`/`GameOver.tsx`, which self-wrap in `<Layout>`. This means `useMediumChromeInfo`'s framed-medium `rootHeightClass` (`flex-1 min-h-0 flex flex-col`, which assumes an ambient bounded flex parent from `Layout`'s `<main>`) collapses to 0 height without one — for **every** framed medium (desktop/newsprint/federal/greenbar), not just desktop. All four files use the shared `useStandaloneScreenHeight(eraId)` hook (`src/hooks/useStandaloneScreenHeight.ts`), which wraps `useMediumChromeInfo` and overrides `rootHeightClass` to `h-[100dvh] flex flex-col overflow-hidden` for any framed medium — consolidating what used to be four independently duplicated, desktop-only stopgaps into one shared stopgap that covers all four framed mediums. This is still a stopgap (not a systemic fix wrapping these screens in `<Layout>`, or reworking the hook to not assume an ambient parent), but the invisible-screen bug itself is now fully mitigated across every medium.
 
+5. **Wedged HMR after subagent edits** — when multiple agents edit files mid-run, Vite's HMR state can wedge: screenshots come back blank or the DOM shows 0 rendered elements despite correct code. **Before diagnosing any rendering bug, restart the preview server** (stop/start via the preview tools) and re-verify with a screenshot plus DOM inspection. Only investigate the code if the symptom survives a server restart.
+
 ---
 
 ## Adding a New Era
