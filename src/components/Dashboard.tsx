@@ -139,6 +139,63 @@ function DesktopMetricTiles({
   )
 }
 
+/**
+ * Newsprint section label — bare `pk-section-head` so `mediums.css` supplies the
+ * red ink + 3px double underline (do NOT set color/border inline here — the
+ * `.pk-m-newsprint .pk-section-head` !important rules own those). The mock uses a
+ * `◆` / `✦` glyph prefix instead of the frameless `◈`.
+ */
+function NewsprintSectionHead({ glyph = '◆', children }: { glyph?: string; children: React.ReactNode }) {
+  return (
+    <div className="pk-section-head font-mono text-[11px] uppercase mt-4 mb-2" style={{ letterSpacing: '.16em' }}>
+      {glyph} {children}
+    </div>
+  )
+}
+
+/**
+ * Newsprint founder-metric tiles (handoff e1-dash, :1009–1013) — the broadsheet
+ * sibling of `DesktopMetricTiles`. Plain divs (NOT `pk-surface`) so the inline
+ * ink border / cream track survive — a `pk-surface` element here would be forced
+ * transparent + get a competing border by `.pk-m-newsprint .pk-surface`. Metric
+ * colour drives the label + bar fill only (data legend, Design Decision 6); the
+ * Playfair figure stays ink, `/100` muted, per the mock.
+ */
+function NewsprintMetricTiles({
+  macroMetrics,
+  loc,
+}: {
+  macroMetrics: Record<string, number>
+  loc: ReturnType<typeof useGame>['loc']
+}) {
+  const founders = listMetrics().filter(m => m.founder)
+  return (
+    <div className="grid grid-cols-2 gap-2.5">
+      {founders.map(metric => {
+        const value = macroMetrics[metric.id] ?? 0
+        const clamped = Math.max(0, Math.min(100, value))
+        return (
+          <div key={metric.id} style={{ border: '1px solid #221c12', padding: '9px 11px' }}>
+            <div
+              className="font-mono uppercase truncate"
+              style={{ fontSize: 9, letterSpacing: '.1em', color: metric.color }}
+            >
+              {loc(metric.label)}
+            </div>
+            <div style={{ fontFamily: `'Playfair Display', serif`, fontWeight: 800, fontSize: 30, lineHeight: 1.15, color: '#221c12' }}>
+              {Math.round(value)}
+              <span style={{ fontSize: 12, color: '#8a7d63' }}>/100</span>
+            </div>
+            <div style={{ height: 3, background: '#c9bf9f', marginTop: 4 }}>
+              <span style={{ display: 'block', height: '100%', width: `${clamped}%`, background: metric.color }} />
+            </div>
+          </div>
+        )
+      })}
+    </div>
+  )
+}
+
 export function Dashboard() {
   const { state, currentDilemma, dispatch, t, loc, viewingEra, eraDocket, orgEntityGraph } = useGame()
   const { dashboardWidgets } = state
@@ -177,12 +234,19 @@ export function Dashboard() {
   // On desktop, the GDP-spending chart widget is pulled out of the generic masonry
   // into its own fieldset (see below) — it must not also render in `otherWidgets`.
   const gdpSpendWidget = dashboardWidgets.find(w => w.type === 'stat_chart' && w.chartData?.chartId === 'CHART_HEALTH_SPEND_GDP')
+  // On newsprint the life-expectancy chart is pulled out of the masonry into the
+  // broadsheet's left-column chart panel (handoff e1-dash, :1015–1026). Only present
+  // once a catalyst has surfaced it; the panel omits itself when absent.
+  const lifeExpWidget = dashboardWidgets.find(w => w.type === 'stat_chart' && w.chartData?.chartId === 'CHART_LIFE_EXP')
   // catalyst_card widgets surface as violet signal cards on the Case Board (opened
   // from the 📌 tab in the bottom bar) — not in this grid.
   const otherWidgets = dashboardWidgets.filter(w => {
     if (w.type === 'metric_panel' || w.type === 'patch_card' || w.type === 'catalyst_card' || w.type === 'entity_graph') return false
     if (w.type === 'org_card' && w.orgData && graphNodeIds.has(`org_${w.orgData.entityId}`)) return false
     if (isDesktop && gdpSpendWidget && w.id === gdpSpendWidget.id) return false
+    // Newsprint pulls the life-exp chart, entity graph, and trajectory into
+    // dedicated broadsheet panels; the entity graph is already excluded above.
+    if (isNewsprint && lifeExpWidget && w.id === lifeExpWidget.id) return false
     return true
   })
 
@@ -197,6 +261,22 @@ export function Dashboard() {
     if (nums.length === 1) return nums[0]
     const avg = Math.round((Number(nums[0]) + Number(nums[nums.length - 1])) / 2)
     return String(avg)
+  })()
+
+  // Newsprint indicators strip (handoff e1-dash, :1027–1031) — derived from the
+  // era's demographics only (Design Decision 12: no invented figures). Each LS
+  // carries its unit inline ("50.0 years", "95 per 1,000 live births"); we lift
+  // the leading numeral as the Playfair figure and pair it with a static unit
+  // descriptor label. The third mock tile ("med schools") has no demographics
+  // field, so it is omitted rather than fabricated; the grid sizes to the count.
+  const newsprintIndicators = (() => {
+    const demo = viewingEra.era_dashboard?.demographics
+    if (!demo) return [] as { value: string; label: string }[]
+    const leadNum = (s: string) => s.match(/[\d.,]+/)?.[0] ?? s
+    const out: { value: string; label: string }[] = []
+    if (demo.life_expectancy_us) out.push({ value: leadNum(loc(demo.life_expectancy_us)), label: t('newsprint_dash_ind_life_exp') })
+    if (demo.infant_mortality_rate) out.push({ value: leadNum(loc(demo.infant_mortality_rate)), label: t('newsprint_dash_ind_infant') })
+    return out
   })()
 
   const primaryBtnStyle: CSSProperties = {
@@ -459,7 +539,58 @@ export function Dashboard() {
                 <div className="flex flex-col lg:flex-row">
                   {/* Left column — the lead story. */}
                   <div className="lg:flex-[1.5] lg:pe-5 lg:border-e lg:border-[#b7ad93]">
-                    {/* Task 3: headline, Live Figures tiles, chart panel, indicators */}
+                    {/* Lead headline — era-scoped state description, no dilemma
+                        outcome leaked (Design Decision 2). */}
+                    <div
+                      style={{
+                        fontFamily: `'Playfair Display', serif`,
+                        fontWeight: 800,
+                        fontSize: 'clamp(22px, 3vw, 30px)',
+                        lineHeight: 1.05,
+                        borderBottom: '1px solid #221c12',
+                        paddingBottom: 8,
+                        color: '#221c12',
+                      }}
+                    >
+                      {t('newsprint_dash_headline')}
+                    </div>
+
+                    {/* Live Figures — founder-metric tiles. */}
+                    {metricWidget && (
+                      <>
+                        <NewsprintSectionHead>{t('newsprint_dash_live_figures')}</NewsprintSectionHead>
+                        <NewsprintMetricTiles macroMetrics={state.macroMetrics} loc={loc} />
+                      </>
+                    )}
+
+                    {/* Chart panel — life expectancy, if a catalyst has surfaced it. */}
+                    {lifeExpWidget && (
+                      <>
+                        <NewsprintSectionHead>{t('newsprint_dash_chart_label')}</NewsprintSectionHead>
+                        <div style={{ border: '1px solid #221c12', background: 'rgba(255,255,255,.18)', padding: '12px 14px' }}>
+                          <WidgetCard widget={lifeExpWidget} fullWidth />
+                        </div>
+                      </>
+                    )}
+
+                    {/* Indicators strip — big demographics figures. */}
+                    {newsprintIndicators.length > 0 && (
+                      <div
+                        className="grid gap-3 mt-3.5"
+                        style={{ gridTemplateColumns: `repeat(${newsprintIndicators.length}, minmax(0, 1fr))` }}
+                      >
+                        {newsprintIndicators.map(ind => (
+                          <div key={ind.label} style={{ borderTop: '2px solid #221c12', paddingTop: 5 }}>
+                            <div style={{ fontFamily: `'Playfair Display', serif`, fontWeight: 800, fontSize: 24, color: '#221c12' }}>
+                              {ind.value}
+                            </div>
+                            <div className="uppercase" style={{ fontSize: 9, color: '#5c5344', lineHeight: 1.35, letterSpacing: '.04em' }}>
+                              {ind.label}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
                   </div>
                   {/* Right column — the edition rail. */}
                   <div className="lg:w-[320px] lg:flex-none lg:ps-5 mt-6 lg:mt-0">

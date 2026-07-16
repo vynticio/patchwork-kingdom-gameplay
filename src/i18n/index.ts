@@ -455,6 +455,11 @@ const translations = {
     // Newsprint medium (Progressive) dashboard chrome
     newsprint_dash_volume: 'Vol. II — {era}',
     newsprint_dash_report: 'Situation Report · {year}',
+    newsprint_dash_headline: 'Reform Surges, Yet No National Insurance Stands',
+    newsprint_dash_live_figures: 'National Health System — Live Figures',
+    newsprint_dash_chart_label: 'US Life Expectancy — The Slow Climb',
+    newsprint_dash_ind_life_exp: 'LIFE EXPECTANCY · years (US)',
+    newsprint_dash_ind_infant: 'INFANT MORTALITY · per 1,000',
 
     // Desktop medium (Managed Care) scoreboard chrome
     desktop_ver_title: 'Case File Properties — {era}',
@@ -917,6 +922,11 @@ const translations = {
     // Newsprint medium (Progressive) dashboard chrome
     newsprint_dash_volume: 'כרך ב׳ — {era}',
     newsprint_dash_report: 'דוח מצב · {year}',
+    newsprint_dash_headline: 'הרפורמה גואה — אך ביטוח בריאות לאומי אין',
+    newsprint_dash_live_figures: 'מערכת הבריאות הלאומית — נתונים חיים',
+    newsprint_dash_chart_label: 'תוחלת חיים בארה״ב — הטיפוס האיטי',
+    newsprint_dash_ind_life_exp: 'תוחלת חיים · שנים (ארה״ב)',
+    newsprint_dash_ind_infant: 'תמותת תינוקות · לכל 1,000',
 
     // Desktop medium (Managed Care) scoreboard chrome
     desktop_ver_title: 'מאפייני תיק — {era}',
