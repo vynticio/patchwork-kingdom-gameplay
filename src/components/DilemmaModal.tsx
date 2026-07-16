@@ -84,6 +84,49 @@ function RevealScreen() {
           </div>
         </DesktopFieldset>
       </section>
+    ) : isNewsprint ? (
+      // Newsprint (mock e1-rec :1155-1161): compact stacked dashed rows; the
+      // enacted party's row is bold + red-washed with a ✓. Full rationale text
+      // is omitted here (kept on the other mediums' card grid below).
+      <section className="mb-6">
+        <div className="pk-section-head font-mono text-[10px] uppercase mb-2" style={sectionLabelStyle}>
+          {t('reveal_party_positions')}
+        </div>
+        <div className="flex flex-col">
+          {parties.map(party => {
+            const pos = currentDilemma.party_positions?.[party.id]
+            if (!pos) return null
+            const isWinner = pos.advocated_option_id === truth.historical_choice_id
+            const optionTitle = currentDilemma.options[pos.advocated_option_id]?.title
+            return (
+              <div
+                key={party.id}
+                className="flex items-center justify-between gap-3"
+                style={{
+                  padding: '7px 0',
+                  borderBottom: '1px dashed #b7ad93',
+                  background: isWinner ? 'rgba(163,32,44,.08)' : 'transparent',
+                }}
+              >
+                <span
+                  className="font-mono"
+                  style={{ fontSize: 12, fontWeight: isWinner ? 700 : 400, color: 'var(--pk-ink)' }}
+                >
+                  {party.icon} {loc(party.name)}{isWinner ? ' ✓' : ''}
+                </span>
+                {optionTitle && (
+                  <span
+                    className="font-mono text-end"
+                    style={{ fontSize: 11, color: isWinner ? '#a3202c' : '#5c5344', fontWeight: isWinner ? 700 : 400 }}
+                  >
+                    {loc(optionTitle)}
+                  </span>
+                )}
+              </div>
+            )
+          })}
+        </div>
+      </section>
     ) : (
       <section className="mb-6">
         <div className="pk-section-head font-mono text-[10px] sm:text-[11px] uppercase mb-3" style={sectionLabelStyle}>
@@ -235,6 +278,58 @@ function RevealScreen() {
             })}
           </div>
         </DesktopFieldset>
+      ) : isNewsprint ? (
+        // Newsprint (mock e1-rec :1162-1167): ink-bordered rows — colour dot,
+        // name, stake chip, then the VOTE result (✓ +delta green / ✗ delta red /
+        // skipped). Reuses the shared judgedPlayers math (no rescoring). The
+        // deduction "correct reasoning" line is kept beneath a wrong deduction.
+        <>
+          <div className="pk-section-head font-mono text-[10px] uppercase mb-2" style={sectionLabelStyle}>
+            {t('reveal_player_results')}
+          </div>
+          <div className="flex flex-col" style={{ gap: 7 }}>
+            {judgedPlayers.map(({ player, skipped, correct, stake, voteDelta, ded, correctOption }) => (
+              <div key={player.id} style={{ border: '1px solid #221c12', padding: '9px 11px' }}>
+                <div className="flex items-center" style={{ gap: 8 }}>
+                  <span
+                    className="rounded-full flex-shrink-0"
+                    style={{ width: 7, height: 7, backgroundColor: player.color }}
+                  />
+                  <span className="font-mono flex-1" style={{ fontSize: 12, color: 'var(--pk-ink)' }}>
+                    {player.name}
+                  </span>
+                  {!skipped && (
+                    <span
+                      className="font-mono uppercase"
+                      style={{ fontSize: 9, border: '1px solid #221c12', padding: '1px 5px', letterSpacing: '.06em' }}
+                    >
+                      {STAKE_BADGE[stake]}
+                    </span>
+                  )}
+                  {skipped ? (
+                    <span className="font-mono uppercase" style={{ fontSize: 10.5, color: '#5c5344' }}>
+                      {t('skipped')}
+                    </span>
+                  ) : correct ? (
+                    <span className="font-mono font-bold" style={{ fontSize: 10.5, color: '#1b6b3a' }}>
+                      ✓ +{voteDelta}
+                    </span>
+                  ) : (
+                    <span className="font-mono font-bold" style={{ fontSize: 10.5, color: '#a3202c' }}>
+                      ✗ {voteDelta}
+                    </span>
+                  )}
+                </div>
+                {ded && !ded.correct && correctOption && (
+                  <div className="font-mono mt-1.5 ps-4 leading-relaxed" style={{ fontSize: 11, color: '#5c5344' }}>
+                    <span style={{ color: '#1b6b3a' }}>{t('reveal_correct_was')}</span>{' '}
+                    {loc(correctOption.text)}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </>
       ) : (
         <>
           <div className="pk-section-head font-mono text-[10px] sm:text-[11px] uppercase mb-3" style={sectionLabelStyle}>
@@ -324,6 +419,17 @@ function RevealScreen() {
     >
       {isLastDilemma ? t('end_era') : t('desktop_rec_save')} →
     </button>
+  ) : isNewsprint ? (
+    // Ink plate (mock e1-rec :1168) — NOT the red pk-btn-primary plate, so it
+    // renders WITHOUT that class (the red-plate escape hatch). Label already
+    // carries its own arrow glyph (flipped for RTL in i18n).
+    <button
+      onClick={actions.advanceFromReveal}
+      className="w-full font-mono font-bold text-[12px] uppercase py-4 transition-opacity hover:opacity-90"
+      style={{ background: '#221c12', color: '#e4ddca', letterSpacing: '.2em', border: 'none' }}
+    >
+      {isLastDilemma ? t('end_era') : t('newsprint_rec_file_story')}
+    </button>
   ) : (
     <button
       onClick={actions.advanceFromReveal}
@@ -339,57 +445,58 @@ function RevealScreen() {
     </button>
   )
 
+  // World comparison + Replay — extracted as standalone blocks so the newsprint
+  // reveal can relocate them full-width BELOW the two-column record (Design
+  // Decision 5), while desktop / non-desktop keep them inside revealSideContent.
+  const worldComparisonBlock = truth.world_comparison && (
+    <WorldComparison comparison={truth.world_comparison} />
+  )
+
+  const replayBlock = hasPartyPositions && !state.replayingPlayerId && (
+    <div className="pk-rule pt-5 mb-6" style={{ borderTop: `1px solid ${inkMix(16)}` }}>
+      <div className="pk-section-head font-mono text-[10px] uppercase mb-3" style={sectionLabelStyle}>
+        {t('replay_label')}
+      </div>
+      {state.players.slice(0, state.defaultPlayerCount).map(player => {
+        const usedPartyId = state.dilemmaPartyChoices[player.id]
+        const otherParties = parties.filter(p => p.id !== usedPartyId)
+        return (
+          <div key={player.id} className="mb-3">
+            <div className="font-mono text-xs mb-1.5" style={{ color: inkMix(60) }}>
+              {player.name}: {t('replay_try_other_party')}
+            </div>
+            <div className="flex gap-2 flex-wrap">
+              {otherParties.map(p => (
+                <button
+                  key={p.id}
+                  onClick={() => dispatch({ type: 'REPLAY_DILEMMA_AS_PARTY', playerId: player.id, partyId: p.id })}
+                  className="font-mono text-xs px-3 py-1.5 transition-colors"
+                  style={{
+                    border: `1px solid ${inkMix(25)}`,
+                    color: p.color,
+                    borderRadius: 'var(--pk-radius, 0px)',
+                  }}
+                >
+                  {p.icon} {loc(p.name)}
+                </button>
+              ))}
+            </div>
+          </div>
+        )
+      })}
+    </div>
+  )
+
   // Party Positions / Player Judgments / World Comparison / Replay / Advance —
   // shared between the non-desktop single-column stack and the desktop
-  // right-hand column (Task 11 relocates this block; Task 12 forks the
-  // positions/judgments/advance pieces for the desktop medium above, while
-  // World Comparison + Replay stay a single shared implementation).
+  // right-hand column. The newsprint reveal composes these pieces directly
+  // (right column = positions/judgments/advance; world+replay below).
   const revealSideContent = (
     <>
       {partyPositionsSection}
       {playerJudgmentsSection}
-
-      {/* ── World comparison ───────────────────────────────────────── */}
-      {truth.world_comparison && (
-        <WorldComparison comparison={truth.world_comparison} />
-      )}
-
-      {/* ── Replay-as-another-party (unscored — core mechanic, kept) ─ */}
-      {hasPartyPositions && !state.replayingPlayerId && (
-        <div className="pk-rule pt-5 mb-6" style={{ borderTop: `1px solid ${inkMix(16)}` }}>
-          <div className="pk-section-head font-mono text-[10px] uppercase mb-3" style={sectionLabelStyle}>
-            {t('replay_label')}
-          </div>
-          {state.players.slice(0, state.defaultPlayerCount).map(player => {
-            const usedPartyId = state.dilemmaPartyChoices[player.id]
-            const otherParties = parties.filter(p => p.id !== usedPartyId)
-            return (
-              <div key={player.id} className="mb-3">
-                <div className="font-mono text-xs mb-1.5" style={{ color: inkMix(60) }}>
-                  {player.name}: {t('replay_try_other_party')}
-                </div>
-                <div className="flex gap-2 flex-wrap">
-                  {otherParties.map(p => (
-                    <button
-                      key={p.id}
-                      onClick={() => dispatch({ type: 'REPLAY_DILEMMA_AS_PARTY', playerId: player.id, partyId: p.id })}
-                      className="font-mono text-xs px-3 py-1.5 transition-colors"
-                      style={{
-                        border: `1px solid ${inkMix(25)}`,
-                        color: p.color,
-                        borderRadius: 'var(--pk-radius, 0px)',
-                      }}
-                    >
-                      {p.icon} {loc(p.name)}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )
-          })}
-        </div>
-      )}
-
+      {worldComparisonBlock}
+      {replayBlock}
       {advanceButton}
     </>
   )
@@ -577,10 +684,19 @@ function RevealScreen() {
               </div>
             </div>
 
-            {/* RIGHT — positions / judgments / advance (Task 10 restyles) */}
+            {/* RIGHT — party positions, player judgments, File The Story */}
             <div className="lg:w-[330px] lg:flex-none min-w-0 mt-6 lg:mt-0 lg:ps-5">
-              {revealSideContent}
+              {partyPositionsSection}
+              {playerJudgmentsSection}
+              {advanceButton}
             </div>
+          </div>
+
+          {/* World comparison + replay — full-width below the record (Design
+              Decision 5: kept, not deleted; relocated per mock's compact record). */}
+          <div className="mt-8">
+            {worldComparisonBlock}
+            {replayBlock}
           </div>
         </>
         ) : (
