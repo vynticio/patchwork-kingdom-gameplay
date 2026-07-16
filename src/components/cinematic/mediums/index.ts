@@ -1,5 +1,7 @@
 export { MediumChrome, chromeParts } from './MediumChrome'
 export type { ChromeOpts, ChromeParts } from './MediumChrome'
+export { newsprintChromeConfig } from './NewsprintMasthead'
+export type { NewsprintVariant, NewsprintOpts, NewsprintMastheadProps } from './NewsprintMasthead'
 export { DesktopFieldset } from './DesktopFieldset'
 export { DesktopRadioList } from './DesktopRadioList'
 export type { DesktopRadioListProps } from './DesktopRadioList'

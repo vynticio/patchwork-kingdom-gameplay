@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import type { MediumKind } from '../../../data/eraThemes'
 import { DesktopWindow, type DesktopWindowProps } from './DesktopWindow'
-import { NewsprintMasthead } from './NewsprintMasthead'
+import { NewsprintMasthead, type NewsprintMastheadProps } from './NewsprintMasthead'
 import { FederalFolder } from './FederalFolder'
 import { GreenbarShell } from './GreenbarShell'
 
@@ -33,8 +33,13 @@ export function chromeParts(kind: MediumKind, _o: ChromeOpts): ChromeParts {
 }
 
 export function MediumChrome(
-  { kind, title, caption, menu, desktop, children }:
-  ChromeOpts & { kind: MediumKind; desktop?: Omit<DesktopWindowProps, 'children'>; children: ReactNode },
+  { kind, title, caption, menu, desktop, newsprint, children }:
+  ChromeOpts & {
+    kind: MediumKind
+    desktop?: Omit<DesktopWindowProps, 'children'>
+    newsprint?: Omit<NewsprintMastheadProps, 'children'>
+    children: ReactNode
+  },
 ) {
   const p = chromeParts(kind, { title, caption, menu })
   if (p.frameless) return <>{children}</>          // engraving / modern: no extra frame
@@ -44,7 +49,7 @@ export function MediumChrome(
     return <DesktopWindow caption={caption} menu={menu} {...desktop}>{children}</DesktopWindow>
   }
   if (kind === 'newsprint') {
-    return <NewsprintMasthead caption={caption} title={title}>{children}</NewsprintMasthead>
+    return <NewsprintMasthead caption={caption} title={title} {...newsprint}>{children}</NewsprintMasthead>
   }
   if (kind === 'federal') {
     return <FederalFolder title={title} caption={caption}>{children}</FederalFolder>
