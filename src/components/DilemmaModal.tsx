@@ -4,7 +4,7 @@ import { WorldComparison } from './WorldComparison'
 import { parties } from '../data/playerConfig'
 import { getMetricConfig } from '../data/metrics'
 import { scoreVote, scorePartyVote } from '../engine/scoring'
-import { getDilemmaImagePath } from '../utils/assetPaths'
+import { getDilemmaImagePath, hideImageContainerOnError } from '../utils/assetPaths'
 import { ReelFrame, MediumChrome } from './cinematic'
 import { DesktopFieldset } from './cinematic/mediums'
 import { eraThemeVars, eraMediumClass, ERA_THEMES } from '../data/eraThemes'
@@ -33,6 +33,7 @@ function RevealScreen() {
   const winningOption = currentDilemma.options[truth.historical_choice_id]
   const { kind, isFramelessMedium, rootHeightClass, reelHeightClass } = useStandaloneScreenHeight(currentEra.id)
   const isDesktop = kind === 'desktop'
+  const isNewsprint = kind === 'newsprint'
   const debtTotal = Object.values(debt.metrics_modifiers).reduce((sum: number, v) => sum + (Number(v) || 0), 0)
   const signedDebtTotal = `${debtTotal > 0 ? '+' : debtTotal < 0 ? '−' : ''}${Math.abs(debtTotal)}`
 
@@ -416,6 +417,12 @@ function RevealScreen() {
           caption={t('dilemma_reveal_meta', { year: currentDilemma.year })}
           title={loc(currentDilemma.topic)}
           desktop={isDesktop ? { title: t('desktop_rec_title', { year: currentDilemma.year }), buttons: 'none', showMenu: false } : undefined}
+          newsprint={isNewsprint ? {
+            variant: 'extra',
+            kicker: t('newsprint_rec_kicker'),
+            headline: t('newsprint_rec_headline'),
+            fileLine: t('newsprint_rec_subline', { topic: loc(currentDilemma.topic), year: currentDilemma.year }),
+          } : undefined}
         >
         <div className={`relative max-w-4xl mx-auto px-4 ${isFramelessMedium ? 'pt-14' : 'pt-0'} pb-16 sm:px-6`}>
         {isDesktop ? (
@@ -490,6 +497,92 @@ function RevealScreen() {
             {revealSideContent}
           </div>
         </div>
+        ) : isNewsprint ? (
+        <>
+          {/* Centered story headline (mock e1-rec :1146) — DERIVED from data
+              (Design Decision 2), never a hardcoded playthrough outcome line. */}
+          <h2
+            className="font-bold text-center m-0 mb-4"
+            style={{
+              fontFamily: 'var(--pk-font-display)',
+              fontWeight: 900,
+              fontSize: 'clamp(26px, 4vw, 40px)',
+              lineHeight: 1.05,
+              borderBottom: '1px solid #221c12',
+              paddingBottom: 12,
+              color: 'var(--pk-ink)',
+            }}
+          >
+            {loc(winningOption.title)}
+          </h2>
+
+          {/* Two-column record (mock :1148): left finding / right ledger. */}
+          <div className="flex flex-col lg:flex-row">
+            {/* LEFT — finding prose, grayscale photo, debt box */}
+            <div
+              className="lg:flex-[1.5] min-w-0 lg:pe-5"
+              style={{ borderInlineEnd: '1px solid #b7ad93' }}
+            >
+              <p className="m-0" style={{ fontSize: 13, lineHeight: 1.85, color: 'var(--pk-ink)' }}>
+                <GlossaryText text={loc(truth.narrative_reveal)} />
+              </p>
+
+              {/* 170px grayscale bordered photo (no caption per mock :1151);
+                  the medium's global img filter grayscales it. */}
+              <div
+                className="relative overflow-hidden"
+                style={{ height: 170, margin: '14px 0', border: '1px solid var(--pk-ink)' }}
+              >
+                <img
+                  src={getDilemmaImagePath(currentDilemma.id)}
+                  alt=""
+                  className="absolute inset-0 w-full h-full object-cover"
+                  style={{ objectPosition: 'center 26%' }}
+                  onError={hideImageContainerOnError}
+                />
+              </div>
+
+              {/* Debt box (mock :1152) — red plate. Metric rows reuse the same
+                  getMetricConfig map as the desktop branch; the dot colours are a
+                  data legend (kept), while the value sign colours stay honest:
+                  positive debt red, reductions muted. */}
+              <div style={{ border: '2px solid #a3202c', background: 'rgba(163,32,44,.06)', padding: '14px 16px' }}>
+                <div
+                  className="uppercase"
+                  style={{ fontSize: 10, letterSpacing: '.16em', color: '#a3202c', marginBottom: 8 }}
+                >
+                  ⚠ {t('newsprint_rec_debt', { patch: debt.patch_id, penalty: debt.penalty_points })}
+                </div>
+                <div className="flex flex-col" style={{ gap: 6 }}>
+                  {Object.entries(debt.metrics_modifiers).map(([k, v]) => {
+                    const cfg = getMetricConfig(k)
+                    const label = cfg ? loc(cfg.label) : k.replace(/_/g, ' ')
+                    const val = v as number
+                    return (
+                      <div key={k} className="flex items-center justify-between font-mono" style={{ fontSize: 12.5 }}>
+                        <span className="flex items-center gap-2">
+                          <span
+                            className="w-2 h-2 rounded-full flex-shrink-0"
+                            style={{ backgroundColor: cfg?.color ?? '#f43f5e' }}
+                          />
+                          {label}
+                        </span>
+                        <span className="font-bold" style={{ color: val > 0 ? '#a3202c' : '#6b5a38' }}>
+                          {val > 0 ? '▲ +' : '▼ '}{val}
+                        </span>
+                      </div>
+                    )
+                  })}
+                </div>
+              </div>
+            </div>
+
+            {/* RIGHT — positions / judgments / advance (Task 10 restyles) */}
+            <div className="lg:w-[330px] lg:flex-none min-w-0 mt-6 lg:mt-0 lg:ps-5">
+              {revealSideContent}
+            </div>
+          </div>
+        </>
         ) : (
         <>
           {/* ── Hero: era-graded photo, seal, reveal headline ──────────── */}

@@ -483,6 +483,13 @@ const translations = {
     newsprint_stake_label: 'Stake:',
     newsprint_go_to_press: 'Go To Press →',
 
+    // Newsprint medium (Progressive) reveal (extra edition) chrome
+    newsprint_rec_kicker: '— EXTRA · EXTRA —',
+    newsprint_rec_headline: 'The Record Reveals',
+    newsprint_rec_subline: 'What Actually Happened · {topic} · {year}',
+    newsprint_rec_debt: 'Structural Debt Applied — Patch {patch} · −{penalty}',
+    newsprint_rec_file_story: 'File The Story →',
+
     // Desktop medium (Managed Care) scoreboard chrome
     desktop_ver_title: 'Case File Properties — {era}',
     desktop_ver_tab_verdict: 'Verdict',
@@ -971,6 +978,13 @@ const translations = {
     newsprint_dil_position: 'עמדה {letter}',
     newsprint_stake_label: 'הימור:',
     newsprint_go_to_press: '← לדפוס',
+
+    // Newsprint medium (Progressive) reveal (extra edition) chrome
+    newsprint_rec_kicker: '— מהדורה מיוחדת —',
+    newsprint_rec_headline: 'התיעוד חושף',
+    newsprint_rec_subline: 'מה שקרה בפועל · {topic} · {year}',
+    newsprint_rec_debt: 'חוב מבני נרשם — תיקון {patch} · −{penalty}',
+    newsprint_rec_file_story: '← תיוק הכתבה',
 
     // Desktop medium (Managed Care) scoreboard chrome
     desktop_ver_title: 'מאפייני תיק — {era}',
