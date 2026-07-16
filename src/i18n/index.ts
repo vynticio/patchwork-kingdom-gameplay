@@ -478,6 +478,10 @@ const translations = {
     newsprint_dil_file_line: 'File №{n} · {year} · The Question Before Us',
     newsprint_dil_file_line_no_n: 'File · {year} · The Question Before Us',
     newsprint_photo_caption: '{topic}. {year}.',
+    newsprint_dil_editorials: 'Two Editorials, Opposed',
+    newsprint_dil_position: 'POSITION {letter}',
+    newsprint_stake_label: 'Stake:',
+    newsprint_go_to_press: 'Go To Press →',
 
     // Desktop medium (Managed Care) scoreboard chrome
     desktop_ver_title: 'Case File Properties — {era}',
@@ -963,6 +967,10 @@ const translations = {
     newsprint_dil_file_line: 'תיק מס׳ {n} · {year} · השאלה שלפנינו',
     newsprint_dil_file_line_no_n: 'תיק · {year} · השאלה שלפנינו',
     newsprint_photo_caption: '{topic}. {year}.',
+    newsprint_dil_editorials: 'שני מאמרי מערכת, זה מול זה',
+    newsprint_dil_position: 'עמדה {letter}',
+    newsprint_stake_label: 'הימור:',
+    newsprint_go_to_press: '← לדפוס',
 
     // Desktop medium (Managed Care) scoreboard chrome
     desktop_ver_title: 'מאפייני תיק — {era}',

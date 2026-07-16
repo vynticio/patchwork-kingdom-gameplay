@@ -313,7 +313,7 @@ export function PartyVote() {
               className="pk-section-head font-mono text-[10px] uppercase mb-3"
               style={{ letterSpacing: '.28em', color: 'var(--pk-accent2, var(--pk-accent))' }}
             >
-              {t('vote_positions_label')}
+              {isNewsprint ? t('newsprint_dil_editorials') : t('vote_positions_label')}
             </div>
           )}
           {isDesktop ? (
@@ -337,6 +337,50 @@ export function PartyVote() {
                 </div>
               )}
             />
+          ) : isNewsprint ? (
+            /* Two editorials, opposed (mock :1122–1127): plain bordered-top
+               columns — NOT pk-surface, so the inline borders are free. Selection
+               cue = red top-border + red POSITION label (Design Decision 4). */
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-7">
+              {Object.entries(currentDilemma.options).map(([optId, opt], i) => {
+                const isSelected = selected === optId
+                return (
+                  <button
+                    key={optId}
+                    onClick={() => setSelected(optId)}
+                    aria-pressed={isSelected}
+                    className="text-start transition-all duration-150"
+                    style={{
+                      borderTop: `3px solid ${isSelected ? 'var(--pk-accent)' : 'var(--pk-ink)'}`,
+                      paddingTop: 10,
+                    }}
+                  >
+                    <div
+                      className="font-mono text-[10px] uppercase"
+                      style={{ letterSpacing: '.14em', color: isSelected ? 'var(--pk-accent)' : '#5c5344' }}
+                    >
+                      {t('newsprint_dil_position', { letter: String.fromCharCode(65 + i) })}
+                    </div>
+                    <div
+                      className="font-bold"
+                      style={{
+                        fontFamily: 'var(--pk-font-display)',
+                        fontWeight: 800,
+                        fontSize: 19,
+                        lineHeight: 1.25,
+                        color: 'var(--pk-ink)',
+                        margin: '5px 0 6px',
+                      }}
+                    >
+                      {loc(opt.title)}
+                    </div>
+                    <div className="text-[12px]" style={{ lineHeight: 1.55, color: '#3a3224' }}>
+                      {loc(opt.represented_interest)}
+                    </div>
+                  </button>
+                )
+              })}
+            </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-7">
               {Object.entries(currentDilemma.options).map(([optId, opt], i) => {
@@ -444,6 +488,10 @@ export function PartyVote() {
                 </span>
               )}
             </div>
+          ) : isNewsprint ? (
+            /* Newsprint: the 3 stakes render as inline chips inside the footer
+               row below (mock :1129–1134), so nothing is drawn here. */
+            null
           ) : (
             <div
               className={`pk-surface p-4 sm:p-5 mb-7 transition-opacity ${selected ? 'opacity-100' : 'opacity-50 pointer-events-none'}`}
@@ -542,6 +590,73 @@ export function PartyVote() {
               >
                 {t('desktop_lock_in')}
               </button>
+            </div>
+          ) : isNewsprint ? (
+            /* Newsprint footer (mock :1129–1136): a single rule-topped row —
+               "Stake:" label + the 3 stake chips (gated until an option is
+               selected) + red turn chip + skip chip + "Go To Press" red-plate
+               CTA. All three stakes preserved and scored (Design Decision 3);
+               skip stays honest, never "Cancel". */
+            <div className="pk-rule pt-4" style={{ borderTop: '1px solid var(--pk-ink)' }}>
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-3">
+                <span
+                  className="font-mono text-[10px] uppercase"
+                  style={{ letterSpacing: '.14em', color: '#5c5344' }}
+                >
+                  {t('newsprint_stake_label')}
+                </span>
+                <div
+                  className={`flex flex-wrap items-center gap-2 transition-opacity ${selected ? 'opacity-100' : 'opacity-50 pointer-events-none'}`}
+                >
+                  {STAKE_ORDER.map(lvl => {
+                    const isSel = stake === lvl
+                    return (
+                      <button
+                        key={lvl}
+                        onClick={() => setStake(lvl)}
+                        aria-pressed={isSel}
+                        className="font-mono text-[11px] transition-colors"
+                        style={{
+                          border: '1px solid var(--pk-ink)',
+                          padding: '5px 12px',
+                          background: isSel ? 'var(--pk-ink)' : 'transparent',
+                          color: isSel ? 'var(--pk-bg)' : 'var(--pk-ink)',
+                        }}
+                      >
+                        {stakeMeta[lvl].label} ×{STAKE_TABLE[lvl].reward}
+                      </button>
+                    )
+                  })}
+                </div>
+                <span
+                  className="font-mono text-[11px] uppercase"
+                  style={{ letterSpacing: '.1em', color: 'var(--pk-accent)' }}
+                >
+                  ◆ {t('vote_player_turn', { name: player.name })}
+                </span>
+                {state.defaultPlayerCount >= 2 && (
+                  <button
+                    onClick={handleSkip}
+                    className="font-mono text-[11px] uppercase transition-colors"
+                    style={{ border: '1px solid var(--pk-ink)', padding: '5px 12px', color: 'var(--pk-ink)' }}
+                  >
+                    {t('party_vote_skip')}
+                  </button>
+                )}
+                <button
+                  onClick={handleVote}
+                  disabled={!selected || !stake}
+                  className="pk-btn-primary ms-auto font-mono font-bold text-[12px] uppercase px-7 py-3 disabled:opacity-30 transition-opacity"
+                  style={{ letterSpacing: '.2em', borderRadius: 'var(--pk-radius, 0px)' }}
+                >
+                  {t('newsprint_go_to_press')}
+                </button>
+              </div>
+              {isMasteryEra && (
+                <div className="font-mono text-[10px] mt-3" style={{ color: 'var(--pk-accent)' }}>
+                  ★ {t('mastery_era_note')}
+                </div>
+              )}
             </div>
           ) : (
             <div
