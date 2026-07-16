@@ -18,7 +18,7 @@ const STAKE_ORDER: StakeLevel[] = ['hedge', 'commit', 'allin']
 const inkMix = (pct: number) => `color-mix(in srgb, var(--pk-ink) ${pct}%, transparent)`
 
 export function PartyVote() {
-  const { state, currentEra, currentDilemma, dispatch, t, loc } = useGame()
+  const { state, currentEra, currentDilemma, eraDocket, dispatch, t, loc } = useGame()
   const player = state.players[state.votingPlayerIndex]
   const partyId = player ? state.dilemmaPartyChoices[player.id] : null
   const party = partyId ? parties.find(p => p.id === partyId) : null
@@ -38,6 +38,16 @@ export function PartyVote() {
   // same pattern.
   const { kind, isFramelessMedium, rootHeightClass, reelHeightClass } = useStandaloneScreenHeight(currentEra.id)
   const isDesktop = kind === 'desktop'
+  const isNewsprint = kind === 'newsprint'
+
+  // File number for the newsprint "File №N" editorial masthead line: 1-based
+  // position of the current dilemma within the era docket (docket key ===
+  // dilemma id). Falls back to a no-№ file line when not found.
+  const fileIdx = eraDocket.findIndex(e => e.key === currentDilemma.id)
+  const newsprintFileLine =
+    fileIdx >= 0
+      ? t('newsprint_dil_file_line', { n: fileIdx + 1, year: currentDilemma.year })
+      : t('newsprint_dil_file_line_no_n', { year: currentDilemma.year })
 
   const handleVote = () => {
     if (!selected || !stake) return
@@ -79,6 +89,11 @@ export function PartyVote() {
           caption={t('dilemma_vote_meta', { year: currentDilemma.year })}
           title={loc(currentDilemma.topic)}
           desktop={isDesktop ? { title: t('desktop_dil_title', { year: currentDilemma.year }), modal: true, buttons: 'close', showMenu: false } : undefined}
+          newsprint={isNewsprint ? {
+            variant: 'section',
+            sectionTitle: t('newsprint_dil_section'),
+            fileLine: newsprintFileLine,
+          } : undefined}
         >
         <div className={`relative max-w-4xl mx-auto px-4 ${isFramelessMedium ? 'pt-14' : 'pt-0'} pb-28 sm:px-6`}>
           {isDesktop ? (
@@ -155,6 +170,93 @@ export function PartyVote() {
                 </div>
               </div>
             </div>
+          ) : isNewsprint ? (
+            <>
+              {/* Newsprint editorial: the section masthead carries the "Editorial
+                  & Opinion" title + file line, so skip DilemmaHero. Red eyebrow =
+                  party name (+ deduction-locked chip); Playfair headline = the
+                  dilemma topic; the party-prediction framing stays as secondary
+                  lines (Design Decision 4). */}
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+                <span
+                  className="font-mono text-[11px] uppercase"
+                  style={{ letterSpacing: '.16em', color: 'var(--pk-accent)' }}
+                >
+                  {loc(party.name)}
+                </span>
+                {state.deductionResults[player.id] && (
+                  <span className="font-mono text-[11px]" style={{ color: '#10b981' }}>
+                    {t('deduction_locked')}
+                  </span>
+                )}
+              </div>
+              <h2
+                className="font-bold animate-pk-up"
+                style={{
+                  fontFamily: 'var(--pk-font-display)',
+                  fontWeight: 900,
+                  fontSize: 'clamp(28px, 4.5vw, 44px)',
+                  lineHeight: 1.04,
+                  color: 'var(--pk-ink)',
+                  margin: '8px 0 0',
+                }}
+              >
+                {loc(currentDilemma.topic)}
+              </h2>
+              <div className="text-[12px] mt-2" style={{ color: inkMix(60) }}>
+                {t('vote_party_question')}
+              </div>
+              <div className="font-mono text-[11px] mt-0.5" style={{ color: inkMix(48) }}>
+                {t('vote_party_subtitle')}
+              </div>
+
+              {/* Captioned grayscale photo band (mock :1119). The medium's global
+                  img filter grayscales the image — no inline filter here. */}
+              <div
+                className="relative overflow-hidden mt-4"
+                style={{ height: 220, border: '1px solid var(--pk-ink)' }}
+              >
+                <img
+                  src={getDilemmaImagePath(currentDilemma.id)}
+                  alt=""
+                  className="absolute inset-0 w-full h-full object-cover"
+                  style={{ objectPosition: 'center 30%' }}
+                  onError={hideImageContainerOnError}
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 pointer-events-none"
+                  style={{ background: 'linear-gradient(180deg,transparent 60%,rgba(228,221,202,.9))' }}
+                />
+                <div
+                  className="absolute bottom-2 start-3"
+                  style={{
+                    fontFamily: 'var(--pk-font-display)',
+                    fontStyle: 'italic',
+                    fontSize: 12,
+                    color: 'var(--pk-ink)',
+                  }}
+                >
+                  {t('newsprint_photo_caption', { topic: loc(currentDilemma.topic), year: currentDilemma.year })}
+                </div>
+              </div>
+
+              {/* Two-column narrative from sm: up (single column below); glossary
+                  terms stay clickable. columnGap/columnRule are inert at single
+                  column, so they can ride the inline style unconditionally. */}
+              <p
+                className="text-[13px] sm:[column-count:2]"
+                style={{
+                  lineHeight: 1.8,
+                  margin: '16px 0 20px',
+                  color: 'var(--pk-ink)',
+                  columnGap: '34px',
+                  columnRule: '1px solid #b7ad93',
+                }}
+              >
+                <GlossaryText text={loc(currentDilemma.the_historical_dilemma)} />
+              </p>
+            </>
           ) : (
             <>
               <DilemmaHero

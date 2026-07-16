@@ -473,6 +473,12 @@ const translations = {
     newsprint_file_line_no_n: 'File · {year} · {topic}',
     newsprint_party_footer: 'Your faction is set. Next: wager its {year} stance.',
 
+    // Newsprint medium (Progressive) party-vote (editorial) chrome
+    newsprint_dil_section: 'Editorial & Opinion',
+    newsprint_dil_file_line: 'File №{n} · {year} · The Question Before Us',
+    newsprint_dil_file_line_no_n: 'File · {year} · The Question Before Us',
+    newsprint_photo_caption: '{topic}. {year}.',
+
     // Desktop medium (Managed Care) scoreboard chrome
     desktop_ver_title: 'Case File Properties — {era}',
     desktop_ver_tab_verdict: 'Verdict',
@@ -951,6 +957,12 @@ const translations = {
     newsprint_file_line: 'תיק מס׳ {n} · {year} · {topic}',
     newsprint_file_line_no_n: 'תיק · {year} · {topic}',
     newsprint_party_footer: 'הסיעה נקבעה. הבא: הימור על עמדתה ב־{year}.',
+
+    // Newsprint medium (Progressive) party-vote (editorial) chrome
+    newsprint_dil_section: 'מאמר המערכת',
+    newsprint_dil_file_line: 'תיק מס׳ {n} · {year} · השאלה שלפנינו',
+    newsprint_dil_file_line_no_n: 'תיק · {year} · השאלה שלפנינו',
+    newsprint_photo_caption: '{topic}. {year}.',
 
     // Desktop medium (Managed Care) scoreboard chrome
     desktop_ver_title: 'מאפייני תיק — {era}',
