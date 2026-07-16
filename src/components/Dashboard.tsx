@@ -172,6 +172,7 @@ export function Dashboard() {
   // with no chrome wrapper, still need this screen's own padding to clear the reel bar.
   const { kind, isFramelessMedium, rootHeightClass, reelHeightClass } = useMediumChromeInfo(themeEraId)
   const isDesktop = kind === 'desktop'
+  const isNewsprint = kind === 'newsprint'
 
   // On desktop, the GDP-spending chart widget is pulled out of the generic masonry
   // into its own fieldset (see below) — it must not also render in `otherWidgets`.
@@ -185,11 +186,12 @@ export function Dashboard() {
     return true
   })
 
-  // Desktop-medium "status as of {year}" line has no more-precise dated source
+  // Medium "status as of {year}" line has no more-precise dated source
   // available on the era (no per-dashboard "as of" field exists on `Era`), so we
   // fall back to the midpoint of the era's `years` range string (e.g. "1973 – 1993"
-  // → 1983) as a reasonable pragmatic approximation.
-  const desktopStatusYear = (() => {
+  // → 1983) as a reasonable pragmatic approximation. Shared by the desktop status
+  // line and the newsprint dateline's "Situation Report · {year}".
+  const statusYear = (() => {
     const nums = viewingEra.years.match(/\d{4}/g)
     if (!nums || nums.length === 0) return viewingEra.years
     if (nums.length === 1) return nums[0]
@@ -235,6 +237,7 @@ export function Dashboard() {
             caption={t('dash_meta_situation', { years: viewingEra.years })}
             title={loc(viewingEra.name)}
             desktop={isDesktop ? { title: t('desktop_dash_title'), showMenu: true, desktopIcon: true, clock: '10:40 AM' } : undefined}
+            newsprint={isNewsprint ? { variant: 'nameplate', volume: t('newsprint_dash_volume', { era: loc(viewingEra.name) }), report: t('newsprint_dash_report', { year: statusYear }) } : undefined}
           >
           {/* pt-14 matches the frameless-medium reel-bar clearance used by every
               other MediumChrome-wrapped screen (PartyPick/PartyVote/PartyDeduction/
@@ -267,7 +270,7 @@ export function Dashboard() {
                     )}
                   </div>
                   <div className="mt-1 font-mono text-[12px]" style={{ color: 'var(--pk-ink)', opacity: 0.75 }}>
-                    {loc(viewingEra.name)} · {viewingEra.years} · {t('desktop_dash_status', { year: desktopStatusYear })}
+                    {loc(viewingEra.name)} · {viewingEra.years} · {t('desktop_dash_status', { year: statusYear })}
                   </div>
                 </div>
 
@@ -315,23 +318,27 @@ export function Dashboard() {
                   </div>
                 </div>
 
-                <div
-                  className="border px-4 py-2 text-end"
-                  style={{ borderColor: 'var(--pk-accent)', borderRadius: 'var(--pk-radius, 0px)' }}
-                >
+                {/* On newsprint the case-status chip relocates to the broadsheet's
+                    right "In This Edition" column (see the CASE STATUS box below). */}
+                {!isNewsprint && (
                   <div
-                    className="font-mono text-[10px] uppercase"
-                    style={{ letterSpacing: '.24em', color: 'var(--pk-accent2, var(--pk-accent))' }}
+                    className="border px-4 py-2 text-end"
+                    style={{ borderColor: 'var(--pk-accent)', borderRadius: 'var(--pk-radius, 0px)' }}
                   >
-                    {t('dash_case_status')}
+                    <div
+                      className="font-mono text-[10px] uppercase"
+                      style={{ letterSpacing: '.24em', color: 'var(--pk-accent2, var(--pk-accent))' }}
+                    >
+                      {t('dash_case_status')}
+                    </div>
+                    <div
+                      className="mt-0.5"
+                      style={{ fontFamily: 'var(--pk-font-display)', fontSize: 15, color: 'var(--pk-ink)' }}
+                    >
+                      {casePatchStatusText}
+                    </div>
                   </div>
-                  <div
-                    className="mt-0.5"
-                    style={{ fontFamily: 'var(--pk-font-display)', fontSize: 15, color: 'var(--pk-ink)' }}
-                  >
-                    {casePatchStatusText}
-                  </div>
-                </div>
+                )}
               </div>
             )}
 
@@ -441,6 +448,25 @@ export function Dashboard() {
                     ))}
                   </div>
                 )}
+              </>
+            ) : isNewsprint ? (
+              <>
+                {/* ── Broadsheet layout (handoff e1-dash, :1005) — a two-column
+                    story/edition split, then a full-width graph row below. Left
+                    column (headline · Live Figures · chart · indicators) is filled
+                    by Task 3; the right "In This Edition" column and the bottom
+                    graph row are filled by Task 4. ─────────────────────────────── */}
+                <div className="flex flex-col lg:flex-row">
+                  {/* Left column — the lead story. */}
+                  <div className="lg:flex-[1.5] lg:pe-5 lg:border-e lg:border-[#b7ad93]">
+                    {/* Task 3: headline, Live Figures tiles, chart panel, indicators */}
+                  </div>
+                  {/* Right column — the edition rail. */}
+                  <div className="lg:w-[320px] lg:flex-none lg:ps-5 mt-6 lg:mt-0">
+                    {/* Task 4: In This Edition · State Of The Union · Case Status */}
+                  </div>
+                </div>
+                {/* Task 4: full-width bottom graph row (entity graph + trajectory) */}
               </>
             ) : (
               <>

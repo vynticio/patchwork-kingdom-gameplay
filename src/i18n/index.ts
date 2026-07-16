@@ -452,6 +452,10 @@ const translations = {
     desktop_dash_legend_entity: 'Institutional Ties — Entity Graph',
     desktop_dash_legend_spending: 'National Health Spending (% of GDP)',
 
+    // Newsprint medium (Progressive) dashboard chrome
+    newsprint_dash_volume: 'Vol. II — {era}',
+    newsprint_dash_report: 'Situation Report · {year}',
+
     // Desktop medium (Managed Care) scoreboard chrome
     desktop_ver_title: 'Case File Properties — {era}',
     desktop_ver_tab_verdict: 'Verdict',
@@ -909,6 +913,10 @@ const translations = {
     desktop_dash_legend_trajectory: 'מדדים מבניים — מסלול העידן',
     desktop_dash_legend_entity: 'קשרים מוסדיים — גרף ישויות',
     desktop_dash_legend_spending: 'הוצאות בריאות לאומיות (% מהתמ״ג)',
+
+    // Newsprint medium (Progressive) dashboard chrome
+    newsprint_dash_volume: 'כרך ב׳ — {era}',
+    newsprint_dash_report: 'דוח מצב · {year}',
 
     // Desktop medium (Managed Care) scoreboard chrome
     desktop_ver_title: 'מאפייני תיק — {era}',
