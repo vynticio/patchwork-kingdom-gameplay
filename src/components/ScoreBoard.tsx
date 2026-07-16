@@ -540,6 +540,28 @@ export function ScoreBoard() {
                       era: eraList[state.currentEraIndex + 1] ? loc(eraList[state.currentEraIndex + 1].name) : t('next_era'),
                     })}
               </button>
+            ) : isNewsprint ? (
+              // Outline CTA (mock e1-ver :1203): transparent bg + red text/border.
+              // Rendered WITHOUT pk-btn-primary so the `.pk-m-newsprint .pk-btn-primary`
+              // red-plate rule (mediums.css) can't force the filled plate here —
+              // mirrors the ink/File-The-Story escape hatch used on the reveal screen.
+              <button
+                onClick={() => dispatch({ type: 'NEXT_ERA' })}
+                className="w-full font-mono font-bold text-[13px] uppercase py-4 transition-opacity hover:opacity-85"
+                style={{
+                  background: 'transparent',
+                  color: STAMP_RED,
+                  border: `1px solid ${STAMP_RED}`,
+                  letterSpacing: '.22em',
+                  borderRadius: 'var(--pk-radius, 0px)',
+                }}
+              >
+                {isLastEra
+                  ? t('game_over_title')
+                  : t('newsprint_ver_advance', {
+                      era: eraList[state.currentEraIndex + 1] ? loc(eraList[state.currentEraIndex + 1].name) : t('next_era'),
+                    })}
+              </button>
             ) : (
               <button
                 onClick={() => dispatch({ type: 'NEXT_ERA' })}

@@ -492,6 +492,7 @@ const translations = {
 
     // Newsprint medium (Progressive) verdict dossier (clippings file) chrome
     newsprint_ver_case_file: 'Case File · {years}',
+    newsprint_ver_advance: 'Close File · Advance To {era} →',
 
     // Desktop medium (Managed Care) scoreboard chrome
     desktop_ver_title: 'Case File Properties — {era}',
@@ -991,6 +992,7 @@ const translations = {
 
     // Newsprint medium (Progressive) verdict dossier (clippings file) chrome
     newsprint_ver_case_file: 'תיק חקירה · {years}',
+    newsprint_ver_advance: '← סגירת תיק · הלאה אל {era}',
 
     // Desktop medium (Managed Care) scoreboard chrome
     desktop_ver_title: 'מאפייני תיק — {era}',
