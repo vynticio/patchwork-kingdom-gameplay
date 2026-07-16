@@ -490,6 +490,9 @@ const translations = {
     newsprint_rec_debt: 'Structural Debt Applied — Patch {patch} · −{penalty}',
     newsprint_rec_file_story: 'File The Story →',
 
+    // Newsprint medium (Progressive) verdict dossier (clippings file) chrome
+    newsprint_ver_case_file: 'Case File · {years}',
+
     // Desktop medium (Managed Care) scoreboard chrome
     desktop_ver_title: 'Case File Properties — {era}',
     desktop_ver_tab_verdict: 'Verdict',
@@ -985,6 +988,9 @@ const translations = {
     newsprint_rec_subline: 'מה שקרה בפועל · {topic} · {year}',
     newsprint_rec_debt: 'חוב מבני נרשם — תיקון {patch} · −{penalty}',
     newsprint_rec_file_story: '← תיוק הכתבה',
+
+    // Newsprint medium (Progressive) verdict dossier (clippings file) chrome
+    newsprint_ver_case_file: 'תיק חקירה · {years}',
 
     // Desktop medium (Managed Care) scoreboard chrome
     desktop_ver_title: 'מאפייני תיק — {era}',
