@@ -279,6 +279,23 @@ export function Dashboard() {
     return out
   })()
 
+  // Newsprint "State Of The Union" rows (handoff e1-dash, :1038–1039) — derived
+  // from the era's state political geography (GL-8: read straight off `viewingEra`,
+  // no `gameData` import). Each state's shortest one-line status is its first
+  // active local regulation's title; states with no regulation are skipped and the
+  // whole panel omits itself when empty (Design Decision 12). Capped at 5 rows.
+  const newsprintStates = (() => {
+    const geo = viewingEra.era_dashboard?.geo_distribution?.state_political_geography
+    if (!geo) return [] as { id: string; status: string }[]
+    const out: { id: string; status: string }[] = []
+    for (const [id, info] of Object.entries(geo)) {
+      const reg = info.active_local_regulations?.[0]
+      if (reg) out.push({ id, status: loc(reg.title) })
+      if (out.length >= 5) break
+    }
+    return out
+  })()
+
   const primaryBtnStyle: CSSProperties = {
     background: 'var(--pk-accent)',
     color: 'var(--pk-bg)',
@@ -594,10 +611,113 @@ export function Dashboard() {
                   </div>
                   {/* Right column — the edition rail. */}
                   <div className="lg:w-[320px] lg:flex-none lg:ps-5 mt-6 lg:mt-0">
-                    {/* Task 4: In This Edition · State Of The Union · Case Status */}
+                    {/* In This Edition — the era's dilemma docket as stacked rows. */}
+                    {!isReviewing && eraDocket.length > 0 && (
+                      <>
+                        <NewsprintSectionHead glyph="✦">{t('newsprint_dash_in_edition')}</NewsprintSectionHead>
+                        <div>
+                          {eraDocket.map((entry, i) => {
+                            const isNext = entry.status === 'next'
+                            const isSealed = entry.status === 'sealed'
+                            return (
+                              <div key={entry.key} style={{ borderBottom: '1px dashed #b7ad93', padding: '11px 0' }}>
+                                <div className="flex items-center justify-between gap-2">
+                                  <span
+                                    className="font-mono uppercase"
+                                    style={{ fontSize: 9, letterSpacing: '.16em', color: isNext ? '#a3202c' : '#5c5344' }}
+                                  >
+                                    {t('newsprint_docket_file_no', { n: i + 1, year: entry.year })}
+                                  </span>
+                                  {isNext && (
+                                    <span className="font-mono" style={{ fontSize: 8, background: '#221c12', color: '#e4ddca', padding: '2px 6px' }}>
+                                      {t('docket_next_up')}
+                                    </span>
+                                  )}
+                                  {isSealed && (
+                                    <span className="font-mono" style={{ fontSize: 8, color: '#5c5344' }}>
+                                      {t('docket_sealed')}
+                                    </span>
+                                  )}
+                                  {entry.status === 'on_record' && (
+                                    <span className="font-mono" style={{ fontSize: 8, background: '#1b6b3a', color: '#fff', padding: '2px 6px' }}>
+                                      {t('docket_on_record')}
+                                    </span>
+                                  )}
+                                </div>
+                                <div
+                                  style={{
+                                    fontFamily: `'Playfair Display', serif`,
+                                    fontWeight: 700,
+                                    fontSize: 16,
+                                    marginTop: 5,
+                                    lineHeight: 1.15,
+                                    color: isNext ? '#221c12' : '#443c2e',
+                                  }}
+                                >
+                                  {loc(entry.topic)}
+                                </div>
+                              </div>
+                            )
+                          })}
+                        </div>
+                      </>
+                    )}
+
+                    {/* State Of The Union — derived state statuses (omits if empty). */}
+                    {newsprintStates.length > 0 && (
+                      <>
+                        <NewsprintSectionHead>{t('newsprint_dash_state_union')}</NewsprintSectionHead>
+                        <div style={{ fontSize: 11, lineHeight: 1.9, color: '#332b1e' }}>
+                          {newsprintStates.map(s => (
+                            <div key={s.id}>
+                              <b>{s.id}</b> {s.status}
+                            </div>
+                          ))}
+                        </div>
+                      </>
+                    )}
+
+                    {/* CASE STATUS — inverted box; replaces the header chip on newsprint. */}
+                    <div style={{ marginTop: 14, border: '1px solid #221c12', background: '#221c12', color: '#e4ddca', textAlign: 'center', padding: 10 }}>
+                      <div className="font-mono uppercase" style={{ fontSize: 10, letterSpacing: '.16em' }}>
+                        {t('dash_case_status')}
+                      </div>
+                      <div style={{ fontFamily: `'Playfair Display', serif`, fontSize: 15, marginTop: 2 }}>
+                        {casePatchStatusText}
+                      </div>
+                    </div>
                   </div>
                 </div>
-                {/* Task 4: full-width bottom graph row (entity graph + trajectory) */}
+
+                {/* Full-width bottom graph row (handoff e1-dash, :1043–1091) — the
+                    entity graph beside the era trajectory, each in a bordered panel
+                    under a red section head. Both widgets read the era's --pk-* vars
+                    and their legends/colours are data legends (untouched). */}
+                <div className="flex flex-col lg:flex-row gap-5 mt-6">
+                  {entityWidget && (
+                    <div className="lg:flex-1">
+                      <NewsprintSectionHead>{t('newsprint_dash_entity')}</NewsprintSectionHead>
+                      <div style={{ border: '1px solid #221c12', background: 'rgba(255,255,255,.22)', padding: '12px 14px' }}>
+                        <WidgetCard widget={entityWidget} fullWidth />
+                      </div>
+                    </div>
+                  )}
+                  <div className="lg:flex-[1.15]">
+                    <NewsprintSectionHead>{t('newsprint_dash_trajectory')}</NewsprintSectionHead>
+                    <div style={{ border: '1px solid #221c12', background: 'rgba(255,255,255,.22)', padding: '14px 16px' }}>
+                      <MetricTrajectoryWidget />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Leftover widgets — no handoff analog, kept in the masonry convention. */}
+                {otherWidgets.length > 0 && (
+                  <div className="columns-1 sm:columns-2 xl:columns-3 gap-3 mt-6">
+                    {otherWidgets.map(widget => (
+                      <WidgetCard key={widget.id} widget={widget} />
+                    ))}
+                  </div>
+                )}
               </>
             ) : (
               <>

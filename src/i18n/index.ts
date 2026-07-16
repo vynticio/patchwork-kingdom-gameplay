@@ -460,6 +460,11 @@ const translations = {
     newsprint_dash_chart_label: 'US Life Expectancy — The Slow Climb',
     newsprint_dash_ind_life_exp: 'LIFE EXPECTANCY · years (US)',
     newsprint_dash_ind_infant: 'INFANT MORTALITY · per 1,000',
+    newsprint_dash_in_edition: 'In This Edition',
+    newsprint_docket_file_no: 'FILE №{n} · {year}',
+    newsprint_dash_state_union: 'State Of The Union',
+    newsprint_dash_entity: 'Institutional Ties — Causal Entity Graph',
+    newsprint_dash_trajectory: 'Structural Metrics — Era Trajectory',
 
     // Desktop medium (Managed Care) scoreboard chrome
     desktop_ver_title: 'Case File Properties — {era}',
@@ -927,6 +932,11 @@ const translations = {
     newsprint_dash_chart_label: 'תוחלת חיים בארה״ב — הטיפוס האיטי',
     newsprint_dash_ind_life_exp: 'תוחלת חיים · שנים (ארה״ב)',
     newsprint_dash_ind_infant: 'תמותת תינוקות · לכל 1,000',
+    newsprint_dash_in_edition: 'בגיליון זה',
+    newsprint_docket_file_no: 'תיק מס׳ {n} · {year}',
+    newsprint_dash_state_union: 'מצב המדינות',
+    newsprint_dash_entity: 'קשרים מוסדיים — גרף ישויות סיבתי',
+    newsprint_dash_trajectory: 'מדדים מבניים — מסלול העידן',
 
     // Desktop medium (Managed Care) scoreboard chrome
     desktop_ver_title: 'מאפייני תיק — {era}',
