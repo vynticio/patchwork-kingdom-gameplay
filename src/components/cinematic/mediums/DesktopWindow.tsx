@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { CHROME_TOP_CLEARANCE } from './constants'
+import { DESKTOP_WINDOW_TOP_CLEARANCE } from './constants'
 
 /**
  * DesktopWindow — the 90s-desktop-OS window chrome for the Managed Care era.
@@ -123,7 +123,7 @@ export function DesktopWindow(props: DesktopWindowProps) {
           className="hidden sm:block"
           style={{
             position: 'absolute',
-            top: CHROME_TOP_CLEARANCE,
+            top: DESKTOP_WINDOW_TOP_CLEARANCE,
             left: 16,
             width: 64,
             textAlign: 'center',
@@ -155,7 +155,7 @@ export function DesktopWindow(props: DesktopWindowProps) {
             aria-hidden="true"
             className="absolute left-2 right-2 bottom-11 sm:left-9 sm:right-9 sm:bottom-[52px] flex flex-col"
             style={{
-              top: CHROME_TOP_CLEARANCE,
+              top: DESKTOP_WINDOW_TOP_CLEARANCE,
               border: '2px solid',
               borderColor: '#dfdfdf #404040 #404040 #dfdfdf',
               background: '#c3c3c3',
@@ -184,7 +184,7 @@ export function DesktopWindow(props: DesktopWindowProps) {
           <div
             className="absolute flex flex-col"
             style={{
-              top: CHROME_TOP_CLEARANCE + 60,
+              top: DESKTOP_WINDOW_TOP_CLEARANCE + 60,
               left: '50%',
               transform: 'translateX(-50%)',
               width: '100%',
@@ -206,7 +206,7 @@ export function DesktopWindow(props: DesktopWindowProps) {
         <div
           className="absolute left-2 right-2 bottom-11 sm:left-9 sm:right-9 sm:bottom-[52px] flex flex-col"
           style={{
-            top: CHROME_TOP_CLEARANCE,
+            top: DESKTOP_WINDOW_TOP_CLEARANCE,
             border: '2px solid',
             borderColor: '#dfdfdf #404040 #404040 #dfdfdf',
             background: '#c3c3c3',
