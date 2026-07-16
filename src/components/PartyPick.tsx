@@ -15,7 +15,7 @@ import { toRoman } from '../utils/roman'
 const inkMix = (pct: number) => `color-mix(in srgb, var(--pk-ink) ${pct}%, transparent)`
 
 export function PartyPick() {
-  const { state, currentEra, currentDilemma, currentVoter, dispatch, t, loc } = useGame()
+  const { state, currentEra, currentDilemma, currentVoter, eraDocket, dispatch, t, loc } = useGame()
   const [selected, setSelected] = useState<PartyId | null>(null)
   const dir = state.language === 'he' ? 'rtl' : 'ltr'
 
@@ -29,6 +29,23 @@ export function PartyPick() {
   // own padding to clear the reel bar. See Dashboard.tsx for the same pattern.
   const { kind, isFramelessMedium, rootHeightClass, reelHeightClass } = useStandaloneScreenHeight(currentEra.id)
   const isDesktop = kind === 'desktop'
+  const isNewsprint = kind === 'newsprint'
+
+  // File number for the newsprint "File №N" masthead line: 1-based position of
+  // the current dilemma within the era docket (docket key === dilemma id). Falls
+  // back to a no-№ file line when the current dilemma isn't found in the docket.
+  const fileIdx = eraDocket.findIndex(e => e.key === currentDilemma.id)
+  const newsprintFileLine =
+    fileIdx >= 0
+      ? t('newsprint_file_line', {
+          n: fileIdx + 1,
+          year: currentDilemma.year,
+          topic: loc(currentDilemma.topic),
+        })
+      : t('newsprint_file_line_no_n', {
+          year: currentDilemma.year,
+          topic: loc(currentDilemma.topic),
+        })
 
   // ── Pass-device scrim — film-dark interstitial between hot-seat players ──
   if (state.showPassScreen) {
@@ -138,6 +155,12 @@ export function PartyPick() {
           caption={t('party_pick_meta', { year: currentDilemma.year })}
           title={loc(currentDilemma.topic)}
           desktop={isDesktop ? { title: t('desktop_party_title', { year: currentDilemma.year }) } : undefined}
+          newsprint={isNewsprint ? {
+            variant: 'desk',
+            kicker: t('newsprint_party_kicker'),
+            headline: t('newsprint_party_headline'),
+            fileLine: newsprintFileLine,
+          } : undefined}
         >
         <div className={`relative max-w-4xl mx-auto px-4 ${isFramelessMedium ? 'pt-14' : 'pt-0'} pb-28 sm:px-6`}>
           {isDesktop ? (
@@ -178,6 +201,38 @@ export function PartyPick() {
                 </div>
               </div>
             </>
+          ) : isNewsprint ? (
+            /* Newsprint: the desk masthead already carries kicker/headline/file
+               line, so skip the 21:9 hero + eyebrow/h1/now-choosing header;
+               render just the intro paragraph beside a "Now Choosing" box. */
+            <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+              <p
+                className="text-[13px] max-w-[760px] m-0"
+                style={{ lineHeight: 1.7, color: 'var(--pk-ink)' }}
+              >
+                {t('party_pick_intro', { dilemma: loc(currentDilemma.topic), year: currentDilemma.year })}
+              </p>
+              <div
+                className="text-center"
+                style={{ border: '2px solid var(--pk-ink)', padding: '8px 14px' }}
+              >
+                <div
+                  className="font-mono text-[9px] uppercase"
+                  style={{ letterSpacing: '.16em', color: 'var(--pk-accent)' }}
+                >
+                  {t('party_pick_now_choosing')}
+                </div>
+                <div className="flex items-center gap-2 mt-1 justify-center">
+                  <span
+                    className="inline-block w-[9px] h-[9px] rounded-full"
+                    style={{ background: currentVoter.color }}
+                  />
+                  <span style={{ fontFamily: 'var(--pk-font-display)', fontWeight: 800, fontSize: 18, color: 'var(--pk-ink)' }}>
+                    {currentVoter.name}
+                  </span>
+                </div>
+              </div>
+            </div>
           ) : (
             <>
               {/* Dilemma scene band */}

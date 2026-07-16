@@ -466,6 +466,13 @@ const translations = {
     newsprint_dash_entity: 'Institutional Ties — Causal Entity Graph',
     newsprint_dash_trajectory: 'Structural Metrics — Era Trajectory',
 
+    // Newsprint medium (Progressive) party-pick chrome
+    newsprint_party_kicker: 'The Patchwork Clarion · Political Desk',
+    newsprint_party_headline: 'Declare Your Interest',
+    newsprint_file_line: 'File №{n} · {year} · {topic}',
+    newsprint_file_line_no_n: 'File · {year} · {topic}',
+    newsprint_party_footer: 'Your faction is set. Next: wager its {year} stance.',
+
     // Desktop medium (Managed Care) scoreboard chrome
     desktop_ver_title: 'Case File Properties — {era}',
     desktop_ver_tab_verdict: 'Verdict',
@@ -937,6 +944,13 @@ const translations = {
     newsprint_dash_state_union: 'מצב המדינות',
     newsprint_dash_entity: 'קשרים מוסדיים — גרף ישויות סיבתי',
     newsprint_dash_trajectory: 'מדדים מבניים — מסלול העידן',
+
+    // Newsprint medium (Progressive) party-pick chrome
+    newsprint_party_kicker: 'פטצ׳וורק קלריון · הדסק הפוליטי',
+    newsprint_party_headline: 'הכריזו על האינטרס שלכם',
+    newsprint_file_line: 'תיק מס׳ {n} · {year} · {topic}',
+    newsprint_file_line_no_n: 'תיק · {year} · {topic}',
+    newsprint_party_footer: 'הסיעה נקבעה. הבא: הימור על עמדתה ב־{year}.',
 
     // Desktop medium (Managed Care) scoreboard chrome
     desktop_ver_title: 'מאפייני תיק — {era}',
