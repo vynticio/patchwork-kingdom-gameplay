@@ -12,3 +12,14 @@ import { REEL_BAR_HEIGHT } from '../ReelFrame'
  * `56`/`pt-14`/`top-14` in an individual chrome component.
  */
 export const CHROME_TOP_CLEARANCE = REEL_BAR_HEIGHT + 4
+
+/**
+ * Top clearance (px) for `DesktopWindow` specifically. Unlike the other three
+ * framed chrome components (`NewsprintMasthead`/`FederalFolder`/`GreenbarShell`),
+ * every screen that renders `DesktopWindow` also passes `hideBar={true}` to its
+ * parent `ReelFrame` (see Task 17 / commit history) — the reel bar is therefore
+ * NEVER visible behind a `DesktopWindow`, so it doesn't need `CHROME_TOP_CLEARANCE`'s
+ * full reel-bar-height allowance. A small fixed buffer is enough to clear the
+ * still-visible corner marks / avoid the window touching the viewport edge.
+ */
+export const DESKTOP_WINDOW_TOP_CLEARANCE = 16

@@ -90,7 +90,7 @@ function EnactedStamp({ label }: { label: string }) {
 }
 
 export function ScoreBoard() {
-  const { state, dispatch, t, loc, currentEra, sortedPlayers, isLastEra, eraVerdicts } = useGame()
+  const { state, dispatch, t, loc, currentEra, sortedPlayers, isLastEra, eraVerdicts, eraList } = useGame()
 
   // Scores can be negative (the addPoints floor was removed). Clamp ONLY the bar geometry —
   // both here and at the width numerator below — the raw score TEXT (line ~49) must stay
@@ -103,6 +103,7 @@ export function ScoreBoard() {
   const meta = eraMeta[currentEra.id]
   const heroPath = meta?.media.heroImagePath
   const { kind, isFramelessMedium, rootHeightClass, reelHeightClass } = useMediumChromeInfo(currentEra.id)
+  const isDesktop = kind === 'desktop'
 
   // Finding: era theme_description — era-level, already seen at ERA_INTRO, zero
   // spoiler risk; reads as the era's closing verdict.
@@ -119,6 +120,33 @@ export function ScoreBoard() {
     borderRadius: 'var(--pk-radius, 0px)',
     boxShadow: '0 20px 40px -12px rgba(0,0,0,.55)',
   }
+
+  // Desktop (Managed Care) "File Properties" skin — flat grey bevel panels,
+  // no rotation, no drop shadow, no cream paper. Used ONLY inside the four
+  // sheet containers below (Step 3) and the pinned-photo frame (Step 4) —
+  // `paper`/`sheetBase` themselves stay untouched so every other era (and
+  // any other reference to `paper` in this file) keeps rendering exactly
+  // as before.
+  const desktopPaper: PaperStyle = {
+    bg: '#c3c3c3',
+    ink: '#000',
+    muted: '#404040',
+    label: '#000080',
+    rule: '#808080',
+    dashed: '#c0c0c0',
+  }
+  // NOTE: no `background` here — the `.pk-m-desktop .pk-surface` rule in
+  // mediums.css sets `background:#fff !important`, which always wins over a
+  // plain inline style regardless of specificity. White is the correct,
+  // established flat 90s-OS panel background (same as every other desktop
+  // surface via that class) — an inline background here would be dead code.
+  const desktopSheetBase: CSSProperties = {
+    color: '#000',
+    border: '2px solid',
+    borderColor: '#808080 #fff #fff #808080',
+  }
+  // Scoped to the four sheet containers only — see comment above.
+  const dp: PaperStyle = isDesktop ? desktopPaper : paper
 
   return (
     <Layout>
@@ -137,6 +165,7 @@ export function ScoreBoard() {
           meta={t('verdict_meta', { years: currentEra.years })}
           accentColor={theme.accent2 ?? theme.accent}
           className={reelHeightClass}
+          hideBar={isDesktop}
         >
           {/* Dossier felt wash under the sheets */}
           <div
@@ -152,6 +181,16 @@ export function ScoreBoard() {
             kind={kind}
             caption={t('verdict_meta', { years: currentEra.years })}
             title={t('verdict_title')}
+            desktop={isDesktop ? {
+              title: t('desktop_ver_title', { era: loc(currentEra.name) }),
+              buttons: 'close',
+              showMenu: false,
+              tabs: [
+                { label: t('desktop_ver_tab_verdict'), active: true },
+                { label: t('desktop_ver_tab_world') },
+                { label: t('desktop_ver_tab_ledger') },
+              ],
+            } : undefined}
           >
           <div className={`relative max-w-4xl mx-auto px-4 ${isFramelessMedium ? 'pt-14' : 'pt-0'} pb-14 sm:px-6`}>
             {/* ── Case-file header ─────────────────────────────────────────── */}
@@ -176,7 +215,16 @@ export function ScoreBoard() {
               <div className="text-end font-mono text-[10px] uppercase" style={{ letterSpacing: '.2em', lineHeight: 1.9 }}>
                 <span style={{ color: 'color-mix(in srgb, var(--pk-ink) 55%, transparent)' }}>{t('verdict_classification')}</span>
                 <br />
-                <span style={{ color: 'var(--pk-danger)' }}>{t('verdict_classification_value')}</span>
+                {isDesktop ? (
+                  <span
+                    className="inline-block"
+                    style={{ background: '#ffe0e0', border: '2px solid #c00000', color: '#c00000', padding: '4px 10px', fontWeight: 700 }}
+                  >
+                    {t('verdict_classification_value')}
+                  </span>
+                ) : (
+                  <span style={{ color: 'var(--pk-danger)' }}>{t('verdict_classification_value')}</span>
+                )}
               </div>
             </div>
 
@@ -185,12 +233,12 @@ export function ScoreBoard() {
               {/* Main case sheet */}
               <div
                 className="pk-surface pk-surface-sheet flex-1 p-6 sm:p-7"
-                style={{ ...sheetBase, transform: 'rotate(-.5deg)' }}
+                style={isDesktop ? { ...desktopSheetBase } : { ...sheetBase, transform: 'rotate(-.5deg)' }}
               >
-                <SheetLabel paper={paper}>{t('verdict_positions')}</SheetLabel>
+                <SheetLabel paper={dp}>{t('verdict_positions')}</SheetLabel>
 
                 {eraVerdicts.length === 0 && (
-                  <p className="font-mono text-xs mt-4 leading-relaxed" style={{ color: paper.muted }}>
+                  <p className="font-mono text-xs mt-4 leading-relaxed" style={{ color: dp.muted }}>
                     {t('verdict_no_record')}
                   </p>
                 )}
@@ -199,7 +247,7 @@ export function ScoreBoard() {
                   <div key={v.dilemmaId} className="mt-4">
                     <div
                       className="font-bold text-sm"
-                      style={{ fontFamily: 'var(--pk-font-display)', color: paper.ink }}
+                      style={{ fontFamily: 'var(--pk-font-display)', color: dp.ink }}
                     >
                       № {v.year} — {loc(v.topic)}
                     </div>
@@ -210,26 +258,43 @@ export function ScoreBoard() {
                             <div
                               key={pos.partyId}
                               className="pk-rule relative flex flex-wrap gap-x-2.5 gap-y-0.5 items-baseline px-2 py-2.5 -mx-2 my-0.5"
-                              style={{ background: 'rgba(180,40,50,.08)', borderBottom: `1px dashed ${paper.dashed}` }}
+                              style={{
+                                background: isDesktop ? '#ffe8cc' : 'rgba(180,40,50,.08)',
+                                borderBottom: `1px dashed ${dp.dashed}`,
+                              }}
                             >
                               <span className="text-[13px] font-bold flex-1 min-w-[10ch]">
                                 {pos.partyIcon} {loc(pos.partyName)}
+                                {isDesktop && (
+                                  <span
+                                    className="inline-block"
+                                    style={{
+                                      background: '#ffe8cc',
+                                      color: '#c00000',
+                                      fontWeight: 700,
+                                      padding: '1px 6px',
+                                      marginInlineStart: '6px',
+                                    }}
+                                  >
+                                    [{t('verdict_enacted')}]
+                                  </span>
+                                )}
                               </span>
-                              <span className="text-xs font-semibold" style={{ color: paper.ink }}>
+                              <span className="text-xs font-semibold" style={{ color: dp.ink }}>
                                 → {loc(pos.optionTitle)}
                               </span>
-                              <EnactedStamp label={t('verdict_enacted')} />
+                              {!isDesktop && <EnactedStamp label={t('verdict_enacted')} />}
                             </div>
                           ) : (
                             <div
                               key={pos.partyId}
                               className="pk-rule flex flex-wrap gap-x-2.5 gap-y-0.5 items-baseline py-2"
-                              style={{ borderBottom: `1px dashed ${paper.dashed}` }}
+                              style={{ borderBottom: `1px dashed ${dp.dashed}` }}
                             >
                               <span className="text-[13px] font-semibold flex-1 min-w-[10ch]">
                                 {pos.partyIcon} {loc(pos.partyName)}
                               </span>
-                              <span className="text-xs" style={{ color: paper.muted }}>
+                              <span className="text-xs" style={{ color: dp.muted }}>
                                 → {loc(pos.optionTitle)}
                               </span>
                             </div>
@@ -238,13 +303,30 @@ export function ScoreBoard() {
                       ) : (
                         <div
                           className="pk-rule relative flex flex-wrap gap-x-2.5 gap-y-0.5 items-baseline px-2 py-2.5 -mx-2 my-0.5"
-                          style={{ background: 'rgba(180,40,50,.08)', borderBottom: `1px dashed ${paper.dashed}` }}
+                          style={{
+                            background: isDesktop ? '#ffe8cc' : 'rgba(180,40,50,.08)',
+                            borderBottom: `1px dashed ${dp.dashed}`,
+                          }}
                         >
-                          <span className="text-[13px] font-bold flex-1 min-w-[10ch]" style={{ color: paper.muted }}>
+                          <span className="text-[13px] font-bold flex-1 min-w-[10ch]" style={{ color: dp.muted }}>
                             {t('verdict_enacted_outcome')}
+                            {isDesktop && (
+                              <span
+                                className="inline-block"
+                                style={{
+                                  background: '#ffe8cc',
+                                  color: '#c00000',
+                                  fontWeight: 700,
+                                  padding: '1px 6px',
+                                  marginInlineStart: '6px',
+                                }}
+                              >
+                                [{t('verdict_enacted')}]
+                              </span>
+                            )}
                           </span>
                           <span className="text-xs font-semibold">→ {loc(v.enactedOptionTitle)}</span>
-                          <EnactedStamp label={t('verdict_enacted')} />
+                          {!isDesktop && <EnactedStamp label={t('verdict_enacted')} />}
                         </div>
                       )}
                     </div>
@@ -252,14 +334,14 @@ export function ScoreBoard() {
                 ))}
 
                 <div className="mt-6">
-                  <SheetLabel paper={paper}>{t('verdict_finding')}</SheetLabel>
-                  <p className="text-[13px] mt-3 mb-0" style={{ lineHeight: 1.9, color: paper.ink }}>
+                  <SheetLabel paper={dp}>{t('verdict_finding')}</SheetLabel>
+                  <p className="text-[13px] mt-3 mb-0" style={{ lineHeight: 1.9, color: dp.ink }}>
                     {finding}
                   </p>
                   {filedPatches && (
                     <div
                       className="mt-4 text-[13px] italic"
-                      style={{ fontFamily: 'var(--pk-font-display)', color: paper.muted }}
+                      style={{ fontFamily: 'var(--pk-font-display)', color: dp.muted }}
                     >
                       {t('verdict_filed_under', { patches: filedPatches })}
                     </div>
@@ -270,18 +352,26 @@ export function ScoreBoard() {
               {/* Side column: pinned photo + debt ledger */}
               <div className="lg:w-72 flex flex-col gap-5">
                 {heroPath && (
-                  <div className="relative" style={{ transform: 'rotate(2deg)' }}>
-                    {/* Tape */}
+                  <div className="relative" style={isDesktop ? undefined : { transform: 'rotate(2deg)' }}>
+                    {/* Tape — non-desktop only */}
+                    {!isDesktop && (
+                      <div
+                        aria-hidden
+                        className="absolute -top-2.5 left-1/2 w-[70px] h-5 z-10"
+                        style={{
+                          transform: 'translateX(-50%) rotate(-2deg)',
+                          background: 'rgba(201,164,95,.35)',
+                          border: '1px solid rgba(201,164,95,.4)',
+                        }}
+                      />
+                    )}
                     <div
-                      aria-hidden
-                      className="absolute -top-2.5 left-1/2 w-[70px] h-5 z-10"
-                      style={{
-                        transform: 'translateX(-50%) rotate(-2deg)',
-                        background: 'rgba(201,164,95,.35)',
-                        border: '1px solid rgba(201,164,95,.4)',
-                      }}
-                    />
-                    <div style={{ border: '6px solid #efe6d0', boxShadow: '0 14px 30px -10px rgba(0,0,0,.7)' }}>
+                      style={
+                        isDesktop
+                          ? { border: '2px solid', borderColor: '#808080 #fff #fff #808080' }
+                          : { border: '6px solid #efe6d0', boxShadow: '0 14px 30px -10px rgba(0,0,0,.7)' }
+                      }
+                    >
                       <img
                         src={heroPath}
                         alt={loc(meta.media.heroImageAlt)}
@@ -291,7 +381,11 @@ export function ScoreBoard() {
                       />
                       <div
                         className="text-[10px] italic px-2 py-1.5"
-                        style={{ background: '#efe6d0', color: '#4a3a22', fontFamily: 'var(--pk-font-display)' }}
+                        style={{
+                          background: isDesktop ? '#c3c3c3' : '#efe6d0',
+                          color: isDesktop ? '#000' : '#4a3a22',
+                          fontFamily: 'var(--pk-font-display)',
+                        }}
                       >
                         {loc(meta.media.heroImageAlt)}
                       </div>
@@ -302,7 +396,7 @@ export function ScoreBoard() {
                 {eraVerdicts.length > 0 && (
                   <div
                     className="pk-surface pk-surface-sheet p-4"
-                    style={{ ...sheetBase, transform: 'rotate(-1.5deg)' }}
+                    style={isDesktop ? { ...desktopSheetBase } : { ...sheetBase, transform: 'rotate(-1.5deg)' }}
                   >
                     <div
                       className="pk-section-head font-mono text-[10px] uppercase font-semibold"
@@ -326,8 +420,8 @@ export function ScoreBoard() {
                               const cfg = getMetricConfig(k)
                               return (
                                 <div key={k} className="flex justify-between font-mono text-[12px]">
-                                  <span style={{ color: paper.muted }}>{cfg ? loc(cfg.label) : k.replace(/_/g, ' ')}</span>
-                                  <span className="font-bold" style={{ color: val > 0 ? STAMP_RED : paper.muted }}>
+                                  <span style={{ color: dp.muted }}>{cfg ? loc(cfg.label) : k.replace(/_/g, ' ')}</span>
+                                  <span className="font-bold" style={{ color: val > 0 ? STAMP_RED : dp.muted }}>
                                     {val > 0 ? `+${val}` : val}
                                   </span>
                                 </div>
@@ -345,25 +439,25 @@ export function ScoreBoard() {
             {/* ── Standings — the analysts' dossier table ─────────────────── */}
             <div
               className="pk-surface pk-surface-sheet p-6 sm:p-7 mb-8"
-              style={{ ...sheetBase, transform: 'rotate(.4deg)' }}
+              style={isDesktop ? { ...desktopSheetBase } : { ...sheetBase, transform: 'rotate(.4deg)' }}
             >
-              <SheetLabel paper={paper}>{t('verdict_standings')}</SheetLabel>
+              <SheetLabel paper={dp}>{t('verdict_standings')}</SheetLabel>
               <div className="flex flex-col gap-4 mt-4">
                 {sortedPlayers.map((player, i) => (
                   <div key={player.id} className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                    <span className="font-mono text-xs w-6" style={{ color: paper.muted }}>{RANK_LABELS[i]}</span>
+                    <span className="font-mono text-xs w-6" style={{ color: dp.muted }}>{RANK_LABELS[i]}</span>
                     <div
                       className="w-2.5 h-2.5 rounded-full flex-shrink-0"
                       style={{ backgroundColor: player.color, boxShadow: `0 0 6px ${player.color}` }}
                     />
-                    <span className="font-mono text-sm flex-1 min-w-0 truncate" style={{ color: paper.ink }}>
+                    <span className="font-mono text-sm flex-1 min-w-0 truncate" style={{ color: dp.ink }}>
                       {player.name}
                     </span>
                     {/* Bar + terms: their own full-width line on phones, inline from sm: up */}
                     <div className="basis-full order-last flex items-center gap-3 sm:basis-0 sm:flex-1 sm:order-none">
                       <div
                         className="flex-1 h-2 rounded-full overflow-hidden"
-                        style={{ background: 'rgba(0,0,0,.14)', border: `1px solid ${paper.dashed}` }}
+                        style={{ background: 'rgba(0,0,0,.14)', border: `1px solid ${dp.dashed}` }}
                       >
                         <div
                           className="h-full rounded-full transition-all duration-700"
@@ -373,7 +467,7 @@ export function ScoreBoard() {
                           }}
                         />
                       </div>
-                      <span className="font-mono text-xs whitespace-nowrap" style={{ color: paper.label }}>
+                      <span className="font-mono text-xs whitespace-nowrap" style={{ color: dp.label }}>
                         {Object.keys(player.termStates).length} {t('glossary_terms_collected')}
                       </span>
                     </div>
@@ -399,15 +493,19 @@ export function ScoreBoard() {
                     <div
                       key={i}
                       className="pk-surface pk-surface-sheet flex-1 p-4"
-                      style={{ ...sheetBase, transform: `rotate(${i % 2 === 0 ? -0.5 : 0.6}deg)` }}
+                      style={
+                        isDesktop
+                          ? { ...desktopSheetBase }
+                          : { ...sheetBase, transform: `rotate(${i % 2 === 0 ? -0.5 : 0.6}deg)` }
+                      }
                     >
                       <div className="flex justify-between items-baseline gap-2">
                         <span className="font-bold text-[15px]" style={{ fontFamily: 'var(--pk-font-display)' }}>
                           {entry.country_flag} {loc(entry.country_name)}
                         </span>
-                        <span className="font-mono text-[10px]" style={{ color: paper.label }}>{entry.years}</span>
+                        <span className="font-mono text-[10px]" style={{ color: dp.label }}>{entry.years}</span>
                       </div>
-                      <div className="text-xs mt-1.5" style={{ lineHeight: 1.55, color: paper.muted }}>
+                      <div className="text-xs mt-1.5" style={{ lineHeight: 1.55, color: dp.muted }}>
                         {loc(entry.outcome_summary)}
                       </div>
                     </div>
@@ -417,18 +515,31 @@ export function ScoreBoard() {
             )}
 
             {/* ── Close File · Advance ────────────────────────────────────── */}
-            <button
-              onClick={() => dispatch({ type: 'NEXT_ERA' })}
-              className="pk-btn-primary w-full font-mono font-bold text-[13px] uppercase py-4 transition-opacity hover:opacity-85"
-              style={{
-                background: 'var(--pk-accent)',
-                color: 'var(--pk-bg)',
-                letterSpacing: '.24em',
-                borderRadius: 'var(--pk-radius, 0px)',
-              }}
-            >
-              {t('verdict_close_file')} · {isLastEra ? t('game_over_title') : t('next_era')} →
-            </button>
+            {isDesktop ? (
+              <button
+                onClick={() => dispatch({ type: 'NEXT_ERA' })}
+                className="pk-btn-primary w-full font-mono font-bold text-[13px] uppercase py-4 transition-opacity hover:opacity-85"
+              >
+                {isLastEra
+                  ? t('game_over_title')
+                  : t('desktop_ver_advance', {
+                      era: eraList[state.currentEraIndex + 1] ? loc(eraList[state.currentEraIndex + 1].name) : t('next_era'),
+                    })}
+              </button>
+            ) : (
+              <button
+                onClick={() => dispatch({ type: 'NEXT_ERA' })}
+                className="pk-btn-primary w-full font-mono font-bold text-[13px] uppercase py-4 transition-opacity hover:opacity-85"
+                style={{
+                  background: 'var(--pk-accent)',
+                  color: 'var(--pk-bg)',
+                  letterSpacing: '.24em',
+                  borderRadius: 'var(--pk-radius, 0px)',
+                }}
+              >
+                {t('verdict_close_file')} · {isLastEra ? t('game_over_title') : t('next_era')} →
+              </button>
+            )}
           </div>
           </MediumChrome>
         </ReelFrame>
