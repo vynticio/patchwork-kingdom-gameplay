@@ -409,6 +409,7 @@ function RevealScreen() {
         meta={t('dilemma_reveal_meta', { year: currentDilemma.year })}
         accentColor={theme.accent2 ?? theme.accent}
         className={reelHeightClass}
+        hideBar={isDesktop}
       >
         <MediumChrome
           kind={kind}

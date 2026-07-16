@@ -228,6 +228,7 @@ export function Dashboard() {
           meta={`${t('dash_meta_situation', { years: viewingEra.years })} / ${theme.medium.toUpperCase()}`}
           accentColor={theme.accent2 ?? theme.accent}
           className={reelHeightClass}
+          hideBar={isDesktop}
         >
           <MediumChrome
             kind={kind}

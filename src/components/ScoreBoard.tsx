@@ -165,6 +165,7 @@ export function ScoreBoard() {
           meta={t('verdict_meta', { years: currentEra.years })}
           accentColor={theme.accent2 ?? theme.accent}
           className={reelHeightClass}
+          hideBar={isDesktop}
         >
           {/* Dossier felt wash under the sheets */}
           <div

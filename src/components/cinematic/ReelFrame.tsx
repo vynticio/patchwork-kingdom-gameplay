@@ -52,6 +52,15 @@ export interface ReelFrameProps extends HTMLAttributes<HTMLDivElement> {
   metaColor?: string
   /** Background layers rendered under the film grain. */
   backdrop?: ReactNode
+  /**
+   * When true, skip rendering the top reel bar (brand text + meta). Used by the
+   * `desktop` medium (Managed Care), whose handoff mockups show no cinematic
+   * branding strip — the teal desktop background is the outermost visual layer.
+   * `FilmGrain`, the corner reel marks, and `backdrop` still render regardless —
+   * this only hides the bar `<div>` itself. Top clearance reserved for the bar
+   * (`REEL_BAR_HEIGHT` / `CHROME_TOP_CLEARANCE`) is intentionally left as-is.
+   */
+  hideBar?: boolean
 }
 
 const CORNER_BASE: CSSProperties = {
@@ -69,6 +78,7 @@ export function ReelFrame({
   accentColor = '#c9a45f',
   metaColor = '#8a6f3f',
   backdrop,
+  hideBar,
   children,
   className,
   ...divProps
@@ -94,37 +104,39 @@ export function ReelFrame({
           shrinks; the (longer, flavour) meta is shown only from `lg` up — the width at
           which it always fits in full beside the brand — and dropped below that so it
           never truncates or crowds the brand on phones and tablets. */}
-      <div
-        style={{
-          position: 'absolute',
-          top: 0,
-          insetInlineStart: 0,
-          insetInlineEnd: 0,
-          height: REEL_BAR_HEIGHT,
-          background: 'linear-gradient(180deg,#050403,transparent)',
-          display: 'flex',
-          alignItems: 'flex-start',
-          justifyContent: 'space-between',
-          gap: 12,
-          padding: '16px 22px',
-          pointerEvents: 'none',
-        }}
-      >
-        <span
-          className="font-mono text-[10px]"
-          style={{ letterSpacing: '.34em', color: accentColor, whiteSpace: 'nowrap', flexShrink: 0 }}
+      {!hideBar && (
+        <div
+          style={{
+            position: 'absolute',
+            top: 0,
+            insetInlineStart: 0,
+            insetInlineEnd: 0,
+            height: REEL_BAR_HEIGHT,
+            background: 'linear-gradient(180deg,#050403,transparent)',
+            display: 'flex',
+            alignItems: 'flex-start',
+            justifyContent: 'space-between',
+            gap: 12,
+            padding: '16px 22px',
+            pointerEvents: 'none',
+          }}
         >
-          ◈ PATCHWORK KINGDOM — {barLabel ?? `REEL ${reelNumeral}`}
-        </span>
-        {meta != null && (
           <span
-            className="font-mono text-[10px] hidden lg:block"
-            style={{ letterSpacing: '.28em', color: metaColor, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', minWidth: 0, textAlign: 'end' }}
+            className="font-mono text-[10px]"
+            style={{ letterSpacing: '.34em', color: accentColor, whiteSpace: 'nowrap', flexShrink: 0 }}
           >
-            {meta}
+            ◈ PATCHWORK KINGDOM — {barLabel ?? `REEL ${reelNumeral}`}
           </span>
-        )}
-      </div>
+          {meta != null && (
+            <span
+              className="font-mono text-[10px] hidden lg:block"
+              style={{ letterSpacing: '.28em', color: metaColor, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', minWidth: 0, textAlign: 'end' }}
+            >
+              {meta}
+            </span>
+          )}
+        </div>
+      )}
 
       {/* Corner reel marks — fixed to visual corners (see RTL note above) */}
       <div style={{ ...CORNER_BASE, top: 14, left: 14, borderTop: edge, borderLeft: edge }} />
