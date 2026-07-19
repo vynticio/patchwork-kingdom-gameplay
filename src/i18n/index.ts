@@ -484,6 +484,8 @@ const translations = {
     federal_party_headline: 'Register The Interest You Represent',
     federal_party_file_line: 'FILE №{n} · {year}',
     federal_party_assigning: 'ASSIGNING: {name}',
+    federal_party_filed: 'FILED ✓',
+    federal_party_footer: 'Registration is binding for this file. Next: certify the {year} position.',
 
     // Newsprint medium (Progressive) party-pick chrome
     newsprint_party_kicker: 'The Patchwork Clarion · Political Desk',
@@ -1005,6 +1007,8 @@ const translations = {
     federal_party_headline: 'רשמו את האינטרס שאתם מייצגים',
     federal_party_file_line: 'תיק מס׳ {n} · {year}',
     federal_party_assigning: 'המקצה: {name}',
+    federal_party_filed: 'הוגש ✓',
+    federal_party_footer: 'הרישום מחייב לתיק זה. הבא: אשרו את העמדה משנת {year}.',
 
     // Newsprint medium (Progressive) party-pick chrome
     newsprint_party_kicker: 'פטצ׳וורק קלריון · הדסק הפוליטי',
