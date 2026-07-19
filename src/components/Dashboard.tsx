@@ -196,6 +196,55 @@ function NewsprintMetricTiles({
   )
 }
 
+/**
+ * Federal founder-metric tiles (handoff e2-dash, :1234–1239) — the stamped-form
+ * sibling of `NewsprintMetricTiles`/`DesktopMetricTiles`. Plain divs (NOT
+ * `pk-surface`) so the inline ink border / buff track survive — a `pk-surface`
+ * element here would be forced transparent + get a competing border by
+ * `.pk-m-federal .pk-surface`. Metric colour drives the label + bar fill only
+ * (data legend, Design Decision 6); the Structural Debt tile is the mock's one
+ * documented exception — its border/label/figure render in the medium's danger
+ * ink (`#8f2c22`) instead of the metric's data-legend rose, matching every
+ * other debt-ink treatment on this medium (the rec debt box, the ledger sheet).
+ * No trend-caption row (Design Decision 2 — the mock's "▲ Wagner Act" lines are
+ * omitted, not translated).
+ */
+function FederalMetricTiles({
+  macroMetrics,
+  loc,
+}: {
+  macroMetrics: Record<string, number>
+  loc: ReturnType<typeof useGame>['loc']
+}) {
+  const founders = listMetrics().filter(m => m.founder)
+  return (
+    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      {founders.map(metric => {
+        const value = macroMetrics[metric.id] ?? 0
+        const clamped = Math.max(0, Math.min(100, value))
+        const isDebt = metric.id === 'institutional_debt_index'
+        const inkColor = isDebt ? '#8f2c22' : '#2a241a'
+        return (
+          <div key={metric.id} style={{ border: '1.5px solid', borderColor: isDebt ? '#8f2c22' : '#2a241a', padding: '11px 12px' }}>
+            <div
+              className="font-mono uppercase truncate"
+              style={{ fontSize: 9, letterSpacing: '.1em', color: isDebt ? '#8f2c22' : metric.color }}
+            >
+              {loc(metric.label)}
+            </div>
+            <div style={{ fontFamily: `'Playfair Display', serif`, fontWeight: 800, fontSize: 32, lineHeight: 1.15, color: inkColor }}>
+              {Math.round(value)}
+            </div>
+            <div style={{ height: 4, background: '#b6a983', marginTop: 4 }}>
+              <span style={{ display: 'block', height: '100%', width: `${clamped}%`, background: metric.color }} />
+            </div>
+          </div>
+        )
+      })}
+    </div>
+  )
+}
+
 export function Dashboard() {
   const { state, currentDilemma, dispatch, t, loc, viewingEra, eraDocket, orgEntityGraph } = useGame()
   const { dashboardWidgets } = state
@@ -230,6 +279,7 @@ export function Dashboard() {
   const { kind, isFramelessMedium, rootHeightClass, reelHeightClass } = useMediumChromeInfo(themeEraId)
   const isDesktop = kind === 'desktop'
   const isNewsprint = kind === 'newsprint'
+  const isFederal = kind === 'federal'
 
   // On desktop, the GDP-spending chart widget is pulled out of the generic masonry
   // into its own fieldset (see below) — it must not also render in `otherWidgets`.
@@ -335,6 +385,7 @@ export function Dashboard() {
             title={loc(viewingEra.name)}
             desktop={isDesktop ? { title: t('desktop_dash_title'), showMenu: true, desktopIcon: true, clock: '10:40 AM' } : undefined}
             newsprint={isNewsprint ? { variant: 'nameplate', volume: t('newsprint_dash_volume', { era: loc(viewingEra.name) }), report: t('newsprint_dash_report', { year: statusYear }) } : undefined}
+            federal={isFederal ? { variant: 'seal', title: t('federal_dash_tab'), caption: t('federal_dash_form') } : undefined}
           >
           {/* pt-14 matches the frameless-medium reel-bar clearance used by every
               other MediumChrome-wrapped screen (PartyPick/PartyVote/PartyDeduction/
@@ -383,6 +434,34 @@ export function Dashboard() {
                   <div className="mt-0.5" style={{ fontFamily: 'var(--pk-font-display)', fontSize: 15, color: '#000' }}>
                     {casePatchStatusText}
                   </div>
+                </div>
+              </div>
+            ) : isFederal ? (
+              <div className="mb-5" style={{ borderBottom: '2px solid var(--pk-ink)', paddingBottom: 10 }}>
+                <div className="font-mono uppercase" style={{ fontSize: 10, letterSpacing: '.2em', color: 'var(--pk-accent2, var(--pk-accent))' }}>
+                  {t('federal_dash_form')}
+                </div>
+                <div
+                  className="font-bold mt-1"
+                  style={{
+                    fontFamily: 'var(--pk-font-display)',
+                    fontSize: 'clamp(28px, 5vw, 40px)',
+                    lineHeight: 1.05,
+                    color: 'var(--pk-ink)',
+                  }}
+                >
+                  {t('federal_dash_h1')}
+                  {isReviewing && (
+                    <span
+                      className="ms-3 border px-2 py-0.5 text-[11px] tracking-widest align-middle"
+                      style={{ borderColor: 'var(--pk-accent)', color: 'var(--pk-accent)' }}
+                    >
+                      review only
+                    </span>
+                  )}
+                </div>
+                <div className="mt-1 font-mono text-[11px] uppercase" style={{ letterSpacing: '.14em', color: 'var(--pk-ink)', opacity: 0.75 }}>
+                  {t('federal_dash_era_line', { years: viewingEra.years })}
                 </div>
               </div>
             ) : (
@@ -716,6 +795,18 @@ export function Dashboard() {
                     {otherWidgets.map(widget => (
                       <WidgetCard key={widget.id} widget={widget} />
                     ))}
+                  </div>
+                )}
+              </>
+            ) : isFederal ? (
+              <>
+                {/* ── §1 System Metrics — full-width tile grid (handoff e2-dash, :1234–1239) ── */}
+                {metricWidget && (
+                  <div className="mb-5">
+                    <div className="pk-section-head font-mono text-[11px] uppercase mb-2" style={{ letterSpacing: '.2em' }}>
+                      §1 · {t('federal_dash_metrics_label')}
+                    </div>
+                    <FederalMetricTiles macroMetrics={state.macroMetrics} loc={loc} />
                   </div>
                 )}
               </>

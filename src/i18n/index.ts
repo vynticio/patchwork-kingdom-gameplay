@@ -466,6 +466,13 @@ const translations = {
     newsprint_dash_entity: 'Institutional Ties — Causal Entity Graph',
     newsprint_dash_trajectory: 'Structural Metrics — Era Trajectory',
 
+    // Federal medium (New Deal) dashboard chrome
+    federal_dash_tab: 'National Situation Schedule',
+    federal_dash_form: 'FORM PWK-2 (REV. 1940)',
+    federal_dash_h1: 'National Situation Schedule',
+    federal_dash_era_line: 'THE NEW DEAL ERA · {years} · FEDERAL AUTHORITY ASCENDANT',
+    federal_dash_metrics_label: 'System Metrics',
+
     // Newsprint medium (Progressive) party-pick chrome
     newsprint_party_kicker: 'The Patchwork Clarion · Political Desk',
     newsprint_party_headline: 'Declare Your Interest',
@@ -967,6 +974,13 @@ const translations = {
     newsprint_dash_state_union: 'מצב המדינות',
     newsprint_dash_entity: 'קשרים מוסדיים — גרף ישויות סיבתי',
     newsprint_dash_trajectory: 'מדדים מבניים — מסלול העידן',
+
+    // Federal medium (New Deal) dashboard chrome
+    federal_dash_tab: 'לוח המצב הלאומי',
+    federal_dash_form: 'טופס PWK-2 (מהדורה 1940)',
+    federal_dash_h1: 'לוח המצב הלאומי',
+    federal_dash_era_line: 'עידן הניו דיל · {years} · עליית הסמכות הפדרלית',
+    federal_dash_metrics_label: 'מדדי המערכת',
 
     // Newsprint medium (Progressive) party-pick chrome
     newsprint_party_kicker: 'פטצ׳וורק קלריון · הדסק הפוליטי',
