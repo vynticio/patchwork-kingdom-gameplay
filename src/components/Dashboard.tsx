@@ -923,6 +923,33 @@ export function Dashboard() {
                     )}
                   </div>
                 )}
+
+                {/* ── §5 Institutional Ties (entity graph) beside §6 Structural
+                    Metrics (era trajectory) — full-width row below §3/§4 (handoff
+                    e2-dash, :1271–1319, Design Decision 10). Each in a bordered
+                    stamped-form panel under a red `§N ·` section label. Both
+                    widgets read the era's --pk-* vars; their legends/colours are
+                    data legends (untouched). ────────────────────────────────── */}
+                <div className="flex flex-col lg:flex-row gap-5">
+                  {entityWidget && (
+                    <div className="lg:flex-1">
+                      <div className="pk-section-head font-mono text-[11px] uppercase mb-2" style={{ letterSpacing: '.2em' }}>
+                        §5 · {t('federal_dash_entity')}
+                      </div>
+                      <div style={{ border: '2px solid #2a241a', background: 'rgba(255,255,255,.14)', padding: '12px 14px' }}>
+                        <WidgetCard widget={entityWidget} fullWidth />
+                      </div>
+                    </div>
+                  )}
+                  <div className="lg:flex-[1.15]">
+                    <div className="pk-section-head font-mono text-[11px] uppercase mb-2" style={{ letterSpacing: '.2em' }}>
+                      §6 · {t('federal_dash_trajectory')}
+                    </div>
+                    <div style={{ border: '2px solid #2a241a', background: 'rgba(255,255,255,.14)', padding: '12px 14px' }}>
+                      <MetricTrajectoryWidget />
+                    </div>
+                  </div>
+                </div>
               </>
             ) : (
               <>

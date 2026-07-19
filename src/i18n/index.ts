@@ -476,6 +476,8 @@ const translations = {
     federal_dash_ind_life_exp: 'LIFE EXPECTANCY · years (US)',
     federal_dash_ind_infant: 'INFANT MORTALITY · per 1,000',
     federal_dash_chart_label: 'Coverage Trend',
+    federal_dash_entity: 'Institutional Ties — Causal Entity Graph',
+    federal_dash_trajectory: 'Structural Metrics — Era Trajectory',
 
     // Newsprint medium (Progressive) party-pick chrome
     newsprint_party_kicker: 'The Patchwork Clarion · Political Desk',
@@ -989,6 +991,8 @@ const translations = {
     federal_dash_ind_life_exp: 'תוחלת חיים · שנים (ארה״ב)',
     federal_dash_ind_infant: 'תמותת תינוקות · לכל 1,000',
     federal_dash_chart_label: 'מגמת הכיסוי הביטוחי',
+    federal_dash_entity: 'קשרים מוסדיים — גרף ישויות סיבתי',
+    federal_dash_trajectory: 'מדדים מבניים — מסלול העידן',
 
     // Newsprint medium (Progressive) party-pick chrome
     newsprint_party_kicker: 'פטצ׳וורק קלריון · הדסק הפוליטי',
