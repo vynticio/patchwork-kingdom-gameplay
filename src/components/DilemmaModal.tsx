@@ -128,6 +128,49 @@ function RevealScreen() {
           })}
         </div>
       </section>
+    ) : isFederal ? (
+      // Federal (handoff e2-rec :1379-1385): stacked dashed rows, no
+      // rationale — same posture as the newsprint arm above, restyled in
+      // federal tones. Reuses the same isWinner computation verbatim.
+      <section className="mb-6">
+        <div className="pk-section-head font-mono text-[10px] uppercase mb-2">
+          {t('federal_rec_positions_filed')}
+        </div>
+        <div className="flex flex-col">
+          {parties.map(party => {
+            const pos = currentDilemma.party_positions?.[party.id]
+            if (!pos) return null
+            const isWinner = pos.advocated_option_id === truth.historical_choice_id
+            const optionTitle = currentDilemma.options[pos.advocated_option_id]?.title
+            return (
+              <div
+                key={party.id}
+                className="flex items-center justify-between gap-3"
+                style={{
+                  borderBottom: '1px dashed #a89a76',
+                  padding: '7px 0',
+                  background: isWinner ? 'rgba(143,44,34,.08)' : 'transparent',
+                }}
+              >
+                <span
+                  className="font-mono"
+                  style={{ fontSize: 12, fontWeight: isWinner ? 700 : 400, color: 'var(--pk-ink)' }}
+                >
+                  {party.icon} {loc(party.name)}{isWinner ? ' ✓' : ''}
+                </span>
+                {optionTitle && (
+                  <span
+                    className="font-mono text-end"
+                    style={{ fontSize: 11, color: isWinner ? '#8f2c22' : '#5a5040', fontWeight: isWinner ? 700 : 400 }}
+                  >
+                    {loc(optionTitle)}
+                  </span>
+                )}
+              </div>
+            )
+          })}
+        </div>
+      </section>
     ) : (
       <section className="mb-6">
         <div className="pk-section-head font-mono text-[10px] sm:text-[11px] uppercase mb-3" style={sectionLabelStyle}>
@@ -331,6 +374,58 @@ function RevealScreen() {
             ))}
           </div>
         </>
+      ) : isFederal ? (
+        // Federal (handoff e2-rec :1386-1391): ink-bordered rows, reusing the
+        // shared judgedPlayers computation verbatim (no rescoring) — same
+        // structural posture as the newsprint arm above, restyled in federal
+        // tones (heavier border, accent green/red).
+        <>
+          <div className="pk-section-head font-mono text-[10px] uppercase mb-2">
+            {t('reveal_player_results')}
+          </div>
+          <div className="flex flex-col" style={{ gap: 7 }}>
+            {judgedPlayers.map(({ player, skipped, correct, stake, voteDelta, ded, correctOption }) => (
+              <div key={player.id} style={{ border: '1.5px solid #2a241a', padding: '9px 11px' }}>
+                <div className="flex items-center" style={{ gap: 8 }}>
+                  <span
+                    className="rounded-full flex-shrink-0"
+                    style={{ width: 7, height: 7, backgroundColor: player.color }}
+                  />
+                  <span className="font-mono flex-1" style={{ fontSize: 12, color: 'var(--pk-ink)' }}>
+                    {player.name}
+                  </span>
+                  {!skipped && (
+                    <span
+                      className="font-mono uppercase"
+                      style={{ fontSize: 9, border: '1px solid #2a241a', padding: '1px 5px', letterSpacing: '.06em' }}
+                    >
+                      {STAKE_BADGE[stake]}
+                    </span>
+                  )}
+                  {skipped ? (
+                    <span className="font-mono uppercase" style={{ fontSize: 10.5, color: '#5a5040' }}>
+                      {t('skipped')}
+                    </span>
+                  ) : correct ? (
+                    <span className="font-mono font-bold" style={{ fontSize: 10.5, color: '#2e5d3a' }}>
+                      ✓ +{voteDelta}
+                    </span>
+                  ) : (
+                    <span className="font-mono font-bold" style={{ fontSize: 10.5, color: '#8f2c22' }}>
+                      ✗ {voteDelta}
+                    </span>
+                  )}
+                </div>
+                {ded && !ded.correct && correctOption && (
+                  <div className="font-mono mt-1.5 ps-4 leading-relaxed" style={{ fontSize: 11, color: '#5a5040' }}>
+                    <span style={{ color: '#2e5d3a' }}>{t('reveal_correct_was')}</span>{' '}
+                    {loc(correctOption.text)}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </>
       ) : (
         <>
           <div className="pk-section-head font-mono text-[10px] sm:text-[11px] uppercase mb-3" style={sectionLabelStyle}>
@@ -430,6 +525,18 @@ function RevealScreen() {
       style={{ background: '#221c12', color: '#e4ddca', letterSpacing: '.2em', border: 'none' }}
     >
       {isLastDilemma ? t('end_era') : t('newsprint_rec_file_story')}
+    </button>
+  ) : isFederal ? (
+    // Ink plate (handoff e2-rec :1392) — NOT the green pk-btn-primary plate,
+    // so it renders WITHOUT that class (same escape-hatch posture as the
+    // newsprint ink plate above). Label already carries its own arrow glyph
+    // (flipped for RTL in i18n).
+    <button
+      onClick={actions.advanceFromReveal}
+      className="w-full font-mono font-bold text-[12px] uppercase py-4 transition-opacity hover:opacity-90"
+      style={{ background: '#2a241a', color: '#e2d8bd', letterSpacing: '.2em', border: 'none' }}
+    >
+      {isLastDilemma ? t('end_era') : t('federal_rec_stamp_and_file')}
     </button>
   ) : (
     <button

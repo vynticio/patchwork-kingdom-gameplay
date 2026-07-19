@@ -498,6 +498,8 @@ const translations = {
     // Federal medium (New Deal) reveal (record) chrome
     federal_rec_ruling_line: 'RULING ON RECORD · {patchId}',
     federal_rec_debt: 'Structural Debt Applied — {total}',
+    federal_rec_positions_filed: 'Positions Filed',
+    federal_rec_stamp_and_file: 'Stamp & File →',
 
     // Newsprint medium (Progressive) party-pick chrome
     newsprint_party_kicker: 'The Patchwork Clarion · Political Desk',
@@ -1033,6 +1035,8 @@ const translations = {
     // Federal medium (New Deal) reveal (record) chrome
     federal_rec_ruling_line: 'פסיקה במרשם · {patchId}',
     federal_rec_debt: 'חוב מבני נרשם — {total}',
+    federal_rec_positions_filed: 'עמדות שהוגשו',
+    federal_rec_stamp_and_file: '← חתימה ותיוק',
 
     // Newsprint medium (Progressive) party-pick chrome
     newsprint_party_kicker: 'פטצ׳וורק קלריון · הדסק הפוליטי',
