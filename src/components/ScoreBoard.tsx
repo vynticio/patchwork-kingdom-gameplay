@@ -67,25 +67,40 @@ function SheetLabel({ paper, children }: { paper: PaperStyle; children: React.Re
   )
 }
 
+/** Shared double-border stamp recipe for the "enacted" marker — kept in one
+ *  place so `EnactedStamp`/`EnactedChip` can't drift apart on a future edit. */
+const ENACTED_STAMP_STYLE: CSSProperties = {
+  fontFamily: 'var(--pk-font-display)',
+  fontSize: 15,
+  color: STAMP_RED,
+  border: `3px double ${STAMP_RED}`,
+  padding: '1px 10px',
+  borderRadius: 3,
+  transform: 'rotate(-9deg)',
+  opacity: 0.92,
+}
+
 function EnactedStamp({ label }: { label: string }) {
   return (
     <div
       className="absolute font-bold pointer-events-none"
-      style={{
-        insetInlineEnd: 2,
-        top: -14,
-        fontFamily: 'var(--pk-font-display)',
-        fontSize: 15,
-        color: STAMP_RED,
-        border: `3px double ${STAMP_RED}`,
-        padding: '1px 10px',
-        borderRadius: 3,
-        transform: 'rotate(-9deg)',
-        opacity: 0.92,
-      }}
+      style={{ ...ENACTED_STAMP_STYLE, insetInlineEnd: 2, top: -14 }}
     >
       {label}
     </div>
+  )
+}
+
+/** Federal (New Deal) variant of the "enacted" marker — same double-border
+ *  stamp recipe as `EnactedStamp` (color, border, font, rotate), but laid
+ *  out inline in the row's normal flow instead of `position:absolute` at
+ *  the row's corner (handoff 1409's floating corner badge doesn't hold up
+ *  well against real, variable-length party data — see Task 12). */
+function EnactedChip({ label }: { label: string }) {
+  return (
+    <span className="inline-block font-bold" style={ENACTED_STAMP_STYLE}>
+      {label}
+    </span>
   )
 }
 
@@ -314,7 +329,7 @@ export function ScoreBoard() {
                 className="pk-surface pk-surface-sheet flex-1 p-6 sm:p-7"
                 style={isDesktop ? { ...desktopSheetBase } : { ...sheetBase, transform: 'rotate(-.5deg)' }}
               >
-                <SheetLabel paper={dp}>{t('verdict_positions')}</SheetLabel>
+                <SheetLabel paper={dp}>{isFederal ? t('federal_ver_positions') : t('verdict_positions')}</SheetLabel>
 
                 {eraVerdicts.length === 0 && (
                   <p className="font-mono text-xs mt-4 leading-relaxed" style={{ color: dp.muted }}>
@@ -362,7 +377,8 @@ export function ScoreBoard() {
                               <span className="text-xs font-semibold" style={{ color: dp.ink }}>
                                 → {loc(pos.optionTitle)}
                               </span>
-                              {!isDesktop && <EnactedStamp label={t('verdict_enacted')} />}
+                              {isFederal && <EnactedChip label={t('verdict_enacted')} />}
+                              {!isDesktop && !isFederal && <EnactedStamp label={t('verdict_enacted')} />}
                             </div>
                           ) : (
                             <div
@@ -405,7 +421,8 @@ export function ScoreBoard() {
                             )}
                           </span>
                           <span className="text-xs font-semibold">→ {loc(v.enactedOptionTitle)}</span>
-                          {!isDesktop && <EnactedStamp label={t('verdict_enacted')} />}
+                          {isFederal && <EnactedChip label={t('verdict_enacted')} />}
+                          {!isDesktop && !isFederal && <EnactedStamp label={t('verdict_enacted')} />}
                         </div>
                       )}
                     </div>
@@ -481,7 +498,7 @@ export function ScoreBoard() {
                       className="pk-section-head font-mono text-[10px] uppercase font-semibold"
                       style={{ letterSpacing: '.2em', color: STAMP_RED }}
                     >
-                      ⚠ {t('verdict_ledger')}
+                      ⚠ {isFederal ? t('federal_ver_ledger') : t('verdict_ledger')}
                     </div>
                     <div className="flex flex-col gap-3.5 mt-3">
                       {eraVerdicts.map(v => (
@@ -624,6 +641,29 @@ export function ScoreBoard() {
                 {isLastEra
                   ? t('game_over_title')
                   : t('newsprint_ver_advance', {
+                      era: eraList[state.currentEraIndex + 1] ? loc(eraList[state.currentEraIndex + 1].name) : t('next_era'),
+                    })}
+              </button>
+            ) : isFederal ? (
+              // Outline CTA (mock e2-ver :1428): transparent bg + brown-red
+              // text/border. Rendered WITHOUT pk-btn-primary so the
+              // `.pk-m-federal .pk-btn-primary` green-plate rule (Task 6,
+              // mediums.css) can't force the filled plate here — mirrors the
+              // newsprint/RevealScreen ink-plate escape hatch (Task 10).
+              <button
+                onClick={() => dispatch({ type: 'NEXT_ERA' })}
+                className="w-full font-mono font-bold text-[13px] uppercase py-4 transition-opacity hover:opacity-85"
+                style={{
+                  background: 'transparent',
+                  color: '#8f2c22',
+                  border: '1.5px solid #8f2c22',
+                  letterSpacing: '.22em',
+                  borderRadius: 'var(--pk-radius, 0px)',
+                }}
+              >
+                {isLastEra
+                  ? t('game_over_title')
+                  : t('federal_ver_advance', {
                       era: eraList[state.currentEraIndex + 1] ? loc(eraList[state.currentEraIndex + 1].name) : t('next_era'),
                     })}
               </button>

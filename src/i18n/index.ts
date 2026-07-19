@@ -504,6 +504,9 @@ const translations = {
     // Federal medium (New Deal) verdict dossier (case folder) chrome
     federal_ver_case_no: 'CASE №{id}',
     federal_ver_case_file: 'Case File · {years}',
+    federal_ver_positions: 'Positions Entered Into The Record',
+    federal_ver_ledger: 'Ledger — Debt Incurred',
+    federal_ver_advance: 'Close File · Advance To {era} →',
 
     // Newsprint medium (Progressive) party-pick chrome
     newsprint_party_kicker: 'The Patchwork Clarion · Political Desk',
@@ -1045,6 +1048,9 @@ const translations = {
     // Federal medium (New Deal) verdict dossier (case folder) chrome
     federal_ver_case_no: 'תיק מס׳ {id}',
     federal_ver_case_file: 'תיק חקירה · {years}',
+    federal_ver_positions: 'עמדות שנרשמו במרשם',
+    federal_ver_ledger: 'פנקס — חוב שנרשם',
+    federal_ver_advance: '← סגירת תיק · הלאה אל {era}',
 
     // Newsprint medium (Progressive) party-pick chrome
     newsprint_party_kicker: 'פטצ׳וורק קלריון · הדסק הפוליטי',
