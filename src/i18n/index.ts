@@ -501,6 +501,10 @@ const translations = {
     federal_rec_positions_filed: 'Positions Filed',
     federal_rec_stamp_and_file: 'Stamp & File →',
 
+    // Federal medium (New Deal) verdict dossier (case folder) chrome
+    federal_ver_case_no: 'CASE №{id}',
+    federal_ver_case_file: 'Case File · {years}',
+
     // Newsprint medium (Progressive) party-pick chrome
     newsprint_party_kicker: 'The Patchwork Clarion · Political Desk',
     newsprint_party_headline: 'Declare Your Interest',
@@ -1037,6 +1041,10 @@ const translations = {
     federal_rec_debt: 'חוב מבני נרשם — {total}',
     federal_rec_positions_filed: 'עמדות שהוגשו',
     federal_rec_stamp_and_file: '← חתימה ותיוק',
+
+    // Federal medium (New Deal) verdict dossier (case folder) chrome
+    federal_ver_case_no: 'תיק מס׳ {id}',
+    federal_ver_case_file: 'תיק חקירה · {years}',
 
     // Newsprint medium (Progressive) party-pick chrome
     newsprint_party_kicker: 'פטצ׳וורק קלריון · הדסק הפוליטי',

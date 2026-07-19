@@ -105,11 +105,25 @@ export function ScoreBoard() {
   const { kind, isFramelessMedium, rootHeightClass, reelHeightClass } = useMediumChromeInfo(currentEra.id)
   const isDesktop = kind === 'desktop'
   const isNewsprint = kind === 'newsprint'
+  const isFederal = kind === 'federal'
 
   // Finding: era theme_description — era-level, already seen at ERA_INTRO, zero
   // spoiler risk; reads as the era's closing verdict.
   const finding = loc(currentEra.theme_description)
   const filedPatches = eraVerdicts.map(v => v.patchId).join(', ')
+
+  // Federal case-folder tab number — derived from the era's FINAL resolved
+  // dilemma (chronologically last, since selectEraVerdicts sorts by year),
+  // never a hardcoded playthrough-specific string (Design Decision 2): the
+  // dilemma's year plus a short subject-code fragment from its patch id
+  // (stripping the universal "P_" prefix so the letter actually varies by
+  // subject rather than always reading "P"). Gated eras can legitimately
+  // reach ScoreBoard with eraVerdicts === [] (skipped dilemmas never apply
+  // their patch) — fall back to the era's own years, still real data.
+  const finalVerdict = eraVerdicts[eraVerdicts.length - 1]
+  const caseNoId = finalVerdict
+    ? `${finalVerdict.year}-${finalVerdict.patchId.replace(/^P_/, '').charAt(0)}`
+    : currentEra.years
 
   // World comparison: the LAST resolved dilemma of the era that carries one
   // (scope call — full per-dilemma panels already appeared at DILEMMA_REVEAL).
@@ -193,6 +207,7 @@ export function ScoreBoard() {
               ],
             } : undefined}
             newsprint={isNewsprint ? { variant: 'plain' } : undefined}
+            federal={isFederal ? { variant: 'plain' } : undefined}
           >
           {/* Clippings-board wash — Progressive only (Design Decision 8): a
               darker board behind the cream filed sheets. ScoreBoard-scoped div;
@@ -205,7 +220,46 @@ export function ScoreBoard() {
               style={{ background: 'radial-gradient(ellipse at 70% 10%, #d6cdb2, #bcb298 75%)' }}
             />
           )}
-          <div className={`relative max-w-4xl mx-auto px-4 ${isFramelessMedium ? 'pt-14' : 'pt-0'} pb-14 sm:px-6`}>
+          {/* Board wash — New Deal only (Design Decision 11): a darker board
+              behind the cream filed sheets, same pattern/purpose as the
+              isNewsprint wash above. ScoreBoard-scoped div; NEVER mutate
+              --pk-bg / ERA_THEMES. Sibling before the content div so the
+              sheets (positioned, later in source order) paint above it. */}
+          {isFederal && (
+            <div
+              aria-hidden
+              className="absolute inset-0 pointer-events-none"
+              style={{ background: 'radial-gradient(ellipse at 75% 8%, #c4ac7c, #a8905f 78%)' }}
+            />
+          )}
+          <div className={`relative max-w-4xl mx-auto px-4 ${isFramelessMedium ? 'pt-14' : isFederal ? 'pt-11' : 'pt-0'} pb-14 sm:px-6`}>
+            {/* Case-folder tab — New Deal only (handoff 1402, Design Decision 11):
+                a small rounded pill attached to the board, sitting above the
+                case-file header. aria-hidden decorative — the same case/era
+                info is legible in the header eyebrow just below, so hiding
+                this from assistive tech loses nothing. Never a hardcoded
+                case number (Design Decision 2) — see caseNoId derivation above. */}
+            {isFederal && (
+              <div
+                aria-hidden
+                className="absolute flex items-center justify-center font-mono uppercase"
+                style={{
+                  top: 0,
+                  insetInlineStart: 70,
+                  width: 200,
+                  height: 34,
+                  background: '#a8905f',
+                  border: '1px solid #7d6838',
+                  borderBottom: 'none',
+                  borderRadius: '8px 8px 0 0',
+                  fontSize: 10,
+                  letterSpacing: '.2em',
+                  color: '#2a241a',
+                }}
+              >
+                {t('federal_ver_case_no', { id: caseNoId })}
+              </div>
+            )}
             {/* ── Case-file header ─────────────────────────────────────────── */}
             <div className="flex flex-wrap items-start justify-between gap-3 mb-7 animate-pk-up">
               <div>
@@ -214,7 +268,11 @@ export function ScoreBoard() {
                   style={{ letterSpacing: '.34em', color: 'var(--pk-accent2, var(--pk-accent))' }}
                 >
                   {/* Era aggregate, not the mock's single-dilemma "№1912-L" (Design Decision 7). */}
-                  {isNewsprint ? t('newsprint_ver_case_file', { years: currentEra.years }) : t('era_complete')}
+                  {isNewsprint
+                    ? t('newsprint_ver_case_file', { years: currentEra.years })
+                    : isFederal
+                      ? t('federal_ver_case_file', { years: currentEra.years })
+                      : t('era_complete')}
                 </div>
                 <div
                   className="font-bold mt-1.5"
@@ -233,6 +291,13 @@ export function ScoreBoard() {
                   <span
                     className="inline-block"
                     style={{ background: '#ffe0e0', border: '2px solid #c00000', color: '#c00000', padding: '4px 10px', fontWeight: 700 }}
+                  >
+                    {t('verdict_classification_value')}
+                  </span>
+                ) : isFederal ? (
+                  <span
+                    className="inline-block"
+                    style={{ border: '2px solid #8f2c22', color: '#8f2c22', padding: '6px 12px', transform: 'rotate(3deg)' }}
                   >
                     {t('verdict_classification_value')}
                   </span>
