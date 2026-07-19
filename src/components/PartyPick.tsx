@@ -30,6 +30,7 @@ export function PartyPick() {
   const { kind, isFramelessMedium, rootHeightClass, reelHeightClass } = useStandaloneScreenHeight(currentEra.id)
   const isDesktop = kind === 'desktop'
   const isNewsprint = kind === 'newsprint'
+  const isFederal = kind === 'federal'
 
   // File number for the newsprint "File №N" masthead line: 1-based position of
   // the current dilemma within the era docket (docket key === dilemma id). Falls
@@ -46,6 +47,16 @@ export function PartyPick() {
           year: currentDilemma.year,
           topic: loc(currentDilemma.topic),
         })
+
+  // Federal FORM PWK-4 header's "ASSIGNING:" line bolds just the player's name
+  // inside a translated sentence (word order differs EN/HE) — found via the
+  // already-resolved string rather than an assumed position, so one i18n key
+  // serves both languages without a second "label only" key. lastIndexOf (not
+  // indexOf): both en/he templates place {name} at the end of the string, and
+  // a name that happens to be a substring of the label text ("SIGN" inside
+  // "ASSIGNING:") would otherwise match the label instead of the real name.
+  const federalAssigningLine = t('federal_party_assigning', { name: currentVoter.name })
+  const federalAssigningNameStart = federalAssigningLine.lastIndexOf(currentVoter.name)
 
   // ── Pass-device scrim — film-dark interstitial between hot-seat players ──
   if (state.showPassScreen) {
@@ -161,6 +172,7 @@ export function PartyPick() {
             headline: t('newsprint_party_headline'),
             fileLine: newsprintFileLine,
           } : undefined}
+          federal={isFederal ? { variant: 'plain' } : undefined}
         >
         <div className={`relative max-w-4xl mx-auto px-4 ${isFramelessMedium ? 'pt-14' : 'pt-0'} pb-28 sm:px-6`}>
           {isDesktop ? (
@@ -233,6 +245,51 @@ export function PartyPick() {
                 </div>
               </div>
             </div>
+          ) : isFederal ? (
+            /* Federal: no seal/tab chrome on this screen (Design Decision 1) —
+               the in-body "FORM PWK-4" header box carries all identifying copy.
+               Hero image is dropped, same posture as newsprint above. */
+            <>
+              <div
+                className="flex flex-wrap items-center justify-between gap-4 mb-5"
+                style={{ border: '2px solid var(--pk-ink)', padding: '14px 18px' }}
+              >
+                <div>
+                  <div
+                    className="font-mono uppercase"
+                    style={{ fontSize: 10, letterSpacing: '.2em' }}
+                  >
+                    {t('federal_party_form')}
+                  </div>
+                  <div style={{ fontFamily: 'var(--pk-font-display)', fontWeight: 900, fontSize: 24, color: 'var(--pk-ink)' }}>
+                    {t('federal_party_headline')}
+                  </div>
+                </div>
+                <div
+                  className="font-mono text-end"
+                  style={{ fontSize: 10, letterSpacing: '.14em', color: '#5a5040' }}
+                >
+                  <div>{t('federal_party_file_line', { n: fileIdx + 1, year: currentDilemma.year })}</div>
+                  <div>
+                    {federalAssigningNameStart === -1 ? (
+                      federalAssigningLine
+                    ) : (
+                      <>
+                        {federalAssigningLine.slice(0, federalAssigningNameStart)}
+                        <b style={{ color: 'var(--pk-ink)' }}>{currentVoter.name}</b>
+                        {federalAssigningLine.slice(federalAssigningNameStart + currentVoter.name.length)}
+                      </>
+                    )}
+                  </div>
+                </div>
+              </div>
+              <p
+                className="text-[13px] leading-relaxed max-w-3xl"
+                style={{ lineHeight: 1.7, color: 'var(--pk-ink)', margin: '0 0 22px' }}
+              >
+                {t('party_pick_intro', { dilemma: loc(currentDilemma.topic), year: currentDilemma.year })}
+              </p>
+            </>
           ) : (
             <>
               {/* Dilemma scene band */}

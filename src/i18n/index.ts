@@ -479,6 +479,12 @@ const translations = {
     federal_dash_entity: 'Institutional Ties — Causal Entity Graph',
     federal_dash_trajectory: 'Structural Metrics — Era Trajectory',
 
+    // Federal medium (New Deal) party-pick chrome
+    federal_party_form: 'FORM PWK-4 · PARTY REGISTRATION',
+    federal_party_headline: 'Register The Interest You Represent',
+    federal_party_file_line: 'FILE №{n} · {year}',
+    federal_party_assigning: 'ASSIGNING: {name}',
+
     // Newsprint medium (Progressive) party-pick chrome
     newsprint_party_kicker: 'The Patchwork Clarion · Political Desk',
     newsprint_party_headline: 'Declare Your Interest',
@@ -993,6 +999,12 @@ const translations = {
     federal_dash_chart_label: 'מגמת הכיסוי הביטוחי',
     federal_dash_entity: 'קשרים מוסדיים — גרף ישויות סיבתי',
     federal_dash_trajectory: 'מדדים מבניים — מסלול העידן',
+
+    // Federal medium (New Deal) party-pick chrome
+    federal_party_form: 'טופס PWK-4 · רישום מפלגתי',
+    federal_party_headline: 'רשמו את האינטרס שאתם מייצגים',
+    federal_party_file_line: 'תיק מס׳ {n} · {year}',
+    federal_party_assigning: 'המקצה: {name}',
 
     // Newsprint medium (Progressive) party-pick chrome
     newsprint_party_kicker: 'פטצ׳וורק קלריון · הדסק הפוליטי',
