@@ -12,7 +12,7 @@ import { getDilemmaImagePath } from '../utils/assetPaths'
 const inkMix = (pct: number) => `color-mix(in srgb, var(--pk-ink) ${pct}%, transparent)`
 
 export function PartyDeduction() {
-  const { state, currentEra, currentDilemma, dispatch, t, loc } = useGame()
+  const { state, currentEra, currentDilemma, eraDocket, dispatch, t, loc } = useGame()
   const player = state.players[state.votingPlayerIndex]
   const partyId = player ? state.dilemmaPartyChoices[player.id] : null
   const [selected, setSelected] = useState<string | null>(null)
@@ -34,6 +34,16 @@ export function PartyDeduction() {
   // same pattern.
   const { kind, isFramelessMedium, rootHeightClass, reelHeightClass } = useStandaloneScreenHeight(currentEra.id)
   const isDesktop = kind === 'desktop'
+  const isNewsprint = kind === 'newsprint'
+
+  // File number for the newsprint "File №N" masthead line (derived treatment —
+  // no handoff badge; mirrors PartyVote's dil file line). Falls back to a no-№
+  // line when the current dilemma isn't found in the docket.
+  const fileIdx = eraDocket.findIndex(e => e.key === currentDilemma.id)
+  const newsprintFileLine =
+    fileIdx >= 0
+      ? t('newsprint_dil_file_line', { n: fileIdx + 1, year: currentDilemma.year })
+      : t('newsprint_dil_file_line_no_n', { year: currentDilemma.year })
 
   return (
     <div
@@ -58,6 +68,11 @@ export function PartyDeduction() {
           caption={t('dilemma_deduction_meta', { year: currentDilemma.year })}
           title={loc(currentDilemma.topic)}
           desktop={isDesktop ? { title: t('desktop_deduction_title', { year: currentDilemma.year }), buttons: 'close', showMenu: false } : undefined}
+          newsprint={isNewsprint ? {
+            variant: 'section',
+            sectionTitle: t('newsprint_deduction_section'),
+            fileLine: newsprintFileLine,
+          } : undefined}
         >
         <div className={`relative max-w-3xl mx-auto px-4 ${isFramelessMedium ? 'pt-14' : 'pt-0'} pb-28 sm:px-6`}>
           {isDesktop ? (
@@ -131,13 +146,17 @@ export function PartyDeduction() {
             </>
           ) : (
             <>
-              <DilemmaHero
-                imageSrc={getDilemmaImagePath(currentDilemma.id)}
-                imageFilter={theme.heroFilter}
-                eyebrow={<>◈ {t('dilemma_file_label', { year: currentDilemma.year })}</>}
-                kicker={t('party_deduction_step')}
-                headline={loc(currentDilemma.topic)}
-              />
+              {/* Newsprint carries context via the "Letters To The Editor"
+                  section masthead + file line, so skip the hero band there. */}
+              {!isNewsprint && (
+                <DilemmaHero
+                  imageSrc={getDilemmaImagePath(currentDilemma.id)}
+                  imageFilter={theme.heroFilter}
+                  eyebrow={<>◈ {t('dilemma_file_label', { year: currentDilemma.year })}</>}
+                  kicker={t('party_deduction_step')}
+                  headline={loc(currentDilemma.topic)}
+                />
+              )}
 
               {/* Player-turn chip */}
               <div className="flex items-center gap-2 mt-4">
@@ -156,11 +175,16 @@ export function PartyDeduction() {
               {/* "Think like your party" question panel */}
               <div
                 className="pk-surface mt-4 p-5 sm:p-6 animate-pk-up"
-                style={{
-                  border: `1px solid ${inkMix(20)}`,
-                  background: 'var(--pk-surface)',
-                  borderRadius: 'var(--pk-radius, 0px)',
-                }}
+                // On newsprint the .pk-m-newsprint .pk-surface !important rules own
+                // background + border — setting them inline is dead code, so pass
+                // only the uncontested radius there (CSS skins the rest).
+                style={isNewsprint
+                  ? { borderRadius: 'var(--pk-radius, 0px)' }
+                  : {
+                      border: `1px solid ${inkMix(20)}`,
+                      background: 'var(--pk-surface)',
+                      borderRadius: 'var(--pk-radius, 0px)',
+                    }}
               >
                 <div
                   className="pk-section-head font-mono text-[10px] uppercase"
@@ -191,9 +215,17 @@ export function PartyDeduction() {
                       key={opt.thesis_id}
                       onClick={() => setSelected(opt.thesis_id)}
                       aria-pressed={isSelected}
-                      className="pk-surface w-full text-start p-4 sm:p-5 transition-all duration-150"
+                      className="pk-surface relative w-full text-start p-4 sm:p-5 transition-all duration-150"
+                      // On newsprint the .pk-m-newsprint .pk-surface !important rules
+                      // own background + border, so selection can't ride inline
+                      // border/bg here. Express it via outline (uncontested) + a
+                      // child red-tint overlay below — same cue as PartyPick.
                       style={
-                        isSelected
+                        isNewsprint
+                          ? isSelected
+                            ? { outline: '2.5px solid #a3202c', outlineOffset: '-2px' }
+                            : {}
+                          : isSelected
                           ? {
                               border: '1px solid var(--pk-accent)',
                               background: 'color-mix(in srgb, var(--pk-accent) 10%, var(--pk-surface))',
@@ -207,6 +239,15 @@ export function PartyDeduction() {
                             }
                       }
                     >
+                      {/* Newsprint 5% red tint — a child overlay so it doesn't
+                          fight the !important pk-surface background rule. */}
+                      {isNewsprint && isSelected && (
+                        <span
+                          aria-hidden="true"
+                          className="absolute inset-0 pointer-events-none"
+                          style={{ background: 'rgba(163,32,44,.05)' }}
+                        />
+                      )}
                       <div
                         className="font-mono text-[13px] leading-relaxed"
                         style={{ color: isSelected ? 'var(--pk-ink)' : inkMix(80) }}
@@ -226,12 +267,17 @@ export function PartyDeduction() {
                 }
                 disabled={!selected}
                 className="pk-btn-primary w-full font-mono font-bold text-[13px] uppercase py-3.5 disabled:opacity-30 transition-opacity"
-                style={{
-                  background: 'var(--pk-accent)',
-                  color: 'var(--pk-bg)',
-                  letterSpacing: '.22em',
-                  borderRadius: 'var(--pk-radius, 0px)',
-                }}
+                // On newsprint the red-plate background/colour come from the
+                // .pk-m-newsprint .pk-btn-primary rule in mediums.css — setting
+                // them inline here would be dead code against its !important.
+                style={isNewsprint
+                  ? { letterSpacing: '.22em', borderRadius: 'var(--pk-radius, 0px)' }
+                  : {
+                      background: 'var(--pk-accent)',
+                      color: 'var(--pk-bg)',
+                      letterSpacing: '.22em',
+                      borderRadius: 'var(--pk-radius, 0px)',
+                    }}
               >
                 {t('deduction_confirm')}
               </button>

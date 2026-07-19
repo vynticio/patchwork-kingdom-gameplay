@@ -477,6 +477,8 @@ const translations = {
     newsprint_dil_section: 'Editorial & Opinion',
     newsprint_dil_file_line: 'File №{n} · {year} · The Question Before Us',
     newsprint_dil_file_line_no_n: 'File · {year} · The Question Before Us',
+    // Derived (no handoff badge) newsprint deduction masthead section title
+    newsprint_deduction_section: 'Letters To The Editor',
     newsprint_photo_caption: '{topic}. {year}.',
     newsprint_dil_editorials: 'Two Editorials, Opposed',
     newsprint_dil_position: 'POSITION {letter}',
@@ -977,6 +979,8 @@ const translations = {
     newsprint_dil_section: 'מאמר המערכת',
     newsprint_dil_file_line: 'תיק מס׳ {n} · {year} · השאלה שלפנינו',
     newsprint_dil_file_line_no_n: 'תיק · {year} · השאלה שלפנינו',
+    // Derived (no handoff badge) newsprint deduction masthead section title
+    newsprint_deduction_section: 'מכתבים למערכת',
     newsprint_photo_caption: '{topic}. {year}.',
     newsprint_dil_editorials: 'שני מאמרי מערכת, זה מול זה',
     newsprint_dil_position: 'עמדה {letter}',
