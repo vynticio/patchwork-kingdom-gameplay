@@ -491,6 +491,9 @@ const translations = {
     federal_dil_form: 'FORM 1040-H · DETERMINATION REQUIRED',
     federal_dil_file_line: 'FILE №{n} · {year}',
     federal_photo_caption: '{topic}. {year}.',
+    federal_dil_determination_label: 'Check One Determination',
+    federal_stake_label: 'Stake:',
+    federal_submit_determination: 'Submit Determination →',
 
     // Newsprint medium (Progressive) party-pick chrome
     newsprint_party_kicker: 'The Patchwork Clarion · Political Desk',
@@ -1019,6 +1022,9 @@ const translations = {
     federal_dil_form: 'טופס 1040-H · נדרשת הכרעה',
     federal_dil_file_line: 'תיק מס׳ {n} · {year}',
     federal_photo_caption: '{topic}. {year}.',
+    federal_dil_determination_label: 'סמנו הכרעה אחת',
+    federal_stake_label: 'הימור:',
+    federal_submit_determination: '← הגשת הכרעה',
 
     // Newsprint medium (Progressive) party-pick chrome
     newsprint_party_kicker: 'פטצ׳וורק קלריון · הדסק הפוליטי',
