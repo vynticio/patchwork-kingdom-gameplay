@@ -472,6 +472,10 @@ const translations = {
     federal_dash_h1: 'National Situation Schedule',
     federal_dash_era_line: 'THE NEW DEAL ERA · {years} · FEDERAL AUTHORITY ASCENDANT',
     federal_dash_metrics_label: 'System Metrics',
+    federal_dash_indicators_label: 'Certified National Indicators',
+    federal_dash_ind_life_exp: 'LIFE EXPECTANCY · years (US)',
+    federal_dash_ind_infant: 'INFANT MORTALITY · per 1,000',
+    federal_dash_chart_label: 'Coverage Trend',
 
     // Newsprint medium (Progressive) party-pick chrome
     newsprint_party_kicker: 'The Patchwork Clarion · Political Desk',
@@ -981,6 +985,10 @@ const translations = {
     federal_dash_h1: 'לוח המצב הלאומי',
     federal_dash_era_line: 'עידן הניו דיל · {years} · עליית הסמכות הפדרלית',
     federal_dash_metrics_label: 'מדדי המערכת',
+    federal_dash_indicators_label: 'מדדים לאומיים מאושרים',
+    federal_dash_ind_life_exp: 'תוחלת חיים · שנים (ארה״ב)',
+    federal_dash_ind_infant: 'תמותת תינוקות · לכל 1,000',
+    federal_dash_chart_label: 'מגמת הכיסוי הביטוחי',
 
     // Newsprint medium (Progressive) party-pick chrome
     newsprint_party_kicker: 'פטצ׳וורק קלריון · הדסק הפוליטי',

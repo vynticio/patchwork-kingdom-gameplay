@@ -288,6 +288,11 @@ export function Dashboard() {
   // broadsheet's left-column chart panel (handoff e1-dash, :1015–1026). Only present
   // once a catalyst has surfaced it; the panel omits itself when absent.
   const lifeExpWidget = dashboardWidgets.find(w => w.type === 'stat_chart' && w.chartData?.chartId === 'CHART_LIFE_EXP')
+  // On federal the §3 "Coverage Trend" panel pulls the insured-rate chart out of
+  // the masonry (handoff e2-dash, :1249–1262) — only present once the Blue Cross
+  // catalyst (CE_BLUE_CROSS) has surfaced WIDGET_INSURED_RATE; the panel omits
+  // itself when absent rather than fabricating a series (Design Decision 8).
+  const insuredRateWidget = dashboardWidgets.find(w => w.type === 'stat_chart' && w.chartData?.chartId === 'CHART_INSURED_RATE')
   // catalyst_card widgets surface as violet signal cards on the Case Board (opened
   // from the 📌 tab in the bottom bar) — not in this grid.
   const otherWidgets = dashboardWidgets.filter(w => {
@@ -297,6 +302,9 @@ export function Dashboard() {
     // Newsprint pulls the life-exp chart, entity graph, and trajectory into
     // dedicated broadsheet panels; the entity graph is already excluded above.
     if (isNewsprint && lifeExpWidget && w.id === lifeExpWidget.id) return false
+    // Federal pulls the insured-rate chart, entity graph, and trajectory into
+    // dedicated §3/§5/§6 panels; the entity graph is already excluded above.
+    if (isFederal && insuredRateWidget && w.id === insuredRateWidget.id) return false
     return true
   })
 
@@ -326,6 +334,21 @@ export function Dashboard() {
     const out: { value: string; label: string }[] = []
     if (demo.life_expectancy_us) out.push({ value: leadNum(loc(demo.life_expectancy_us)), label: t('newsprint_dash_ind_life_exp') })
     if (demo.infant_mortality_rate) out.push({ value: leadNum(loc(demo.infant_mortality_rate)), label: t('newsprint_dash_ind_infant') })
+    return out
+  })()
+
+  // Federal §2 "Certified National Indicators" (handoff e2-dash, :1241–1247,
+  // Design Decision 7) — same derive-or-omit rule as the newsprint indicators
+  // strip above: only the demographics fields that actually exist on this era
+  // render; the mock's coverage-% and unemployment-peak tiles have no backing
+  // field on `Era['era_dashboard']['demographics']`, so they are never invented.
+  const federalIndicators = (() => {
+    const demo = viewingEra.era_dashboard?.demographics
+    if (!demo) return [] as { value: string; label: string }[]
+    const leadNum = (s: string) => s.match(/[\d.,]+/)?.[0] ?? s
+    const out: { value: string; label: string }[] = []
+    if (demo.life_expectancy_us) out.push({ value: leadNum(loc(demo.life_expectancy_us)), label: t('federal_dash_ind_life_exp') })
+    if (demo.infant_mortality_rate) out.push({ value: leadNum(loc(demo.infant_mortality_rate)), label: t('federal_dash_ind_infant') })
     return out
   })()
 
@@ -807,6 +830,97 @@ export function Dashboard() {
                       §1 · {t('federal_dash_metrics_label')}
                     </div>
                     <FederalMetricTiles macroMetrics={state.macroMetrics} loc={loc} />
+                  </div>
+                )}
+
+                {/* ── §2 Certified National Indicators (handoff e2-dash, :1241–1247,
+                    Design Decision 7) — omits itself when no demographics exist yet ── */}
+                {federalIndicators.length > 0 && (
+                  <div className="mb-5">
+                    <div className="pk-section-head font-mono text-[11px] uppercase mb-2" style={{ letterSpacing: '.2em' }}>
+                      §2 · {t('federal_dash_indicators_label')}
+                    </div>
+                    <div
+                      className="grid grid-cols-2 sm:grid-cols-4 gap-3"
+                    >
+                      {federalIndicators.map(ind => (
+                        <div key={ind.label} style={{ borderInlineStart: '3px solid #2a241a', paddingInlineStart: 10 }}>
+                          <div style={{ fontFamily: `'Playfair Display', serif`, fontWeight: 800, fontSize: 26, color: '#2a241a' }}>
+                            {ind.value}
+                          </div>
+                          <div className="uppercase" style={{ fontSize: 9, color: '#5a5040', lineHeight: 1.35, letterSpacing: '.04em' }}>
+                            {ind.label}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* ── §3 Coverage Trend chart beside §4 Docket + Case Status (handoff
+                    e2-dash, :1249–1270) — single column below `lg`, two-up row at
+                    `lg`+ (Design Decisions 8/9). ─────────────────────────────────── */}
+                {(insuredRateWidget || (!isReviewing && eraDocket.length > 0)) && (
+                  <div className="flex flex-col lg:flex-row gap-[22px] mb-5">
+                    {insuredRateWidget && (
+                      <div className="lg:flex-[1.4]">
+                        <div className="pk-section-head font-mono text-[11px] uppercase mb-2" style={{ letterSpacing: '.2em' }}>
+                          §3 · {t('federal_dash_chart_label')}
+                        </div>
+                        <div style={{ border: '1.5px solid #2a241a', background: 'rgba(255,255,255,.12)', padding: '12px 14px' }}>
+                          <WidgetCard widget={insuredRateWidget} fullWidth />
+                        </div>
+                      </div>
+                    )}
+                    {!isReviewing && eraDocket.length > 0 && (
+                      <div className="lg:w-[300px] lg:flex-none">
+                        <div className="pk-section-head font-mono text-[11px] uppercase mb-2" style={{ letterSpacing: '.2em' }}>
+                          §4 · {t('docket_heading')} — {eraDocket.length}
+                        </div>
+                        <div className="grid gap-2.5">
+                          {eraDocket.map((entry, i) => (
+                            <div key={entry.key} style={{ border: '1.5px solid #2a241a', padding: '9px 11px' }}>
+                              <div className="flex items-center justify-between gap-2">
+                                <span className="font-mono uppercase" style={{ fontSize: 9, letterSpacing: '.16em', color: entry.status === 'next' ? '#8f2c22' : '#5a5040' }}>
+                                  {t('docket_file_no', { n: i + 1, year: entry.year })}
+                                </span>
+                                {entry.status === 'next' && (
+                                  <span className="font-mono" style={{ fontSize: 8, background: '#8f2c22', color: '#e0d6bc', padding: '2px 6px' }}>
+                                    {t('docket_next_up')}
+                                  </span>
+                                )}
+                                {entry.status === 'sealed' && (
+                                  <span className="font-mono" style={{ fontSize: 8, color: '#5a5040' }}>
+                                    {t('docket_sealed')}
+                                  </span>
+                                )}
+                                {entry.status === 'on_record' && (
+                                  <span className="font-mono" style={{ fontSize: 8, background: '#2e5d3a', color: '#e0d6bc', padding: '2px 6px' }}>
+                                    {t('docket_on_record')}
+                                  </span>
+                                )}
+                              </div>
+                              <div style={{ fontFamily: `'Playfair Display', serif`, fontWeight: 700, fontSize: 15, marginTop: 5, color: '#2a241a' }}>
+                                {loc(entry.topic)}
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+
+                        {/* CASE STATUS — green stamped box (Design Decision 9). */}
+                        <div
+                          className="mt-3.5"
+                          style={{ border: '2px solid #2e5d3a', color: '#2e5d3a', padding: 9, textAlign: 'center', transform: 'rotate(-1.5deg)' }}
+                        >
+                          <div className="font-mono uppercase" style={{ fontSize: 10, letterSpacing: '.16em' }}>
+                            {t('dash_case_status')}
+                          </div>
+                          <div style={{ fontFamily: `'Playfair Display', serif`, fontSize: 15, marginTop: 2 }}>
+                            {casePatchStatusText}
+                          </div>
+                        </div>
+                      </div>
+                    )}
                   </div>
                 )}
               </>
