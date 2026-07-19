@@ -487,6 +487,11 @@ const translations = {
     federal_party_filed: 'FILED ✓',
     federal_party_footer: 'Registration is binding for this file. Next: certify the {year} position.',
 
+    // Federal medium (New Deal) party-vote (determination) chrome
+    federal_dil_form: 'FORM 1040-H · DETERMINATION REQUIRED',
+    federal_dil_file_line: 'FILE №{n} · {year}',
+    federal_photo_caption: '{topic}. {year}.',
+
     // Newsprint medium (Progressive) party-pick chrome
     newsprint_party_kicker: 'The Patchwork Clarion · Political Desk',
     newsprint_party_headline: 'Declare Your Interest',
@@ -1009,6 +1014,11 @@ const translations = {
     federal_party_assigning: 'המקצה: {name}',
     federal_party_filed: 'הוגש ✓',
     federal_party_footer: 'הרישום מחייב לתיק זה. הבא: אשרו את העמדה משנת {year}.',
+
+    // Federal medium (New Deal) party-vote (determination) chrome
+    federal_dil_form: 'טופס 1040-H · נדרשת הכרעה',
+    federal_dil_file_line: 'תיק מס׳ {n} · {year}',
+    federal_photo_caption: '{topic}. {year}.',
 
     // Newsprint medium (Progressive) party-pick chrome
     newsprint_party_kicker: 'פטצ׳וורק קלריון · הדסק הפוליטי',

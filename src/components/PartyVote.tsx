@@ -39,6 +39,7 @@ export function PartyVote() {
   const { kind, isFramelessMedium, rootHeightClass, reelHeightClass } = useStandaloneScreenHeight(currentEra.id)
   const isDesktop = kind === 'desktop'
   const isNewsprint = kind === 'newsprint'
+  const isFederal = kind === 'federal'
 
   // File number for the newsprint "File №N" editorial masthead line: 1-based
   // position of the current dilemma within the era docket (docket key ===
@@ -94,6 +95,7 @@ export function PartyVote() {
             sectionTitle: t('newsprint_dil_section'),
             fileLine: newsprintFileLine,
           } : undefined}
+          federal={isFederal ? { variant: 'plain' } : undefined}
         >
         <div className={`relative max-w-4xl mx-auto px-4 ${isFramelessMedium ? 'pt-14' : 'pt-0'} pb-28 sm:px-6`}>
           {isDesktop ? (
@@ -253,6 +255,108 @@ export function PartyVote() {
                   columnGap: '34px',
                   columnRule: '1px solid #b7ad93',
                 }}
+              >
+                <GlossaryText text={loc(currentDilemma.the_historical_dilemma)} />
+              </p>
+            </>
+          ) : isFederal ? (
+            /* Federal: no seal/tab chrome on this screen (Design Decision 1,
+               same posture as PartyPick's FORM PWK-4 box) — the in-body
+               "FORM 1040-H" header box carries the caption + the real dilemma
+               topic (Design Decision 4 — never a bespoke "Ruling On…" line).
+               No second file-line naming the determination's subject: the
+               Dilemma type has no short-subject field to source it from, so
+               it is omitted rather than invented. Party framing + the
+               deduction-locked chip render as secondary lines below the box,
+               same posture as the newsprint branch above (e1 Task 7 Step 2). */
+            <>
+              <div
+                className="flex flex-wrap items-center justify-between gap-4 mb-5"
+                style={{ border: '2px solid var(--pk-ink)', padding: '14px 18px' }}
+              >
+                <div>
+                  <div
+                    className="font-mono uppercase"
+                    style={{ fontSize: 10, letterSpacing: '.2em' }}
+                  >
+                    {t('federal_dil_form')}
+                  </div>
+                  <div
+                    style={{
+                      fontFamily: 'var(--pk-font-display)',
+                      fontWeight: 900,
+                      fontSize: 22,
+                      color: 'var(--pk-ink)',
+                    }}
+                  >
+                    {loc(currentDilemma.topic)}
+                  </div>
+                </div>
+                <div
+                  className="font-mono text-end"
+                  style={{ fontSize: 10, letterSpacing: '.14em', color: '#5a5040' }}
+                >
+                  <div>{t('federal_dil_file_line', { n: fileIdx + 1, year: currentDilemma.year })}</div>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+                <span
+                  className="font-mono text-[11px] uppercase"
+                  style={{ letterSpacing: '.16em', color: 'var(--pk-accent)' }}
+                >
+                  {loc(party.name)}
+                </span>
+                {state.deductionResults[player.id] && (
+                  <span className="font-mono text-[11px]" style={{ color: '#10b981' }}>
+                    {t('deduction_locked')}
+                  </span>
+                )}
+              </div>
+              <div className="text-[12px] mt-2" style={{ color: inkMix(60) }}>
+                {t('vote_party_question')}
+              </div>
+              <div className="font-mono text-[11px] mt-0.5" style={{ color: inkMix(48) }}>
+                {t('vote_party_subtitle')}
+              </div>
+
+              {/* Photo band (handoff 1346): 210px bordered band, federal buff
+                  gradient overlay (rgba(215,203,173,.92) — distinct from
+                  newsprint's cream rgba(228,221,202,.9)) + italic Playfair
+                  caption, same recipe as the newsprint band above. */}
+              <div
+                className="relative overflow-hidden mt-4"
+                style={{ height: 210, border: '2px solid var(--pk-ink)' }}
+              >
+                <img
+                  src={getDilemmaImagePath(currentDilemma.id)}
+                  alt=""
+                  className="absolute inset-0 w-full h-full object-cover"
+                  onError={hideImageContainerOnError}
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 pointer-events-none"
+                  style={{ background: 'linear-gradient(180deg,transparent 55%,rgba(215,203,173,.92))' }}
+                />
+                <div
+                  className="absolute bottom-2 start-3"
+                  style={{
+                    fontFamily: 'var(--pk-font-display)',
+                    fontStyle: 'italic',
+                    fontSize: 13,
+                    color: 'var(--pk-ink)',
+                  }}
+                >
+                  {t('federal_photo_caption', { topic: loc(currentDilemma.topic), year: currentDilemma.year })}
+                </div>
+              </div>
+
+              {/* Narrative — single column, full width (unlike newsprint's
+                  two-column split; the mock keeps this one full-width). */}
+              <p
+                className="text-[13px] max-w-[1000px]"
+                style={{ lineHeight: 1.8, margin: '16px 0 22px', color: 'var(--pk-ink)' }}
               >
                 <GlossaryText text={loc(currentDilemma.the_historical_dilemma)} />
               </p>
