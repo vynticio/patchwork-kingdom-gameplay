@@ -495,6 +495,9 @@ const translations = {
     federal_stake_label: 'Stake:',
     federal_submit_determination: 'Submit Determination →',
 
+    // Federal medium (New Deal) party-deduction chrome — derived (no handoff badge)
+    federal_deduction_form: 'FORM PWK-3 · REASONING ON RECORD',
+
     // Federal medium (New Deal) reveal (record) chrome
     federal_rec_ruling_line: 'RULING ON RECORD · {patchId}',
     federal_rec_debt: 'Structural Debt Applied — {total}',
@@ -1038,6 +1041,9 @@ const translations = {
     federal_dil_determination_label: 'סמנו הכרעה אחת',
     federal_stake_label: 'הימור:',
     federal_submit_determination: '← הגשת הכרעה',
+
+    // Federal medium (New Deal) party-deduction chrome — derived (no handoff badge)
+    federal_deduction_form: 'טופס PWK-3 · הנמקה במרשם',
 
     // Federal medium (New Deal) reveal (record) chrome
     federal_rec_ruling_line: 'פסיקה במרשם · {patchId}',
