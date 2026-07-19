@@ -495,6 +495,10 @@ const translations = {
     federal_stake_label: 'Stake:',
     federal_submit_determination: 'Submit Determination →',
 
+    // Federal medium (New Deal) reveal (record) chrome
+    federal_rec_ruling_line: 'RULING ON RECORD · {patchId}',
+    federal_rec_debt: 'Structural Debt Applied — {total}',
+
     // Newsprint medium (Progressive) party-pick chrome
     newsprint_party_kicker: 'The Patchwork Clarion · Political Desk',
     newsprint_party_headline: 'Declare Your Interest',
@@ -1025,6 +1029,10 @@ const translations = {
     federal_dil_determination_label: 'סמנו הכרעה אחת',
     federal_stake_label: 'הימור:',
     federal_submit_determination: '← הגשת הכרעה',
+
+    // Federal medium (New Deal) reveal (record) chrome
+    federal_rec_ruling_line: 'פסיקה במרשם · {patchId}',
+    federal_rec_debt: 'חוב מבני נרשם — {total}',
 
     // Newsprint medium (Progressive) party-pick chrome
     newsprint_party_kicker: 'פטצ׳וורק קלריון · הדסק הפוליטי',
