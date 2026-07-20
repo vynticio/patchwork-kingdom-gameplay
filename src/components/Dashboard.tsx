@@ -1077,6 +1077,15 @@ export function Dashboard() {
                     </div>
                   </div>
                 </div>
+
+                {/* Leftover widgets — no handoff analog, kept in the masonry convention. */}
+                {otherWidgets.length > 0 && (
+                  <div className="columns-1 sm:columns-2 xl:columns-3 gap-3 mt-6">
+                    {otherWidgets.map(widget => (
+                      <WidgetCard key={widget.id} widget={widget} />
+                    ))}
+                  </div>
+                )}
               </>
             ) : isGreenbar ? (
               <>
@@ -1209,6 +1218,15 @@ export function Dashboard() {
                     </div>
                   </div>
                 </div>
+
+                {/* Leftover widgets — no handoff analog, kept in the masonry convention. */}
+                {otherWidgets.length > 0 && (
+                  <div className="columns-1 sm:columns-2 xl:columns-3 gap-3 mt-6">
+                    {otherWidgets.map(widget => (
+                      <WidgetCard key={widget.id} widget={widget} />
+                    ))}
+                  </div>
+                )}
               </>
             ) : (
               <>

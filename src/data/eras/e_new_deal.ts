@@ -306,6 +306,30 @@ export const E_NEW_DEAL: Era = {
       year: 1935,
       topic: { en: 'Health Insurance in the Social Security Act', he: 'ביטוח בריאות בחוק הביטוח הסוציאלי' },
       characters_involved: [],
+      priming_widget: {
+        widget_id: 'WIDGET_DEPRESSION_UNEMPLOYMENT',
+        title: { en: 'Unemployment at the Moment of Decision', he: 'אבטלה ברגע ההכרעה' },
+        value: 20.1,
+        unit: { en: '% of the labor force unemployed (1935)', he: '% מכוח העבודה מובטלים (1935)' },
+        description: {
+          en: 'One in five American workers has no job — and the mutual aid funds workers once relied on for sickness costs collapsed with the banks.',
+          he: 'אחד מכל חמישה עובדים אמריקאים ללא עבודה — וקרנות הסיוע ההדדי שעובדים נשענו עליהן לכיסוי עלויות מחלה קרסו יחד עם הבנקים.',
+        },
+        walkthrough: {
+          why: {
+            en: 'You are about to bet on what happened to health insurance inside the Social Security bill. Before you stake, read the pressure the White House was under: this figure is the emergency the entire bill exists to answer.',
+            he: 'אתם עומדים להמר על מה שקרה לביטוח הבריאות בתוך חוק הביטוח הסוציאלי. לפני שאתם מהמרים, קראו את הלחץ שהבית הלבן היה נתון בו: הנתון הזה הוא מצב החירום שכל הצעת החוק נועדה לענות עליו.',
+          },
+          how: {
+            en: 'Ask what a figure this size makes politically necessary — and what it makes too risky. A president carrying one fragile landmark bill weighs every added provision against the danger of losing all of it. Reason from that constraint, not from what any faction wanted.',
+            he: 'שאלו מה נתון בגודל כזה הופך להכרח פוליטי — ומה הוא הופך למסוכן מדי. נשיא שנושא הצעת חוק היסטורית ושברירית אחת שוקל כל הוראה נוספת מול הסכנה לאבד את כולה. הסיקו מהאילוץ הזה, לא ממה שסיעה כלשהי רצתה.',
+          },
+          axes: {
+            en: 'Single figure: share of the civilian labor force without work in 1935 (BLS historical series, Lebergott estimates).',
+            he: 'נתון בודד: חלק כוח העבודה האזרחי ללא עבודה ב-1935 (סדרה היסטורית של BLS, אומדני לברגוט).',
+          },
+        },
+      },
       revealed_relationships: [
         { from: 'POL_FDR', to: 'LAW_SSA', type: 'enacted' },
         { from: 'ORG_AMA', to: 'LAW_SSA', type: 'blocked' },
@@ -557,6 +581,30 @@ export const E_NEW_DEAL: Era = {
       year: 1942,
       topic: { en: 'Should Employer Health Benefits Be Tax-Exempt?', he: 'האם הטבות בריאות של מעסיק צריכות להיות פטורות ממס?' },
       characters_involved: [],
+      priming_widget: {
+        widget_id: 'WIDGET_WARTIME_LABOR_SCARCITY',
+        title: { en: 'The Labor Market Flips', he: 'שוק העבודה מתהפך' },
+        value: 1.9,
+        unit: { en: '% unemployment at the height of the war (1943)', he: '% אבטלה בשיא המלחמה (1943)' },
+        description: {
+          en: 'The tightest labor market in American history — while the 1942 wage freeze makes it illegal to compete for scarce workers with cash.',
+          he: 'שוק העבודה ההדוק ביותר בהיסטוריה האמריקאית — בעוד הקפאת השכר של 1942 הופכת תחרות על עובדים נדירים באמצעות מזומן לבלתי-חוקית.',
+        },
+        walkthrough: {
+          why: {
+            en: 'Eight years ago this same series read 20.1%. It now reads 1.9% — and cash raises are frozen by law. Employers are desperate for scarce workers but cannot legally pay more. That inversion is the environment the IRS is about to rule into.',
+            he: 'לפני שמונה שנים אותה סדרה עמדה על 20.1%. כעת היא עומדת על 1.9% — והעלאות שכר במזומן מוקפאות בחוק. מעסיקים נואשים לעובדים נדירים אך אינם יכולים לשלם יותר באופן חוקי. ההיפוך הזה הוא הסביבה שאליה מס ההכנסה עומד לפסוק.',
+          },
+          how: {
+            en: 'When one competitive channel is closed by law, pressure flows to whichever channel stays open. Ask which way an administrative tax ruling would have to go for that pent-up pressure to lock in permanently — and stake your bet from that structural read.',
+            he: 'כשערוץ תחרות אחד נסגר בחוק, הלחץ זורם לערוץ שנותר פתוח. שאלו לאיזה כיוון פסיקת מס מנהלית תצטרך ללכת כדי שהלחץ הכלוא הזה יינעל לצמיתות — והמרו מתוך הקריאה המבנית הזו.',
+          },
+          axes: {
+            en: 'Single figure: civilian unemployment rate in 1943 (BLS historical series, Lebergott estimates).',
+            he: 'נתון בודד: שיעור האבטלה האזרחי ב-1943 (סדרה היסטורית של BLS, אומדני לברגוט).',
+          },
+        },
+      },
       revealed_relationships: [
         { from: 'IG_LABOR', to: 'ORG_BLUE_CROSS', type: 'supported' },
         { from: 'PARTY_LABOR_CONSUMER', to: 'IG_LABOR', type: 'affiliated' },
