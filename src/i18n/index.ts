@@ -541,6 +541,13 @@ const translations = {
     newsprint_ver_case_file: 'Case File · {years}',
     newsprint_ver_advance: 'Close File · Advance To {era} →',
 
+    // Greenbar medium (Great Society) dashboard chrome
+    greenbar_dash_title: 'System Status Report',
+    greenbar_dash_run_line: 'PATCHWORK KINGDOM /// IBM SYSTEM/360 /// JOB 0965 /// PAGE 001',
+    greenbar_dash_box_right: '{era} · {years}',
+    greenbar_dash_status_line: '>> STATUS: FEDERAL ROLE IN HEALTH CARE UNDER DEBATE. COVERAGE GAPS PERSIST.',
+    greenbar_dash_metrics_label: 'System Metrics',
+
     // Desktop medium (Managed Care) scoreboard chrome
     desktop_ver_title: 'Case File Properties — {era}',
     desktop_ver_tab_verdict: 'Verdict',
@@ -1087,6 +1094,13 @@ const translations = {
     // Newsprint medium (Progressive) verdict dossier (clippings file) chrome
     newsprint_ver_case_file: 'תיק חקירה · {years}',
     newsprint_ver_advance: '← סגירת תיק · הלאה אל {era}',
+
+    // Greenbar medium (Great Society) dashboard chrome
+    greenbar_dash_title: 'דוח מצב המערכת',
+    greenbar_dash_run_line: 'PATCHWORK KINGDOM /// IBM SYSTEM/360 /// JOB 0965 /// PAGE 001',
+    greenbar_dash_box_right: '{era} · {years}',
+    greenbar_dash_status_line: '>> מצב: תפקיד הממשלה הפדרלית בבריאות שנוי במחלוקת. פערי הכיסוי נמשכים.',
+    greenbar_dash_metrics_label: 'מדדי מערכת',
 
     // Desktop medium (Managed Care) scoreboard chrome
     desktop_ver_title: 'מאפייני תיק — {era}',

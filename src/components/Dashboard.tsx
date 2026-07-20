@@ -245,6 +245,68 @@ function FederalMetricTiles({
   )
 }
 
+/**
+ * Greenbar founder-metric tiles (handoff e3-dash, :1462–1465) — the
+ * line-printer sibling of `FederalMetricTiles`/`NewsprintMetricTiles`. Unlike
+ * those two (plain divs, so their inline border survives), these ARE bare
+ * `pk-surface` divs — `.pk-m-greenbar .pk-surface` (mediums.css:370) already
+ * supplies the `#edf3e6` background + `#1e2a1c` border `!important` "for
+ * free," so no inline background/border here (CSS trap). The Structural Debt
+ * tile is the one documented exception every medium makes: since `pk-surface`'s
+ * border is `!important`-owned, the red ring rides `outline` instead of
+ * `border`/`border-color` — the same escape hatch newsprint/federal already
+ * use for a `pk-surface` element that needs a per-instance border override
+ * (`PartyPick.tsx:411-418`, selected-card outline). Metric colour drives the
+ * label + bar fill only (data legend, Design Decision 16) — the bar fill is
+ * never swapped to danger-red, matching `FederalMetricTiles`'s debt tile
+ * (label/figure/border go to ink, the fill stays `metric.color`). A
+ * continuous 4px fill bar substitutes for the mock's literal `[####....]`
+ * ASCII glyphs — the metric colour + numeric figure already carry the same
+ * information. No trend-caption row (Design Decision 4 lineage).
+ */
+function GreenbarMetricTiles({
+  macroMetrics,
+  loc,
+}: {
+  macroMetrics: Record<string, number>
+  loc: ReturnType<typeof useGame>['loc']
+}) {
+  const founders = listMetrics().filter(m => m.founder)
+  return (
+    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      {founders.map(metric => {
+        const value = macroMetrics[metric.id] ?? 0
+        const clamped = Math.max(0, Math.min(100, value))
+        const isDebt = metric.id === 'institutional_debt_index'
+        const inkColor = isDebt ? '#a83232' : '#1e2a1c'
+        return (
+          <div
+            key={metric.id}
+            className="pk-surface"
+            style={{
+              padding: '9px 11px',
+              ...(isDebt ? { outline: '1.5px solid #a83232', outlineOffset: '-1.5px' } : {}),
+            }}
+          >
+            <div
+              className="font-mono uppercase truncate"
+              style={{ fontSize: 9, letterSpacing: '.1em', color: isDebt ? '#a83232' : metric.color }}
+            >
+              {loc(metric.label)}
+            </div>
+            <div style={{ fontFamily: 'VT323, monospace', fontSize: 34, lineHeight: 1.1, color: inkColor }}>
+              {Math.round(value)}
+            </div>
+            <div style={{ height: 4, background: '#c4d4b8', marginTop: 4 }}>
+              <span style={{ display: 'block', height: '100%', width: `${clamped}%`, background: metric.color }} />
+            </div>
+          </div>
+        )
+      })}
+    </div>
+  )
+}
+
 export function Dashboard() {
   const { state, currentDilemma, dispatch, t, loc, viewingEra, eraDocket, orgEntityGraph } = useGame()
   const { dashboardWidgets } = state
@@ -280,6 +342,7 @@ export function Dashboard() {
   const isDesktop = kind === 'desktop'
   const isNewsprint = kind === 'newsprint'
   const isFederal = kind === 'federal'
+  const isGreenbar = kind === 'greenbar'
 
   // On desktop, the GDP-spending chart widget is pulled out of the generic masonry
   // into its own fieldset (see below) — it must not also render in `otherWidgets`.
@@ -409,6 +472,12 @@ export function Dashboard() {
             desktop={isDesktop ? { title: t('desktop_dash_title'), showMenu: true, desktopIcon: true, clock: '10:40 AM' } : undefined}
             newsprint={isNewsprint ? { variant: 'nameplate', volume: t('newsprint_dash_volume', { era: loc(viewingEra.name) }), report: t('newsprint_dash_report', { year: statusYear }) } : undefined}
             federal={isFederal ? { variant: 'seal', title: t('federal_dash_tab'), caption: t('federal_dash_form') } : undefined}
+            greenbar={isGreenbar ? {
+              variant: 'report',
+              title: t('greenbar_dash_title'),
+              runLine: t('greenbar_dash_run_line'),
+              boxRight: t('greenbar_dash_box_right', { era: loc(viewingEra.name).toUpperCase(), years: viewingEra.years }),
+            } : undefined}
           >
           {/* pt-14 matches the frameless-medium reel-bar clearance used by every
               other MediumChrome-wrapped screen (PartyPick/PartyVote/PartyDeduction/
@@ -487,6 +556,23 @@ export function Dashboard() {
                   {t('federal_dash_era_line', { years: viewingEra.years })}
                 </div>
               </div>
+            ) : isGreenbar ? (
+              <div className="mb-5">
+                <div
+                  className="font-mono"
+                  style={{ fontSize: 12, color: '#2f7d32' }}
+                >
+                  {t('greenbar_dash_status_line')}
+                  {isReviewing && (
+                    <span
+                      className="ms-3 border px-2 py-0.5 text-[11px] tracking-widest align-middle"
+                      style={{ borderColor: 'var(--pk-accent)', color: 'var(--pk-accent)' }}
+                    >
+                      review only
+                    </span>
+                  )}
+                </div>
+              </div>
             ) : (
               <div className="flex flex-wrap items-end justify-between gap-3 mb-5">
                 <div>
@@ -518,8 +604,9 @@ export function Dashboard() {
                 </div>
 
                 {/* On newsprint the case-status chip relocates to the broadsheet's
-                    right "In This Edition" column (see the CASE STATUS box below). */}
-                {!isNewsprint && (
+                    right "In This Edition" column (see the CASE STATUS box below).
+                    On greenbar it relocates into the SEC4 docket panel (a later task). */}
+                {!isNewsprint && !isGreenbar && (
                   <div
                     className="border px-4 py-2 text-end"
                     style={{ borderColor: 'var(--pk-accent)', borderRadius: 'var(--pk-radius, 0px)' }}
@@ -950,6 +1037,21 @@ export function Dashboard() {
                     </div>
                   </div>
                 </div>
+              </>
+            ) : isGreenbar ? (
+              <>
+                {/* ── SEC 1 System Metrics — full-width tile grid (handoff e3-dash,
+                    :1462–1465). SEC 2/3/4 (indicators, chart panel, docket + case
+                    status) and SEC 5/6 (entity graph, trajectory) land in later
+                    tasks — see plan Tasks 3–4. ──────────────────────────────────── */}
+                {metricWidget && (
+                  <div className="mb-5">
+                    <div className="pk-section-head font-mono text-[11px] uppercase mb-2" style={{ letterSpacing: '.2em' }}>
+                      SEC 1 · {t('greenbar_dash_metrics_label')}
+                    </div>
+                    <GreenbarMetricTiles macroMetrics={state.macroMetrics} loc={loc} />
+                  </div>
+                )}
               </>
             ) : (
               <>
