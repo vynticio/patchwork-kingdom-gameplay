@@ -145,3 +145,27 @@ Audited by reading each component's frameless/`else`-fallback branch (the one Gi
 5. If any genuine architectural finding emerged during implementation (e.g. the `newsprintIndicators`/`federalIndicators`/`greenbarIndicators` helpers turned out to be non-trivially different, or the two-column wrapper in Task 2 needed a different sizing convention than expected), update this plan file and/or CLAUDE.md's "Per-Era Visual Mediums" section to reflect what was actually built, per the project's existing documentation practice for completed era passes.
 
 **Commit:** `docs: e0 gilded fidelity — acceptance pass + regression notes`
+
+### Acceptance findings (2026-07-20)
+
+Full-flow playthrough (2 hot-seat players, all 3 dilemmas, all 3 stakes, skip vote,
+replay-as-another-party, glossary panel) completed with no regressions to any
+mechanic in Standing Requirement 1. Cross-era regression spot-check on New Deal
+(federal medium) confirmed Task 3's ledger-color fix and Task 4's outline CTA
+introduced no shared-code fallout.
+
+**Genuine finding, fixed during acceptance — not scoped to Gilded:**
+`src/components/WorldComparison.tsx` (used by `DilemmaModal.tsx` across every
+era) rendered its "International Comparison" section as a working
+expand/collapse toggle (`useState` + `onClick`), despite an inline comment
+claiming it "starts EXPANDED ... the collapse button below still lets users
+fold it." Live testing showed a single click hid the entire section — a direct
+violation of this project's standing requirement that the world-comparison
+section render ALWAYS EXPANDED, never behind a toggle. This predates the e0
+work (introduced in the shared component, not touched by Tasks 1–4) and
+affects every era, including already-shipped e1–e3 PRs. Fixed by removing the
+`useState`/`onClick`/conditional render entirely — the section header is now a
+static `<div>`, content always renders. Verified via `git diff` (clean,
+expected-size diff — the removed toggle level only). No i18n keys changed. Live-verified
+post-fix on both Gilded (frameless) and New Deal (federal) that the section
+renders with no clickable toggle and content stays visible.
