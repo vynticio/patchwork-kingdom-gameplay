@@ -370,6 +370,14 @@
 .pk-m-greenbar .pk-surface { background:#edf3e6 !important; border-width:1px !important; border-style:solid !important; border-color:#1e2a1c !important; }
 .pk-m-greenbar .pk-section-head::before { content:"== "; }
 .pk-m-greenbar .pk-section-head::after  { content:" =="; }
+/* pk-btn-primary green plate (mock e3-party :1560): every pk-btn-primary call
+   site sets background/color inline (var(--pk-accent)/var(--pk-bg)), so both
+   need `!important` to skin the CTA green here. This is a shared rule — it
+   will also cover party-vote's Execute CTA (e3-dil :1588, Task 8) and
+   party-deduction's CTA (Task 13) since they use the same hook, same posture
+   as newsprint's red-plate and federal's green-plate rules above. Radius is
+   already 0 for this era, so no radius override needed. */
+.pk-m-greenbar .pk-btn-primary { background:#2f7d32 !important; color:#e6efdd !important; }
 
 /* VI · ACA — modern web dashboard inner surfaces. Audited the same six screens
    plus WidgetCard/MetricPanelWithPatches (same grep as prior blocks). This medium

@@ -541,6 +541,54 @@ const translations = {
     newsprint_ver_case_file: 'Case File · {years}',
     newsprint_ver_advance: 'Close File · Advance To {era} →',
 
+    // Greenbar medium (Great Society) dashboard chrome
+    greenbar_dash_title: 'System Status Report',
+    greenbar_dash_run_line: 'PATCHWORK KINGDOM /// IBM SYSTEM/360 /// JOB 0965 /// PAGE 001',
+    greenbar_dash_box_right: '{era} · {years}',
+    greenbar_dash_status_line: '>> STATUS: FEDERAL ROLE IN HEALTH CARE UNDER DEBATE. COVERAGE GAPS PERSIST.',
+    greenbar_dash_metrics_label: 'System Metrics',
+    greenbar_dash_indicators_label: 'National Indicators',
+    greenbar_dash_ind_life_exp: 'LIFE EXPECTANCY · years (US)',
+    greenbar_dash_ind_infant: 'INFANT MORTALITY · per 1,000',
+    greenbar_dash_chart_label: 'Medicare Cost Trend',
+    greenbar_dash_entity: 'Institutional Ties — Causal Entity Graph',
+    greenbar_dash_trajectory: 'Structural Metrics — Era Trajectory',
+
+    // Greenbar medium (Great Society) party pick chrome
+    greenbar_party_title: 'Choose Your Party',
+    greenbar_party_run_line: 'JOB 0965 /// PARTY ASSIGNMENT /// SELECT BLOC [1-4] /// OPERATOR: {name}',
+    greenbar_party_instructions_1: '>> SELECT THE BLOC YOU WILL REPRESENT FOR FILE {n} ({topic}).',
+    greenbar_party_instructions_2: '>> YOU WILL THEN PREDICT ITS {year} POSITION.',
+    greenbar_party_selected: '◄ SELECTED',
+    greenbar_party_footer: 'BLOC LOCKED FOR THIS JOB. NEXT > PREDICT {year} POSITION.',
+
+    // Greenbar medium (Great Society) party vote chrome
+    greenbar_dil_title: 'FILE {n} · {year}',
+    greenbar_dil_run_line: 'JOB 0965 /// DECISION SUBROUTINE /// OPERATOR INPUT REQUIRED',
+    greenbar_dil_status: 'HALT — AWAIT OPERATOR',
+    greenbar_photo_caption: '{topic}. {year}.',
+    greenbar_dil_determination_label: 'Select Option',
+    greenbar_stake_label: 'STAKE:',
+    greenbar_execute: 'Execute ▸',
+
+    // Greenbar medium (Great Society) party deduction chrome (derived — no handoff badge)
+    greenbar_deduction_title: 'Reasoning On Record',
+    greenbar_deduction_run_line: 'JOB 0965 /// REASONING SUBROUTINE /// OPERATOR INPUT REQUIRED',
+
+    // Greenbar medium (Great Society) reveal / execution log chrome
+    greenbar_rec_title: 'RESULT: {option}',
+    greenbar_rec_run_line: 'JOB 0965 /// EXECUTION LOG /// RESULT COMMITTED TO HISTORY',
+    greenbar_rec_debt: '*** STRUCTURAL DEBT APPLIED · -{penalty} ***',
+    greenbar_rec_party_positions: 'Party Positions',
+    greenbar_rec_commit_to_record: 'Commit To Record ▸',
+
+    // Greenbar medium (Great Society) verdict dossier (scoreboard) chrome
+    greenbar_ver_case_file: 'CASE FILE {id}',
+    greenbar_ver_positions: 'Positions Entered Into The Record',
+    greenbar_ver_ledger: 'Ledger · Debt Incurred',
+    greenbar_ver_punch_card: 'PUNCH CARD · {patchId}',
+    greenbar_ver_advance: 'Close File · Advance To {era} ▸',
+
     // Desktop medium (Managed Care) scoreboard chrome
     desktop_ver_title: 'Case File Properties — {era}',
     desktop_ver_tab_verdict: 'Verdict',
@@ -1087,6 +1135,54 @@ const translations = {
     // Newsprint medium (Progressive) verdict dossier (clippings file) chrome
     newsprint_ver_case_file: 'תיק חקירה · {years}',
     newsprint_ver_advance: '← סגירת תיק · הלאה אל {era}',
+
+    // Greenbar medium (Great Society) dashboard chrome
+    greenbar_dash_title: 'דוח מצב המערכת',
+    greenbar_dash_run_line: 'PATCHWORK KINGDOM /// IBM SYSTEM/360 /// JOB 0965 /// PAGE 001',
+    greenbar_dash_box_right: '{era} · {years}',
+    greenbar_dash_status_line: '>> מצב: תפקיד הממשלה הפדרלית בבריאות שנוי במחלוקת. פערי הכיסוי נמשכים.',
+    greenbar_dash_metrics_label: 'מדדי מערכת',
+    greenbar_dash_indicators_label: 'מדדים לאומיים',
+    greenbar_dash_ind_life_exp: 'תוחלת חיים · שנים (ארה״ב)',
+    greenbar_dash_ind_infant: 'תמותת תינוקות · לכל 1,000',
+    greenbar_dash_chart_label: 'מגמת עלות מדיקר',
+    greenbar_dash_entity: 'קשרים מוסדיים — גרף ישויות סיבתי',
+    greenbar_dash_trajectory: 'מדדים מבניים — מסלול העידן',
+
+    // Greenbar medium (Great Society) party pick chrome
+    greenbar_party_title: 'בחרו את המפלגה שלכם',
+    greenbar_party_run_line: 'JOB 0965 /// שיוך מפלגתי /// בחרו גוש [1-4] /// מפעיל: {name}',
+    greenbar_party_instructions_1: '>> בחרו את הגוש שתייצגו עבור תיק {n} ({topic}).',
+    greenbar_party_instructions_2: '>> לאחר מכן תנבאו את עמדתו משנת {year}.',
+    greenbar_party_selected: 'נבחר ◄',
+    greenbar_party_footer: 'הגוש ננעל למשימה זו. הבא > חיזוי העמדה משנת {year}.',
+
+    // Greenbar medium (Great Society) party vote chrome
+    greenbar_dil_title: 'תיק {n} · {year}',
+    greenbar_dil_run_line: 'JOB 0965 /// שגרת הכרעה /// נדרש קלט מפעיל',
+    greenbar_dil_status: 'עצירה — ממתין למפעיל',
+    greenbar_photo_caption: '{topic}. {year}.',
+    greenbar_dil_determination_label: 'בחרו אפשרות',
+    greenbar_stake_label: 'הימור:',
+    greenbar_execute: '◂ ביצוע',
+
+    // Greenbar medium (Great Society) party deduction chrome (derived — no handoff badge)
+    greenbar_deduction_title: 'הנמקה לפרוטוקול',
+    greenbar_deduction_run_line: 'JOB 0965 /// שגרת הנמקה /// נדרש קלט מפעיל',
+
+    // Greenbar medium (Great Society) reveal / execution log chrome
+    greenbar_rec_title: 'תוצאה: {option}',
+    greenbar_rec_run_line: 'JOB 0965 /// יומן ביצוע /// התוצאה נרשמה בהיסטוריה',
+    greenbar_rec_debt: '*** חוב מבני נרשם · -{penalty} ***',
+    greenbar_rec_party_positions: 'עמדות מפלגתיות',
+    greenbar_rec_commit_to_record: '◂ הזנה לרשומה',
+
+    // Greenbar medium (Great Society) verdict dossier (scoreboard) chrome
+    greenbar_ver_case_file: 'תיק {id}',
+    greenbar_ver_positions: 'עמדות שנרשמו במרשם',
+    greenbar_ver_ledger: 'פנקס · חוב שנרשם',
+    greenbar_ver_punch_card: 'כרטיס ניקוב · {patchId}',
+    greenbar_ver_advance: '◂ סגירת תיק · הלאה אל {era}',
 
     // Desktop medium (Managed Care) scoreboard chrome
     desktop_ver_title: 'מאפייני תיק — {era}',

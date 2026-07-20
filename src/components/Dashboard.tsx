@@ -245,6 +245,68 @@ function FederalMetricTiles({
   )
 }
 
+/**
+ * Greenbar founder-metric tiles (handoff e3-dash, :1462–1465) — the
+ * line-printer sibling of `FederalMetricTiles`/`NewsprintMetricTiles`. Unlike
+ * those two (plain divs, so their inline border survives), these ARE bare
+ * `pk-surface` divs — `.pk-m-greenbar .pk-surface` (mediums.css:370) already
+ * supplies the `#edf3e6` background + `#1e2a1c` border `!important` "for
+ * free," so no inline background/border here (CSS trap). The Structural Debt
+ * tile is the one documented exception every medium makes: since `pk-surface`'s
+ * border is `!important`-owned, the red ring rides `outline` instead of
+ * `border`/`border-color` — the same escape hatch newsprint/federal already
+ * use for a `pk-surface` element that needs a per-instance border override
+ * (`PartyPick.tsx:411-418`, selected-card outline). Metric colour drives the
+ * label + bar fill only (data legend, Design Decision 16) — the bar fill is
+ * never swapped to danger-red, matching `FederalMetricTiles`'s debt tile
+ * (label/figure/border go to ink, the fill stays `metric.color`). A
+ * continuous 4px fill bar substitutes for the mock's literal `[####....]`
+ * ASCII glyphs — the metric colour + numeric figure already carry the same
+ * information. No trend-caption row (Design Decision 4 lineage).
+ */
+function GreenbarMetricTiles({
+  macroMetrics,
+  loc,
+}: {
+  macroMetrics: Record<string, number>
+  loc: ReturnType<typeof useGame>['loc']
+}) {
+  const founders = listMetrics().filter(m => m.founder)
+  return (
+    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      {founders.map(metric => {
+        const value = macroMetrics[metric.id] ?? 0
+        const clamped = Math.max(0, Math.min(100, value))
+        const isDebt = metric.id === 'institutional_debt_index'
+        const inkColor = isDebt ? '#a83232' : '#1e2a1c'
+        return (
+          <div
+            key={metric.id}
+            className="pk-surface"
+            style={{
+              padding: '9px 11px',
+              ...(isDebt ? { outline: '1.5px solid #a83232', outlineOffset: '-1.5px' } : {}),
+            }}
+          >
+            <div
+              className="font-mono uppercase truncate"
+              style={{ fontSize: 9, letterSpacing: '.1em', color: isDebt ? '#a83232' : metric.color }}
+            >
+              {loc(metric.label)}
+            </div>
+            <div style={{ fontFamily: 'VT323, monospace', fontSize: 34, lineHeight: 1.1, color: inkColor }}>
+              {Math.round(value)}
+            </div>
+            <div style={{ height: 4, background: '#c4d4b8', marginTop: 4 }}>
+              <span style={{ display: 'block', height: '100%', width: `${clamped}%`, background: metric.color }} />
+            </div>
+          </div>
+        )
+      })}
+    </div>
+  )
+}
+
 export function Dashboard() {
   const { state, currentDilemma, dispatch, t, loc, viewingEra, eraDocket, orgEntityGraph } = useGame()
   const { dashboardWidgets } = state
@@ -280,6 +342,7 @@ export function Dashboard() {
   const isDesktop = kind === 'desktop'
   const isNewsprint = kind === 'newsprint'
   const isFederal = kind === 'federal'
+  const isGreenbar = kind === 'greenbar'
 
   // On desktop, the GDP-spending chart widget is pulled out of the generic masonry
   // into its own fieldset (see below) — it must not also render in `otherWidgets`.
@@ -293,6 +356,12 @@ export function Dashboard() {
   // catalyst (CE_BLUE_CROSS) has surfaced WIDGET_INSURED_RATE; the panel omits
   // itself when absent rather than fabricating a series (Design Decision 8).
   const insuredRateWidget = dashboardWidgets.find(w => w.type === 'stat_chart' && w.chartData?.chartId === 'CHART_INSURED_RATE')
+  // On greenbar the SEC 3 "Medicare Cost Trend" panel pulls the Medicare-cost chart out of
+  // the masonry (handoff e3-dash, :1473–1481) — same `.find()` pattern as `insuredRateWidget`/
+  // `lifeExpWidget` above. Both of this era's catalysts (`CE_OPERATION_COFFEE_CUP`,
+  // `CE_MEDICARE_SIGNING`) target `CHART_MEDICARE_COST` via `graph_progression_update`
+  // (Design Decision 13 — derive-or-omit, never fabricate a "seniors insured" series).
+  const medicareCostWidget = dashboardWidgets.find(w => w.type === 'stat_chart' && w.chartData?.chartId === 'CHART_MEDICARE_COST')
   // catalyst_card widgets surface as violet signal cards on the Case Board (opened
   // from the 📌 tab in the bottom bar) — not in this grid.
   const otherWidgets = dashboardWidgets.filter(w => {
@@ -305,6 +374,8 @@ export function Dashboard() {
     // Federal pulls the insured-rate chart, entity graph, and trajectory into
     // dedicated §3/§5/§6 panels; the entity graph is already excluded above.
     if (isFederal && insuredRateWidget && w.id === insuredRateWidget.id) return false
+    // Greenbar pulls the Medicare-cost chart into SEC 3 (see `medicareCostWidget` above).
+    if (isGreenbar && medicareCostWidget && w.id === medicareCostWidget.id) return false
     return true
   })
 
@@ -349,6 +420,22 @@ export function Dashboard() {
     const out: { value: string; label: string }[] = []
     if (demo.life_expectancy_us) out.push({ value: leadNum(loc(demo.life_expectancy_us)), label: t('federal_dash_ind_life_exp') })
     if (demo.infant_mortality_rate) out.push({ value: leadNum(loc(demo.infant_mortality_rate)), label: t('federal_dash_ind_infant') })
+    return out
+  })()
+
+  // Greenbar SEC 2 "National Indicators" (handoff e3-dash, :1466–1472, Design Decision
+  // 14) — same derive-or-omit rule as the newsprint/federal indicator strips above: only
+  // the demographics fields that actually exist on this era render. The mock's "19M
+  // seniors newly covered" and "$42B national health spending" tiles have no backing
+  // field on `Era['era_dashboard']['demographics']`, so they are never invented — this
+  // era renders exactly 2 tiles, not 4.
+  const greenbarIndicators = (() => {
+    const demo = viewingEra.era_dashboard?.demographics
+    if (!demo) return [] as { value: string; label: string }[]
+    const leadNum = (s: string) => s.match(/[\d.,]+/)?.[0] ?? s
+    const out: { value: string; label: string }[] = []
+    if (demo.life_expectancy_us) out.push({ value: leadNum(loc(demo.life_expectancy_us)), label: t('greenbar_dash_ind_life_exp') })
+    if (demo.infant_mortality_rate) out.push({ value: leadNum(loc(demo.infant_mortality_rate)), label: t('greenbar_dash_ind_infant') })
     return out
   })()
 
@@ -409,6 +496,12 @@ export function Dashboard() {
             desktop={isDesktop ? { title: t('desktop_dash_title'), showMenu: true, desktopIcon: true, clock: '10:40 AM' } : undefined}
             newsprint={isNewsprint ? { variant: 'nameplate', volume: t('newsprint_dash_volume', { era: loc(viewingEra.name) }), report: t('newsprint_dash_report', { year: statusYear }) } : undefined}
             federal={isFederal ? { variant: 'seal', title: t('federal_dash_tab'), caption: t('federal_dash_form') } : undefined}
+            greenbar={isGreenbar ? {
+              variant: 'report',
+              title: t('greenbar_dash_title'),
+              runLine: t('greenbar_dash_run_line'),
+              boxRight: t('greenbar_dash_box_right', { era: loc(viewingEra.name).toUpperCase(), years: viewingEra.years }),
+            } : undefined}
           >
           {/* pt-14 matches the frameless-medium reel-bar clearance used by every
               other MediumChrome-wrapped screen (PartyPick/PartyVote/PartyDeduction/
@@ -487,6 +580,23 @@ export function Dashboard() {
                   {t('federal_dash_era_line', { years: viewingEra.years })}
                 </div>
               </div>
+            ) : isGreenbar ? (
+              <div className="mb-5">
+                <div
+                  className="font-mono"
+                  style={{ fontSize: 12, color: '#2f7d32' }}
+                >
+                  {t('greenbar_dash_status_line')}
+                  {isReviewing && (
+                    <span
+                      className="ms-3 border px-2 py-0.5 text-[11px] tracking-widest align-middle"
+                      style={{ borderColor: 'var(--pk-accent)', color: 'var(--pk-accent)' }}
+                    >
+                      review only
+                    </span>
+                  )}
+                </div>
+              </div>
             ) : (
               <div className="flex flex-wrap items-end justify-between gap-3 mb-5">
                 <div>
@@ -518,8 +628,9 @@ export function Dashboard() {
                 </div>
 
                 {/* On newsprint the case-status chip relocates to the broadsheet's
-                    right "In This Edition" column (see the CASE STATUS box below). */}
-                {!isNewsprint && (
+                    right "In This Edition" column (see the CASE STATUS box below).
+                    On greenbar it relocates into the SEC4 docket panel (a later task). */}
+                {!isNewsprint && !isGreenbar && (
                   <div
                     className="border px-4 py-2 text-end"
                     style={{ borderColor: 'var(--pk-accent)', borderRadius: 'var(--pk-radius, 0px)' }}
@@ -946,6 +1057,138 @@ export function Dashboard() {
                       §6 · {t('federal_dash_trajectory')}
                     </div>
                     <div style={{ border: '2px solid #2a241a', background: 'rgba(255,255,255,.14)', padding: '12px 14px' }}>
+                      <MetricTrajectoryWidget />
+                    </div>
+                  </div>
+                </div>
+              </>
+            ) : isGreenbar ? (
+              <>
+                {/* ── SEC 1 System Metrics — full-width tile grid (handoff e3-dash,
+                    :1462–1465). SEC 5/6 (entity graph, trajectory) land in a later
+                    task — see plan Task 4. ────────────────────────────────────── */}
+                {metricWidget && (
+                  <div className="mb-5">
+                    <div className="pk-section-head font-mono text-[11px] uppercase mb-2" style={{ letterSpacing: '.2em' }}>
+                      SEC 1 · {t('greenbar_dash_metrics_label')}
+                    </div>
+                    <GreenbarMetricTiles macroMetrics={state.macroMetrics} loc={loc} />
+                  </div>
+                )}
+
+                {/* ── SEC 2 National Indicators (handoff e3-dash, :1466–1472, Design
+                    Decision 14) — omits itself when no demographics exist yet ────── */}
+                {greenbarIndicators.length > 0 && (
+                  <div className="mb-5">
+                    <div className="pk-section-head font-mono text-[11px] uppercase mb-2" style={{ letterSpacing: '.2em' }}>
+                      SEC 2 · {t('greenbar_dash_indicators_label')}
+                    </div>
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+                      {greenbarIndicators.map(ind => (
+                        <div key={ind.label} style={{ border: '1.5px solid #1e2a1c', padding: '9px 11px', background: '#f2f6ec' }}>
+                          <div style={{ fontFamily: 'VT323, monospace', fontSize: 34, lineHeight: 1.1, color: '#1e2a1c' }}>
+                            {ind.value}
+                          </div>
+                          <div className="uppercase" style={{ fontSize: 9, color: '#4a5644', lineHeight: 1.35, letterSpacing: '.04em' }}>
+                            {ind.label}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* ── SEC 3 Medicare Cost Trend chart beside SEC 4 Docket + Case
+                    Status (handoff e3-dash, :1473–1487) — single column below `lg`,
+                    two-up row at `lg`+, same shape as federal's §3/§4 row. ───────── */}
+                {(medicareCostWidget || (!isReviewing && eraDocket.length > 0)) && (
+                  <div className="flex flex-col lg:flex-row gap-[22px] mb-5">
+                    {medicareCostWidget && (
+                      <div className="lg:flex-[1.4]">
+                        <div className="pk-section-head font-mono text-[11px] uppercase mb-2" style={{ letterSpacing: '.2em' }}>
+                          SEC 3 · {t('greenbar_dash_chart_label')}
+                        </div>
+                        <div style={{ border: '1.5px solid #1e2a1c', background: '#f2f6ec', padding: '12px 14px' }}>
+                          <WidgetCard widget={medicareCostWidget} fullWidth />
+                        </div>
+                      </div>
+                    )}
+                    {!isReviewing && eraDocket.length > 0 && (
+                      <div className="lg:w-[300px] lg:flex-none">
+                        <div className="pk-section-head font-mono text-[11px] uppercase mb-2" style={{ letterSpacing: '.2em' }}>
+                          SEC 4 · {t('docket_heading')} — {eraDocket.length}
+                        </div>
+                        <div className="grid gap-2.5">
+                          {eraDocket.map((entry, i) => (
+                            <div key={entry.key} style={{ border: '1.5px solid #1e2a1c', background: '#f2f6ec', padding: '9px 11px' }}>
+                              <div className="flex items-center justify-between gap-2">
+                                <span className="font-mono uppercase" style={{ fontSize: 9, letterSpacing: '.16em', color: entry.status === 'next' ? '#2f7d32' : '#4a5644' }}>
+                                  {t('docket_file_no', { n: i + 1, year: entry.year })}
+                                </span>
+                                {entry.status === 'next' && (
+                                  <span className="font-mono" style={{ fontSize: 8, background: '#2f7d32', color: '#e6efdd', padding: '2px 6px' }}>
+                                    {t('docket_next_up')}
+                                  </span>
+                                )}
+                                {entry.status === 'sealed' && (
+                                  <span className="font-mono" style={{ fontSize: 8, color: '#4a5644' }}>
+                                    {t('docket_sealed')}
+                                  </span>
+                                )}
+                                {entry.status === 'on_record' && (
+                                  <span className="font-mono" style={{ fontSize: 8, background: '#1b6b3a', color: '#fff', padding: '2px 6px' }}>
+                                    {t('docket_on_record')}
+                                  </span>
+                                )}
+                              </div>
+                              <div style={{ fontFamily: 'var(--pk-font-display)', fontSize: 18, marginTop: 5, color: '#1e2a1c' }}>
+                                {loc(entry.topic)}
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+
+                        {/* CASE STATUS — bordered green box (Design Decision, shared
+                            `dash_case_status` label + `casePatchStatusText` value —
+                            reused verbatim, never recomputed). */}
+                        <div
+                          className="mt-3.5"
+                          style={{ border: '2px solid #2f7d32', color: '#2f7d32', padding: 9, textAlign: 'center', background: '#f2f6ec' }}
+                        >
+                          <div className="font-mono uppercase" style={{ fontSize: 10, letterSpacing: '.16em' }}>
+                            {t('dash_case_status')}
+                          </div>
+                          <div style={{ fontFamily: 'var(--pk-font-display)', fontSize: 15, marginTop: 2 }}>
+                            {casePatchStatusText}
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {/* ── SEC 5 Institutional Ties (entity graph) beside SEC 6 Structural
+                    Metrics (era trajectory) — full-width row below SEC3/SEC4 (handoff
+                    e3-dash, :1489–1536, Design Decision 15). Each in a bordered
+                    line-printer panel under a green `SEC N ·` section label. Both
+                    widgets read the era's --pk-* vars; their legends/colours are
+                    data legends (untouched). ────────────────────────────────── */}
+                <div className="flex flex-col lg:flex-row gap-5">
+                  {entityWidget && (
+                    <div className="lg:flex-1">
+                      <div className="pk-section-head font-mono text-[11px] uppercase mb-2" style={{ letterSpacing: '.2em' }}>
+                        SEC 5 · {t('greenbar_dash_entity')}
+                      </div>
+                      <div style={{ border: '1.5px solid #1e2a1c', background: '#f2f6ec', padding: '12px 14px' }}>
+                        <WidgetCard widget={entityWidget} fullWidth />
+                      </div>
+                    </div>
+                  )}
+                  <div className="lg:flex-[1.15]">
+                    <div className="pk-section-head font-mono text-[11px] uppercase mb-2" style={{ letterSpacing: '.2em' }}>
+                      SEC 6 · {t('greenbar_dash_trajectory')}
+                    </div>
+                    <div style={{ border: '1.5px solid #1e2a1c', background: '#f2f6ec', padding: '12px 14px' }}>
                       <MetricTrajectoryWidget />
                     </div>
                   </div>

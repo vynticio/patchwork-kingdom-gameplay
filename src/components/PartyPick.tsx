@@ -31,6 +31,7 @@ export function PartyPick() {
   const isDesktop = kind === 'desktop'
   const isNewsprint = kind === 'newsprint'
   const isFederal = kind === 'federal'
+  const isGreenbar = kind === 'greenbar'
 
   // File number for the newsprint "File №N" masthead line: 1-based position of
   // the current dilemma within the era docket (docket key === dilemma id). Falls
@@ -173,6 +174,11 @@ export function PartyPick() {
             fileLine: newsprintFileLine,
           } : undefined}
           federal={isFederal ? { variant: 'plain' } : undefined}
+          greenbar={isGreenbar ? {
+            variant: 'report',
+            title: t('greenbar_party_title'),
+            runLine: t('greenbar_party_run_line', { name: currentVoter.name }),
+          } : undefined}
         >
         <div className={`relative max-w-4xl mx-auto px-4 ${isFramelessMedium ? 'pt-14' : 'pt-0'} pb-28 sm:px-6`}>
           {isDesktop ? (
@@ -290,6 +296,16 @@ export function PartyPick() {
                 {t('party_pick_intro', { dilemma: loc(currentDilemma.topic), year: currentDilemma.year })}
               </p>
             </>
+          ) : isGreenbar ? (
+            /* Greenbar: the chrome's boxed title already carries the report
+               label ("Choose Your Party"), so drop the 21:9 hero + eyebrow/h1
+               (same posture as newsprint/federal above) and render just the
+               two >> prefixed operator-instruction lines the mock shows below
+               the boxed title (handoff 1551-1552). */
+            <div className="font-mono mb-6" style={{ fontSize: 12.5, lineHeight: 1.6, color: '#2f7d32' }}>
+              <div>{t('greenbar_party_instructions_1', { n: fileIdx + 1, topic: loc(currentDilemma.topic) })}</div>
+              <div>{t('greenbar_party_instructions_2', { year: currentDilemma.year })}</div>
+            </div>
           ) : (
             <>
               {/* Dilemma scene band */}
@@ -395,7 +411,7 @@ export function PartyPick() {
             />
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-              {parties.map(p => {
+              {parties.map((p, i) => {
                 const isSelected = selected === p.id
                 // On newsprint the .pk-m-newsprint .pk-surface !important rules own
                 // background + border, so selection can't ride inline border/bg here.
@@ -408,6 +424,13 @@ export function PartyPick() {
                 // not shared with newsprint: unselected cards set no inline style at
                 // all (bare pk-surface CSS already supplies the buff/ink look "for
                 // free"); selected uses a green outline instead of newsprint's red.
+                //
+                // Greenbar is the same escape hatch again (pk-surface's background/
+                // border are !important-owned by mediums.css:370 too): unselected
+                // cards set no inline style (bare pk-surface CSS supplies the green
+                // card "for free"); selected uses an outline in the medium's own
+                // accent green plus a solid child-overlay wash (handoff e3-party
+                // :1557 `background:#e8f2e0`), same posture as newsprint/federal.
                 const cardStyle: CSSProperties = isNewsprint
                   ? isSelected
                     ? { outline: '2.5px solid #a3202c', outlineOffset: '-2px' }
@@ -415,6 +438,10 @@ export function PartyPick() {
                   : isFederal
                   ? isSelected
                     ? { outline: '2.5px solid var(--pk-accent)', outlineOffset: '-2px' }
+                    : {}
+                  : isGreenbar
+                  ? isSelected
+                    ? { outline: '2.5px solid #2f7d32', outlineOffset: '-2px' }
                     : {}
                   : isSelected
                   ? {
@@ -432,7 +459,7 @@ export function PartyPick() {
                   <button
                     key={p.id}
                     onClick={() => setSelected(p.id)}
-                    className="pk-surface relative text-start p-5 transition-all duration-150"
+                    className="pk-surface relative isolate text-start p-5 transition-all duration-150"
                     style={cardStyle}
                     aria-pressed={isSelected}
                   >
@@ -454,7 +481,32 @@ export function PartyPick() {
                         style={{ background: 'rgba(46,93,58,.08)' }}
                       />
                     )}
-                    {isSelected && !isFederal && (
+                    {/* Greenbar solid selected-card wash (mock e3-party :1557
+                        `background:#e8f2e0`) — same child-overlay escape hatch as
+                        newsprint/federal above, own branch/colour; opaque (not a
+                        tint) since the mock's selected card uses a distinct solid
+                        paper tone rather than a translucent wash. */}
+                    {isGreenbar && isSelected && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-0 pointer-events-none"
+                        // Unlike newsprint/federal's translucent tints (which read fine
+                        // painted above in-flow content because they're low-alpha), this
+                        // wash is an OPAQUE solid fill (mock's own #e8f2e0, nearly the
+                        // same paper tone as the base #edf3e6 card) — without a negative
+                        // z-index it would paint over and fully hide the icon/name/
+                        // description. `zIndex: -1` alone isn't enough here: the parent
+                        // button has `position: relative` but no z-index of its own, so it
+                        // doesn't establish a stacking context, and a negative z-index on
+                        // this span would escape the button entirely and paint behind
+                        // sibling cards instead. The button also carries `isolate`
+                        // (`isolation: isolate`) so it IS its own stacking context — that's
+                        // what keeps this span behind the button's static children while
+                        // staying above the button's own pk-surface background.
+                        style={{ background: '#e8f2e0', zIndex: -1 }}
+                      />
+                    )}
+                    {isSelected && !isFederal && !isGreenbar && (
                       <span
                         className="absolute top-3 end-3.5 font-mono text-[9px] uppercase px-2 py-0.5"
                         style={{
@@ -481,6 +533,17 @@ export function PartyPick() {
                         {t('federal_party_filed')}
                       </span>
                     )}
+                    {/* Greenbar "◄ SELECTED" chip (mock e3-party :1557) — flat, no
+                        rotation (unlike federal's rotated "FILED ✓" chip above),
+                        VT323 green ink, matching the mock's own inline chip exactly. */}
+                    {isGreenbar && isSelected && (
+                      <span
+                        className="absolute top-3 end-3.5"
+                        style={{ fontFamily: 'var(--pk-font-display)', fontSize: 16, color: '#2f7d32' }}
+                      >
+                        {t('greenbar_party_selected')}
+                      </span>
+                    )}
                     <div className="flex items-center gap-3">
                       {/* Federal checkbox affordance (mock e2-party :1331-1334) —
                           decorative; the real selection state lives in `selected`. */}
@@ -499,6 +562,17 @@ export function PartyPick() {
                           }}
                         >
                           {isSelected ? '✓' : ''}
+                        </span>
+                      )}
+                      {/* Greenbar "[N]" bracket-numeral prefix (mock e3-party
+                          :1554-1557) — decorative, 1-based card position; the real
+                          selection state still lives in `selected`, not this label. */}
+                      {isGreenbar && (
+                        <span
+                          aria-hidden="true"
+                          style={{ fontFamily: 'var(--pk-font-display)', fontSize: 22, color: isSelected ? '#2f7d32' : 'var(--pk-ink)' }}
+                        >
+                          [{i + 1}]
                         </span>
                       )}
                       {p.svg ? (
@@ -534,12 +608,22 @@ export function PartyPick() {
                     </div>
                     <div
                       className="pk-rule font-mono text-[11px] pt-2.5"
-                      style={{ borderTop: `1px solid ${inkMix(16)}`, color: isNewsprint ? '#a3202c' : inkMix(55) }}
+                      style={{
+                        borderTop: `1px solid ${inkMix(16)}`,
+                        // Greenbar restyles this EXISTING, already-safe line (label +
+                        // p.interestHint — never party_positions) in the mock's green
+                        // ink voice (handoff e3-party :1554-1557 `POSITION >` chip
+                        // colour, #2f7d32); no new i18n key, no new data source, only
+                        // colour changes here and on the span below.
+                        color: isGreenbar ? (isSelected ? '#2f7d32' : '#3a463a') : isNewsprint ? '#a3202c' : inkMix(55),
+                      }}
                     >
                       {t('party_pick_on_dilemma')}{' '}
                       <span
                         style={{
-                          color: isNewsprint ? 'var(--pk-ink)' : isFederal ? '#8f2c22' : isSelected ? 'var(--pk-ink)' : inkMix(80),
+                          color: isGreenbar
+                            ? isSelected ? '#2f7d32' : '#3a463a'
+                            : isNewsprint ? 'var(--pk-ink)' : isFederal ? '#8f2c22' : isSelected ? 'var(--pk-ink)' : inkMix(80),
                           fontWeight: isNewsprint || isFederal ? 700 : undefined,
                         }}
                       >
@@ -596,17 +680,20 @@ export function PartyPick() {
                   ? t('federal_party_footer', { year: currentDilemma.year })
                   : isNewsprint
                   ? t('newsprint_party_footer', { year: currentDilemma.year })
+                  : isGreenbar
+                  ? t('greenbar_party_footer', { year: currentDilemma.year })
                   : t('party_pick_footer_note', { year: currentDilemma.year })}
               </span>
               <button
                 onClick={() => selected && dispatch({ type: 'SELECT_PARTY_FOR_DILEMMA', playerId: currentVoter.id, partyId: selected })}
                 disabled={!selected}
                 className="pk-btn-primary ms-auto font-mono font-bold text-[13px] uppercase px-8 py-3.5 disabled:opacity-30 transition-opacity"
-                // On newsprint/federal the plate background/colour come from the
-                // .pk-m-newsprint/.pk-m-federal .pk-btn-primary rules in mediums.css
-                // — setting them inline here would be dead code against their
-                // !important (federal's rule added in Task 6, mediums.css).
-                style={isNewsprint || isFederal
+                // On newsprint/federal/greenbar the plate background/colour come
+                // from the .pk-m-newsprint/.pk-m-federal/.pk-m-greenbar
+                // .pk-btn-primary rules in mediums.css — setting them inline here
+                // would be dead code against their !important (federal's rule
+                // added in Task 6 of e2; greenbar's added in Task 6 of e3, below).
+                style={isNewsprint || isFederal || isGreenbar
                   ? { letterSpacing: '.22em', borderRadius: 'var(--pk-radius, 0px)' }
                   : {
                       background: 'var(--pk-accent)',

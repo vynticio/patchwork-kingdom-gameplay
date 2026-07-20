@@ -40,6 +40,7 @@ export function PartyVote() {
   const isDesktop = kind === 'desktop'
   const isNewsprint = kind === 'newsprint'
   const isFederal = kind === 'federal'
+  const isGreenbar = kind === 'greenbar'
 
   // File number for the newsprint "File №N" editorial masthead line: 1-based
   // position of the current dilemma within the era docket (docket key ===
@@ -96,6 +97,12 @@ export function PartyVote() {
             fileLine: newsprintFileLine,
           } : undefined}
           federal={isFederal ? { variant: 'plain' } : undefined}
+          greenbar={isGreenbar ? {
+            variant: 'report',
+            title: t('greenbar_dil_title', { n: fileIdx + 1, year: currentDilemma.year }),
+            runLine: t('greenbar_dil_run_line'),
+            boxRight: t('greenbar_dil_status'),
+          } : undefined}
         >
         <div className={`relative max-w-4xl mx-auto px-4 ${isFramelessMedium ? 'pt-14' : 'pt-0'} pb-28 sm:px-6`}>
           {isDesktop ? (
@@ -361,6 +368,88 @@ export function PartyVote() {
                 <GlossaryText text={loc(currentDilemma.the_historical_dilemma)} />
               </p>
             </>
+          ) : isGreenbar ? (
+            /* Greenbar: no in-body form-header box (unlike federal above) — the
+               chrome's boxed title already carries "FILE {n} · {year}"
+               (Design Decision 5). The real subject headline is the actual
+               dilemma topic, rendered as the report's big VT323 line, followed
+               by party framing + the deduction-locked chip as secondary lines
+               (same posture as the federal branch above), then the shared
+               vote_party_question/vote_party_subtitle lines reused verbatim. */
+            <>
+              <div
+                style={{
+                  fontFamily: 'var(--pk-font-display)',
+                  fontSize: 'clamp(26px, 5vw, 38px)',
+                  lineHeight: 1.05,
+                  color: 'var(--pk-ink)',
+                }}
+              >
+                {loc(currentDilemma.topic)}
+              </div>
+
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 mt-3">
+                <span
+                  className="font-mono text-[11px] uppercase"
+                  style={{ letterSpacing: '.16em', color: 'var(--pk-accent)' }}
+                >
+                  {loc(party.name)}
+                </span>
+                {state.deductionResults[player.id] && (
+                  <span className="font-mono text-[11px]" style={{ color: '#10b981' }}>
+                    {t('deduction_locked')}
+                  </span>
+                )}
+              </div>
+              <div className="text-[12px] mt-2" style={{ color: inkMix(60) }}>
+                {t('vote_party_question')}
+              </div>
+              <div className="font-mono text-[11px] mt-0.5" style={{ color: inkMix(48) }}>
+                {t('vote_party_subtitle')}
+              </div>
+
+              {/* Photo band (handoff 1573): 200px bordered band, green-paper
+                  gradient overlay + sepia/desaturated period filter (distinct
+                  from the medium-global img treatment used elsewhere) + italic
+                  Playfair caption, same recipe as the newsprint/federal bands
+                  above. */}
+              <div
+                className="relative overflow-hidden mt-4"
+                style={{ height: 200, border: '2px solid var(--pk-ink)' }}
+              >
+                <img
+                  src={getDilemmaImagePath(currentDilemma.id)}
+                  alt=""
+                  className="absolute inset-0 w-full h-full object-cover"
+                  style={{ filter: 'sepia(.2) saturate(.7) contrast(1.05) brightness(1.02)' }}
+                  onError={hideImageContainerOnError}
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 pointer-events-none"
+                  style={{ background: 'linear-gradient(180deg,transparent 55%,rgba(230,239,221,.92))' }}
+                />
+                <div
+                  className="absolute bottom-2 start-3"
+                  style={{
+                    fontFamily: '"Playfair Display", serif',
+                    fontStyle: 'italic',
+                    fontSize: 13,
+                    color: 'var(--pk-ink)',
+                  }}
+                >
+                  {t('greenbar_photo_caption', { topic: loc(currentDilemma.topic), year: currentDilemma.year })}
+                </div>
+              </div>
+
+              {/* Narrative — single column, full width. */}
+              <p
+                className="text-[13px]"
+                style={{ lineHeight: 1.75, margin: '16px 0 22px', color: 'var(--pk-ink)' }}
+              >
+                <GlossaryText text={loc(currentDilemma.the_historical_dilemma)} />
+              </p>
+            </>
           ) : (
             <>
               <DilemmaHero
@@ -419,6 +508,8 @@ export function PartyVote() {
             >
               {isNewsprint ? t('newsprint_dil_editorials') : isFederal ? (
                 <>§ · {t('federal_dil_determination_label')}</>
+              ) : isGreenbar ? (
+                <>SEC · {t('greenbar_dil_determination_label')}</>
               ) : t('vote_positions_label')}
             </div>
           )}
@@ -549,6 +640,47 @@ export function PartyVote() {
                 )
               })}
             </div>
+          ) : isGreenbar ? (
+            /* Greenbar: two determination options (handoff 1577–1580). These
+               plain cards carry NO pk-surface class (confirmed — same
+               posture as the federal branch above), so a direct inline
+               border-color swap on selection is safe and simpler than the
+               outline escape hatch used elsewhere in this codebase for
+               pk-surface elements. */
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-7">
+              {Object.entries(currentDilemma.options).map(([optId, opt], i) => {
+                const isSelected = selected === optId
+                return (
+                  <button
+                    key={optId}
+                    onClick={() => setSelected(optId)}
+                    aria-pressed={isSelected}
+                    className="text-start transition-colors duration-150"
+                    style={{
+                      border: `2px solid ${isSelected ? '#2f7d32' : '#1e2a1c'}`,
+                      padding: '15px 17px',
+                      background: '#f2f6ec',
+                    }}
+                  >
+                    <div
+                      style={{
+                        fontFamily: 'var(--pk-font-display)',
+                        fontSize: 22,
+                        color: '#1e2a1c',
+                      }}
+                    >
+                      [{String.fromCharCode(65 + i)}] {loc(opt.title)}
+                    </div>
+                    <div
+                      className="mt-1.5"
+                      style={{ fontSize: 12, lineHeight: 1.55, color: '#3a463a' }}
+                    >
+                      {loc(opt.represented_interest)}
+                    </div>
+                  </button>
+                )
+              })}
+            </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-7">
               {Object.entries(currentDilemma.options).map(([optId, opt], i) => {
@@ -664,6 +796,11 @@ export function PartyVote() {
             /* Federal: the 3 stakes also render as inline chips inside the
                footer row below (handoff 1355–1360), same posture as
                newsprint above — nothing is drawn here. */
+            null
+          ) : isGreenbar ? (
+            /* Greenbar: the 3 stakes also render as inline chips inside the
+               footer row below (handoff 1583–1587), same posture as
+               newsprint/federal above — nothing is drawn here. */
             null
           ) : (
             <div
@@ -897,6 +1034,76 @@ export function PartyVote() {
               </div>
               {isMasteryEra && (
                 <div className="font-mono text-[10px] mt-3" style={{ color: 'var(--pk-danger)' }}>
+                  ★ {t('mastery_era_note')}
+                </div>
+              )}
+            </div>
+          ) : isGreenbar ? (
+            /* Greenbar footer (handoff 1583–1588): "STAKE:" label + the 3
+               stake chips (gated until an option is selected) + red turn
+               chip + skip chip (only when >=2 players, never "Cancel") + a
+               bare pk-btn-primary CTA — its green plate comes from the
+               .pk-m-greenbar .pk-btn-primary rule already added in Task 6,
+               so no inline background/color here. Same handleVote/stake
+               wiring as every other medium. */
+            <div className="pk-rule pt-4" style={{ borderTop: '2px solid #1e2a1c' }}>
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-3">
+                <span
+                  className="font-mono"
+                  style={{ fontSize: 10, letterSpacing: '.12em', color: '#1e2a1c' }}
+                >
+                  {t('greenbar_stake_label')}
+                </span>
+                <div
+                  className={`flex flex-wrap items-center gap-2 transition-opacity ${selected ? 'opacity-100' : 'opacity-50 pointer-events-none'}`}
+                >
+                  {STAKE_ORDER.map(lvl => {
+                    const isSel = stake === lvl
+                    return (
+                      <button
+                        key={lvl}
+                        onClick={() => setStake(lvl)}
+                        aria-pressed={isSel}
+                        className="font-mono transition-colors"
+                        style={{
+                          border: '1.5px solid #1e2a1c',
+                          padding: '5px 12px',
+                          fontSize: 11,
+                          background: isSel ? '#1e2a1c' : '#f2f6ec',
+                          color: isSel ? '#e6efdd' : '#1e2a1c',
+                        }}
+                      >
+                        {stakeMeta[lvl].label} ×{STAKE_TABLE[lvl].reward}
+                      </button>
+                    )
+                  })}
+                </div>
+                <span
+                  className="font-mono"
+                  style={{ fontSize: 11, letterSpacing: '.1em', color: '#a83232' }}
+                >
+                  ■ {t('vote_player_turn', { name: player.name })}
+                </span>
+                {state.defaultPlayerCount >= 2 && (
+                  <button
+                    onClick={handleSkip}
+                    className="font-mono text-[11px] uppercase transition-colors"
+                    style={{ border: '1px solid #1e2a1c', padding: '5px 12px', color: '#1e2a1c' }}
+                  >
+                    {t('party_vote_skip')}
+                  </button>
+                )}
+                <button
+                  onClick={handleVote}
+                  disabled={!selected || !stake}
+                  className="pk-btn-primary ms-auto font-mono font-bold text-[12px] uppercase px-7 py-3 disabled:opacity-30 transition-opacity"
+                  style={{ letterSpacing: '.2em', borderRadius: 'var(--pk-radius, 0px)' }}
+                >
+                  {t('greenbar_execute')}
+                </button>
+              </div>
+              {isMasteryEra && (
+                <div className="font-mono text-[10px] mt-3" style={{ color: '#a83232' }}>
                   ★ {t('mastery_era_note')}
                 </div>
               )}
