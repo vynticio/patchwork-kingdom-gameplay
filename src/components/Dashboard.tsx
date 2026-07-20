@@ -1166,6 +1166,33 @@ export function Dashboard() {
                     )}
                   </div>
                 )}
+
+                {/* ── SEC 5 Institutional Ties (entity graph) beside SEC 6 Structural
+                    Metrics (era trajectory) — full-width row below SEC3/SEC4 (handoff
+                    e3-dash, :1489–1536, Design Decision 15). Each in a bordered
+                    line-printer panel under a green `SEC N ·` section label. Both
+                    widgets read the era's --pk-* vars; their legends/colours are
+                    data legends (untouched). ────────────────────────────────── */}
+                <div className="flex flex-col lg:flex-row gap-5">
+                  {entityWidget && (
+                    <div className="lg:flex-1">
+                      <div className="pk-section-head font-mono text-[11px] uppercase mb-2" style={{ letterSpacing: '.2em' }}>
+                        SEC 5 · {t('greenbar_dash_entity')}
+                      </div>
+                      <div style={{ border: '1.5px solid #1e2a1c', background: '#f2f6ec', padding: '12px 14px' }}>
+                        <WidgetCard widget={entityWidget} fullWidth />
+                      </div>
+                    </div>
+                  )}
+                  <div className="lg:flex-[1.15]">
+                    <div className="pk-section-head font-mono text-[11px] uppercase mb-2" style={{ letterSpacing: '.2em' }}>
+                      SEC 6 · {t('greenbar_dash_trajectory')}
+                    </div>
+                    <div style={{ border: '1.5px solid #1e2a1c', background: '#f2f6ec', padding: '12px 14px' }}>
+                      <MetricTrajectoryWidget />
+                    </div>
+                  </div>
+                </div>
               </>
             ) : (
               <>

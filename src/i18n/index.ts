@@ -551,6 +551,8 @@ const translations = {
     greenbar_dash_ind_life_exp: 'LIFE EXPECTANCY · years (US)',
     greenbar_dash_ind_infant: 'INFANT MORTALITY · per 1,000',
     greenbar_dash_chart_label: 'Medicare Cost Trend',
+    greenbar_dash_entity: 'Institutional Ties — Causal Entity Graph',
+    greenbar_dash_trajectory: 'Structural Metrics — Era Trajectory',
 
     // Desktop medium (Managed Care) scoreboard chrome
     desktop_ver_title: 'Case File Properties — {era}',
@@ -1109,6 +1111,8 @@ const translations = {
     greenbar_dash_ind_life_exp: 'תוחלת חיים · שנים (ארה״ב)',
     greenbar_dash_ind_infant: 'תמותת תינוקות · לכל 1,000',
     greenbar_dash_chart_label: 'מגמת עלות מדיקר',
+    greenbar_dash_entity: 'קשרים מוסדיים — גרף ישויות סיבתי',
+    greenbar_dash_trajectory: 'מדדים מבניים — מסלול העידן',
 
     // Desktop medium (Managed Care) scoreboard chrome
     desktop_ver_title: 'מאפייני תיק — {era}',
