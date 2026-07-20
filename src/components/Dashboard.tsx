@@ -439,6 +439,23 @@ export function Dashboard() {
     return out
   })()
 
+  // Frameless (engraving/modern) "National Indicators" strip (handoff e0-dash,
+  // :761–767) — same derive-or-omit rule and field selection as the newsprint/
+  // federal/greenbar indicator strips above: only demographics fields that
+  // actually exist on this era render, nothing invented. Reuses the greenbar
+  // label copy (`greenbar_dash_indicators_label`/`_ind_life_exp`/`_ind_infant`)
+  // rather than adding new i18n keys, since the English/Hebrew text is
+  // identical across all three existing mediums.
+  const engravingIndicators = (() => {
+    const demo = viewingEra.era_dashboard?.demographics
+    if (!demo) return [] as { value: string; label: string }[]
+    const leadNum = (s: string) => s.match(/[\d.,]+/)?.[0] ?? s
+    const out: { value: string; label: string }[] = []
+    if (demo.life_expectancy_us) out.push({ value: leadNum(loc(demo.life_expectancy_us)), label: t('greenbar_dash_ind_life_exp') })
+    if (demo.infant_mortality_rate) out.push({ value: leadNum(loc(demo.infant_mortality_rate)), label: t('greenbar_dash_ind_infant') })
+    return out
+  })()
+
   // Newsprint "State Of The Union" rows (handoff e1-dash, :1038–1039) — derived
   // from the era's state political geography (GL-8: read straight off `viewingEra`,
   // no `gameData` import). Each state's shortest one-line status is its first
@@ -1210,22 +1227,60 @@ export function Dashboard() {
                   </div>
                 )}
 
+                {/* ── National Indicators strip (handoff e0-dash, :761–767) — bordered
+                    left-rule stat blocks, Playfair figure + uppercase caption, omits
+                    itself when no demographics exist yet (derive-or-omit rule). ───── */}
+                {engravingIndicators.length > 0 && (
+                  <div className="mb-6">
+                    <SectionHeading>{t('greenbar_dash_indicators_label')}</SectionHeading>
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                      {engravingIndicators.map(ind => (
+                        <div key={ind.label} style={{ borderInlineStart: '3px solid var(--pk-accent2, var(--pk-accent))', paddingInlineStart: 10 }}>
+                          <div style={{ fontFamily: 'var(--pk-font-display)', fontWeight: 800, fontSize: 26, color: 'var(--pk-ink)' }}>
+                            {ind.value}
+                          </div>
+                          <div className="uppercase" style={{ fontSize: 9, color: 'var(--pk-ink)', opacity: 0.65, lineHeight: 1.35, letterSpacing: '.04em' }}>
+                            {ind.label}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* ── Institutional Ties (entity graph) beside Structural Metrics (era
+                    trajectory) — labeled two-column row (handoff e0-dash, :796–844),
+                    mirroring the newsprint/federal/greenbar §5/§6-style pairing.
+                    `MetricTrajectoryWidget` renders its own internal `trajectory_title`
+                    header — same double-caption convention already used by every other
+                    medium's equivalent row, so no need to suppress it here. `entityWidget`
+                    is absent until a dilemma's patch activates a 2nd graph node/edge —
+                    reachable on the very first Dashboard view of era 0 — so this uses
+                    `flex` (not `grid-cols-2`) to let the trajectory column expand to full
+                    width when the entity-graph column is empty, same as the other three
+                    mediums' equivalent rows. ─────────────────────────────────────────── */}
+                <div className="flex flex-col lg:flex-row gap-x-5 gap-y-3 mb-6">
+                  {entityWidget && (
+                    <div className="lg:flex-1">
+                      <SectionHeading>{t('greenbar_dash_entity')}</SectionHeading>
+                      <WidgetCard widget={entityWidget} fullWidth />
+                    </div>
+                  )}
+                  <div className="lg:flex-1">
+                    <SectionHeading>{t('greenbar_dash_trajectory')}</SectionHeading>
+                    <MetricTrajectoryWidget />
+                  </div>
+                </div>
+
                 {/* ── Widget masonry — uniform-width cards, natural heights, packed with no
                     overlap. One column on phones, more as width allows. Each card is
                     break-inside-avoid so it never splits across a column or covers a
                     neighbour as widgets are added. ─────────────────────────────────── */}
                 <SectionHeading>{t('dash_live_metrics')}</SectionHeading>
-                {/* Entity graph — full-width row (needs horizontal room for its side detail panel). */}
-                {entityWidget && (
-                  <div className="mb-3">
-                    <WidgetCard widget={entityWidget} fullWidth />
-                  </div>
-                )}
                 <div className="columns-1 sm:columns-2 xl:columns-3 gap-3">
                   {metricWidget && (
                     <MetricPanelWithPatches metricWidget={metricWidget} patchWidgets={patchWidgets} />
                   )}
-                  <MetricTrajectoryWidget />
                   {otherWidgets.map(widget => (
                     <WidgetCard key={widget.id} widget={widget} />
                   ))}
