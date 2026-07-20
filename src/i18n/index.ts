@@ -559,6 +559,8 @@ const translations = {
     greenbar_party_run_line: 'JOB 0965 /// PARTY ASSIGNMENT /// SELECT BLOC [1-4] /// OPERATOR: {name}',
     greenbar_party_instructions_1: '>> SELECT THE BLOC YOU WILL REPRESENT FOR FILE {n} ({topic}).',
     greenbar_party_instructions_2: '>> YOU WILL THEN PREDICT ITS {year} POSITION.',
+    greenbar_party_selected: '◄ SELECTED',
+    greenbar_party_footer: 'BLOC LOCKED FOR THIS JOB. NEXT > PREDICT {year} POSITION.',
 
     // Desktop medium (Managed Care) scoreboard chrome
     desktop_ver_title: 'Case File Properties — {era}',
@@ -1125,6 +1127,8 @@ const translations = {
     greenbar_party_run_line: 'JOB 0965 /// שיוך מפלגתי /// בחרו גוש [1-4] /// מפעיל: {name}',
     greenbar_party_instructions_1: '>> בחרו את הגוש שתייצגו עבור תיק {n} ({topic}).',
     greenbar_party_instructions_2: '>> לאחר מכן תנבאו את עמדתו משנת {year}.',
+    greenbar_party_selected: 'נבחר ◄',
+    greenbar_party_footer: 'הגוש ננעל למשימה זו. הבא > חיזוי העמדה משנת {year}.',
 
     // Desktop medium (Managed Care) scoreboard chrome
     desktop_ver_title: 'מאפייני תיק — {era}',
