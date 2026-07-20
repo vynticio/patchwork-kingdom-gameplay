@@ -554,6 +554,12 @@ const translations = {
     greenbar_dash_entity: 'Institutional Ties — Causal Entity Graph',
     greenbar_dash_trajectory: 'Structural Metrics — Era Trajectory',
 
+    // Greenbar medium (Great Society) party pick chrome
+    greenbar_party_title: 'Choose Your Party',
+    greenbar_party_run_line: 'JOB 0965 /// PARTY ASSIGNMENT /// SELECT BLOC [1-4] /// OPERATOR: {name}',
+    greenbar_party_instructions_1: '>> SELECT THE BLOC YOU WILL REPRESENT FOR FILE {n} ({topic}).',
+    greenbar_party_instructions_2: '>> YOU WILL THEN PREDICT ITS {year} POSITION.',
+
     // Desktop medium (Managed Care) scoreboard chrome
     desktop_ver_title: 'Case File Properties — {era}',
     desktop_ver_tab_verdict: 'Verdict',
@@ -1113,6 +1119,12 @@ const translations = {
     greenbar_dash_chart_label: 'מגמת עלות מדיקר',
     greenbar_dash_entity: 'קשרים מוסדיים — גרף ישויות סיבתי',
     greenbar_dash_trajectory: 'מדדים מבניים — מסלול העידן',
+
+    // Greenbar medium (Great Society) party pick chrome
+    greenbar_party_title: 'בחרו את המפלגה שלכם',
+    greenbar_party_run_line: 'JOB 0965 /// שיוך מפלגתי /// בחרו גוש [1-4] /// מפעיל: {name}',
+    greenbar_party_instructions_1: '>> בחרו את הגוש שתייצגו עבור תיק {n} ({topic}).',
+    greenbar_party_instructions_2: '>> לאחר מכן תנבאו את עמדתו משנת {year}.',
 
     // Desktop medium (Managed Care) scoreboard chrome
     desktop_ver_title: 'מאפייני תיק — {era}',

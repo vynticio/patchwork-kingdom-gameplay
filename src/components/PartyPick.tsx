@@ -31,6 +31,7 @@ export function PartyPick() {
   const isDesktop = kind === 'desktop'
   const isNewsprint = kind === 'newsprint'
   const isFederal = kind === 'federal'
+  const isGreenbar = kind === 'greenbar'
 
   // File number for the newsprint "File №N" masthead line: 1-based position of
   // the current dilemma within the era docket (docket key === dilemma id). Falls
@@ -173,6 +174,11 @@ export function PartyPick() {
             fileLine: newsprintFileLine,
           } : undefined}
           federal={isFederal ? { variant: 'plain' } : undefined}
+          greenbar={isGreenbar ? {
+            variant: 'report',
+            title: t('greenbar_party_title'),
+            runLine: t('greenbar_party_run_line', { name: currentVoter.name }),
+          } : undefined}
         >
         <div className={`relative max-w-4xl mx-auto px-4 ${isFramelessMedium ? 'pt-14' : 'pt-0'} pb-28 sm:px-6`}>
           {isDesktop ? (
@@ -290,6 +296,16 @@ export function PartyPick() {
                 {t('party_pick_intro', { dilemma: loc(currentDilemma.topic), year: currentDilemma.year })}
               </p>
             </>
+          ) : isGreenbar ? (
+            /* Greenbar: the chrome's boxed title already carries the report
+               label ("Choose Your Party"), so drop the 21:9 hero + eyebrow/h1
+               (same posture as newsprint/federal above) and render just the
+               two >> prefixed operator-instruction lines the mock shows below
+               the boxed title (handoff 1551-1552). */
+            <div className="font-mono mb-6" style={{ fontSize: 12.5, lineHeight: 1.6, color: '#2f7d32' }}>
+              <div>{t('greenbar_party_instructions_1', { n: fileIdx + 1, topic: loc(currentDilemma.topic) })}</div>
+              <div>{t('greenbar_party_instructions_2', { year: currentDilemma.year })}</div>
+            </div>
           ) : (
             <>
               {/* Dilemma scene band */}
