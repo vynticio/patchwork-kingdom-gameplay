@@ -1212,82 +1212,92 @@ function RevealScreen() {
             </div>
           </div>
 
-          {/* ── The Record — narrative in the aged-document look ───────── */}
-          <section
-            className="pk-surface mb-5 p-5 sm:p-6 animate-pk-up"
-            style={{
-              border: `1px solid color-mix(in srgb, var(--pk-accent) 40%, transparent)`,
-              background: 'var(--pk-surface)',
-              borderRadius: 'var(--pk-radius, 0px)',
-            }}
-          >
-            <div className="pk-section-head font-mono text-[10px] sm:text-[11px] uppercase mb-2.5" style={sectionLabelStyle}>
-              ✦ {t('reveal_the_record')}
-            </div>
-            <p
-              className="text-sm m-0"
-              style={{ lineHeight: 1.85, color: inkMix(85) }}
-            >
-              <GlossaryText text={loc(truth.narrative_reveal)} />
-            </p>
-          </section>
+          {/* ── Two-column record (e0-rec / e5-rec): left = record + debt,
+              right = party positions/judgments/comparison/replay/advance —
+              same `flex flex-col lg:flex-row` wrapper pattern as the desktop
+              branch above (Task 2). */}
+          <div className="flex flex-col lg:flex-row gap-4">
+            <div className="lg:flex-[1.5] min-w-0">
+              {/* ── The Record — narrative in the aged-document look ───── */}
+              <section
+                className="pk-surface mb-5 p-5 sm:p-6 animate-pk-up"
+                style={{
+                  border: `1px solid color-mix(in srgb, var(--pk-accent) 40%, transparent)`,
+                  background: 'var(--pk-surface)',
+                  borderRadius: 'var(--pk-radius, 0px)',
+                }}
+              >
+                <div className="pk-section-head font-mono text-[10px] sm:text-[11px] uppercase mb-2.5" style={sectionLabelStyle}>
+                  ✦ {t('reveal_the_record')}
+                </div>
+                <p
+                  className="text-sm m-0"
+                  style={{ lineHeight: 1.85, color: inkMix(85) }}
+                >
+                  <GlossaryText text={loc(truth.narrative_reveal)} />
+                </p>
+              </section>
 
-          {/* ── Structural Debt Applied ────────────────────────────────── */}
-          <section
-            className="pk-surface mb-6 p-5 sm:p-6"
-            style={{
-              border: `1px solid color-mix(in srgb, var(--pk-danger) 45%, transparent)`,
-              background: 'color-mix(in srgb, var(--pk-danger) 9%, var(--pk-surface))',
-              borderRadius: 'var(--pk-radius, 0px)',
-            }}
-          >
-            <div
-              className="pk-section-head font-mono text-[10px] sm:text-[11px] uppercase mb-2"
-              style={{ letterSpacing: '.28em', color: 'var(--pk-danger)' }}
-            >
-              ⚠ {t('structural_debt_label')}
+              {/* ── Structural Debt Applied ─────────────────────────────── */}
+              <section
+                className="pk-surface mb-6 p-5 sm:p-6"
+                style={{
+                  border: `1px solid color-mix(in srgb, var(--pk-danger) 45%, transparent)`,
+                  background: 'color-mix(in srgb, var(--pk-danger) 9%, var(--pk-surface))',
+                  borderRadius: 'var(--pk-radius, 0px)',
+                }}
+              >
+                <div
+                  className="pk-section-head font-mono text-[10px] sm:text-[11px] uppercase mb-2"
+                  style={{ letterSpacing: '.28em', color: 'var(--pk-danger)' }}
+                >
+                  ⚠ {t('structural_debt_label')}
+                </div>
+                <div
+                  className="font-bold"
+                  style={{
+                    fontFamily: 'var(--pk-font-display)',
+                    fontSize: 19,
+                    color: 'color-mix(in srgb, var(--pk-danger) 60%, var(--pk-ink))',
+                  }}
+                >
+                  {loc(debt.patch_name)}
+                </div>
+                <div
+                  className="font-mono text-[11px] mt-1 mb-3.5"
+                  style={{ color: 'color-mix(in srgb, var(--pk-danger) 55%, var(--pk-ink) 45%)' }}
+                >
+                  {t('reveal_patch_line', { patch: debt.patch_id, penalty: debt.penalty_points })}
+                </div>
+                <div className="flex flex-col gap-2">
+                  {Object.entries(debt.metrics_modifiers).map(([k, v]) => {
+                    const cfg = getMetricConfig(k)
+                    const label = cfg ? loc(cfg.label) : k.replace(/_/g, ' ')
+                    const val = v as number
+                    return (
+                      <div key={k} className="flex items-center gap-2.5 font-mono text-[13px]">
+                        <span
+                          className="w-2 h-2 rounded-full flex-shrink-0"
+                          style={{ backgroundColor: cfg?.color ?? '#f43f5e' }}
+                        />
+                        <span className="flex-1" style={{ color: inkMix(80) }}>{label}</span>
+                        <span
+                          className="font-bold"
+                          style={{ color: val > 0 ? 'var(--pk-accent)' : 'var(--pk-danger)' }}
+                        >
+                          {val > 0 ? '▲ +' : '▼ '}{val}
+                        </span>
+                      </div>
+                    )
+                  })}
+                </div>
+              </section>
             </div>
-            <div
-              className="font-bold"
-              style={{
-                fontFamily: 'var(--pk-font-display)',
-                fontSize: 19,
-                color: 'color-mix(in srgb, var(--pk-danger) 60%, var(--pk-ink))',
-              }}
-            >
-              {loc(debt.patch_name)}
-            </div>
-            <div
-              className="font-mono text-[11px] mt-1 mb-3.5"
-              style={{ color: 'color-mix(in srgb, var(--pk-danger) 55%, var(--pk-ink) 45%)' }}
-            >
-              {t('reveal_patch_line', { patch: debt.patch_id, penalty: debt.penalty_points })}
-            </div>
-            <div className="flex flex-col gap-2">
-              {Object.entries(debt.metrics_modifiers).map(([k, v]) => {
-                const cfg = getMetricConfig(k)
-                const label = cfg ? loc(cfg.label) : k.replace(/_/g, ' ')
-                const val = v as number
-                return (
-                  <div key={k} className="flex items-center gap-2.5 font-mono text-[13px]">
-                    <span
-                      className="w-2 h-2 rounded-full flex-shrink-0"
-                      style={{ backgroundColor: cfg?.color ?? '#f43f5e' }}
-                    />
-                    <span className="flex-1" style={{ color: inkMix(80) }}>{label}</span>
-                    <span
-                      className="font-bold"
-                      style={{ color: val > 0 ? 'var(--pk-accent)' : 'var(--pk-danger)' }}
-                    >
-                      {val > 0 ? '▲ +' : '▼ '}{val}
-                    </span>
-                  </div>
-                )
-              })}
-            </div>
-          </section>
 
-          {revealSideContent}
+            <div className="lg:w-[330px] lg:flex-none min-w-0">
+              {revealSideContent}
+            </div>
+          </div>
         </>
         )}
         </div>
