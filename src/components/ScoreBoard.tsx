@@ -358,7 +358,7 @@ export function ScoreBoard() {
                 className="pk-surface pk-surface-sheet flex-1 p-6 sm:p-7"
                 style={isDesktop ? { ...desktopSheetBase } : { ...sheetBase, transform: 'rotate(-.5deg)' }}
               >
-                <SheetLabel paper={dp}>{isFederal ? t('federal_ver_positions') : t('verdict_positions')}</SheetLabel>
+                <SheetLabel paper={dp}>{isFederal ? t('federal_ver_positions') : isGreenbar ? t('greenbar_ver_positions') : t('verdict_positions')}</SheetLabel>
 
                 {eraVerdicts.length === 0 && (
                   <p className="font-mono text-xs mt-4 leading-relaxed" style={{ color: dp.muted }}>
@@ -406,8 +406,8 @@ export function ScoreBoard() {
                               <span className="text-xs font-semibold" style={{ color: dp.ink }}>
                                 → {loc(pos.optionTitle)}
                               </span>
-                              {isFederal && <EnactedChip label={t('verdict_enacted')} />}
-                              {!isDesktop && !isFederal && <EnactedStamp label={t('verdict_enacted')} />}
+                              {(isFederal || isGreenbar) && <EnactedChip label={t('verdict_enacted')} />}
+                              {!isDesktop && !isFederal && !isGreenbar && <EnactedStamp label={t('verdict_enacted')} />}
                             </div>
                           ) : (
                             <div
@@ -450,8 +450,8 @@ export function ScoreBoard() {
                             )}
                           </span>
                           <span className="text-xs font-semibold">→ {loc(v.enactedOptionTitle)}</span>
-                          {isFederal && <EnactedChip label={t('verdict_enacted')} />}
-                          {!isDesktop && !isFederal && <EnactedStamp label={t('verdict_enacted')} />}
+                          {(isFederal || isGreenbar) && <EnactedChip label={t('verdict_enacted')} />}
+                          {!isDesktop && !isFederal && !isGreenbar && <EnactedStamp label={t('verdict_enacted')} />}
                         </div>
                       )}
                     </div>
@@ -527,7 +527,7 @@ export function ScoreBoard() {
                       className="pk-section-head font-mono text-[10px] uppercase font-semibold"
                       style={{ letterSpacing: '.2em', color: STAMP_RED }}
                     >
-                      ⚠ {isFederal ? t('federal_ver_ledger') : t('verdict_ledger')}
+                      ⚠ {isFederal ? t('federal_ver_ledger') : isGreenbar ? t('greenbar_ver_ledger') : t('verdict_ledger')}
                     </div>
                     <div className="flex flex-col gap-3.5 mt-3">
                       {eraVerdicts.map(v => (
@@ -554,6 +554,36 @@ export function ScoreBoard() {
                             })}
                           </div>
                         </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Punch-card decoration — greenbar only, purely decorative
+                    (handoff 1655). patchId is derived from the era's own
+                    final resolved verdict (`finalVerdict`, same source as
+                    `caseNoId` above) — NEVER the mock's fabricated literal
+                    (Design Decision 3). The bar row is a fixed alternating
+                    texture, not real per-patch encoding. */}
+                {isGreenbar && finalVerdict && (
+                  <div style={{ border: '2px solid #1e2a1c', background: '#f4f8ee', padding: '10px 12px' }}>
+                    <div
+                      className="font-mono text-[10px] uppercase"
+                      style={{ letterSpacing: '.2em', color: '#1e2a1c' }}
+                    >
+                      {t('greenbar_ver_punch_card', { patchId: finalVerdict.patchId })}
+                    </div>
+                    <div aria-hidden className="flex gap-1 mt-2">
+                      {[0, 1, 2, 3, 4, 5, 6, 7].map(i => (
+                        <div
+                          key={i}
+                          style={{
+                            width: 6,
+                            height: 18,
+                            background: i % 2 === 0 ? '#1e2a1c' : 'transparent',
+                            border: '1px solid #1e2a1c',
+                          }}
+                        />
                       ))}
                     </div>
                   </div>
@@ -693,6 +723,28 @@ export function ScoreBoard() {
                 {isLastEra
                   ? t('game_over_title')
                   : t('federal_ver_advance', {
+                      era: eraList[state.currentEraIndex + 1] ? loc(eraList[state.currentEraIndex + 1].name) : t('next_era'),
+                    })}
+              </button>
+            ) : isGreenbar ? (
+              // Outline CTA (handoff 1665): transparent bg + red text/border.
+              // Rendered WITHOUT pk-btn-primary so the `.pk-m-greenbar .pk-btn-primary`
+              // green-plate rule (Task 6, mediums.css) can't force the filled
+              // plate here — mirrors the newsprint/federal outline escape hatch.
+              <button
+                onClick={() => dispatch({ type: 'NEXT_ERA' })}
+                className="w-full font-mono font-bold text-[13px] uppercase py-4 transition-opacity hover:opacity-85"
+                style={{
+                  background: 'transparent',
+                  color: '#a83232',
+                  border: '2px solid #a83232',
+                  letterSpacing: '.22em',
+                  borderRadius: 'var(--pk-radius, 0px)',
+                }}
+              >
+                {isLastEra
+                  ? t('game_over_title')
+                  : t('greenbar_ver_advance', {
                       era: eraList[state.currentEraIndex + 1] ? loc(eraList[state.currentEraIndex + 1].name) : t('next_era'),
                     })}
               </button>

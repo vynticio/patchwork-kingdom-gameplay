@@ -580,6 +580,10 @@ const translations = {
 
     // Greenbar medium (Great Society) verdict dossier (scoreboard) chrome
     greenbar_ver_case_file: 'CASE FILE {id}',
+    greenbar_ver_positions: 'Positions Entered Into The Record',
+    greenbar_ver_ledger: 'Ledger · Debt Incurred',
+    greenbar_ver_punch_card: 'PUNCH CARD · {patchId}',
+    greenbar_ver_advance: 'Close File · Advance To {era} ▸',
 
     // Desktop medium (Managed Care) scoreboard chrome
     desktop_ver_title: 'Case File Properties — {era}',
@@ -1167,6 +1171,10 @@ const translations = {
 
     // Greenbar medium (Great Society) verdict dossier (scoreboard) chrome
     greenbar_ver_case_file: 'תיק {id}',
+    greenbar_ver_positions: 'עמדות שנרשמו במרשם',
+    greenbar_ver_ledger: 'פנקס · חוב שנרשם',
+    greenbar_ver_punch_card: 'כרטיס ניקוב · {patchId}',
+    greenbar_ver_advance: '◂ סגירת תיק · הלאה אל {era}',
 
     // Desktop medium (Managed Care) scoreboard chrome
     desktop_ver_title: 'מאפייני תיק — {era}',
