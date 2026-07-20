@@ -546,7 +546,19 @@ export function ScoreBoard() {
                               return (
                                 <div key={k} className="flex justify-between font-mono text-[12px]">
                                   <span style={{ color: dp.muted }}>{cfg ? loc(cfg.label) : k.replace(/_/g, ' ')}</span>
-                                  <span className="font-bold" style={{ color: val > 0 ? STAMP_RED : dp.muted }}>
+                                  <span
+                                    className="font-bold"
+                                    style={{
+                                      // Dark-surface eras (currently Gilded only) use their own
+                                      // gold/red polarity — positive=gold (dp.label), matching
+                                      // DilemmaModal's frameless-medium convention. Every other
+                                      // (light-surface / desktop) medium keeps the original
+                                      // red-for-positive/muted-for-negative rule unchanged.
+                                      color: isDarkHex(theme.surface)
+                                        ? (val > 0 ? dp.label : STAMP_RED)
+                                        : (val > 0 ? STAMP_RED : dp.muted),
+                                    }}
+                                  >
                                     {val > 0 ? `+${val}` : val}
                                   </span>
                                 </div>
