@@ -452,6 +452,50 @@ const translations = {
     desktop_dash_legend_entity: 'Institutional Ties — Entity Graph',
     desktop_dash_legend_spending: 'National Health Spending (% of GDP)',
 
+    // Newsprint medium (Progressive) dashboard chrome
+    newsprint_dash_volume: 'Vol. II — {era}',
+    newsprint_dash_report: 'Situation Report · {year}',
+    newsprint_dash_headline: 'Reform Surges, Yet No National Insurance Stands',
+    newsprint_dash_live_figures: 'National Health System — Live Figures',
+    newsprint_dash_chart_label: 'US Life Expectancy — The Slow Climb',
+    newsprint_dash_ind_life_exp: 'LIFE EXPECTANCY · years (US)',
+    newsprint_dash_ind_infant: 'INFANT MORTALITY · per 1,000',
+    newsprint_dash_in_edition: 'In This Edition',
+    newsprint_docket_file_no: 'FILE №{n} · {year}',
+    newsprint_dash_state_union: 'State Of The Union',
+    newsprint_dash_entity: 'Institutional Ties — Causal Entity Graph',
+    newsprint_dash_trajectory: 'Structural Metrics — Era Trajectory',
+
+    // Newsprint medium (Progressive) party-pick chrome
+    newsprint_party_kicker: 'The Patchwork Clarion · Political Desk',
+    newsprint_party_headline: 'Declare Your Interest',
+    newsprint_file_line: 'File №{n} · {year} · {topic}',
+    newsprint_file_line_no_n: 'File · {year} · {topic}',
+    newsprint_party_footer: 'Your faction is set. Next: wager its {year} stance.',
+
+    // Newsprint medium (Progressive) party-vote (editorial) chrome
+    newsprint_dil_section: 'Editorial & Opinion',
+    newsprint_dil_file_line: 'File №{n} · {year} · The Question Before Us',
+    newsprint_dil_file_line_no_n: 'File · {year} · The Question Before Us',
+    // Derived (no handoff badge) newsprint deduction masthead section title
+    newsprint_deduction_section: 'Letters To The Editor',
+    newsprint_photo_caption: '{topic}. {year}.',
+    newsprint_dil_editorials: 'Two Editorials, Opposed',
+    newsprint_dil_position: 'POSITION {letter}',
+    newsprint_stake_label: 'Stake:',
+    newsprint_go_to_press: 'Go To Press →',
+
+    // Newsprint medium (Progressive) reveal (extra edition) chrome
+    newsprint_rec_kicker: '— EXTRA · EXTRA —',
+    newsprint_rec_headline: 'The Record Reveals',
+    newsprint_rec_subline: 'What Actually Happened · {topic} · {year}',
+    newsprint_rec_debt: 'Structural Debt Applied — Patch {patch} · −{penalty}',
+    newsprint_rec_file_story: 'File The Story →',
+
+    // Newsprint medium (Progressive) verdict dossier (clippings file) chrome
+    newsprint_ver_case_file: 'Case File · {years}',
+    newsprint_ver_advance: 'Close File · Advance To {era} →',
+
     // Desktop medium (Managed Care) scoreboard chrome
     desktop_ver_title: 'Case File Properties — {era}',
     desktop_ver_tab_verdict: 'Verdict',
@@ -909,6 +953,50 @@ const translations = {
     desktop_dash_legend_trajectory: 'מדדים מבניים — מסלול העידן',
     desktop_dash_legend_entity: 'קשרים מוסדיים — גרף ישויות',
     desktop_dash_legend_spending: 'הוצאות בריאות לאומיות (% מהתמ״ג)',
+
+    // Newsprint medium (Progressive) dashboard chrome
+    newsprint_dash_volume: 'כרך ב׳ — {era}',
+    newsprint_dash_report: 'דוח מצב · {year}',
+    newsprint_dash_headline: 'הרפורמה גואה — אך ביטוח בריאות לאומי אין',
+    newsprint_dash_live_figures: 'מערכת הבריאות הלאומית — נתונים חיים',
+    newsprint_dash_chart_label: 'תוחלת חיים בארה״ב — הטיפוס האיטי',
+    newsprint_dash_ind_life_exp: 'תוחלת חיים · שנים (ארה״ב)',
+    newsprint_dash_ind_infant: 'תמותת תינוקות · לכל 1,000',
+    newsprint_dash_in_edition: 'בגיליון זה',
+    newsprint_docket_file_no: 'תיק מס׳ {n} · {year}',
+    newsprint_dash_state_union: 'מצב המדינות',
+    newsprint_dash_entity: 'קשרים מוסדיים — גרף ישויות סיבתי',
+    newsprint_dash_trajectory: 'מדדים מבניים — מסלול העידן',
+
+    // Newsprint medium (Progressive) party-pick chrome
+    newsprint_party_kicker: 'פטצ׳וורק קלריון · הדסק הפוליטי',
+    newsprint_party_headline: 'הכריזו על האינטרס שלכם',
+    newsprint_file_line: 'תיק מס׳ {n} · {year} · {topic}',
+    newsprint_file_line_no_n: 'תיק · {year} · {topic}',
+    newsprint_party_footer: 'הסיעה נקבעה. הבא: הימור על עמדתה ב־{year}.',
+
+    // Newsprint medium (Progressive) party-vote (editorial) chrome
+    newsprint_dil_section: 'מאמר המערכת',
+    newsprint_dil_file_line: 'תיק מס׳ {n} · {year} · השאלה שלפנינו',
+    newsprint_dil_file_line_no_n: 'תיק · {year} · השאלה שלפנינו',
+    // Derived (no handoff badge) newsprint deduction masthead section title
+    newsprint_deduction_section: 'מכתבים למערכת',
+    newsprint_photo_caption: '{topic}. {year}.',
+    newsprint_dil_editorials: 'שני מאמרי מערכת, זה מול זה',
+    newsprint_dil_position: 'עמדה {letter}',
+    newsprint_stake_label: 'הימור:',
+    newsprint_go_to_press: '← לדפוס',
+
+    // Newsprint medium (Progressive) reveal (extra edition) chrome
+    newsprint_rec_kicker: '— מהדורה מיוחדת —',
+    newsprint_rec_headline: 'התיעוד חושף',
+    newsprint_rec_subline: 'מה שקרה בפועל · {topic} · {year}',
+    newsprint_rec_debt: 'חוב מבני נרשם — תיקון {patch} · −{penalty}',
+    newsprint_rec_file_story: '← תיוק הכתבה',
+
+    // Newsprint medium (Progressive) verdict dossier (clippings file) chrome
+    newsprint_ver_case_file: 'תיק חקירה · {years}',
+    newsprint_ver_advance: '← סגירת תיק · הלאה אל {era}',
 
     // Desktop medium (Managed Care) scoreboard chrome
     desktop_ver_title: 'מאפייני תיק — {era}',

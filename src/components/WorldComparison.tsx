@@ -8,7 +8,9 @@ interface Props {
 
 export function WorldComparison({ comparison }: Props) {
   const { loc, t } = useGame()
-  const [expanded, setExpanded] = useState(false)
+  // Reveal-screen widget starts EXPANDED on every medium; the collapse button
+  // below still lets users fold it. (Global default — Task 14.)
+  const [expanded, setExpanded] = useState(true)
 
   return (
     <div className="border-t border-ink-700 mt-4 pt-4">

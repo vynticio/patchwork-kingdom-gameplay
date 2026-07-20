@@ -225,6 +225,27 @@
 .pk-m-newsprint .pk-surface-sheet { box-shadow:none !important; }
 .pk-m-newsprint .pk-section-head { border-bottom-width:3px !important; border-bottom-style:double !important; border-bottom-color:#221c12 !important; padding-bottom:4px; color:#a3202c !important; }
 .pk-m-newsprint img { filter: grayscale(1) contrast(1.15) brightness(1.02) !important; }
+/* pk-btn-primary red plate (mock e1-party :1107, e1-dil :1135): every
+   pk-btn-primary call site sets background/color inline (var(--pk-accent)/
+   var(--pk-bg)), so both need `!important` to skin the CTA red here. Screens
+   that want a non-red CTA on this medium (rec's ink File-The-Story button,
+   ver's outline Close-File button) render WITHOUT the pk-btn-primary class.
+   Radius is already 0 for this era, so no radius override needed. */
+.pk-m-newsprint .pk-btn-primary { background:#a3202c !important; color:#f4ecd8 !important; }
+/* ScoreBoard clippings board — cream filed sheets (plan
+   docs/plans/2026-07-16-e1-progressive-screen-fidelity.md Task 11, mock
+   e1-ver :1180). MUST come AFTER the `.pk-surface`/`.pk-surface-sheet` rules
+   above: this is a same-medium override — the `background:transparent`
+   (`.pk-surface` :224) and `box-shadow:none` (`.pk-surface-sheet` :225) rules
+   are right for the in-flow newsprint screens but wrong for the ver clippings,
+   which want an opaque cream sheet with a lifted drop shadow floating over the
+   board wash. Equal specificity (both `.pk-m-newsprint .pk-<class>`, 0-2-0)
+   with `!important` on both → source order decides, so this must be last. All
+   longhands (never a `border: … !important` shorthand — that would clobber
+   border-width/style too). Scoped strictly to `.pk-surface-sheet` so ONLY
+   ScoreBoard's 4 filed-sheet cards change; Gilded (`.pk-m-engraving`) and every
+   other newsprint screen stay untouched. */
+.pk-m-newsprint .pk-surface-sheet { background:#f2ecdb !important; border-color:#b7ad93 !important; box-shadow:0 20px 40px -12px rgba(0,0,0,.35) !important; }
 
 /* III · New Deal — stamped federal form inner surfaces. Audited the same six
    screens plus WidgetCard/MetricPanelWithPatches (same grep as the newsprint

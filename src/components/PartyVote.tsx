@@ -18,7 +18,7 @@ const STAKE_ORDER: StakeLevel[] = ['hedge', 'commit', 'allin']
 const inkMix = (pct: number) => `color-mix(in srgb, var(--pk-ink) ${pct}%, transparent)`
 
 export function PartyVote() {
-  const { state, currentEra, currentDilemma, dispatch, t, loc } = useGame()
+  const { state, currentEra, currentDilemma, eraDocket, dispatch, t, loc } = useGame()
   const player = state.players[state.votingPlayerIndex]
   const partyId = player ? state.dilemmaPartyChoices[player.id] : null
   const party = partyId ? parties.find(p => p.id === partyId) : null
@@ -38,6 +38,16 @@ export function PartyVote() {
   // same pattern.
   const { kind, isFramelessMedium, rootHeightClass, reelHeightClass } = useStandaloneScreenHeight(currentEra.id)
   const isDesktop = kind === 'desktop'
+  const isNewsprint = kind === 'newsprint'
+
+  // File number for the newsprint "File №N" editorial masthead line: 1-based
+  // position of the current dilemma within the era docket (docket key ===
+  // dilemma id). Falls back to a no-№ file line when not found.
+  const fileIdx = eraDocket.findIndex(e => e.key === currentDilemma.id)
+  const newsprintFileLine =
+    fileIdx >= 0
+      ? t('newsprint_dil_file_line', { n: fileIdx + 1, year: currentDilemma.year })
+      : t('newsprint_dil_file_line_no_n', { year: currentDilemma.year })
 
   const handleVote = () => {
     if (!selected || !stake) return
@@ -79,6 +89,11 @@ export function PartyVote() {
           caption={t('dilemma_vote_meta', { year: currentDilemma.year })}
           title={loc(currentDilemma.topic)}
           desktop={isDesktop ? { title: t('desktop_dil_title', { year: currentDilemma.year }), modal: true, buttons: 'close', showMenu: false } : undefined}
+          newsprint={isNewsprint ? {
+            variant: 'section',
+            sectionTitle: t('newsprint_dil_section'),
+            fileLine: newsprintFileLine,
+          } : undefined}
         >
         <div className={`relative max-w-4xl mx-auto px-4 ${isFramelessMedium ? 'pt-14' : 'pt-0'} pb-28 sm:px-6`}>
           {isDesktop ? (
@@ -155,6 +170,93 @@ export function PartyVote() {
                 </div>
               </div>
             </div>
+          ) : isNewsprint ? (
+            <>
+              {/* Newsprint editorial: the section masthead carries the "Editorial
+                  & Opinion" title + file line, so skip DilemmaHero. Red eyebrow =
+                  party name (+ deduction-locked chip); Playfair headline = the
+                  dilemma topic; the party-prediction framing stays as secondary
+                  lines (Design Decision 4). */}
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+                <span
+                  className="font-mono text-[11px] uppercase"
+                  style={{ letterSpacing: '.16em', color: 'var(--pk-accent)' }}
+                >
+                  {loc(party.name)}
+                </span>
+                {state.deductionResults[player.id] && (
+                  <span className="font-mono text-[11px]" style={{ color: '#10b981' }}>
+                    {t('deduction_locked')}
+                  </span>
+                )}
+              </div>
+              <h2
+                className="font-bold animate-pk-up"
+                style={{
+                  fontFamily: 'var(--pk-font-display)',
+                  fontWeight: 900,
+                  fontSize: 'clamp(28px, 4.5vw, 44px)',
+                  lineHeight: 1.04,
+                  color: 'var(--pk-ink)',
+                  margin: '8px 0 0',
+                }}
+              >
+                {loc(currentDilemma.topic)}
+              </h2>
+              <div className="text-[12px] mt-2" style={{ color: inkMix(60) }}>
+                {t('vote_party_question')}
+              </div>
+              <div className="font-mono text-[11px] mt-0.5" style={{ color: inkMix(48) }}>
+                {t('vote_party_subtitle')}
+              </div>
+
+              {/* Captioned grayscale photo band (mock :1119). The medium's global
+                  img filter grayscales the image — no inline filter here. */}
+              <div
+                className="relative overflow-hidden mt-4"
+                style={{ height: 220, border: '1px solid var(--pk-ink)' }}
+              >
+                <img
+                  src={getDilemmaImagePath(currentDilemma.id)}
+                  alt=""
+                  className="absolute inset-0 w-full h-full object-cover"
+                  style={{ objectPosition: 'center 30%' }}
+                  onError={hideImageContainerOnError}
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 pointer-events-none"
+                  style={{ background: 'linear-gradient(180deg,transparent 60%,rgba(228,221,202,.9))' }}
+                />
+                <div
+                  className="absolute bottom-2 start-3"
+                  style={{
+                    fontFamily: 'var(--pk-font-display)',
+                    fontStyle: 'italic',
+                    fontSize: 12,
+                    color: 'var(--pk-ink)',
+                  }}
+                >
+                  {t('newsprint_photo_caption', { topic: loc(currentDilemma.topic), year: currentDilemma.year })}
+                </div>
+              </div>
+
+              {/* Two-column narrative from sm: up (single column below); glossary
+                  terms stay clickable. columnGap/columnRule are inert at single
+                  column, so they can ride the inline style unconditionally. */}
+              <p
+                className="text-[13px] sm:[column-count:2]"
+                style={{
+                  lineHeight: 1.8,
+                  margin: '16px 0 20px',
+                  color: 'var(--pk-ink)',
+                  columnGap: '34px',
+                  columnRule: '1px solid #b7ad93',
+                }}
+              >
+                <GlossaryText text={loc(currentDilemma.the_historical_dilemma)} />
+              </p>
+            </>
           ) : (
             <>
               <DilemmaHero
@@ -211,7 +313,7 @@ export function PartyVote() {
               className="pk-section-head font-mono text-[10px] uppercase mb-3"
               style={{ letterSpacing: '.28em', color: 'var(--pk-accent2, var(--pk-accent))' }}
             >
-              {t('vote_positions_label')}
+              {isNewsprint ? t('newsprint_dil_editorials') : t('vote_positions_label')}
             </div>
           )}
           {isDesktop ? (
@@ -235,6 +337,50 @@ export function PartyVote() {
                 </div>
               )}
             />
+          ) : isNewsprint ? (
+            /* Two editorials, opposed (mock :1122–1127): plain bordered-top
+               columns — NOT pk-surface, so the inline borders are free. Selection
+               cue = red top-border + red POSITION label (Design Decision 4). */
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-7">
+              {Object.entries(currentDilemma.options).map(([optId, opt], i) => {
+                const isSelected = selected === optId
+                return (
+                  <button
+                    key={optId}
+                    onClick={() => setSelected(optId)}
+                    aria-pressed={isSelected}
+                    className="text-start transition-all duration-150"
+                    style={{
+                      borderTop: `3px solid ${isSelected ? 'var(--pk-accent)' : 'var(--pk-ink)'}`,
+                      paddingTop: 10,
+                    }}
+                  >
+                    <div
+                      className="font-mono text-[10px] uppercase"
+                      style={{ letterSpacing: '.14em', color: isSelected ? 'var(--pk-accent)' : '#5c5344' }}
+                    >
+                      {t('newsprint_dil_position', { letter: String.fromCharCode(65 + i) })}
+                    </div>
+                    <div
+                      className="font-bold"
+                      style={{
+                        fontFamily: 'var(--pk-font-display)',
+                        fontWeight: 800,
+                        fontSize: 19,
+                        lineHeight: 1.25,
+                        color: 'var(--pk-ink)',
+                        margin: '5px 0 6px',
+                      }}
+                    >
+                      {loc(opt.title)}
+                    </div>
+                    <div className="text-[12px]" style={{ lineHeight: 1.55, color: '#3a3224' }}>
+                      {loc(opt.represented_interest)}
+                    </div>
+                  </button>
+                )
+              })}
+            </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-7">
               {Object.entries(currentDilemma.options).map(([optId, opt], i) => {
@@ -342,6 +488,10 @@ export function PartyVote() {
                 </span>
               )}
             </div>
+          ) : isNewsprint ? (
+            /* Newsprint: the 3 stakes render as inline chips inside the footer
+               row below (mock :1129–1134), so nothing is drawn here. */
+            null
           ) : (
             <div
               className={`pk-surface p-4 sm:p-5 mb-7 transition-opacity ${selected ? 'opacity-100' : 'opacity-50 pointer-events-none'}`}
@@ -440,6 +590,73 @@ export function PartyVote() {
               >
                 {t('desktop_lock_in')}
               </button>
+            </div>
+          ) : isNewsprint ? (
+            /* Newsprint footer (mock :1129–1136): a single rule-topped row —
+               "Stake:" label + the 3 stake chips (gated until an option is
+               selected) + red turn chip + skip chip + "Go To Press" red-plate
+               CTA. All three stakes preserved and scored (Design Decision 3);
+               skip stays honest, never "Cancel". */
+            <div className="pk-rule pt-4" style={{ borderTop: '1px solid var(--pk-ink)' }}>
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-3">
+                <span
+                  className="font-mono text-[10px] uppercase"
+                  style={{ letterSpacing: '.14em', color: '#5c5344' }}
+                >
+                  {t('newsprint_stake_label')}
+                </span>
+                <div
+                  className={`flex flex-wrap items-center gap-2 transition-opacity ${selected ? 'opacity-100' : 'opacity-50 pointer-events-none'}`}
+                >
+                  {STAKE_ORDER.map(lvl => {
+                    const isSel = stake === lvl
+                    return (
+                      <button
+                        key={lvl}
+                        onClick={() => setStake(lvl)}
+                        aria-pressed={isSel}
+                        className="font-mono text-[11px] transition-colors"
+                        style={{
+                          border: '1px solid var(--pk-ink)',
+                          padding: '5px 12px',
+                          background: isSel ? 'var(--pk-ink)' : 'transparent',
+                          color: isSel ? 'var(--pk-bg)' : 'var(--pk-ink)',
+                        }}
+                      >
+                        {stakeMeta[lvl].label} ×{STAKE_TABLE[lvl].reward}
+                      </button>
+                    )
+                  })}
+                </div>
+                <span
+                  className="font-mono text-[11px] uppercase"
+                  style={{ letterSpacing: '.1em', color: 'var(--pk-accent)' }}
+                >
+                  ◆ {t('vote_player_turn', { name: player.name })}
+                </span>
+                {state.defaultPlayerCount >= 2 && (
+                  <button
+                    onClick={handleSkip}
+                    className="font-mono text-[11px] uppercase transition-colors"
+                    style={{ border: '1px solid var(--pk-ink)', padding: '5px 12px', color: 'var(--pk-ink)' }}
+                  >
+                    {t('party_vote_skip')}
+                  </button>
+                )}
+                <button
+                  onClick={handleVote}
+                  disabled={!selected || !stake}
+                  className="pk-btn-primary ms-auto font-mono font-bold text-[12px] uppercase px-7 py-3 disabled:opacity-30 transition-opacity"
+                  style={{ letterSpacing: '.2em', borderRadius: 'var(--pk-radius, 0px)' }}
+                >
+                  {t('newsprint_go_to_press')}
+                </button>
+              </div>
+              {isMasteryEra && (
+                <div className="font-mono text-[10px] mt-3" style={{ color: 'var(--pk-accent)' }}>
+                  ★ {t('mastery_era_note')}
+                </div>
+              )}
             </div>
           ) : (
             <div

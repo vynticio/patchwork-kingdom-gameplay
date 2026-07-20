@@ -104,6 +104,7 @@ export function ScoreBoard() {
   const heroPath = meta?.media.heroImagePath
   const { kind, isFramelessMedium, rootHeightClass, reelHeightClass } = useMediumChromeInfo(currentEra.id)
   const isDesktop = kind === 'desktop'
+  const isNewsprint = kind === 'newsprint'
 
   // Finding: era theme_description — era-level, already seen at ERA_INTRO, zero
   // spoiler risk; reads as the era's closing verdict.
@@ -191,7 +192,19 @@ export function ScoreBoard() {
                 { label: t('desktop_ver_tab_ledger') },
               ],
             } : undefined}
+            newsprint={isNewsprint ? { variant: 'plain' } : undefined}
           >
+          {/* Clippings-board wash — Progressive only (Design Decision 8): a
+              darker board behind the cream filed sheets. ScoreBoard-scoped div;
+              NEVER mutate --pk-bg / ERA_THEMES. Sibling before the content div
+              so the sheets (positioned, later in source order) paint above it. */}
+          {isNewsprint && (
+            <div
+              aria-hidden
+              className="absolute inset-0 pointer-events-none"
+              style={{ background: 'radial-gradient(ellipse at 70% 10%, #d6cdb2, #bcb298 75%)' }}
+            />
+          )}
           <div className={`relative max-w-4xl mx-auto px-4 ${isFramelessMedium ? 'pt-14' : 'pt-0'} pb-14 sm:px-6`}>
             {/* ── Case-file header ─────────────────────────────────────────── */}
             <div className="flex flex-wrap items-start justify-between gap-3 mb-7 animate-pk-up">
@@ -200,7 +213,8 @@ export function ScoreBoard() {
                   className="pk-section-head font-mono text-[11px] uppercase"
                   style={{ letterSpacing: '.34em', color: 'var(--pk-accent2, var(--pk-accent))' }}
                 >
-                  {t('era_complete')}
+                  {/* Era aggregate, not the mock's single-dilemma "№1912-L" (Design Decision 7). */}
+                  {isNewsprint ? t('newsprint_ver_case_file', { years: currentEra.years }) : t('era_complete')}
                 </div>
                 <div
                   className="font-bold mt-1.5"
@@ -523,6 +537,28 @@ export function ScoreBoard() {
                 {isLastEra
                   ? t('game_over_title')
                   : t('desktop_ver_advance', {
+                      era: eraList[state.currentEraIndex + 1] ? loc(eraList[state.currentEraIndex + 1].name) : t('next_era'),
+                    })}
+              </button>
+            ) : isNewsprint ? (
+              // Outline CTA (mock e1-ver :1203): transparent bg + red text/border.
+              // Rendered WITHOUT pk-btn-primary so the `.pk-m-newsprint .pk-btn-primary`
+              // red-plate rule (mediums.css) can't force the filled plate here —
+              // mirrors the ink/File-The-Story escape hatch used on the reveal screen.
+              <button
+                onClick={() => dispatch({ type: 'NEXT_ERA' })}
+                className="w-full font-mono font-bold text-[13px] uppercase py-4 transition-opacity hover:opacity-85"
+                style={{
+                  background: 'transparent',
+                  color: STAMP_RED,
+                  border: `1px solid ${STAMP_RED}`,
+                  letterSpacing: '.22em',
+                  borderRadius: 'var(--pk-radius, 0px)',
+                }}
+              >
+                {isLastEra
+                  ? t('game_over_title')
+                  : t('newsprint_ver_advance', {
                       era: eraList[state.currentEraIndex + 1] ? loc(eraList[state.currentEraIndex + 1].name) : t('next_era'),
                     })}
               </button>

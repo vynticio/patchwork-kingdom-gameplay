@@ -139,6 +139,63 @@ function DesktopMetricTiles({
   )
 }
 
+/**
+ * Newsprint section label — bare `pk-section-head` so `mediums.css` supplies the
+ * red ink + 3px double underline (do NOT set color/border inline here — the
+ * `.pk-m-newsprint .pk-section-head` !important rules own those). The mock uses a
+ * `◆` / `✦` glyph prefix instead of the frameless `◈`.
+ */
+function NewsprintSectionHead({ glyph = '◆', children }: { glyph?: string; children: React.ReactNode }) {
+  return (
+    <div className="pk-section-head font-mono text-[11px] uppercase mt-4 mb-2" style={{ letterSpacing: '.16em' }}>
+      {glyph} {children}
+    </div>
+  )
+}
+
+/**
+ * Newsprint founder-metric tiles (handoff e1-dash, :1009–1013) — the broadsheet
+ * sibling of `DesktopMetricTiles`. Plain divs (NOT `pk-surface`) so the inline
+ * ink border / cream track survive — a `pk-surface` element here would be forced
+ * transparent + get a competing border by `.pk-m-newsprint .pk-surface`. Metric
+ * colour drives the label + bar fill only (data legend, Design Decision 6); the
+ * Playfair figure stays ink, `/100` muted, per the mock.
+ */
+function NewsprintMetricTiles({
+  macroMetrics,
+  loc,
+}: {
+  macroMetrics: Record<string, number>
+  loc: ReturnType<typeof useGame>['loc']
+}) {
+  const founders = listMetrics().filter(m => m.founder)
+  return (
+    <div className="grid grid-cols-2 gap-2.5">
+      {founders.map(metric => {
+        const value = macroMetrics[metric.id] ?? 0
+        const clamped = Math.max(0, Math.min(100, value))
+        return (
+          <div key={metric.id} style={{ border: '1px solid #221c12', padding: '9px 11px' }}>
+            <div
+              className="font-mono uppercase truncate"
+              style={{ fontSize: 9, letterSpacing: '.1em', color: metric.color }}
+            >
+              {loc(metric.label)}
+            </div>
+            <div style={{ fontFamily: `'Playfair Display', serif`, fontWeight: 800, fontSize: 30, lineHeight: 1.15, color: '#221c12' }}>
+              {Math.round(value)}
+              <span style={{ fontSize: 12, color: '#8a7d63' }}>/100</span>
+            </div>
+            <div style={{ height: 3, background: '#c9bf9f', marginTop: 4 }}>
+              <span style={{ display: 'block', height: '100%', width: `${clamped}%`, background: metric.color }} />
+            </div>
+          </div>
+        )
+      })}
+    </div>
+  )
+}
+
 export function Dashboard() {
   const { state, currentDilemma, dispatch, t, loc, viewingEra, eraDocket, orgEntityGraph } = useGame()
   const { dashboardWidgets } = state
@@ -172,29 +229,71 @@ export function Dashboard() {
   // with no chrome wrapper, still need this screen's own padding to clear the reel bar.
   const { kind, isFramelessMedium, rootHeightClass, reelHeightClass } = useMediumChromeInfo(themeEraId)
   const isDesktop = kind === 'desktop'
+  const isNewsprint = kind === 'newsprint'
 
   // On desktop, the GDP-spending chart widget is pulled out of the generic masonry
   // into its own fieldset (see below) — it must not also render in `otherWidgets`.
   const gdpSpendWidget = dashboardWidgets.find(w => w.type === 'stat_chart' && w.chartData?.chartId === 'CHART_HEALTH_SPEND_GDP')
+  // On newsprint the life-expectancy chart is pulled out of the masonry into the
+  // broadsheet's left-column chart panel (handoff e1-dash, :1015–1026). Only present
+  // once a catalyst has surfaced it; the panel omits itself when absent.
+  const lifeExpWidget = dashboardWidgets.find(w => w.type === 'stat_chart' && w.chartData?.chartId === 'CHART_LIFE_EXP')
   // catalyst_card widgets surface as violet signal cards on the Case Board (opened
   // from the 📌 tab in the bottom bar) — not in this grid.
   const otherWidgets = dashboardWidgets.filter(w => {
     if (w.type === 'metric_panel' || w.type === 'patch_card' || w.type === 'catalyst_card' || w.type === 'entity_graph') return false
     if (w.type === 'org_card' && w.orgData && graphNodeIds.has(`org_${w.orgData.entityId}`)) return false
     if (isDesktop && gdpSpendWidget && w.id === gdpSpendWidget.id) return false
+    // Newsprint pulls the life-exp chart, entity graph, and trajectory into
+    // dedicated broadsheet panels; the entity graph is already excluded above.
+    if (isNewsprint && lifeExpWidget && w.id === lifeExpWidget.id) return false
     return true
   })
 
-  // Desktop-medium "status as of {year}" line has no more-precise dated source
+  // Medium "status as of {year}" line has no more-precise dated source
   // available on the era (no per-dashboard "as of" field exists on `Era`), so we
   // fall back to the midpoint of the era's `years` range string (e.g. "1973 – 1993"
-  // → 1983) as a reasonable pragmatic approximation.
-  const desktopStatusYear = (() => {
+  // → 1983) as a reasonable pragmatic approximation. Shared by the desktop status
+  // line and the newsprint dateline's "Situation Report · {year}".
+  const statusYear = (() => {
     const nums = viewingEra.years.match(/\d{4}/g)
     if (!nums || nums.length === 0) return viewingEra.years
     if (nums.length === 1) return nums[0]
     const avg = Math.round((Number(nums[0]) + Number(nums[nums.length - 1])) / 2)
     return String(avg)
+  })()
+
+  // Newsprint indicators strip (handoff e1-dash, :1027–1031) — derived from the
+  // era's demographics only (Design Decision 12: no invented figures). Each LS
+  // carries its unit inline ("50.0 years", "95 per 1,000 live births"); we lift
+  // the leading numeral as the Playfair figure and pair it with a static unit
+  // descriptor label. The third mock tile ("med schools") has no demographics
+  // field, so it is omitted rather than fabricated; the grid sizes to the count.
+  const newsprintIndicators = (() => {
+    const demo = viewingEra.era_dashboard?.demographics
+    if (!demo) return [] as { value: string; label: string }[]
+    const leadNum = (s: string) => s.match(/[\d.,]+/)?.[0] ?? s
+    const out: { value: string; label: string }[] = []
+    if (demo.life_expectancy_us) out.push({ value: leadNum(loc(demo.life_expectancy_us)), label: t('newsprint_dash_ind_life_exp') })
+    if (demo.infant_mortality_rate) out.push({ value: leadNum(loc(demo.infant_mortality_rate)), label: t('newsprint_dash_ind_infant') })
+    return out
+  })()
+
+  // Newsprint "State Of The Union" rows (handoff e1-dash, :1038–1039) — derived
+  // from the era's state political geography (GL-8: read straight off `viewingEra`,
+  // no `gameData` import). Each state's shortest one-line status is its first
+  // active local regulation's title; states with no regulation are skipped and the
+  // whole panel omits itself when empty (Design Decision 12). Capped at 5 rows.
+  const newsprintStates = (() => {
+    const geo = viewingEra.era_dashboard?.geo_distribution?.state_political_geography
+    if (!geo) return [] as { id: string; status: string }[]
+    const out: { id: string; status: string }[] = []
+    for (const [id, info] of Object.entries(geo)) {
+      const reg = info.active_local_regulations?.[0]
+      if (reg) out.push({ id, status: loc(reg.title) })
+      if (out.length >= 5) break
+    }
+    return out
   })()
 
   const primaryBtnStyle: CSSProperties = {
@@ -235,6 +334,7 @@ export function Dashboard() {
             caption={t('dash_meta_situation', { years: viewingEra.years })}
             title={loc(viewingEra.name)}
             desktop={isDesktop ? { title: t('desktop_dash_title'), showMenu: true, desktopIcon: true, clock: '10:40 AM' } : undefined}
+            newsprint={isNewsprint ? { variant: 'nameplate', volume: t('newsprint_dash_volume', { era: loc(viewingEra.name) }), report: t('newsprint_dash_report', { year: statusYear }) } : undefined}
           >
           {/* pt-14 matches the frameless-medium reel-bar clearance used by every
               other MediumChrome-wrapped screen (PartyPick/PartyVote/PartyDeduction/
@@ -267,7 +367,7 @@ export function Dashboard() {
                     )}
                   </div>
                   <div className="mt-1 font-mono text-[12px]" style={{ color: 'var(--pk-ink)', opacity: 0.75 }}>
-                    {loc(viewingEra.name)} · {viewingEra.years} · {t('desktop_dash_status', { year: desktopStatusYear })}
+                    {loc(viewingEra.name)} · {viewingEra.years} · {t('desktop_dash_status', { year: statusYear })}
                   </div>
                 </div>
 
@@ -315,23 +415,27 @@ export function Dashboard() {
                   </div>
                 </div>
 
-                <div
-                  className="border px-4 py-2 text-end"
-                  style={{ borderColor: 'var(--pk-accent)', borderRadius: 'var(--pk-radius, 0px)' }}
-                >
+                {/* On newsprint the case-status chip relocates to the broadsheet's
+                    right "In This Edition" column (see the CASE STATUS box below). */}
+                {!isNewsprint && (
                   <div
-                    className="font-mono text-[10px] uppercase"
-                    style={{ letterSpacing: '.24em', color: 'var(--pk-accent2, var(--pk-accent))' }}
+                    className="border px-4 py-2 text-end"
+                    style={{ borderColor: 'var(--pk-accent)', borderRadius: 'var(--pk-radius, 0px)' }}
                   >
-                    {t('dash_case_status')}
+                    <div
+                      className="font-mono text-[10px] uppercase"
+                      style={{ letterSpacing: '.24em', color: 'var(--pk-accent2, var(--pk-accent))' }}
+                    >
+                      {t('dash_case_status')}
+                    </div>
+                    <div
+                      className="mt-0.5"
+                      style={{ fontFamily: 'var(--pk-font-display)', fontSize: 15, color: 'var(--pk-ink)' }}
+                    >
+                      {casePatchStatusText}
+                    </div>
                   </div>
-                  <div
-                    className="mt-0.5"
-                    style={{ fontFamily: 'var(--pk-font-display)', fontSize: 15, color: 'var(--pk-ink)' }}
-                  >
-                    {casePatchStatusText}
-                  </div>
-                </div>
+                )}
               </div>
             )}
 
@@ -436,6 +540,179 @@ export function Dashboard() {
                     masonry convention, placed after the structured rows above. ────── */}
                 {otherWidgets.length > 0 && (
                   <div className="columns-1 sm:columns-2 xl:columns-3 gap-3">
+                    {otherWidgets.map(widget => (
+                      <WidgetCard key={widget.id} widget={widget} />
+                    ))}
+                  </div>
+                )}
+              </>
+            ) : isNewsprint ? (
+              <>
+                {/* ── Broadsheet layout (handoff e1-dash, :1005) — a two-column
+                    story/edition split, then a full-width graph row below. Left
+                    column (headline · Live Figures · chart · indicators) is filled
+                    by Task 3; the right "In This Edition" column and the bottom
+                    graph row are filled by Task 4. ─────────────────────────────── */}
+                <div className="flex flex-col lg:flex-row">
+                  {/* Left column — the lead story. */}
+                  <div className="lg:flex-[1.5] lg:pe-5 lg:border-e lg:border-[#b7ad93]">
+                    {/* Lead headline — era-scoped state description, no dilemma
+                        outcome leaked (Design Decision 2). */}
+                    <div
+                      style={{
+                        fontFamily: `'Playfair Display', serif`,
+                        fontWeight: 800,
+                        fontSize: 'clamp(22px, 3vw, 30px)',
+                        lineHeight: 1.05,
+                        borderBottom: '1px solid #221c12',
+                        paddingBottom: 8,
+                        color: '#221c12',
+                      }}
+                    >
+                      {t('newsprint_dash_headline')}
+                    </div>
+
+                    {/* Live Figures — founder-metric tiles. */}
+                    {metricWidget && (
+                      <>
+                        <NewsprintSectionHead>{t('newsprint_dash_live_figures')}</NewsprintSectionHead>
+                        <NewsprintMetricTiles macroMetrics={state.macroMetrics} loc={loc} />
+                      </>
+                    )}
+
+                    {/* Chart panel — life expectancy, if a catalyst has surfaced it. */}
+                    {lifeExpWidget && (
+                      <>
+                        <NewsprintSectionHead>{t('newsprint_dash_chart_label')}</NewsprintSectionHead>
+                        <div style={{ border: '1px solid #221c12', background: 'rgba(255,255,255,.18)', padding: '12px 14px' }}>
+                          <WidgetCard widget={lifeExpWidget} fullWidth />
+                        </div>
+                      </>
+                    )}
+
+                    {/* Indicators strip — big demographics figures. */}
+                    {newsprintIndicators.length > 0 && (
+                      <div
+                        className="grid gap-3 mt-3.5"
+                        style={{ gridTemplateColumns: `repeat(${newsprintIndicators.length}, minmax(0, 1fr))` }}
+                      >
+                        {newsprintIndicators.map(ind => (
+                          <div key={ind.label} style={{ borderTop: '2px solid #221c12', paddingTop: 5 }}>
+                            <div style={{ fontFamily: `'Playfair Display', serif`, fontWeight: 800, fontSize: 24, color: '#221c12' }}>
+                              {ind.value}
+                            </div>
+                            <div className="uppercase" style={{ fontSize: 9, color: '#5c5344', lineHeight: 1.35, letterSpacing: '.04em' }}>
+                              {ind.label}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                  {/* Right column — the edition rail. */}
+                  <div className="lg:w-[320px] lg:flex-none lg:ps-5 mt-6 lg:mt-0">
+                    {/* In This Edition — the era's dilemma docket as stacked rows. */}
+                    {!isReviewing && eraDocket.length > 0 && (
+                      <>
+                        <NewsprintSectionHead glyph="✦">{t('newsprint_dash_in_edition')}</NewsprintSectionHead>
+                        <div>
+                          {eraDocket.map((entry, i) => {
+                            const isNext = entry.status === 'next'
+                            const isSealed = entry.status === 'sealed'
+                            return (
+                              <div key={entry.key} style={{ borderBottom: '1px dashed #b7ad93', padding: '11px 0' }}>
+                                <div className="flex items-center justify-between gap-2">
+                                  <span
+                                    className="font-mono uppercase"
+                                    style={{ fontSize: 9, letterSpacing: '.16em', color: isNext ? '#a3202c' : '#5c5344' }}
+                                  >
+                                    {t('newsprint_docket_file_no', { n: i + 1, year: entry.year })}
+                                  </span>
+                                  {isNext && (
+                                    <span className="font-mono" style={{ fontSize: 8, background: '#221c12', color: '#e4ddca', padding: '2px 6px' }}>
+                                      {t('docket_next_up')}
+                                    </span>
+                                  )}
+                                  {isSealed && (
+                                    <span className="font-mono" style={{ fontSize: 8, color: '#5c5344' }}>
+                                      {t('docket_sealed')}
+                                    </span>
+                                  )}
+                                  {entry.status === 'on_record' && (
+                                    <span className="font-mono" style={{ fontSize: 8, background: '#1b6b3a', color: '#fff', padding: '2px 6px' }}>
+                                      {t('docket_on_record')}
+                                    </span>
+                                  )}
+                                </div>
+                                <div
+                                  style={{
+                                    fontFamily: `'Playfair Display', serif`,
+                                    fontWeight: 700,
+                                    fontSize: 16,
+                                    marginTop: 5,
+                                    lineHeight: 1.15,
+                                    color: isNext ? '#221c12' : '#443c2e',
+                                  }}
+                                >
+                                  {loc(entry.topic)}
+                                </div>
+                              </div>
+                            )
+                          })}
+                        </div>
+                      </>
+                    )}
+
+                    {/* State Of The Union — derived state statuses (omits if empty). */}
+                    {newsprintStates.length > 0 && (
+                      <>
+                        <NewsprintSectionHead>{t('newsprint_dash_state_union')}</NewsprintSectionHead>
+                        <div style={{ fontSize: 11, lineHeight: 1.9, color: '#332b1e' }}>
+                          {newsprintStates.map(s => (
+                            <div key={s.id}>
+                              <b>{s.id}</b> {s.status}
+                            </div>
+                          ))}
+                        </div>
+                      </>
+                    )}
+
+                    {/* CASE STATUS — inverted box; replaces the header chip on newsprint. */}
+                    <div style={{ marginTop: 14, border: '1px solid #221c12', background: '#221c12', color: '#e4ddca', textAlign: 'center', padding: 10 }}>
+                      <div className="font-mono uppercase" style={{ fontSize: 10, letterSpacing: '.16em' }}>
+                        {t('dash_case_status')}
+                      </div>
+                      <div style={{ fontFamily: `'Playfair Display', serif`, fontSize: 15, marginTop: 2 }}>
+                        {casePatchStatusText}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Full-width bottom graph row (handoff e1-dash, :1043–1091) — the
+                    entity graph beside the era trajectory, each in a bordered panel
+                    under a red section head. Both widgets read the era's --pk-* vars
+                    and their legends/colours are data legends (untouched). */}
+                <div className="flex flex-col lg:flex-row gap-5 mt-6">
+                  {entityWidget && (
+                    <div className="lg:flex-1">
+                      <NewsprintSectionHead>{t('newsprint_dash_entity')}</NewsprintSectionHead>
+                      <div style={{ border: '1px solid #221c12', background: 'rgba(255,255,255,.22)', padding: '12px 14px' }}>
+                        <WidgetCard widget={entityWidget} fullWidth />
+                      </div>
+                    </div>
+                  )}
+                  <div className="lg:flex-[1.15]">
+                    <NewsprintSectionHead>{t('newsprint_dash_trajectory')}</NewsprintSectionHead>
+                    <div style={{ border: '1px solid #221c12', background: 'rgba(255,255,255,.22)', padding: '14px 16px' }}>
+                      <MetricTrajectoryWidget />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Leftover widgets — no handoff analog, kept in the masonry convention. */}
+                {otherWidgets.length > 0 && (
+                  <div className="columns-1 sm:columns-2 xl:columns-3 gap-3 mt-6">
                     {otherWidgets.map(widget => (
                       <WidgetCard key={widget.id} widget={widget} />
                     ))}
