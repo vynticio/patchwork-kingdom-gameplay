@@ -571,6 +571,11 @@ const translations = {
     greenbar_stake_label: 'STAKE:',
     greenbar_execute: 'Execute ▸',
 
+    // Greenbar medium (Great Society) reveal / execution log chrome
+    greenbar_rec_title: 'RESULT: {option}',
+    greenbar_rec_run_line: 'JOB 0965 /// EXECUTION LOG /// RESULT COMMITTED TO HISTORY',
+    greenbar_rec_debt: '*** STRUCTURAL DEBT APPLIED · -{penalty} ***',
+
     // Desktop medium (Managed Care) scoreboard chrome
     desktop_ver_title: 'Case File Properties — {era}',
     desktop_ver_tab_verdict: 'Verdict',
@@ -1147,6 +1152,11 @@ const translations = {
     greenbar_dil_determination_label: 'בחרו אפשרות',
     greenbar_stake_label: 'הימור:',
     greenbar_execute: '◂ ביצוע',
+
+    // Greenbar medium (Great Society) reveal / execution log chrome
+    greenbar_rec_title: 'תוצאה: {option}',
+    greenbar_rec_run_line: 'JOB 0965 /// יומן ביצוע /// התוצאה נרשמה בהיסטוריה',
+    greenbar_rec_debt: '*** חוב מבני נרשם · -{penalty} ***',
 
     // Desktop medium (Managed Care) scoreboard chrome
     desktop_ver_title: 'מאפייני תיק — {era}',
