@@ -122,6 +122,7 @@ export function ScoreBoard() {
   const isNewsprint = kind === 'newsprint'
   const isFederal = kind === 'federal'
   const isGreenbar = kind === 'greenbar'
+  const isEngraving = kind === 'engraving'
 
   // Finding: era theme_description — era-level, already seen at ERA_INTRO, zero
   // spoiler risk; reads as the era's closing verdict.
@@ -759,6 +760,27 @@ export function ScoreBoard() {
                   : t('greenbar_ver_advance', {
                       era: eraList[state.currentEraIndex + 1] ? loc(eraList[state.currentEraIndex + 1].name) : t('next_era'),
                     })}
+              </button>
+            ) : isEngraving ? (
+              // Outline CTA (handoff e0-ver, source.decoded.html line 976):
+              // transparent bg + amber text, `#7a5a1f` border — a deliberately
+              // darker/muted period-ink shade, not the `--pk-accent2` token
+              // (`#c9a45f`), so rendered as a literal hex. Rendered WITHOUT
+              // pk-btn-primary so the `.pk-m-engraving .pk-btn-primary`
+              // filled-plate rule can't force the filled plate here — mirrors
+              // the newsprint/federal/greenbar outline escape hatch.
+              <button
+                onClick={() => dispatch({ type: 'NEXT_ERA' })}
+                className="w-full font-mono font-bold text-[13px] uppercase py-4 transition-opacity hover:opacity-85"
+                style={{
+                  background: 'transparent',
+                  color: 'var(--pk-accent)',
+                  border: '1px solid #7a5a1f',
+                  letterSpacing: '.24em',
+                  borderRadius: 'var(--pk-radius, 0px)',
+                }}
+              >
+                {t('verdict_close_file')} · {isLastEra ? t('game_over_title') : t('next_era')} →
               </button>
             ) : (
               <button
