@@ -508,6 +508,8 @@ export function PartyVote() {
             >
               {isNewsprint ? t('newsprint_dil_editorials') : isFederal ? (
                 <>§ · {t('federal_dil_determination_label')}</>
+              ) : isGreenbar ? (
+                <>SEC · {t('greenbar_dil_determination_label')}</>
               ) : t('vote_positions_label')}
             </div>
           )}
@@ -638,6 +640,47 @@ export function PartyVote() {
                 )
               })}
             </div>
+          ) : isGreenbar ? (
+            /* Greenbar: two determination options (handoff 1577–1580). These
+               plain cards carry NO pk-surface class (confirmed — same
+               posture as the federal branch above), so a direct inline
+               border-color swap on selection is safe and simpler than the
+               outline escape hatch used elsewhere in this codebase for
+               pk-surface elements. */
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-7">
+              {Object.entries(currentDilemma.options).map(([optId, opt], i) => {
+                const isSelected = selected === optId
+                return (
+                  <button
+                    key={optId}
+                    onClick={() => setSelected(optId)}
+                    aria-pressed={isSelected}
+                    className="text-start transition-colors duration-150"
+                    style={{
+                      border: `2px solid ${isSelected ? '#2f7d32' : '#1e2a1c'}`,
+                      padding: '15px 17px',
+                      background: '#f2f6ec',
+                    }}
+                  >
+                    <div
+                      style={{
+                        fontFamily: 'var(--pk-font-display)',
+                        fontSize: 22,
+                        color: '#1e2a1c',
+                      }}
+                    >
+                      [{String.fromCharCode(65 + i)}] {loc(opt.title)}
+                    </div>
+                    <div
+                      className="mt-1.5"
+                      style={{ fontSize: 12, lineHeight: 1.55, color: '#3a463a' }}
+                    >
+                      {loc(opt.represented_interest)}
+                    </div>
+                  </button>
+                )
+              })}
+            </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-7">
               {Object.entries(currentDilemma.options).map(([optId, opt], i) => {
@@ -753,6 +796,11 @@ export function PartyVote() {
             /* Federal: the 3 stakes also render as inline chips inside the
                footer row below (handoff 1355–1360), same posture as
                newsprint above — nothing is drawn here. */
+            null
+          ) : isGreenbar ? (
+            /* Greenbar: the 3 stakes also render as inline chips inside the
+               footer row below (handoff 1583–1587), same posture as
+               newsprint/federal above — nothing is drawn here. */
             null
           ) : (
             <div
@@ -986,6 +1034,76 @@ export function PartyVote() {
               </div>
               {isMasteryEra && (
                 <div className="font-mono text-[10px] mt-3" style={{ color: 'var(--pk-danger)' }}>
+                  ★ {t('mastery_era_note')}
+                </div>
+              )}
+            </div>
+          ) : isGreenbar ? (
+            /* Greenbar footer (handoff 1583–1588): "STAKE:" label + the 3
+               stake chips (gated until an option is selected) + red turn
+               chip + skip chip (only when >=2 players, never "Cancel") + a
+               bare pk-btn-primary CTA — its green plate comes from the
+               .pk-m-greenbar .pk-btn-primary rule already added in Task 6,
+               so no inline background/color here. Same handleVote/stake
+               wiring as every other medium. */
+            <div className="pk-rule pt-4" style={{ borderTop: '2px solid #1e2a1c' }}>
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-3">
+                <span
+                  className="font-mono"
+                  style={{ fontSize: 10, letterSpacing: '.12em', color: '#1e2a1c' }}
+                >
+                  {t('greenbar_stake_label')}
+                </span>
+                <div
+                  className={`flex flex-wrap items-center gap-2 transition-opacity ${selected ? 'opacity-100' : 'opacity-50 pointer-events-none'}`}
+                >
+                  {STAKE_ORDER.map(lvl => {
+                    const isSel = stake === lvl
+                    return (
+                      <button
+                        key={lvl}
+                        onClick={() => setStake(lvl)}
+                        aria-pressed={isSel}
+                        className="font-mono transition-colors"
+                        style={{
+                          border: '1.5px solid #1e2a1c',
+                          padding: '5px 12px',
+                          fontSize: 11,
+                          background: isSel ? '#1e2a1c' : '#f2f6ec',
+                          color: isSel ? '#e6efdd' : '#1e2a1c',
+                        }}
+                      >
+                        {stakeMeta[lvl].label} ×{STAKE_TABLE[lvl].reward}
+                      </button>
+                    )
+                  })}
+                </div>
+                <span
+                  className="font-mono"
+                  style={{ fontSize: 11, letterSpacing: '.1em', color: '#a83232' }}
+                >
+                  ■ {t('vote_player_turn', { name: player.name })}
+                </span>
+                {state.defaultPlayerCount >= 2 && (
+                  <button
+                    onClick={handleSkip}
+                    className="font-mono text-[11px] uppercase transition-colors"
+                    style={{ border: '1px solid #1e2a1c', padding: '5px 12px', color: '#1e2a1c' }}
+                  >
+                    {t('party_vote_skip')}
+                  </button>
+                )}
+                <button
+                  onClick={handleVote}
+                  disabled={!selected || !stake}
+                  className="pk-btn-primary ms-auto font-mono font-bold text-[12px] uppercase px-7 py-3 disabled:opacity-30 transition-opacity"
+                  style={{ letterSpacing: '.2em', borderRadius: 'var(--pk-radius, 0px)' }}
+                >
+                  {t('greenbar_execute')}
+                </button>
+              </div>
+              {isMasteryEra && (
+                <div className="font-mono text-[10px] mt-3" style={{ color: '#a83232' }}>
                   ★ {t('mastery_era_note')}
                 </div>
               )}

@@ -567,6 +567,9 @@ const translations = {
     greenbar_dil_run_line: 'JOB 0965 /// DECISION SUBROUTINE /// OPERATOR INPUT REQUIRED',
     greenbar_dil_status: 'HALT — AWAIT OPERATOR',
     greenbar_photo_caption: '{topic}. {year}.',
+    greenbar_dil_determination_label: 'Select Option',
+    greenbar_stake_label: 'STAKE:',
+    greenbar_execute: 'Execute ▸',
 
     // Desktop medium (Managed Care) scoreboard chrome
     desktop_ver_title: 'Case File Properties — {era}',
@@ -1141,6 +1144,9 @@ const translations = {
     greenbar_dil_run_line: 'JOB 0965 /// שגרת הכרעה /// נדרש קלט מפעיל',
     greenbar_dil_status: 'עצירה — ממתין למפעיל',
     greenbar_photo_caption: '{topic}. {year}.',
+    greenbar_dil_determination_label: 'בחרו אפשרות',
+    greenbar_stake_label: 'הימור:',
+    greenbar_execute: '◂ ביצוע',
 
     // Desktop medium (Managed Care) scoreboard chrome
     desktop_ver_title: 'מאפייני תיק — {era}',
