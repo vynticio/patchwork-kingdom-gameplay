@@ -575,6 +575,8 @@ const translations = {
     greenbar_rec_title: 'RESULT: {option}',
     greenbar_rec_run_line: 'JOB 0965 /// EXECUTION LOG /// RESULT COMMITTED TO HISTORY',
     greenbar_rec_debt: '*** STRUCTURAL DEBT APPLIED · -{penalty} ***',
+    greenbar_rec_party_positions: 'Party Positions',
+    greenbar_rec_commit_to_record: 'Commit To Record ▸',
 
     // Desktop medium (Managed Care) scoreboard chrome
     desktop_ver_title: 'Case File Properties — {era}',
@@ -1157,6 +1159,8 @@ const translations = {
     greenbar_rec_title: 'תוצאה: {option}',
     greenbar_rec_run_line: 'JOB 0965 /// יומן ביצוע /// התוצאה נרשמה בהיסטוריה',
     greenbar_rec_debt: '*** חוב מבני נרשם · -{penalty} ***',
+    greenbar_rec_party_positions: 'עמדות מפלגתיות',
+    greenbar_rec_commit_to_record: '◂ הזנה לרשומה',
 
     // Desktop medium (Managed Care) scoreboard chrome
     desktop_ver_title: 'מאפייני תיק — {era}',
