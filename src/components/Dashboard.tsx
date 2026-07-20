@@ -140,8 +140,7 @@ function DesktopMetricTiles({
 }
 
 export function Dashboard() {
-  const { state, currentDilemma, dispatch, t, loc, viewingEra, eraDocket, orgEntityGraph } = useGame()
-  const { dashboardWidgets } = state
+  const { state, currentDilemma, dispatch, t, loc, viewingEra, eraDocket, orgEntityGraph, relevantDashboardWidgets: dashboardWidgets } = useGame()
   const metricWidget = dashboardWidgets.find(w => w.type === 'metric_panel')
   const patchWidgets = dashboardWidgets.filter(w => w.type === 'patch_card')
   // The entity graph renders full-width in its own row (below), not in the masonry — but only
