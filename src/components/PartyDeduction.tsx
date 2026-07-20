@@ -35,6 +35,7 @@ export function PartyDeduction() {
   const { kind, isFramelessMedium, rootHeightClass, reelHeightClass } = useStandaloneScreenHeight(currentEra.id)
   const isDesktop = kind === 'desktop'
   const isNewsprint = kind === 'newsprint'
+  const isFederal = kind === 'federal'
 
   // File number for the newsprint "File №N" masthead line (derived treatment —
   // no handoff badge; mirrors PartyVote's dil file line). Falls back to a no-№
@@ -73,6 +74,7 @@ export function PartyDeduction() {
             sectionTitle: t('newsprint_deduction_section'),
             fileLine: newsprintFileLine,
           } : undefined}
+          federal={isFederal ? { variant: 'plain' } : undefined}
         >
         <div className={`relative max-w-3xl mx-auto px-4 ${isFramelessMedium ? 'pt-14' : 'pt-0'} pb-28 sm:px-6`}>
           {isDesktop ? (
@@ -147,15 +149,44 @@ export function PartyDeduction() {
           ) : (
             <>
               {/* Newsprint carries context via the "Letters To The Editor"
-                  section masthead + file line, so skip the hero band there. */}
+                  section masthead + file line, so skip the hero band there.
+                  Federal (derived, no handoff badge — Task 13) swaps the
+                  illustrated DilemmaHero for a plain "FORM PWK-3" header box,
+                  mirroring the PartyPick/PartyVote federal header shape. */}
               {!isNewsprint && (
-                <DilemmaHero
-                  imageSrc={getDilemmaImagePath(currentDilemma.id)}
-                  imageFilter={theme.heroFilter}
-                  eyebrow={<>◈ {t('dilemma_file_label', { year: currentDilemma.year })}</>}
-                  kicker={t('party_deduction_step')}
-                  headline={loc(currentDilemma.topic)}
-                />
+                isFederal ? (
+                  <div
+                    className="mb-5"
+                    style={{ border: '2px solid var(--pk-ink)', padding: '14px 18px' }}
+                  >
+                    <div
+                      className="font-mono uppercase"
+                      style={{ fontSize: 10, letterSpacing: '.2em' }}
+                    >
+                      {t('federal_deduction_form')}
+                    </div>
+                    <div
+                      style={{
+                        fontFamily: 'var(--pk-font-display)',
+                        fontWeight: 900,
+                        fontSize: 22,
+                        lineHeight: 1.3,
+                        color: 'var(--pk-ink)',
+                        marginTop: 4,
+                      }}
+                    >
+                      {loc(challenge.question)}
+                    </div>
+                  </div>
+                ) : (
+                  <DilemmaHero
+                    imageSrc={getDilemmaImagePath(currentDilemma.id)}
+                    imageFilter={theme.heroFilter}
+                    eyebrow={<>◈ {t('dilemma_file_label', { year: currentDilemma.year })}</>}
+                    kicker={t('party_deduction_step')}
+                    headline={loc(currentDilemma.topic)}
+                  />
+                )
               )}
 
               {/* Player-turn chip */}
@@ -225,6 +256,10 @@ export function PartyDeduction() {
                           ? isSelected
                             ? { outline: '2.5px solid #a3202c', outlineOffset: '-2px' }
                             : {}
+                          : isFederal
+                          ? isSelected
+                            ? { outline: '2.5px solid var(--pk-accent)', outlineOffset: '-2px' }
+                            : {}
                           : isSelected
                           ? {
                               border: '1px solid var(--pk-accent)',
@@ -267,10 +302,11 @@ export function PartyDeduction() {
                 }
                 disabled={!selected}
                 className="pk-btn-primary w-full font-mono font-bold text-[13px] uppercase py-3.5 disabled:opacity-30 transition-opacity"
-                // On newsprint the red-plate background/colour come from the
-                // .pk-m-newsprint .pk-btn-primary rule in mediums.css — setting
-                // them inline here would be dead code against its !important.
-                style={isNewsprint
+                // On newsprint/federal the red-/green-plate background/colour
+                // come from the .pk-m-newsprint/.pk-m-federal .pk-btn-primary
+                // rules in mediums.css — setting them inline here would be
+                // dead code against their !important.
+                style={isNewsprint || isFederal
                   ? { letterSpacing: '.22em', borderRadius: 'var(--pk-radius, 0px)' }
                   : {
                       background: 'var(--pk-accent)',

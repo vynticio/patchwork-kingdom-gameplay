@@ -466,6 +466,51 @@ const translations = {
     newsprint_dash_entity: 'Institutional Ties — Causal Entity Graph',
     newsprint_dash_trajectory: 'Structural Metrics — Era Trajectory',
 
+    // Federal medium (New Deal) dashboard chrome
+    federal_dash_tab: 'National Situation Schedule',
+    federal_dash_form: 'FORM PWK-2 (REV. 1940)',
+    federal_dash_h1: 'National Situation Schedule',
+    federal_dash_era_line: 'THE NEW DEAL ERA · {years} · FEDERAL AUTHORITY ASCENDANT',
+    federal_dash_metrics_label: 'System Metrics',
+    federal_dash_indicators_label: 'Certified National Indicators',
+    federal_dash_ind_life_exp: 'LIFE EXPECTANCY · years (US)',
+    federal_dash_ind_infant: 'INFANT MORTALITY · per 1,000',
+    federal_dash_chart_label: 'Coverage Trend',
+    federal_dash_entity: 'Institutional Ties — Causal Entity Graph',
+    federal_dash_trajectory: 'Structural Metrics — Era Trajectory',
+
+    // Federal medium (New Deal) party-pick chrome
+    federal_party_form: 'FORM PWK-4 · PARTY REGISTRATION',
+    federal_party_headline: 'Register The Interest You Represent',
+    federal_party_file_line: 'FILE №{n} · {year}',
+    federal_party_assigning: 'ASSIGNING: {name}',
+    federal_party_filed: 'FILED ✓',
+    federal_party_footer: 'Registration is binding for this file. Next: certify the {year} position.',
+
+    // Federal medium (New Deal) party-vote (determination) chrome
+    federal_dil_form: 'FORM 1040-H · DETERMINATION REQUIRED',
+    federal_dil_file_line: 'FILE №{n} · {year}',
+    federal_photo_caption: '{topic}. {year}.',
+    federal_dil_determination_label: 'Check One Determination',
+    federal_stake_label: 'Stake:',
+    federal_submit_determination: 'Submit Determination →',
+
+    // Federal medium (New Deal) party-deduction chrome — derived (no handoff badge)
+    federal_deduction_form: 'FORM PWK-3 · REASONING ON RECORD',
+
+    // Federal medium (New Deal) reveal (record) chrome
+    federal_rec_ruling_line: 'RULING ON RECORD · {patchId}',
+    federal_rec_debt: 'Structural Debt Applied — {total}',
+    federal_rec_positions_filed: 'Positions Filed',
+    federal_rec_stamp_and_file: 'Stamp & File →',
+
+    // Federal medium (New Deal) verdict dossier (case folder) chrome
+    federal_ver_case_no: 'CASE №{id}',
+    federal_ver_case_file: 'Case File · {years}',
+    federal_ver_positions: 'Positions Entered Into The Record',
+    federal_ver_ledger: 'Ledger — Debt Incurred',
+    federal_ver_advance: 'Close File · Advance To {era} →',
+
     // Newsprint medium (Progressive) party-pick chrome
     newsprint_party_kicker: 'The Patchwork Clarion · Political Desk',
     newsprint_party_headline: 'Declare Your Interest',
@@ -967,6 +1012,51 @@ const translations = {
     newsprint_dash_state_union: 'מצב המדינות',
     newsprint_dash_entity: 'קשרים מוסדיים — גרף ישויות סיבתי',
     newsprint_dash_trajectory: 'מדדים מבניים — מסלול העידן',
+
+    // Federal medium (New Deal) dashboard chrome
+    federal_dash_tab: 'לוח המצב הלאומי',
+    federal_dash_form: 'טופס PWK-2 (מהדורה 1940)',
+    federal_dash_h1: 'לוח המצב הלאומי',
+    federal_dash_era_line: 'עידן הניו דיל · {years} · עליית הסמכות הפדרלית',
+    federal_dash_metrics_label: 'מדדי המערכת',
+    federal_dash_indicators_label: 'מדדים לאומיים מאושרים',
+    federal_dash_ind_life_exp: 'תוחלת חיים · שנים (ארה״ב)',
+    federal_dash_ind_infant: 'תמותת תינוקות · לכל 1,000',
+    federal_dash_chart_label: 'מגמת הכיסוי הביטוחי',
+    federal_dash_entity: 'קשרים מוסדיים — גרף ישויות סיבתי',
+    federal_dash_trajectory: 'מדדים מבניים — מסלול העידן',
+
+    // Federal medium (New Deal) party-pick chrome
+    federal_party_form: 'טופס PWK-4 · רישום מפלגתי',
+    federal_party_headline: 'רשמו את האינטרס שאתם מייצגים',
+    federal_party_file_line: 'תיק מס׳ {n} · {year}',
+    federal_party_assigning: 'המקצה: {name}',
+    federal_party_filed: 'הוגש ✓',
+    federal_party_footer: 'הרישום מחייב לתיק זה. הבא: אשרו את העמדה משנת {year}.',
+
+    // Federal medium (New Deal) party-vote (determination) chrome
+    federal_dil_form: 'טופס 1040-H · נדרשת הכרעה',
+    federal_dil_file_line: 'תיק מס׳ {n} · {year}',
+    federal_photo_caption: '{topic}. {year}.',
+    federal_dil_determination_label: 'סמנו הכרעה אחת',
+    federal_stake_label: 'הימור:',
+    federal_submit_determination: '← הגשת הכרעה',
+
+    // Federal medium (New Deal) party-deduction chrome — derived (no handoff badge)
+    federal_deduction_form: 'טופס PWK-3 · הנמקה במרשם',
+
+    // Federal medium (New Deal) reveal (record) chrome
+    federal_rec_ruling_line: 'פסיקה במרשם · {patchId}',
+    federal_rec_debt: 'חוב מבני נרשם — {total}',
+    federal_rec_positions_filed: 'עמדות שהוגשו',
+    federal_rec_stamp_and_file: '← חתימה ותיוק',
+
+    // Federal medium (New Deal) verdict dossier (case folder) chrome
+    federal_ver_case_no: 'תיק מס׳ {id}',
+    federal_ver_case_file: 'תיק חקירה · {years}',
+    federal_ver_positions: 'עמדות שנרשמו במרשם',
+    federal_ver_ledger: 'פנקס — חוב שנרשם',
+    federal_ver_advance: '← סגירת תיק · הלאה אל {era}',
 
     // Newsprint medium (Progressive) party-pick chrome
     newsprint_party_kicker: 'פטצ׳וורק קלריון · הדסק הפוליטי',

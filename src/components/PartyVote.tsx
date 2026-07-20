@@ -39,6 +39,7 @@ export function PartyVote() {
   const { kind, isFramelessMedium, rootHeightClass, reelHeightClass } = useStandaloneScreenHeight(currentEra.id)
   const isDesktop = kind === 'desktop'
   const isNewsprint = kind === 'newsprint'
+  const isFederal = kind === 'federal'
 
   // File number for the newsprint "File №N" editorial masthead line: 1-based
   // position of the current dilemma within the era docket (docket key ===
@@ -94,6 +95,7 @@ export function PartyVote() {
             sectionTitle: t('newsprint_dil_section'),
             fileLine: newsprintFileLine,
           } : undefined}
+          federal={isFederal ? { variant: 'plain' } : undefined}
         >
         <div className={`relative max-w-4xl mx-auto px-4 ${isFramelessMedium ? 'pt-14' : 'pt-0'} pb-28 sm:px-6`}>
           {isDesktop ? (
@@ -257,6 +259,108 @@ export function PartyVote() {
                 <GlossaryText text={loc(currentDilemma.the_historical_dilemma)} />
               </p>
             </>
+          ) : isFederal ? (
+            /* Federal: no seal/tab chrome on this screen (Design Decision 1,
+               same posture as PartyPick's FORM PWK-4 box) — the in-body
+               "FORM 1040-H" header box carries the caption + the real dilemma
+               topic (Design Decision 4 — never a bespoke "Ruling On…" line).
+               No second file-line naming the determination's subject: the
+               Dilemma type has no short-subject field to source it from, so
+               it is omitted rather than invented. Party framing + the
+               deduction-locked chip render as secondary lines below the box,
+               same posture as the newsprint branch above (e1 Task 7 Step 2). */
+            <>
+              <div
+                className="flex flex-wrap items-center justify-between gap-4 mb-5"
+                style={{ border: '2px solid var(--pk-ink)', padding: '14px 18px' }}
+              >
+                <div>
+                  <div
+                    className="font-mono uppercase"
+                    style={{ fontSize: 10, letterSpacing: '.2em' }}
+                  >
+                    {t('federal_dil_form')}
+                  </div>
+                  <div
+                    style={{
+                      fontFamily: 'var(--pk-font-display)',
+                      fontWeight: 900,
+                      fontSize: 22,
+                      color: 'var(--pk-ink)',
+                    }}
+                  >
+                    {loc(currentDilemma.topic)}
+                  </div>
+                </div>
+                <div
+                  className="font-mono text-end"
+                  style={{ fontSize: 10, letterSpacing: '.14em', color: '#5a5040' }}
+                >
+                  <div>{t('federal_dil_file_line', { n: fileIdx + 1, year: currentDilemma.year })}</div>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+                <span
+                  className="font-mono text-[11px] uppercase"
+                  style={{ letterSpacing: '.16em', color: 'var(--pk-accent)' }}
+                >
+                  {loc(party.name)}
+                </span>
+                {state.deductionResults[player.id] && (
+                  <span className="font-mono text-[11px]" style={{ color: '#10b981' }}>
+                    {t('deduction_locked')}
+                  </span>
+                )}
+              </div>
+              <div className="text-[12px] mt-2" style={{ color: inkMix(60) }}>
+                {t('vote_party_question')}
+              </div>
+              <div className="font-mono text-[11px] mt-0.5" style={{ color: inkMix(48) }}>
+                {t('vote_party_subtitle')}
+              </div>
+
+              {/* Photo band (handoff 1346): 210px bordered band, federal buff
+                  gradient overlay (rgba(215,203,173,.92) — distinct from
+                  newsprint's cream rgba(228,221,202,.9)) + italic Playfair
+                  caption, same recipe as the newsprint band above. */}
+              <div
+                className="relative overflow-hidden mt-4"
+                style={{ height: 210, border: '2px solid var(--pk-ink)' }}
+              >
+                <img
+                  src={getDilemmaImagePath(currentDilemma.id)}
+                  alt=""
+                  className="absolute inset-0 w-full h-full object-cover"
+                  onError={hideImageContainerOnError}
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 pointer-events-none"
+                  style={{ background: 'linear-gradient(180deg,transparent 55%,rgba(215,203,173,.92))' }}
+                />
+                <div
+                  className="absolute bottom-2 start-3"
+                  style={{
+                    fontFamily: 'var(--pk-font-display)',
+                    fontStyle: 'italic',
+                    fontSize: 13,
+                    color: 'var(--pk-ink)',
+                  }}
+                >
+                  {t('federal_photo_caption', { topic: loc(currentDilemma.topic), year: currentDilemma.year })}
+                </div>
+              </div>
+
+              {/* Narrative — single column, full width (unlike newsprint's
+                  two-column split; the mock keeps this one full-width). */}
+              <p
+                className="text-[13px] max-w-[1000px]"
+                style={{ lineHeight: 1.8, margin: '16px 0 22px', color: 'var(--pk-ink)' }}
+              >
+                <GlossaryText text={loc(currentDilemma.the_historical_dilemma)} />
+              </p>
+            </>
           ) : (
             <>
               <DilemmaHero
@@ -313,7 +417,9 @@ export function PartyVote() {
               className="pk-section-head font-mono text-[10px] uppercase mb-3"
               style={{ letterSpacing: '.28em', color: 'var(--pk-accent2, var(--pk-accent))' }}
             >
-              {isNewsprint ? t('newsprint_dil_editorials') : t('vote_positions_label')}
+              {isNewsprint ? t('newsprint_dil_editorials') : isFederal ? (
+                <>§ · {t('federal_dil_determination_label')}</>
+              ) : t('vote_positions_label')}
             </div>
           )}
           {isDesktop ? (
@@ -376,6 +482,68 @@ export function PartyVote() {
                     </div>
                     <div className="text-[12px]" style={{ lineHeight: 1.55, color: '#3a3224' }}>
                       {loc(opt.represented_interest)}
+                    </div>
+                  </button>
+                )
+              })}
+            </div>
+          ) : isFederal ? (
+            /* Federal: two determination options (handoff 1349–1353). These
+               plain buttons carry NO pk-surface class (confirmed — unlike
+               PartyPick's/PartyDeduction's card grid, this is new markup
+               built for this task), so a direct inline border-color swap on
+               selection is safe and simpler than the outline escape hatch
+               used elsewhere in this codebase for pk-surface elements. */
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-7">
+              {Object.entries(currentDilemma.options).map(([optId, opt]) => {
+                const isSelected = selected === optId
+                return (
+                  <button
+                    key={optId}
+                    onClick={() => setSelected(optId)}
+                    aria-pressed={isSelected}
+                    className="text-start transition-colors duration-150"
+                    style={{
+                      border: `2px solid ${isSelected ? 'var(--pk-accent)' : 'var(--pk-ink)'}`,
+                      padding: '16px 18px',
+                      display: 'flex',
+                      gap: 14,
+                    }}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="flex-shrink-0 flex items-center justify-center font-bold"
+                      style={{
+                        width: 22,
+                        height: 22,
+                        border: `2px solid ${isSelected ? 'var(--pk-accent)' : 'var(--pk-ink)'}`,
+                        background: isSelected ? 'var(--pk-ink)' : 'transparent',
+                        color: 'var(--pk-bg)',
+                        fontSize: 14,
+                        lineHeight: '18px',
+                      }}
+                    >
+                      {isSelected ? '✓' : ''}
+                    </span>
+                    <div className="min-w-0">
+                      <div
+                        className="font-bold"
+                        style={{
+                          fontFamily: 'var(--pk-font-display)',
+                          fontWeight: 800,
+                          fontSize: 18,
+                          lineHeight: 1.25,
+                          color: 'var(--pk-ink)',
+                        }}
+                      >
+                        {loc(opt.title)}
+                      </div>
+                      <div
+                        className="mt-1"
+                        style={{ fontSize: 12, lineHeight: 1.5, color: '#4a4232' }}
+                      >
+                        {loc(opt.represented_interest)}
+                      </div>
                     </div>
                   </button>
                 )
@@ -491,6 +659,11 @@ export function PartyVote() {
           ) : isNewsprint ? (
             /* Newsprint: the 3 stakes render as inline chips inside the footer
                row below (mock :1129–1134), so nothing is drawn here. */
+            null
+          ) : isFederal ? (
+            /* Federal: the 3 stakes also render as inline chips inside the
+               footer row below (handoff 1355–1360), same posture as
+               newsprint above — nothing is drawn here. */
             null
           ) : (
             <div
@@ -654,6 +827,76 @@ export function PartyVote() {
               </div>
               {isMasteryEra && (
                 <div className="font-mono text-[10px] mt-3" style={{ color: 'var(--pk-accent)' }}>
+                  ★ {t('mastery_era_note')}
+                </div>
+              )}
+            </div>
+          ) : isFederal ? (
+            /* Federal footer (handoff 1355–1361): "Stake:" label + the 3 stake
+               chips (gated until an option is selected) + red turn chip + skip
+               chip (only when >=2 players, never "Cancel") + a bare
+               pk-btn-primary CTA — its green plate comes from the
+               .pk-m-federal .pk-btn-primary rule already added in Task 6, so
+               no inline background/color here. Same handleVote/stake wiring
+               as every other medium. */
+            <div className="pk-rule pt-4" style={{ borderTop: '1px solid var(--pk-ink)' }}>
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-3">
+                <span
+                  className="font-mono text-[10px] uppercase"
+                  style={{ letterSpacing: '.14em', color: '#5a5040' }}
+                >
+                  {t('federal_stake_label')}
+                </span>
+                <div
+                  className={`flex flex-wrap items-center gap-2 transition-opacity ${selected ? 'opacity-100' : 'opacity-50 pointer-events-none'}`}
+                >
+                  {STAKE_ORDER.map(lvl => {
+                    const isSel = stake === lvl
+                    return (
+                      <button
+                        key={lvl}
+                        onClick={() => setStake(lvl)}
+                        aria-pressed={isSel}
+                        className="font-mono transition-colors"
+                        style={{
+                          border: '1.5px solid var(--pk-ink)',
+                          padding: '5px 12px',
+                          fontSize: 11,
+                          background: isSel ? 'var(--pk-ink)' : 'transparent',
+                          color: isSel ? 'var(--pk-bg)' : 'var(--pk-ink)',
+                        }}
+                      >
+                        {stakeMeta[lvl].label} ×{STAKE_TABLE[lvl].reward}
+                      </button>
+                    )
+                  })}
+                </div>
+                <span
+                  className="font-mono text-[11px] uppercase"
+                  style={{ letterSpacing: '.1em', color: 'var(--pk-danger)' }}
+                >
+                  ◆ {t('vote_player_turn', { name: player.name })}
+                </span>
+                {state.defaultPlayerCount >= 2 && (
+                  <button
+                    onClick={handleSkip}
+                    className="font-mono text-[11px] uppercase transition-colors"
+                    style={{ border: '1px solid var(--pk-ink)', padding: '5px 12px', color: 'var(--pk-ink)' }}
+                  >
+                    {t('party_vote_skip')}
+                  </button>
+                )}
+                <button
+                  onClick={handleVote}
+                  disabled={!selected || !stake}
+                  className="pk-btn-primary ms-auto font-mono font-bold text-[12px] uppercase px-7 py-3 disabled:opacity-30 transition-opacity"
+                  style={{ letterSpacing: '.2em', borderRadius: 'var(--pk-radius, 0px)' }}
+                >
+                  {t('federal_submit_determination')}
+                </button>
+              </div>
+              {isMasteryEra && (
+                <div className="font-mono text-[10px] mt-3" style={{ color: 'var(--pk-danger)' }}>
                   ★ {t('mastery_era_note')}
                 </div>
               )}

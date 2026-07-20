@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import type { MediumKind } from '../../../data/eraThemes'
 import { DesktopWindow, type DesktopWindowProps } from './DesktopWindow'
 import { NewsprintMasthead, type NewsprintMastheadProps } from './NewsprintMasthead'
-import { FederalFolder } from './FederalFolder'
+import { FederalFolder, type FederalFolderProps } from './FederalFolder'
 import { GreenbarShell } from './GreenbarShell'
 
 // `caption`'s meaning is chrome-specific per `kind`: in `DesktopWindow` it's the
@@ -33,11 +33,12 @@ export function chromeParts(kind: MediumKind, _o: ChromeOpts): ChromeParts {
 }
 
 export function MediumChrome(
-  { kind, title, caption, menu, desktop, newsprint, children }:
+  { kind, title, caption, menu, desktop, newsprint, federal, children }:
   ChromeOpts & {
     kind: MediumKind
     desktop?: Omit<DesktopWindowProps, 'children'>
     newsprint?: Omit<NewsprintMastheadProps, 'children'>
+    federal?: Omit<FederalFolderProps, 'children'>
     children: ReactNode
   },
 ) {
@@ -52,7 +53,7 @@ export function MediumChrome(
     return <NewsprintMasthead caption={caption} title={title} {...newsprint}>{children}</NewsprintMasthead>
   }
   if (kind === 'federal') {
-    return <FederalFolder title={title} caption={caption}>{children}</FederalFolder>
+    return <FederalFolder title={title} caption={caption} {...federal}>{children}</FederalFolder>
   }
   if (kind === 'greenbar') {
     return <GreenbarShell title={title} caption={caption}>{children}</GreenbarShell>

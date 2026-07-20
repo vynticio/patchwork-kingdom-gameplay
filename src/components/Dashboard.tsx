@@ -196,6 +196,55 @@ function NewsprintMetricTiles({
   )
 }
 
+/**
+ * Federal founder-metric tiles (handoff e2-dash, :1234–1239) — the stamped-form
+ * sibling of `NewsprintMetricTiles`/`DesktopMetricTiles`. Plain divs (NOT
+ * `pk-surface`) so the inline ink border / buff track survive — a `pk-surface`
+ * element here would be forced transparent + get a competing border by
+ * `.pk-m-federal .pk-surface`. Metric colour drives the label + bar fill only
+ * (data legend, Design Decision 6); the Structural Debt tile is the mock's one
+ * documented exception — its border/label/figure render in the medium's danger
+ * ink (`#8f2c22`) instead of the metric's data-legend rose, matching every
+ * other debt-ink treatment on this medium (the rec debt box, the ledger sheet).
+ * No trend-caption row (Design Decision 2 — the mock's "▲ Wagner Act" lines are
+ * omitted, not translated).
+ */
+function FederalMetricTiles({
+  macroMetrics,
+  loc,
+}: {
+  macroMetrics: Record<string, number>
+  loc: ReturnType<typeof useGame>['loc']
+}) {
+  const founders = listMetrics().filter(m => m.founder)
+  return (
+    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      {founders.map(metric => {
+        const value = macroMetrics[metric.id] ?? 0
+        const clamped = Math.max(0, Math.min(100, value))
+        const isDebt = metric.id === 'institutional_debt_index'
+        const inkColor = isDebt ? '#8f2c22' : '#2a241a'
+        return (
+          <div key={metric.id} style={{ border: '1.5px solid', borderColor: isDebt ? '#8f2c22' : '#2a241a', padding: '11px 12px' }}>
+            <div
+              className="font-mono uppercase truncate"
+              style={{ fontSize: 9, letterSpacing: '.1em', color: isDebt ? '#8f2c22' : metric.color }}
+            >
+              {loc(metric.label)}
+            </div>
+            <div style={{ fontFamily: `'Playfair Display', serif`, fontWeight: 800, fontSize: 32, lineHeight: 1.15, color: inkColor }}>
+              {Math.round(value)}
+            </div>
+            <div style={{ height: 4, background: '#b6a983', marginTop: 4 }}>
+              <span style={{ display: 'block', height: '100%', width: `${clamped}%`, background: metric.color }} />
+            </div>
+          </div>
+        )
+      })}
+    </div>
+  )
+}
+
 export function Dashboard() {
   const { state, currentDilemma, dispatch, t, loc, viewingEra, eraDocket, orgEntityGraph } = useGame()
   const { dashboardWidgets } = state
@@ -230,6 +279,7 @@ export function Dashboard() {
   const { kind, isFramelessMedium, rootHeightClass, reelHeightClass } = useMediumChromeInfo(themeEraId)
   const isDesktop = kind === 'desktop'
   const isNewsprint = kind === 'newsprint'
+  const isFederal = kind === 'federal'
 
   // On desktop, the GDP-spending chart widget is pulled out of the generic masonry
   // into its own fieldset (see below) — it must not also render in `otherWidgets`.
@@ -238,6 +288,11 @@ export function Dashboard() {
   // broadsheet's left-column chart panel (handoff e1-dash, :1015–1026). Only present
   // once a catalyst has surfaced it; the panel omits itself when absent.
   const lifeExpWidget = dashboardWidgets.find(w => w.type === 'stat_chart' && w.chartData?.chartId === 'CHART_LIFE_EXP')
+  // On federal the §3 "Coverage Trend" panel pulls the insured-rate chart out of
+  // the masonry (handoff e2-dash, :1249–1262) — only present once the Blue Cross
+  // catalyst (CE_BLUE_CROSS) has surfaced WIDGET_INSURED_RATE; the panel omits
+  // itself when absent rather than fabricating a series (Design Decision 8).
+  const insuredRateWidget = dashboardWidgets.find(w => w.type === 'stat_chart' && w.chartData?.chartId === 'CHART_INSURED_RATE')
   // catalyst_card widgets surface as violet signal cards on the Case Board (opened
   // from the 📌 tab in the bottom bar) — not in this grid.
   const otherWidgets = dashboardWidgets.filter(w => {
@@ -247,6 +302,9 @@ export function Dashboard() {
     // Newsprint pulls the life-exp chart, entity graph, and trajectory into
     // dedicated broadsheet panels; the entity graph is already excluded above.
     if (isNewsprint && lifeExpWidget && w.id === lifeExpWidget.id) return false
+    // Federal pulls the insured-rate chart, entity graph, and trajectory into
+    // dedicated §3/§5/§6 panels; the entity graph is already excluded above.
+    if (isFederal && insuredRateWidget && w.id === insuredRateWidget.id) return false
     return true
   })
 
@@ -276,6 +334,21 @@ export function Dashboard() {
     const out: { value: string; label: string }[] = []
     if (demo.life_expectancy_us) out.push({ value: leadNum(loc(demo.life_expectancy_us)), label: t('newsprint_dash_ind_life_exp') })
     if (demo.infant_mortality_rate) out.push({ value: leadNum(loc(demo.infant_mortality_rate)), label: t('newsprint_dash_ind_infant') })
+    return out
+  })()
+
+  // Federal §2 "Certified National Indicators" (handoff e2-dash, :1241–1247,
+  // Design Decision 7) — same derive-or-omit rule as the newsprint indicators
+  // strip above: only the demographics fields that actually exist on this era
+  // render; the mock's coverage-% and unemployment-peak tiles have no backing
+  // field on `Era['era_dashboard']['demographics']`, so they are never invented.
+  const federalIndicators = (() => {
+    const demo = viewingEra.era_dashboard?.demographics
+    if (!demo) return [] as { value: string; label: string }[]
+    const leadNum = (s: string) => s.match(/[\d.,]+/)?.[0] ?? s
+    const out: { value: string; label: string }[] = []
+    if (demo.life_expectancy_us) out.push({ value: leadNum(loc(demo.life_expectancy_us)), label: t('federal_dash_ind_life_exp') })
+    if (demo.infant_mortality_rate) out.push({ value: leadNum(loc(demo.infant_mortality_rate)), label: t('federal_dash_ind_infant') })
     return out
   })()
 
@@ -335,6 +408,7 @@ export function Dashboard() {
             title={loc(viewingEra.name)}
             desktop={isDesktop ? { title: t('desktop_dash_title'), showMenu: true, desktopIcon: true, clock: '10:40 AM' } : undefined}
             newsprint={isNewsprint ? { variant: 'nameplate', volume: t('newsprint_dash_volume', { era: loc(viewingEra.name) }), report: t('newsprint_dash_report', { year: statusYear }) } : undefined}
+            federal={isFederal ? { variant: 'seal', title: t('federal_dash_tab'), caption: t('federal_dash_form') } : undefined}
           >
           {/* pt-14 matches the frameless-medium reel-bar clearance used by every
               other MediumChrome-wrapped screen (PartyPick/PartyVote/PartyDeduction/
@@ -383,6 +457,34 @@ export function Dashboard() {
                   <div className="mt-0.5" style={{ fontFamily: 'var(--pk-font-display)', fontSize: 15, color: '#000' }}>
                     {casePatchStatusText}
                   </div>
+                </div>
+              </div>
+            ) : isFederal ? (
+              <div className="mb-5" style={{ borderBottom: '2px solid var(--pk-ink)', paddingBottom: 10 }}>
+                <div className="font-mono uppercase" style={{ fontSize: 10, letterSpacing: '.2em', color: 'var(--pk-accent2, var(--pk-accent))' }}>
+                  {t('federal_dash_form')}
+                </div>
+                <div
+                  className="font-bold mt-1"
+                  style={{
+                    fontFamily: 'var(--pk-font-display)',
+                    fontSize: 'clamp(28px, 5vw, 40px)',
+                    lineHeight: 1.05,
+                    color: 'var(--pk-ink)',
+                  }}
+                >
+                  {t('federal_dash_h1')}
+                  {isReviewing && (
+                    <span
+                      className="ms-3 border px-2 py-0.5 text-[11px] tracking-widest align-middle"
+                      style={{ borderColor: 'var(--pk-accent)', color: 'var(--pk-accent)' }}
+                    >
+                      review only
+                    </span>
+                  )}
+                </div>
+                <div className="mt-1 font-mono text-[11px] uppercase" style={{ letterSpacing: '.14em', color: 'var(--pk-ink)', opacity: 0.75 }}>
+                  {t('federal_dash_era_line', { years: viewingEra.years })}
                 </div>
               </div>
             ) : (
@@ -718,6 +820,136 @@ export function Dashboard() {
                     ))}
                   </div>
                 )}
+              </>
+            ) : isFederal ? (
+              <>
+                {/* ── §1 System Metrics — full-width tile grid (handoff e2-dash, :1234–1239) ── */}
+                {metricWidget && (
+                  <div className="mb-5">
+                    <div className="pk-section-head font-mono text-[11px] uppercase mb-2" style={{ letterSpacing: '.2em' }}>
+                      §1 · {t('federal_dash_metrics_label')}
+                    </div>
+                    <FederalMetricTiles macroMetrics={state.macroMetrics} loc={loc} />
+                  </div>
+                )}
+
+                {/* ── §2 Certified National Indicators (handoff e2-dash, :1241–1247,
+                    Design Decision 7) — omits itself when no demographics exist yet ── */}
+                {federalIndicators.length > 0 && (
+                  <div className="mb-5">
+                    <div className="pk-section-head font-mono text-[11px] uppercase mb-2" style={{ letterSpacing: '.2em' }}>
+                      §2 · {t('federal_dash_indicators_label')}
+                    </div>
+                    <div
+                      className="grid grid-cols-2 sm:grid-cols-4 gap-3"
+                    >
+                      {federalIndicators.map(ind => (
+                        <div key={ind.label} style={{ borderInlineStart: '3px solid #2a241a', paddingInlineStart: 10 }}>
+                          <div style={{ fontFamily: `'Playfair Display', serif`, fontWeight: 800, fontSize: 26, color: '#2a241a' }}>
+                            {ind.value}
+                          </div>
+                          <div className="uppercase" style={{ fontSize: 9, color: '#5a5040', lineHeight: 1.35, letterSpacing: '.04em' }}>
+                            {ind.label}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* ── §3 Coverage Trend chart beside §4 Docket + Case Status (handoff
+                    e2-dash, :1249–1270) — single column below `lg`, two-up row at
+                    `lg`+ (Design Decisions 8/9). ─────────────────────────────────── */}
+                {(insuredRateWidget || (!isReviewing && eraDocket.length > 0)) && (
+                  <div className="flex flex-col lg:flex-row gap-[22px] mb-5">
+                    {insuredRateWidget && (
+                      <div className="lg:flex-[1.4]">
+                        <div className="pk-section-head font-mono text-[11px] uppercase mb-2" style={{ letterSpacing: '.2em' }}>
+                          §3 · {t('federal_dash_chart_label')}
+                        </div>
+                        <div style={{ border: '1.5px solid #2a241a', background: 'rgba(255,255,255,.12)', padding: '12px 14px' }}>
+                          <WidgetCard widget={insuredRateWidget} fullWidth />
+                        </div>
+                      </div>
+                    )}
+                    {!isReviewing && eraDocket.length > 0 && (
+                      <div className="lg:w-[300px] lg:flex-none">
+                        <div className="pk-section-head font-mono text-[11px] uppercase mb-2" style={{ letterSpacing: '.2em' }}>
+                          §4 · {t('docket_heading')} — {eraDocket.length}
+                        </div>
+                        <div className="grid gap-2.5">
+                          {eraDocket.map((entry, i) => (
+                            <div key={entry.key} style={{ border: '1.5px solid #2a241a', padding: '9px 11px' }}>
+                              <div className="flex items-center justify-between gap-2">
+                                <span className="font-mono uppercase" style={{ fontSize: 9, letterSpacing: '.16em', color: entry.status === 'next' ? '#8f2c22' : '#5a5040' }}>
+                                  {t('docket_file_no', { n: i + 1, year: entry.year })}
+                                </span>
+                                {entry.status === 'next' && (
+                                  <span className="font-mono" style={{ fontSize: 8, background: '#8f2c22', color: '#e0d6bc', padding: '2px 6px' }}>
+                                    {t('docket_next_up')}
+                                  </span>
+                                )}
+                                {entry.status === 'sealed' && (
+                                  <span className="font-mono" style={{ fontSize: 8, color: '#5a5040' }}>
+                                    {t('docket_sealed')}
+                                  </span>
+                                )}
+                                {entry.status === 'on_record' && (
+                                  <span className="font-mono" style={{ fontSize: 8, background: '#2e5d3a', color: '#e0d6bc', padding: '2px 6px' }}>
+                                    {t('docket_on_record')}
+                                  </span>
+                                )}
+                              </div>
+                              <div style={{ fontFamily: `'Playfair Display', serif`, fontWeight: 700, fontSize: 15, marginTop: 5, color: '#2a241a' }}>
+                                {loc(entry.topic)}
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+
+                        {/* CASE STATUS — green stamped box (Design Decision 9). */}
+                        <div
+                          className="mt-3.5"
+                          style={{ border: '2px solid #2e5d3a', color: '#2e5d3a', padding: 9, textAlign: 'center', transform: 'rotate(-1.5deg)' }}
+                        >
+                          <div className="font-mono uppercase" style={{ fontSize: 10, letterSpacing: '.16em' }}>
+                            {t('dash_case_status')}
+                          </div>
+                          <div style={{ fontFamily: `'Playfair Display', serif`, fontSize: 15, marginTop: 2 }}>
+                            {casePatchStatusText}
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {/* ── §5 Institutional Ties (entity graph) beside §6 Structural
+                    Metrics (era trajectory) — full-width row below §3/§4 (handoff
+                    e2-dash, :1271–1319, Design Decision 10). Each in a bordered
+                    stamped-form panel under a red `§N ·` section label. Both
+                    widgets read the era's --pk-* vars; their legends/colours are
+                    data legends (untouched). ────────────────────────────────── */}
+                <div className="flex flex-col lg:flex-row gap-5">
+                  {entityWidget && (
+                    <div className="lg:flex-1">
+                      <div className="pk-section-head font-mono text-[11px] uppercase mb-2" style={{ letterSpacing: '.2em' }}>
+                        §5 · {t('federal_dash_entity')}
+                      </div>
+                      <div style={{ border: '2px solid #2a241a', background: 'rgba(255,255,255,.14)', padding: '12px 14px' }}>
+                        <WidgetCard widget={entityWidget} fullWidth />
+                      </div>
+                    </div>
+                  )}
+                  <div className="lg:flex-[1.15]">
+                    <div className="pk-section-head font-mono text-[11px] uppercase mb-2" style={{ letterSpacing: '.2em' }}>
+                      §6 · {t('federal_dash_trajectory')}
+                    </div>
+                    <div style={{ border: '2px solid #2a241a', background: 'rgba(255,255,255,.14)', padding: '12px 14px' }}>
+                      <MetricTrajectoryWidget />
+                    </div>
+                  </div>
+                </div>
               </>
             ) : (
               <>

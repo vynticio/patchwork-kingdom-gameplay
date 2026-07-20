@@ -30,6 +30,7 @@ export function PartyPick() {
   const { kind, isFramelessMedium, rootHeightClass, reelHeightClass } = useStandaloneScreenHeight(currentEra.id)
   const isDesktop = kind === 'desktop'
   const isNewsprint = kind === 'newsprint'
+  const isFederal = kind === 'federal'
 
   // File number for the newsprint "File №N" masthead line: 1-based position of
   // the current dilemma within the era docket (docket key === dilemma id). Falls
@@ -46,6 +47,16 @@ export function PartyPick() {
           year: currentDilemma.year,
           topic: loc(currentDilemma.topic),
         })
+
+  // Federal FORM PWK-4 header's "ASSIGNING:" line bolds just the player's name
+  // inside a translated sentence (word order differs EN/HE) — found via the
+  // already-resolved string rather than an assumed position, so one i18n key
+  // serves both languages without a second "label only" key. lastIndexOf (not
+  // indexOf): both en/he templates place {name} at the end of the string, and
+  // a name that happens to be a substring of the label text ("SIGN" inside
+  // "ASSIGNING:") would otherwise match the label instead of the real name.
+  const federalAssigningLine = t('federal_party_assigning', { name: currentVoter.name })
+  const federalAssigningNameStart = federalAssigningLine.lastIndexOf(currentVoter.name)
 
   // ── Pass-device scrim — film-dark interstitial between hot-seat players ──
   if (state.showPassScreen) {
@@ -161,6 +172,7 @@ export function PartyPick() {
             headline: t('newsprint_party_headline'),
             fileLine: newsprintFileLine,
           } : undefined}
+          federal={isFederal ? { variant: 'plain' } : undefined}
         >
         <div className={`relative max-w-4xl mx-auto px-4 ${isFramelessMedium ? 'pt-14' : 'pt-0'} pb-28 sm:px-6`}>
           {isDesktop ? (
@@ -233,6 +245,51 @@ export function PartyPick() {
                 </div>
               </div>
             </div>
+          ) : isFederal ? (
+            /* Federal: no seal/tab chrome on this screen (Design Decision 1) —
+               the in-body "FORM PWK-4" header box carries all identifying copy.
+               Hero image is dropped, same posture as newsprint above. */
+            <>
+              <div
+                className="flex flex-wrap items-center justify-between gap-4 mb-5"
+                style={{ border: '2px solid var(--pk-ink)', padding: '14px 18px' }}
+              >
+                <div>
+                  <div
+                    className="font-mono uppercase"
+                    style={{ fontSize: 10, letterSpacing: '.2em' }}
+                  >
+                    {t('federal_party_form')}
+                  </div>
+                  <div style={{ fontFamily: 'var(--pk-font-display)', fontWeight: 900, fontSize: 24, color: 'var(--pk-ink)' }}>
+                    {t('federal_party_headline')}
+                  </div>
+                </div>
+                <div
+                  className="font-mono text-end"
+                  style={{ fontSize: 10, letterSpacing: '.14em', color: '#5a5040' }}
+                >
+                  <div>{t('federal_party_file_line', { n: fileIdx + 1, year: currentDilemma.year })}</div>
+                  <div>
+                    {federalAssigningNameStart === -1 ? (
+                      federalAssigningLine
+                    ) : (
+                      <>
+                        {federalAssigningLine.slice(0, federalAssigningNameStart)}
+                        <b style={{ color: 'var(--pk-ink)' }}>{currentVoter.name}</b>
+                        {federalAssigningLine.slice(federalAssigningNameStart + currentVoter.name.length)}
+                      </>
+                    )}
+                  </div>
+                </div>
+              </div>
+              <p
+                className="text-[13px] leading-relaxed max-w-3xl"
+                style={{ lineHeight: 1.7, color: 'var(--pk-ink)', margin: '0 0 22px' }}
+              >
+                {t('party_pick_intro', { dilemma: loc(currentDilemma.topic), year: currentDilemma.year })}
+              </p>
+            </>
           ) : (
             <>
               {/* Dilemma scene band */}
@@ -345,9 +402,19 @@ export function PartyPick() {
                 // Express it via outline (uncontested) + a child red-tint overlay
                 // below; the ink card border comes from CSS. Design Decision 11:
                 // selected = accent-red, party colour stays on the icon/sub-label.
+                //
+                // Federal is the same escape hatch (pk-surface's background/border
+                // are !important-owned by mediums.css:302 too) but its own branch,
+                // not shared with newsprint: unselected cards set no inline style at
+                // all (bare pk-surface CSS already supplies the buff/ink look "for
+                // free"); selected uses a green outline instead of newsprint's red.
                 const cardStyle: CSSProperties = isNewsprint
                   ? isSelected
                     ? { outline: '2.5px solid #a3202c', outlineOffset: '-2px' }
+                    : {}
+                  : isFederal
+                  ? isSelected
+                    ? { outline: '2.5px solid var(--pk-accent)', outlineOffset: '-2px' }
                     : {}
                   : isSelected
                   ? {
@@ -378,7 +445,16 @@ export function PartyPick() {
                         style={{ background: 'rgba(163,32,44,.05)' }}
                       />
                     )}
-                    {isSelected && (
+                    {/* Federal 8% green tint (mock e2-party :1333) — same child-overlay
+                        escape hatch as newsprint above, own branch/colour. */}
+                    {isFederal && isSelected && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-0 pointer-events-none"
+                        style={{ background: 'rgba(46,93,58,.08)' }}
+                      />
+                    )}
+                    {isSelected && !isFederal && (
                       <span
                         className="absolute top-3 end-3.5 font-mono text-[9px] uppercase px-2 py-0.5"
                         style={{
@@ -390,7 +466,41 @@ export function PartyPick() {
                         {t('party_pick_selected')}
                       </span>
                     )}
+                    {/* Federal "FILED ✓" chip (mock e2-party :1333) — outlined, not
+                        filled, and rotated, unlike the shared filled chip above. */}
+                    {isFederal && isSelected && (
+                      <span
+                        className="absolute top-3 end-3.5 font-mono text-[9px] uppercase px-2 py-0.5"
+                        style={{
+                          letterSpacing: '.12em',
+                          color: 'var(--pk-accent)',
+                          border: '2px solid var(--pk-accent)',
+                          transform: 'rotate(-4deg)',
+                        }}
+                      >
+                        {t('federal_party_filed')}
+                      </span>
+                    )}
                     <div className="flex items-center gap-3">
+                      {/* Federal checkbox affordance (mock e2-party :1331-1334) —
+                          decorative; the real selection state lives in `selected`. */}
+                      {isFederal && (
+                        <span
+                          aria-hidden="true"
+                          className="flex-shrink-0 flex items-center justify-center font-bold"
+                          style={{
+                            width: 20,
+                            height: 20,
+                            border: `2px solid ${isSelected ? 'var(--pk-accent)' : 'var(--pk-ink)'}`,
+                            background: isSelected ? 'var(--pk-accent)' : 'transparent',
+                            color: 'var(--pk-bg)',
+                            fontSize: 13,
+                            lineHeight: '16px',
+                          }}
+                        >
+                          {isSelected ? '✓' : ''}
+                        </span>
+                      )}
                       {p.svg ? (
                         <img
                           src={p.svg}
@@ -429,8 +539,8 @@ export function PartyPick() {
                       {t('party_pick_on_dilemma')}{' '}
                       <span
                         style={{
-                          color: isNewsprint ? 'var(--pk-ink)' : isSelected ? 'var(--pk-ink)' : inkMix(80),
-                          fontWeight: isNewsprint ? 700 : undefined,
+                          color: isNewsprint ? 'var(--pk-ink)' : isFederal ? '#8f2c22' : isSelected ? 'var(--pk-ink)' : inkMix(80),
+                          fontWeight: isNewsprint || isFederal ? 700 : undefined,
                         }}
                       >
                         {loc(p.interestHint)}
@@ -482,7 +592,9 @@ export function PartyPick() {
               style={{ borderTop: `1px solid ${inkMix(16)}` }}
             >
               <span className="text-[11px]" style={{ color: inkMix(55) }}>
-                {isNewsprint
+                {isFederal
+                  ? t('federal_party_footer', { year: currentDilemma.year })
+                  : isNewsprint
                   ? t('newsprint_party_footer', { year: currentDilemma.year })
                   : t('party_pick_footer_note', { year: currentDilemma.year })}
               </span>
@@ -490,10 +602,11 @@ export function PartyPick() {
                 onClick={() => selected && dispatch({ type: 'SELECT_PARTY_FOR_DILEMMA', playerId: currentVoter.id, partyId: selected })}
                 disabled={!selected}
                 className="pk-btn-primary ms-auto font-mono font-bold text-[13px] uppercase px-8 py-3.5 disabled:opacity-30 transition-opacity"
-                // On newsprint the red-plate background/colour come from the
-                // .pk-m-newsprint .pk-btn-primary rule in mediums.css — setting
-                // them inline here would be dead code against its !important.
-                style={isNewsprint
+                // On newsprint/federal the plate background/colour come from the
+                // .pk-m-newsprint/.pk-m-federal .pk-btn-primary rules in mediums.css
+                // — setting them inline here would be dead code against their
+                // !important (federal's rule added in Task 6, mediums.css).
+                style={isNewsprint || isFederal
                   ? { letterSpacing: '.22em', borderRadius: 'var(--pk-radius, 0px)' }
                   : {
                       background: 'var(--pk-accent)',

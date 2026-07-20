@@ -34,6 +34,7 @@ function RevealScreen() {
   const { kind, isFramelessMedium, rootHeightClass, reelHeightClass } = useStandaloneScreenHeight(currentEra.id)
   const isDesktop = kind === 'desktop'
   const isNewsprint = kind === 'newsprint'
+  const isFederal = kind === 'federal'
   const debtTotal = Object.values(debt.metrics_modifiers).reduce((sum: number, v) => sum + (Number(v) || 0), 0)
   const signedDebtTotal = `${debtTotal > 0 ? '+' : debtTotal < 0 ? '−' : ''}${Math.abs(debtTotal)}`
 
@@ -118,6 +119,49 @@ function RevealScreen() {
                   <span
                     className="font-mono text-end"
                     style={{ fontSize: 11, color: isWinner ? '#a3202c' : '#5c5344', fontWeight: isWinner ? 700 : 400 }}
+                  >
+                    {loc(optionTitle)}
+                  </span>
+                )}
+              </div>
+            )
+          })}
+        </div>
+      </section>
+    ) : isFederal ? (
+      // Federal (handoff e2-rec :1379-1385): stacked dashed rows, no
+      // rationale — same posture as the newsprint arm above, restyled in
+      // federal tones. Reuses the same isWinner computation verbatim.
+      <section className="mb-6">
+        <div className="pk-section-head font-mono text-[10px] uppercase mb-2">
+          {t('federal_rec_positions_filed')}
+        </div>
+        <div className="flex flex-col">
+          {parties.map(party => {
+            const pos = currentDilemma.party_positions?.[party.id]
+            if (!pos) return null
+            const isWinner = pos.advocated_option_id === truth.historical_choice_id
+            const optionTitle = currentDilemma.options[pos.advocated_option_id]?.title
+            return (
+              <div
+                key={party.id}
+                className="flex items-center justify-between gap-3"
+                style={{
+                  borderBottom: '1px dashed #a89a76',
+                  padding: '7px 0',
+                  background: isWinner ? 'rgba(143,44,34,.08)' : 'transparent',
+                }}
+              >
+                <span
+                  className="font-mono"
+                  style={{ fontSize: 12, fontWeight: isWinner ? 700 : 400, color: 'var(--pk-ink)' }}
+                >
+                  {party.icon} {loc(party.name)}{isWinner ? ' ✓' : ''}
+                </span>
+                {optionTitle && (
+                  <span
+                    className="font-mono text-end"
+                    style={{ fontSize: 11, color: isWinner ? '#8f2c22' : '#5a5040', fontWeight: isWinner ? 700 : 400 }}
                   >
                     {loc(optionTitle)}
                   </span>
@@ -330,6 +374,58 @@ function RevealScreen() {
             ))}
           </div>
         </>
+      ) : isFederal ? (
+        // Federal (handoff e2-rec :1386-1391): ink-bordered rows, reusing the
+        // shared judgedPlayers computation verbatim (no rescoring) — same
+        // structural posture as the newsprint arm above, restyled in federal
+        // tones (heavier border, accent green/red).
+        <>
+          <div className="pk-section-head font-mono text-[10px] uppercase mb-2">
+            {t('reveal_player_results')}
+          </div>
+          <div className="flex flex-col" style={{ gap: 7 }}>
+            {judgedPlayers.map(({ player, skipped, correct, stake, voteDelta, ded, correctOption }) => (
+              <div key={player.id} style={{ border: '1.5px solid #2a241a', padding: '9px 11px' }}>
+                <div className="flex items-center" style={{ gap: 8 }}>
+                  <span
+                    className="rounded-full flex-shrink-0"
+                    style={{ width: 7, height: 7, backgroundColor: player.color }}
+                  />
+                  <span className="font-mono flex-1" style={{ fontSize: 12, color: 'var(--pk-ink)' }}>
+                    {player.name}
+                  </span>
+                  {!skipped && (
+                    <span
+                      className="font-mono uppercase"
+                      style={{ fontSize: 9, border: '1px solid #2a241a', padding: '1px 5px', letterSpacing: '.06em' }}
+                    >
+                      {STAKE_BADGE[stake]}
+                    </span>
+                  )}
+                  {skipped ? (
+                    <span className="font-mono uppercase" style={{ fontSize: 10.5, color: '#5a5040' }}>
+                      {t('skipped')}
+                    </span>
+                  ) : correct ? (
+                    <span className="font-mono font-bold" style={{ fontSize: 10.5, color: '#2e5d3a' }}>
+                      ✓ +{voteDelta}
+                    </span>
+                  ) : (
+                    <span className="font-mono font-bold" style={{ fontSize: 10.5, color: '#8f2c22' }}>
+                      ✗ {voteDelta}
+                    </span>
+                  )}
+                </div>
+                {ded && !ded.correct && correctOption && (
+                  <div className="font-mono mt-1.5 ps-4 leading-relaxed" style={{ fontSize: 11, color: '#5a5040' }}>
+                    <span style={{ color: '#2e5d3a' }}>{t('reveal_correct_was')}</span>{' '}
+                    {loc(correctOption.text)}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </>
       ) : (
         <>
           <div className="pk-section-head font-mono text-[10px] sm:text-[11px] uppercase mb-3" style={sectionLabelStyle}>
@@ -429,6 +525,18 @@ function RevealScreen() {
       style={{ background: '#221c12', color: '#e4ddca', letterSpacing: '.2em', border: 'none' }}
     >
       {isLastDilemma ? t('end_era') : t('newsprint_rec_file_story')}
+    </button>
+  ) : isFederal ? (
+    // Ink plate (handoff e2-rec :1392) — NOT the green pk-btn-primary plate,
+    // so it renders WITHOUT that class (same escape-hatch posture as the
+    // newsprint ink plate above). Label already carries its own arrow glyph
+    // (flipped for RTL in i18n).
+    <button
+      onClick={actions.advanceFromReveal}
+      className="w-full font-mono font-bold text-[12px] uppercase py-4 transition-opacity hover:opacity-90"
+      style={{ background: '#2a241a', color: '#e2d8bd', letterSpacing: '.2em', border: 'none' }}
+    >
+      {isLastDilemma ? t('end_era') : t('federal_rec_stamp_and_file')}
     </button>
   ) : (
     <button
@@ -530,6 +638,7 @@ function RevealScreen() {
             headline: t('newsprint_rec_headline'),
             fileLine: t('newsprint_rec_subline', { topic: loc(currentDilemma.topic), year: currentDilemma.year }),
           } : undefined}
+          federal={isFederal ? { variant: 'plain' } : undefined}
         >
         <div className={`relative max-w-4xl mx-auto px-4 ${isFramelessMedium ? 'pt-14' : 'pt-0'} pb-16 sm:px-6`}>
         {isDesktop ? (
@@ -699,6 +808,141 @@ function RevealScreen() {
             {replayBlock}
           </div>
         </>
+        ) : isFederal ? (
+        <div className="relative">
+          {/* Rotated ruling stamp (handoff e2-rec :1370) — decorative; the
+              same information (the enacted option's title) is already
+              legible in the headline below, so this is aria-hidden. DERIVED
+              from data (Design Decision 2) — never a hardcoded "EXEMPTED"-
+              style string; uppercased via CSS `textTransform` only, so the
+              underlying text stays the real, localized option title. */}
+          <div
+            aria-hidden="true"
+            className="absolute top-0 end-0 z-10 text-end"
+            style={{
+              fontFamily: 'var(--pk-font-display)',
+              fontWeight: 800,
+              fontSize: 'clamp(11px, 1.6vw, 16px)',
+              lineHeight: 1.25,
+              letterSpacing: '.06em',
+              color: '#8f2c22',
+              border: '4px double #8f2c22',
+              padding: '6px 16px',
+              transform: 'rotate(-12deg)',
+              // Physical, not logical (CSS has no logical transform-origin
+              // shorthand) — flip explicitly to match the `end-0` placement,
+              // which itself flips sides in RTL.
+              transformOrigin: dir === 'rtl' ? 'top left' : 'top right',
+              opacity: .9,
+              textTransform: 'uppercase',
+              maxWidth: 220,
+            }}
+          >
+            {loc(winningOption.title)}
+          </div>
+
+          {/* Bottom-ruled header band (handoff :1371) — caption carries the
+              patch id (Design Decision 2: `debt.patch_id`, never invented),
+              headline is the real enacted option title. */}
+          <div
+            className="pe-28 sm:pe-44 pb-3 mb-5"
+            style={{ borderBottom: '2px solid var(--pk-ink)' }}
+          >
+            <div className="font-mono uppercase" style={{ fontSize: 10, letterSpacing: '.2em' }}>
+              {t('federal_rec_ruling_line', { patchId: debt.patch_id })}
+            </div>
+            <h2
+              className="font-bold m-0"
+              style={{
+                fontFamily: 'var(--pk-font-display)',
+                fontWeight: 900,
+                fontSize: 'clamp(28px, 5vw, 40px)',
+                lineHeight: 1,
+                marginTop: 6,
+                color: 'var(--pk-ink)',
+              }}
+            >
+              {loc(winningOption.title)}
+            </h2>
+          </div>
+
+          {/* Two-column record (handoff :1372). */}
+          <div className="flex flex-col lg:flex-row">
+            {/* LEFT — finding prose, bordered photo, debt box */}
+            <div
+              className="lg:flex-[1.5] min-w-0 lg:pe-5"
+              style={{ borderInlineEnd: '1.5px solid #a89a76' }}
+            >
+              <p className="m-0" style={{ fontSize: 13.5, lineHeight: 1.85, color: 'var(--pk-ink)' }}>
+                <GlossaryText text={loc(truth.narrative_reveal)} />
+              </p>
+
+              {/* 170px bordered photo (handoff :1375) — no caption per mock. */}
+              <div
+                className="relative overflow-hidden"
+                style={{ height: 170, margin: '14px 0', border: '2px solid var(--pk-ink)' }}
+              >
+                <img
+                  src={getDilemmaImagePath(currentDilemma.id)}
+                  alt=""
+                  className="absolute inset-0 w-full h-full object-cover"
+                  onError={hideImageContainerOnError}
+                />
+              </div>
+
+              {/* Debt box (handoff :1376) — metric rows reuse the same
+                  getMetricConfig map as the desktop/newsprint branches; the
+                  dot colours are a data legend (kept). Value colour is the
+                  box's own alarm red throughout, matching the mock. */}
+              <div style={{ border: '2px solid #8f2c22', background: 'rgba(143,44,34,.06)', padding: '14px 16px' }}>
+                <div
+                  className="uppercase"
+                  style={{ fontSize: 10, letterSpacing: '.16em', color: '#8f2c22', marginBottom: 8 }}
+                >
+                  ⚠ {t('federal_rec_debt', { total: signedDebtTotal })}
+                </div>
+                <div className="flex flex-col" style={{ gap: 6 }}>
+                  {Object.entries(debt.metrics_modifiers).map(([k, v]) => {
+                    const cfg = getMetricConfig(k)
+                    const label = cfg ? loc(cfg.label) : k.replace(/_/g, ' ')
+                    const val = v as number
+                    return (
+                      <div key={k} className="flex items-center justify-between font-mono" style={{ fontSize: 12.5 }}>
+                        <span className="flex items-center gap-2">
+                          <span
+                            className="w-2 h-2 rounded-full flex-shrink-0"
+                            style={{ backgroundColor: cfg?.color ?? '#f43f5e' }}
+                          />
+                          {label}
+                        </span>
+                        <span className="font-bold" style={{ color: '#8f2c22' }}>
+                          {val > 0 ? '▲ +' : '▼ '}{val}
+                        </span>
+                      </div>
+                    )
+                  })}
+                </div>
+              </div>
+            </div>
+
+            {/* RIGHT — party positions, player judgments, advance. Structure
+                only (Task 9); internals still fall through to the shared
+                default styling until Task 10 adds a federal arm to each. */}
+            <div className="lg:w-[330px] lg:flex-none min-w-0 mt-6 lg:mt-0 lg:ps-5">
+              {partyPositionsSection}
+              {playerJudgmentsSection}
+              {advanceButton}
+            </div>
+          </div>
+
+          {/* World comparison + replay — full-width below the record (Design
+              Decision 5: kept, not deleted; same posture as the newsprint
+              branch above). */}
+          <div className="mt-8">
+            {worldComparisonBlock}
+            {replayBlock}
+          </div>
+        </div>
         ) : (
         <>
           {/* ── Hero: era-graded photo, seal, reveal headline ──────────── */}
