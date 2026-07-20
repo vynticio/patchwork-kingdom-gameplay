@@ -552,12 +552,17 @@ export function ScoreBoard() {
                                     style={{
                                       // Dark-surface eras (currently Gilded only) use their own
                                       // gold/red polarity — positive=gold (dp.label), matching
-                                      // DilemmaModal's frameless-medium convention. Every other
-                                      // (light-surface / desktop) medium keeps the original
+                                      // DilemmaModal's frameless-medium convention. ACA (modern)
+                                      // is light-surface but still frameless and reveal-screen
+                                      // uses var(--pk-accent) (blue) for positive there, so mirror
+                                      // that instead of falling through to red-for-positive. Every
+                                      // other (framed / desktop) medium keeps the original
                                       // red-for-positive/muted-for-negative rule unchanged.
                                       color: isDarkHex(theme.surface)
                                         ? (val > 0 ? dp.label : STAMP_RED)
-                                        : (val > 0 ? STAMP_RED : dp.muted),
+                                        : kind === 'modern'
+                                          ? (val > 0 ? 'var(--pk-accent)' : STAMP_RED)
+                                          : (val > 0 ? STAMP_RED : dp.muted),
                                     }}
                                   >
                                     {val > 0 ? `+${val}` : val}
