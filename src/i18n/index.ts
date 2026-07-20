@@ -571,6 +571,10 @@ const translations = {
     greenbar_stake_label: 'STAKE:',
     greenbar_execute: 'Execute ▸',
 
+    // Greenbar medium (Great Society) party deduction chrome (derived — no handoff badge)
+    greenbar_deduction_title: 'Reasoning On Record',
+    greenbar_deduction_run_line: 'JOB 0965 /// REASONING SUBROUTINE /// OPERATOR INPUT REQUIRED',
+
     // Greenbar medium (Great Society) reveal / execution log chrome
     greenbar_rec_title: 'RESULT: {option}',
     greenbar_rec_run_line: 'JOB 0965 /// EXECUTION LOG /// RESULT COMMITTED TO HISTORY',
@@ -1161,6 +1165,10 @@ const translations = {
     greenbar_dil_determination_label: 'בחרו אפשרות',
     greenbar_stake_label: 'הימור:',
     greenbar_execute: '◂ ביצוע',
+
+    // Greenbar medium (Great Society) party deduction chrome (derived — no handoff badge)
+    greenbar_deduction_title: 'הנמקה לפרוטוקול',
+    greenbar_deduction_run_line: 'JOB 0965 /// שגרת הנמקה /// נדרש קלט מפעיל',
 
     // Greenbar medium (Great Society) reveal / execution log chrome
     greenbar_rec_title: 'תוצאה: {option}',

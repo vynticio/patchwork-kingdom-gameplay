@@ -36,6 +36,7 @@ export function PartyDeduction() {
   const isDesktop = kind === 'desktop'
   const isNewsprint = kind === 'newsprint'
   const isFederal = kind === 'federal'
+  const isGreenbar = kind === 'greenbar'
 
   // File number for the newsprint "File №N" masthead line (derived treatment —
   // no handoff badge; mirrors PartyVote's dil file line). Falls back to a no-№
@@ -75,6 +76,11 @@ export function PartyDeduction() {
             fileLine: newsprintFileLine,
           } : undefined}
           federal={isFederal ? { variant: 'plain' } : undefined}
+          greenbar={isGreenbar ? {
+            variant: 'report',
+            title: t('greenbar_deduction_title'),
+            runLine: t('greenbar_deduction_run_line'),
+          } : undefined}
         >
         <div className={`relative max-w-3xl mx-auto px-4 ${isFramelessMedium ? 'pt-14' : 'pt-0'} pb-28 sm:px-6`}>
           {isDesktop ? (
@@ -152,7 +158,12 @@ export function PartyDeduction() {
                   section masthead + file line, so skip the hero band there.
                   Federal (derived, no handoff badge — Task 13) swaps the
                   illustrated DilemmaHero for a plain "FORM PWK-3" header box,
-                  mirroring the PartyPick/PartyVote federal header shape. */}
+                  mirroring the PartyPick/PartyVote federal header shape.
+                  Greenbar (derived, no handoff badge — Task 13) skips an
+                  in-body header box entirely — the chrome's boxed title
+                  already carries the report label — and renders the
+                  challenge question directly as the report's VT323
+                  headline, same posture as PartyVote's Task 7 branch. */}
               {!isNewsprint && (
                 isFederal ? (
                   <div
@@ -177,6 +188,18 @@ export function PartyDeduction() {
                     >
                       {loc(challenge.question)}
                     </div>
+                  </div>
+                ) : isGreenbar ? (
+                  <div
+                    className="mb-5"
+                    style={{
+                      fontFamily: 'var(--pk-font-display)',
+                      fontSize: 'clamp(26px, 5vw, 38px)',
+                      lineHeight: 1.05,
+                      color: 'var(--pk-ink)',
+                    }}
+                  >
+                    {loc(challenge.question)}
                   </div>
                 ) : (
                   <DilemmaHero
@@ -260,6 +283,10 @@ export function PartyDeduction() {
                           ? isSelected
                             ? { outline: '2.5px solid var(--pk-accent)', outlineOffset: '-2px' }
                             : {}
+                          : isGreenbar
+                          ? isSelected
+                            ? { outline: '2.5px solid #2f7d32', outlineOffset: '-2px' }
+                            : {}
                           : isSelected
                           ? {
                               border: '1px solid var(--pk-accent)',
@@ -302,11 +329,12 @@ export function PartyDeduction() {
                 }
                 disabled={!selected}
                 className="pk-btn-primary w-full font-mono font-bold text-[13px] uppercase py-3.5 disabled:opacity-30 transition-opacity"
-                // On newsprint/federal the red-/green-plate background/colour
-                // come from the .pk-m-newsprint/.pk-m-federal .pk-btn-primary
+                // On newsprint/federal/greenbar the red-/green-plate
+                // background/colour come from the
+                // .pk-m-newsprint/.pk-m-federal/.pk-m-greenbar .pk-btn-primary
                 // rules in mediums.css — setting them inline here would be
                 // dead code against their !important.
-                style={isNewsprint || isFederal
+                style={isNewsprint || isFederal || isGreenbar
                   ? { letterSpacing: '.22em', borderRadius: 'var(--pk-radius, 0px)' }
                   : {
                       background: 'var(--pk-accent)',
