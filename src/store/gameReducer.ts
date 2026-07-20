@@ -1,4 +1,4 @@
-import type { GameState, GamePhase, PlayerVote, DashboardWidget, Dilemma, PartyId, StakeLevel, Checkpoint } from '../types';
+import type { GameState, GamePhase, PlayerVote, DashboardWidget, Dilemma, PartyId, StakeLevel, Checkpoint, HistoricalChart } from '../types';
 import { gameData } from '../data/gameData';
 import { institutionalEntities } from '../data/orgs';
 import { playerColors } from '../data/playerConfig';
@@ -26,6 +26,23 @@ function buildPrimingWidget(
     size: 'small',
     walkthrough: pw.walkthrough,
     statFigureData: { value: pw.value, unit: pw.unit },
+  };
+}
+
+/** Build the stat_chart widget for one `historical_charts` entry. Shared by era-start
+ *  creation (ungated charts) and catalyst-triggered creation (a chart whose reveal is
+ *  gated behind a `graph_progression_update` — see ADVANCE_FROM_ERA_INTRO / DISMISS_CATALYST). */
+function buildChartWidget(chartId: string, chart: HistoricalChart, eraId: string, eraIndex: number): DashboardWidget {
+  return {
+    id: `widget_chart_${chartId}`,
+    type: 'stat_chart',
+    title: chart.chart_title,
+    description: chart.axis_y_label,
+    sourceId: chartId,
+    sourceType: 'chart',
+    unlockedAtEraIndex: eraIndex,
+    size: 'large',
+    chartData: { chartId, eraId },
   };
 }
 
@@ -107,11 +124,7 @@ function reconstructWorldUpToEra(state: GameState, targetEraIndex: number) {
     if (!era) continue;
 
     for (const [chartId, chart] of Object.entries(era.era_dashboard.historical_charts)) {
-      addWidget({
-        id: `widget_chart_${chartId}`, type: 'stat_chart', title: chart.chart_title,
-        description: chart.axis_y_label, sourceId: chartId, sourceType: 'chart',
-        unlockedAtEraIndex: eraIndex, size: 'large', chartData: { chartId, eraId },
-      });
+      addWidget(buildChartWidget(chartId, chart, eraId, eraIndex));
     }
     for (const ent of Object.values(institutionalEntities)) {
       const presence = ent.presence[eraId];
@@ -219,18 +232,19 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       const era = gameData.timeline.eras[eraId];
       const firstEvent = state.currentEraEvents[0];
 
+      // A chart that some catalyst in this era reveals via graph_progression_update is
+      // gated: its widget is created in DISMISS_CATALYST when that catalyst actually
+      // fires, not here. Charts with no such catalyst have nothing to gate on and stay
+      // immediately visible, same as before.
+      const gatedChartIds = new Set(
+        Object.values(era.catalyst_events)
+          .map(c => c.graph_progression_update?.target_chart_id)
+          .filter((id): id is string => id != null)
+      );
+
       const chartWidgets: DashboardWidget[] = Object.entries(era.era_dashboard.historical_charts)
-        .map(([chartId, chart]) => ({
-          id: `widget_chart_${chartId}`,
-          type: 'stat_chart' as const,
-          title: chart.chart_title,
-          description: chart.axis_y_label,
-          sourceId: chartId,
-          sourceType: 'chart' as const,
-          unlockedAtEraIndex: state.currentEraIndex,
-          size: 'large' as const,
-          chartData: { chartId, eraId },
-        }))
+        .filter(([chartId]) => !gatedChartIds.has(chartId))
+        .map(([chartId, chart]) => buildChartWidget(chartId, chart, eraId, state.currentEraIndex))
         .filter(w => !state.dashboardWidgets.some(existing => existing.id === w.id))
 
       const orgWidgets: DashboardWidget[] = Object.values(institutionalEntities)
@@ -291,6 +305,18 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         }
         if (!newDashboardWidgets.some(w => w.id === catalystWidget.id)) {
           newDashboardWidgets = [...newDashboardWidgets, catalystWidget]
+        }
+
+        // Reveal the chart widget this catalyst gates (see ADVANCE_FROM_ERA_INTRO, which
+        // deliberately omitted it at era start). Guarded so a second catalyst targeting the
+        // same chart later in the era just appends data, never recreates the widget.
+        const targetChartId = catalyst.graph_progression_update?.target_chart_id;
+        if (targetChartId) {
+          const chartWidgetId = `widget_chart_${targetChartId}`;
+          const chart = era.era_dashboard.historical_charts[targetChartId];
+          if (chart && !newDashboardWidgets.some(w => w.id === chartWidgetId)) {
+            newDashboardWidgets = [...newDashboardWidgets, buildChartWidget(targetChartId, chart, eraId, state.currentEraIndex)];
+          }
         }
       }
 

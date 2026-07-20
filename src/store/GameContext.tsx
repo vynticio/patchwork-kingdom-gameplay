@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useReducer } from 'react';
-import type { GameState, LS, EntityNode, EntityEdge, InstitutionalEntity, PartyId } from '../types';
+import type { GameState, LS, EntityNode, EntityEdge, InstitutionalEntity, PartyId, DashboardWidget } from '../types';
 import type { Era, Dilemma, Player, CatalystEvent, GlossaryTerm } from '../types';
 import { gameData } from '../data/gameData';
 import { gameReducer, initialState } from './gameReducer';
@@ -23,6 +23,7 @@ import {
   selectOrgEntityGraph,
   selectAllPartyDossiers,
   selectOrgsForCurrentEra,
+  selectRelevantDashboardWidgets,
   selectCatalystChainNodes,
   selectPatchNameById,
   selectMetricTrajectory,
@@ -64,6 +65,9 @@ interface GameContextValue {
   orgEntityGraph: { nodes: EntityNode[]; edges: EntityEdge[] };
   partyDossiers: Record<PartyId, PartyDossierEntry[]>;
   orgsForEra: InstitutionalEntity[];
+  /** `state.dashboardWidgets` filtered to what's still relevant to `viewingEra` — use this
+   *  (not `state.dashboardWidgets`) when rendering the Dashboard masonry grid. */
+  relevantDashboardWidgets: DashboardWidget[];
   catalystChainNodes: CatalystChainNode[];
   patchNameById: Record<string, LS>;
   metricTrajectory: MetricTrajectoryPoint[];
@@ -148,6 +152,7 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
     orgEntityGraph: selectOrgEntityGraph(state),
     partyDossiers: selectAllPartyDossiers(state),
     orgsForEra: selectOrgsForCurrentEra(state),
+    relevantDashboardWidgets: selectRelevantDashboardWidgets(state),
     metricTrajectory: selectMetricTrajectory(state),
     eraDocket: selectEraDilemmaDocket(state),
     eraVerdicts: selectEraVerdicts(state),

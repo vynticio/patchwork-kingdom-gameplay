@@ -1,4 +1,4 @@
-import type { GameState, LS, EntityNode, EntityEdge, EraEventRef, InstitutionalEntity, RelationType, PartyId, PartyPosition, WorldComparison } from '../types';
+import type { GameState, LS, EntityNode, EntityEdge, EraEventRef, InstitutionalEntity, RelationType, PartyId, PartyPosition, WorldComparison, DashboardWidget } from '../types';
 import type { Era, Dilemma, Player, CatalystEvent } from '../types';
 import { gameData } from '../data/gameData';
 import { institutionalEntities } from '../data/orgs';
@@ -639,6 +639,31 @@ export function selectOrgsForCurrentEra(state: GameState): InstitutionalEntity[]
   // Respect era-review mode so a past-era view shows that era's entities (matches selectViewingEra).
   const eraId = state.eraOrder[state.viewingEraIndex ?? state.currentEraIndex];
   return Object.values(institutionalEntities).filter(e => e.presence[eraId]);
+}
+
+/**
+ * Dashboard-widget subset still relevant to `viewingEra`. `dashboardWidgets` accumulates
+ * forever (one org_card per era an org has presence in, one stat_chart per chart ever
+ * introduced), so without this filter the masonry grid keeps every era-bound widget on
+ * screen for the rest of the game — e.g. the Gilded Age railroad-fatality chart would still
+ * clutter the ACA-era dashboard. A widget drops off once the era it belongs to is behind
+ * the viewing era, UNLESS its underlying chart is still declared in the viewing era's own
+ * `historical_charts` (the ongoing metrics, e.g. life expectancy, stay visible for as long
+ * as they keep being tracked). Patch/catalyst/metric/entity-graph cards are permanent by
+ * design (the Patch Ledger persists on purpose) and pass through unfiltered.
+ */
+export function selectRelevantDashboardWidgets(state: GameState): DashboardWidget[] {
+  const viewingEraIndex = state.viewingEraIndex ?? state.currentEraIndex;
+  const viewingEraId = state.eraOrder[viewingEraIndex];
+  const viewingEra = gameData.timeline.eras[viewingEraId];
+  const chartIdsInViewingEra = new Set(Object.keys(viewingEra?.era_dashboard.historical_charts ?? {}));
+
+  return state.dashboardWidgets.filter(w => {
+    if (w.type === 'org_card') return w.orgData?.eraId === viewingEraId;
+    if (w.type === 'stat_chart') return w.chartData ? chartIdsInViewingEra.has(w.chartData.chartId) : true;
+    if (w.type === 'stat_figure') return w.unlockedAtEraIndex === viewingEraIndex;
+    return true;
+  });
 }
 
 // ─── Org-Only Entity Graph ─────────────────────────────────────────────────────
