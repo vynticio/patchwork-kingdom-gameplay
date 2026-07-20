@@ -40,6 +40,7 @@ export function PartyVote() {
   const isDesktop = kind === 'desktop'
   const isNewsprint = kind === 'newsprint'
   const isFederal = kind === 'federal'
+  const isGreenbar = kind === 'greenbar'
 
   // File number for the newsprint "File №N" editorial masthead line: 1-based
   // position of the current dilemma within the era docket (docket key ===
@@ -96,6 +97,12 @@ export function PartyVote() {
             fileLine: newsprintFileLine,
           } : undefined}
           federal={isFederal ? { variant: 'plain' } : undefined}
+          greenbar={isGreenbar ? {
+            variant: 'report',
+            title: t('greenbar_dil_title', { n: fileIdx + 1, year: currentDilemma.year }),
+            runLine: t('greenbar_dil_run_line'),
+            boxRight: t('greenbar_dil_status'),
+          } : undefined}
         >
         <div className={`relative max-w-4xl mx-auto px-4 ${isFramelessMedium ? 'pt-14' : 'pt-0'} pb-28 sm:px-6`}>
           {isDesktop ? (
@@ -357,6 +364,88 @@ export function PartyVote() {
               <p
                 className="text-[13px] max-w-[1000px]"
                 style={{ lineHeight: 1.8, margin: '16px 0 22px', color: 'var(--pk-ink)' }}
+              >
+                <GlossaryText text={loc(currentDilemma.the_historical_dilemma)} />
+              </p>
+            </>
+          ) : isGreenbar ? (
+            /* Greenbar: no in-body form-header box (unlike federal above) — the
+               chrome's boxed title already carries "FILE {n} · {year}"
+               (Design Decision 5). The real subject headline is the actual
+               dilemma topic, rendered as the report's big VT323 line, followed
+               by party framing + the deduction-locked chip as secondary lines
+               (same posture as the federal branch above), then the shared
+               vote_party_question/vote_party_subtitle lines reused verbatim. */
+            <>
+              <div
+                style={{
+                  fontFamily: 'var(--pk-font-display)',
+                  fontSize: 'clamp(26px, 5vw, 38px)',
+                  lineHeight: 1.05,
+                  color: 'var(--pk-ink)',
+                }}
+              >
+                {loc(currentDilemma.topic)}
+              </div>
+
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 mt-3">
+                <span
+                  className="font-mono text-[11px] uppercase"
+                  style={{ letterSpacing: '.16em', color: 'var(--pk-accent)' }}
+                >
+                  {loc(party.name)}
+                </span>
+                {state.deductionResults[player.id] && (
+                  <span className="font-mono text-[11px]" style={{ color: '#10b981' }}>
+                    {t('deduction_locked')}
+                  </span>
+                )}
+              </div>
+              <div className="text-[12px] mt-2" style={{ color: inkMix(60) }}>
+                {t('vote_party_question')}
+              </div>
+              <div className="font-mono text-[11px] mt-0.5" style={{ color: inkMix(48) }}>
+                {t('vote_party_subtitle')}
+              </div>
+
+              {/* Photo band (handoff 1573): 200px bordered band, green-paper
+                  gradient overlay + sepia/desaturated period filter (distinct
+                  from the medium-global img treatment used elsewhere) + italic
+                  Playfair caption, same recipe as the newsprint/federal bands
+                  above. */}
+              <div
+                className="relative overflow-hidden mt-4"
+                style={{ height: 200, border: '2px solid var(--pk-ink)' }}
+              >
+                <img
+                  src={getDilemmaImagePath(currentDilemma.id)}
+                  alt=""
+                  className="absolute inset-0 w-full h-full object-cover"
+                  style={{ filter: 'sepia(.2) saturate(.7) contrast(1.05) brightness(1.02)' }}
+                  onError={hideImageContainerOnError}
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 pointer-events-none"
+                  style={{ background: 'linear-gradient(180deg,transparent 55%,rgba(230,239,221,.92))' }}
+                />
+                <div
+                  className="absolute bottom-2 start-3"
+                  style={{
+                    fontFamily: '"Playfair Display", serif',
+                    fontStyle: 'italic',
+                    fontSize: 13,
+                    color: 'var(--pk-ink)',
+                  }}
+                >
+                  {t('greenbar_photo_caption', { topic: loc(currentDilemma.topic), year: currentDilemma.year })}
+                </div>
+              </div>
+
+              {/* Narrative — single column, full width. */}
+              <p
+                className="text-[13px]"
+                style={{ lineHeight: 1.75, margin: '16px 0 22px', color: 'var(--pk-ink)' }}
               >
                 <GlossaryText text={loc(currentDilemma.the_historical_dilemma)} />
               </p>

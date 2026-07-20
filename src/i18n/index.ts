@@ -562,6 +562,12 @@ const translations = {
     greenbar_party_selected: '◄ SELECTED',
     greenbar_party_footer: 'BLOC LOCKED FOR THIS JOB. NEXT > PREDICT {year} POSITION.',
 
+    // Greenbar medium (Great Society) party vote chrome
+    greenbar_dil_title: 'FILE {n} · {year}',
+    greenbar_dil_run_line: 'JOB 0965 /// DECISION SUBROUTINE /// OPERATOR INPUT REQUIRED',
+    greenbar_dil_status: 'HALT — AWAIT OPERATOR',
+    greenbar_photo_caption: '{topic}. {year}.',
+
     // Desktop medium (Managed Care) scoreboard chrome
     desktop_ver_title: 'Case File Properties — {era}',
     desktop_ver_tab_verdict: 'Verdict',
@@ -1129,6 +1135,12 @@ const translations = {
     greenbar_party_instructions_2: '>> לאחר מכן תנבאו את עמדתו משנת {year}.',
     greenbar_party_selected: 'נבחר ◄',
     greenbar_party_footer: 'הגוש ננעל למשימה זו. הבא > חיזוי העמדה משנת {year}.',
+
+    // Greenbar medium (Great Society) party vote chrome
+    greenbar_dil_title: 'תיק {n} · {year}',
+    greenbar_dil_run_line: 'JOB 0965 /// שגרת הכרעה /// נדרש קלט מפעיל',
+    greenbar_dil_status: 'עצירה — ממתין למפעיל',
+    greenbar_photo_caption: '{topic}. {year}.',
 
     // Desktop medium (Managed Care) scoreboard chrome
     desktop_ver_title: 'מאפייני תיק — {era}',
