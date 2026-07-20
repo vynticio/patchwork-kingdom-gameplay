@@ -121,14 +121,17 @@ export function ScoreBoard() {
   const isDesktop = kind === 'desktop'
   const isNewsprint = kind === 'newsprint'
   const isFederal = kind === 'federal'
+  const isGreenbar = kind === 'greenbar'
 
   // Finding: era theme_description — era-level, already seen at ERA_INTRO, zero
   // spoiler risk; reads as the era's closing verdict.
   const finding = loc(currentEra.theme_description)
   const filedPatches = eraVerdicts.map(v => v.patchId).join(', ')
 
-  // Federal case-folder tab number — derived from the era's FINAL resolved
-  // dilemma (chronologically last, since selectEraVerdicts sorts by year),
+  // Case number — derived once and consumed by both the federal folder-tab
+  // element and the greenbar header eyebrow (greenbar has no separate tab).
+  // Derived from the era's FINAL resolved dilemma (chronologically last,
+  // since selectEraVerdicts sorts by year),
   // never a hardcoded playthrough-specific string (Design Decision 2): the
   // dilemma's year plus a short subject-code fragment from its patch id
   // (stripping the universal "P_" prefix so the letter actually varies by
@@ -223,6 +226,7 @@ export function ScoreBoard() {
             } : undefined}
             newsprint={isNewsprint ? { variant: 'plain' } : undefined}
             federal={isFederal ? { variant: 'plain' } : undefined}
+            greenbar={isGreenbar ? { variant: 'plain' } : undefined}
           >
           {/* Clippings-board wash — Progressive only (Design Decision 8): a
               darker board behind the cream filed sheets. ScoreBoard-scoped div;
@@ -245,6 +249,22 @@ export function ScoreBoard() {
               aria-hidden
               className="absolute inset-0 pointer-events-none"
               style={{ background: 'radial-gradient(ellipse at 75% 8%, #c4ac7c, #a8905f 78%)' }}
+            />
+          )}
+          {/* Board wash — Great Society (greenbar) only: this screen's own
+              distinct green tint per the handoff (1634), separate from the
+              `#e6efdd`/`#dae7cd`-`#edf3e6` used elsewhere on this medium.
+              ScoreBoard-scoped div; NEVER mutate --pk-bg / ERA_THEMES.
+              Sibling before the content div so the sheets (positioned, later
+              in source order) paint above it. */}
+          {isGreenbar && (
+            <div
+              aria-hidden
+              className="absolute inset-0 pointer-events-none"
+              style={{
+                background: '#dde8d1',
+                backgroundImage: 'repeating-linear-gradient(0deg, #d2e0c6 0 26px, #e4ede0 26px 52px)',
+              }}
             />
           )}
           <div className={`relative max-w-4xl mx-auto px-4 ${isFramelessMedium ? 'pt-14' : isFederal ? 'pt-11' : 'pt-0'} pb-14 sm:px-6`}>
@@ -287,7 +307,9 @@ export function ScoreBoard() {
                     ? t('newsprint_ver_case_file', { years: currentEra.years })
                     : isFederal
                       ? t('federal_ver_case_file', { years: currentEra.years })
-                      : t('era_complete')}
+                      : isGreenbar
+                        ? t('greenbar_ver_case_file', { id: caseNoId })
+                        : t('era_complete')}
                 </div>
                 <div
                   className="font-bold mt-1.5"
@@ -313,6 +335,13 @@ export function ScoreBoard() {
                   <span
                     className="inline-block"
                     style={{ border: '2px solid #8f2c22', color: '#8f2c22', padding: '6px 12px', transform: 'rotate(3deg)' }}
+                  >
+                    {t('verdict_classification_value')}
+                  </span>
+                ) : isGreenbar ? (
+                  <span
+                    className="inline-block"
+                    style={{ border: '2px solid #a83232', color: '#a83232', padding: '6px 12px', transform: 'rotate(3deg)' }}
                   >
                     {t('verdict_classification_value')}
                   </span>

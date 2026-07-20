@@ -578,6 +578,9 @@ const translations = {
     greenbar_rec_party_positions: 'Party Positions',
     greenbar_rec_commit_to_record: 'Commit To Record ▸',
 
+    // Greenbar medium (Great Society) verdict dossier (scoreboard) chrome
+    greenbar_ver_case_file: 'CASE FILE {id}',
+
     // Desktop medium (Managed Care) scoreboard chrome
     desktop_ver_title: 'Case File Properties — {era}',
     desktop_ver_tab_verdict: 'Verdict',
@@ -1161,6 +1164,9 @@ const translations = {
     greenbar_rec_debt: '*** חוב מבני נרשם · -{penalty} ***',
     greenbar_rec_party_positions: 'עמדות מפלגתיות',
     greenbar_rec_commit_to_record: '◂ הזנה לרשומה',
+
+    // Greenbar medium (Great Society) verdict dossier (scoreboard) chrome
+    greenbar_ver_case_file: 'תיק {id}',
 
     // Desktop medium (Managed Care) scoreboard chrome
     desktop_ver_title: 'מאפייני תיק — {era}',
