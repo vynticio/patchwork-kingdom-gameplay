@@ -547,6 +547,10 @@ const translations = {
     greenbar_dash_box_right: '{era} · {years}',
     greenbar_dash_status_line: '>> STATUS: FEDERAL ROLE IN HEALTH CARE UNDER DEBATE. COVERAGE GAPS PERSIST.',
     greenbar_dash_metrics_label: 'System Metrics',
+    greenbar_dash_indicators_label: 'National Indicators',
+    greenbar_dash_ind_life_exp: 'LIFE EXPECTANCY · years (US)',
+    greenbar_dash_ind_infant: 'INFANT MORTALITY · per 1,000',
+    greenbar_dash_chart_label: 'Medicare Cost Trend',
 
     // Desktop medium (Managed Care) scoreboard chrome
     desktop_ver_title: 'Case File Properties — {era}',
@@ -1101,6 +1105,10 @@ const translations = {
     greenbar_dash_box_right: '{era} · {years}',
     greenbar_dash_status_line: '>> מצב: תפקיד הממשלה הפדרלית בבריאות שנוי במחלוקת. פערי הכיסוי נמשכים.',
     greenbar_dash_metrics_label: 'מדדי מערכת',
+    greenbar_dash_indicators_label: 'מדדים לאומיים',
+    greenbar_dash_ind_life_exp: 'תוחלת חיים · שנים (ארה״ב)',
+    greenbar_dash_ind_infant: 'תמותת תינוקות · לכל 1,000',
+    greenbar_dash_chart_label: 'מגמת עלות מדיקר',
 
     // Desktop medium (Managed Care) scoreboard chrome
     desktop_ver_title: 'מאפייני תיק — {era}',
