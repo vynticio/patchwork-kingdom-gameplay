@@ -532,7 +532,7 @@ export const E_MANAGED_CARE: Era = {
         },
         O_ERISA_PREEMPT: {
           title: { en: 'ERISA Preempts All State Regulation of Self-Insured Plans', he: 'ERISA מבטל את כל הרגולציה הממלכתית על תוכניות שמבטחות-עצמן' },
-          represented_interest: { en: 'Business Roundtable + large self-insured employers — defend the deemer clause', he: 'שולחן הנגולה העסקי + מעסיקים גדולים שמבטחים-עצמם — להגן על סעיף ההתייחסות' },
+          represented_interest: { en: 'Business Roundtable + large self-insured employers — defend the deemer clause', he: 'השולחן העגול העסקי + מעסיקים גדולים שמבטחים-עצמם — להגן על סעיף ההתייחסות' },
         },
       },
       party_positions: {
@@ -554,7 +554,7 @@ export const E_MANAGED_CARE: Era = {
           advocated_option_id: 'O_ERISA_PREEMPT',
           rationale: {
             en: 'Large multistate employers operating in dozens of states faced a patchwork of conflicting state insurance mandates. The Business Roundtable filed amicus briefs in Met Life urging the broadest possible deemer-clause reading, precisely because a firm reading of the savings clause would still leave self-insured employers exposed to preemption doubts state by state. A clean national rule — no state mandates reach self-insured plans, period — was worth more than winning any single state\'s case.',
-            he: 'מעסיקים גדולים הפועלים בעשרות מדינות עמדו בפני פסיפס של מנדטי ביטוח ממלכתיים סותרים. שולחן הנגולה העסקי הגיש תזכירי amicus בתיק Met Life שדרשו את הפרשנות הרחבה ביותר האפשרית של סעיף ההתייחסות, בדיוק מכיוון שפרשנות מוצקה של סעיף ההצלה עדיין הייתה משאירה מעסיקים המבוטחים עצמאית חשופים לספקות פטור ממדינה למדינה. כלל לאומי נקי — שום מנדט ממלכתי לא מגיע לתוכניות המבוטחות עצמאית, נקודה — היה שווה יותר מניצחון בתיק בודד של מדינה אחת.',
+            he: 'מעסיקים גדולים הפועלים בעשרות מדינות עמדו בפני פסיפס של מנדטי ביטוח ממלכתיים סותרים. השולחן העגול העסקי הגיש תזכירי amicus בתיק Met Life שדרשו את הפרשנות הרחבה ביותר האפשרית של סעיף ההתייחסות, בדיוק מכיוון שפרשנות מוצקה של סעיף ההצלה עדיין הייתה משאירה מעסיקים המבוטחים עצמאית חשופים לספקות פטור ממדינה למדינה. כלל לאומי נקי — שום מנדט ממלכתי לא מגיע לתוכניות המבוטחות עצמאית, נקודה — היה שווה יותר מניצחון בתיק בודד של מדינה אחת.',
           },
         },
         public_health: {

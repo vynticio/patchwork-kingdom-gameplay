@@ -554,15 +554,15 @@ export const E_NEW_DEAL: Era = {
     D_E2_TAX_EXEMPT: {
       id: 'D_E2_TAX_EXEMPT',
       year: 1942,
-      topic: { en: 'Should Employer Health Benefits Be Tax-Exempt?', he: 'האם הטבות בריאות של מעסיק צריכות להיות פטורות ממס?' },
+      topic: { en: 'Should the Tax Exclusion Be Locked In Forever, or Left Reversible?', he: 'האם החרגת המס צריכה להינעל לצמיתות, או להישאר הפיכה?' },
       characters_involved: [],
       revealed_relationships: [
         { from: 'IG_LABOR', to: 'ORG_BLUE_CROSS', type: 'supported' },
         { from: 'PARTY_LABOR_CONSUMER', to: 'IG_LABOR', type: 'affiliated' },
       ],
       the_historical_dilemma: {
-        en: "Year: 1943. The War Labor Board has frozen wages to control wartime inflation. But health benefits were excluded from the freeze definition. The IRS now must rule: are employer-paid health premiums taxable income for employees? If yes, the wartime benefit boom slows. If no, employer insurance becomes permanently advantaged over cash wages. What did the IRS rule?",
-        he: 'שנה: 1943. לוח העבודה של המלחמה הקפיא שכרים לשליטה באינפלציה בזמן המלחמה. אבל הטבות בריאות הוחרגו מהגדרת ההקפאה. מס הכנסה חייב כיום לפסוק: האם פרמיות בריאות ששולמו על ידי המעסיק הן הכנסה חייבת לעובדים? אם כן, בום ההטבות בזמן המלחמה מואט. אם לא, ביטוח מעסיק הופך לבעל יתרון קבוע על שכר מזומן. מה פסק מס הכנסה?',
+        en: "Year: 1943. The War Labor Board has frozen wages to control wartime inflation, but health benefits slipped through as an exemption — and the IRS has just ruled, administratively, that employer-paid health premiums are not taxable income for workers. That's a fragile ruling, not a law: a future Treasury could still narrow it, cap it, or reverse it once peacetime returns and the wartime justification disappears. Congress now faces the real question: leave the exclusion as a revocable IRS ruling Treasury can adjust later, or codify it permanently into federal tax law, where no future administration can undo it. What did Congress choose?",
+        he: 'שנה: 1943. לוח העבודה של המלחמה הקפיא שכרים לשליטה באינפלציה בזמן המלחמה, אבל הטבות בריאות התחמקו מההקפאה כהחרגה — ומס הכנסה זה עתה פסק, באופן מנהלי, שפרמיות בריאות ששולמו על ידי המעסיק אינן הכנסה חייבת במס לעובדים. זו פסיקה שברירית, לא חוק: אוצר עתידי עדיין יכול לצמצם אותה, להגביל אותה, או לבטל אותה כשתחזור תקופת השלום וההצדקה של זמן המלחמה תיעלם. הקונגרס עומד כעת בפני השאלה האמיתית: להשאיר את ההחרגה כפסיקת מס הכנסה הפיכה שהאוצר יכול להתאים בעתיד, או לקדד אותה לצמיתות בחוק המס הפדרלי, שם אף ממשל עתידי לא יוכל לבטלה. מה בחר הקונגרס?',
       },
       options: {
         O_LEAVE_REVOCABLE: {
