@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useGame } from '../store/GameContext'
 import { useScrollLock } from '../hooks/useScrollLock'
 
-const TOTAL_STEPS = 5
+const TOTAL_STEPS = 4
 
 interface Props {
   onDone: () => void
@@ -43,7 +43,6 @@ export function WalkthroughModal({ onDone }: Props) {
           {step === 2 && <StepPhases t={t} />}
           {step === 3 && <StepScoring t={t} />}
           {step === 4 && <StepDebt t={t} />}
-          {step === 5 && <StepMetrics t={t} />}
         </div>
 
         {/* Progress dots + CTA */}
@@ -138,29 +137,3 @@ function StepDebt({ t }: { t: TFn }) {
   )
 }
 
-function StepMetrics({ t }: { t: TFn }) {
-  const metrics = ['federal', 'labor', 'market', 'debt'] as const
-  const colors: Record<string, string> = {
-    federal: '#3b82f6',
-    labor: '#10b981',
-    market: '#f59e0b',
-    debt: '#f43f5e',
-  }
-  return (
-    <div>
-      <h2 className="font-mono text-xl font-bold text-white mb-4">{t('wt_s5_title')}</h2>
-      <div className="space-y-3 mb-4">
-        {metrics.map(k => (
-          <div key={k} className="flex gap-3 items-start">
-            <div className="w-2 h-2 rounded-full mt-1.5 flex-shrink-0" style={{ backgroundColor: colors[k] }} />
-            <div>
-              <div className="font-mono text-xs font-bold text-white">{t(`wt_s5_${k}_label` as any)}</div>
-              <div className="font-mono text-xs text-ink-400">{t(`wt_s5_${k}_desc` as any)}</div>
-            </div>
-          </div>
-        ))}
-      </div>
-      <p className="font-mono text-xs text-ink-500 border-t border-ink-700 pt-3">{t('wt_s5_tension_note')}</p>
-    </div>
-  )
-}

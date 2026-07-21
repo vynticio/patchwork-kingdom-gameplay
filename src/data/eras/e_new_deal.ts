@@ -522,11 +522,6 @@ export const E_NEW_DEAL: Era = {
           patch_id: 'P_SOCIAL_SEC_NO_HEALTH',
           patch_name: { en: 'Social Security Health Void (1935)', he: 'חלל בריאות הביטוח הסוציאלי (1935)' },
           penalty_points: 25,
-          metrics_modifiers: {
-            royal_treasury_or_federal_power: -10,
-            social_cohesion_or_labor_protection: -15,
-            institutional_debt_index: +20,
-          },
         },
         world_comparison: {
           framing: {
@@ -796,12 +791,6 @@ export const E_NEW_DEAL: Era = {
           patch_id: 'P_WAGE_FREEZE_TAX',
           patch_name: { en: 'Employer Benefits Tax Exclusion (1943 / codified 1954)', he: 'החרגת מס הטבות מעסיק (1943 / קודד 1954)' },
           penalty_points: 20,
-          metrics_modifiers: {
-            market_capitalization_private: +20,
-            social_cohesion_or_labor_protection: -8,
-            royal_treasury_or_federal_power: -12,
-            institutional_debt_index: +20,
-          },
         },
         world_comparison: {
           framing: {

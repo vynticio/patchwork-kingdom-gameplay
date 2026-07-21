@@ -52,16 +52,6 @@ export const initialState: GameState = {
   activePatchIds: [],
   dashboardWidgets: [
     {
-      id: 'widget_metric_panel',
-      type: 'metric_panel' as const,
-      title: { en: 'National Health System Metrics', he: 'מדדי מערכת הבריאות הלאומית' },
-      description: { en: 'Live macro-level indicators tracking the structural state of the system.', he: 'מדדי מאקרו חיים שעוקבים אחר המצב המבני של המערכת.' },
-      sourceId: 'system',
-      sourceType: 'system' as const,
-      unlockedAtEraIndex: 0,
-      size: 'medium' as const,
-    },
-    {
       id: 'widget_entity_graph',
       type: 'entity_graph' as const,
       title: { en: 'Causal Entity Graph', he: 'גרף ישויות סיבתי' },
@@ -72,13 +62,6 @@ export const initialState: GameState = {
       size: 'large' as const,
     },
   ],
-  macroMetrics: {
-    royal_treasury_or_federal_power: 50,
-    social_cohesion_or_labor_protection: 50,
-    market_capitalization_private: 50,
-    institutional_debt_index: 0,
-  },
-  macroMetricsPrev: {},
   chartData: initFullChartData(),
   currentVotes: [],
   votingPlayerIndex: 0,
@@ -89,7 +72,6 @@ export const initialState: GameState = {
   selectedStateCode: null,
   activeGlossaryTerm: null,
   glossaryPanelOpen: false,
-  miniDashboardOpen: false,
   caseBoardOpen: false,
   entityGraph: { nodes: [], edges: [] },
   dilemmaPartyChoices: {},

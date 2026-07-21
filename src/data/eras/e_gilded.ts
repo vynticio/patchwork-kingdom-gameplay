@@ -525,11 +525,6 @@ export const E_GILDED: Era = {
           patch_id: 'P_VAX_MANDATE',
           patch_name: { en: 'State Police Power over Public Health (1809–1905)', he: 'סמכות המשטרה הממלכתית על בריאות הציבור (1809–1905)' },
           penalty_points: 10,
-          metrics_modifiers: {
-            social_cohesion_or_labor_protection: -8,
-            royal_treasury_or_federal_power: +12,
-            institutional_debt_index: +8,
-          },
         },
         world_comparison: {
           framing: {
@@ -772,11 +767,6 @@ export const E_GILDED: Era = {
           patch_id: 'P_EMPLOYER_TIE',
           patch_name: { en: 'Employment-Tied Healthcare Template (1887)', he: 'תבנית בריאות קשורה לתעסוקה (1887)' },
           penalty_points: 15,
-          metrics_modifiers: {
-            market_capitalization_private: +15,
-            social_cohesion_or_labor_protection: -12,
-            institutional_debt_index: +10,
-          },
         },
         world_comparison: {
           framing: {
@@ -1021,11 +1011,6 @@ export const E_GILDED: Era = {
           patch_id: 'P_PATENT_MED_VOID',
           patch_name: { en: 'Drug Disclosure Without Safety Approval (1906)', he: 'גילוי תרופות ללא אישור בטיחות (1906)' },
           penalty_points: 12,
-          metrics_modifiers: {
-            royal_treasury_or_federal_power: +8,
-            market_capitalization_private: +10,
-            institutional_debt_index: +10,
-          },
         },
         world_comparison: {
           framing: {

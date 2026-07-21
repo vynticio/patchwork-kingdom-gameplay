@@ -6,7 +6,6 @@ import { eraThemeVars, eraMediumClass, ERA_THEMES } from '../data/eraThemes'
 import { useMediumChromeInfo } from '../hooks/useMediumChromeInfo'
 import type { EraId } from '../data/gameData'
 import { eraMeta } from '../data/eraMeta'
-import { getMetricConfig } from '../data/metrics'
 import { toRoman } from '../utils/roman'
 import { hideImageContainerOnError } from '../utils/assetPaths'
 
@@ -540,36 +539,6 @@ export function ScoreBoard() {
                             <span className="font-mono text-[10px] whitespace-nowrap" style={{ color: STAMP_RED }}>
                               {t('verdict_penalty_pts', { pts: v.penaltyPoints })}
                             </span>
-                          </div>
-                          <div className="flex flex-col gap-1 mt-1.5">
-                            {Object.entries(v.modifiers).map(([k, val]) => {
-                              const cfg = getMetricConfig(k)
-                              return (
-                                <div key={k} className="flex justify-between font-mono text-[12px]">
-                                  <span style={{ color: dp.muted }}>{cfg ? loc(cfg.label) : k.replace(/_/g, ' ')}</span>
-                                  <span
-                                    className="font-bold"
-                                    style={{
-                                      // Dark-surface eras (currently Gilded only) use their own
-                                      // gold/red polarity — positive=gold (dp.label), matching
-                                      // DilemmaModal's frameless-medium convention. ACA (modern)
-                                      // is light-surface but still frameless and reveal-screen
-                                      // uses var(--pk-accent) (blue) for positive there, so mirror
-                                      // that instead of falling through to red-for-positive. Every
-                                      // other (framed / desktop) medium keeps the original
-                                      // red-for-positive/muted-for-negative rule unchanged.
-                                      color: isDarkHex(theme.surface)
-                                        ? (val > 0 ? dp.label : STAMP_RED)
-                                        : kind === 'modern'
-                                          ? (val > 0 ? 'var(--pk-accent)' : STAMP_RED)
-                                          : (val > 0 ? STAMP_RED : dp.muted),
-                                    }}
-                                  >
-                                    {val > 0 ? `+${val}` : val}
-                                  </span>
-                                </div>
-                              )
-                            })}
                           </div>
                         </div>
                       ))}

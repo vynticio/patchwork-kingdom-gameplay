@@ -507,11 +507,6 @@ export const E_GREAT_SOCIETY: Era = {
           patch_id: 'P_FEE_FOR_SERVICE',
           patch_name: { en: 'Medicare Fee-for-Service Reimbursement (1965)', he: 'החזר שכר-לשירות מדיקר (1965)' },
           penalty_points: 30,
-          metrics_modifiers: {
-            market_capitalization_private: +25,
-            royal_treasury_or_federal_power: -15,
-            institutional_debt_index: +30,
-          },
         },
         world_comparison: {
           framing: {
@@ -739,11 +734,6 @@ export const E_GREAT_SOCIETY: Era = {
           patch_id: 'P_DUAL_SYSTEM',
           patch_name: { en: '50-System Medicaid Patchwork (1965)', he: 'טלאי מדיקייד 50-מערכות (1965)' },
           penalty_points: 20,
-          metrics_modifiers: {
-            social_cohesion_or_labor_protection: -18,
-            royal_treasury_or_federal_power: -10,
-            institutional_debt_index: +22,
-          },
         },
         world_comparison: {
           framing: {

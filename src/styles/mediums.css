@@ -120,7 +120,7 @@
    `color` would be silently ignored the same way `background` would be. Same
    story for pk-btn-primary, which sets `color: var(--pk-bg)` inline. The same
    trap also catches `border-color` on pk-surface: Dashboard.tsx's docket cards,
-   every WidgetCard/MetricPanelWithPatches surface, and most pk-surface cards on
+   every WidgetCard surface, and most pk-surface cards on
    PartyPick/PartyVote/PartyDeduction/DilemmaModal set a border color inline
    (either `borderColor: var(--pk-accent)`/`var(--pk-ink)`/`accentColor + '40'`,
    or the full `border: '1px solid ...'` shorthand), so the literal two-tone
@@ -150,15 +150,15 @@
 
 /* II · Progressive — muckraker newsprint inner surfaces. Audited the same six
    screens (Dashboard, PartyPick, PartyVote, PartyDeduction, DilemmaModal,
-   ScoreBoard) plus WidgetCard/MetricPanelWithPatches. Findings:
+   ScoreBoard) plus WidgetCard. Findings:
    - pk-surface: every card except ScoreBoard's "sheet" cards sets `background:
      var(--pk-surface)` inline (or a color-mix()/linear-gradient() built from
      it), so `background` needs `!important` here. PartyPick/PartyVote/
      PartyDeduction/DilemmaModal cards set the full `border: 1px solid <color>`
      shorthand inline (border-width + border-style + border-color together);
      Dashboard's era-docket cards set `borderColor`/`borderStyle` inline as
-     separate longhands (conditionally dashed for sealed entries); WidgetCard/
-     MetricPanelWithPatches set only `borderColor` inline and get border-width
+     separate longhands (conditionally dashed for sealed entries); WidgetCard
+     sets only `borderColor` inline and gets border-width
      from Tailwind's `.border` utility class (a plain stylesheet rule, which
      this class selector already outranks on specificity, so no `!important`
      needed there — but it's harmless to include since the value doesn't
@@ -248,7 +248,7 @@
 .pk-m-newsprint .pk-surface-sheet { background:#f2ecdb !important; border-color:#b7ad93 !important; box-shadow:0 20px 40px -12px rgba(0,0,0,.35) !important; }
 
 /* III · New Deal — stamped federal form inner surfaces. Audited the same six
-   screens plus WidgetCard/MetricPanelWithPatches (same grep as the newsprint
+   screens plus WidgetCard (same grep as the newsprint
    audit above). Findings:
    - pk-surface: every card sets `background: var(--pk-surface)` inline (or a
      color-mix()/linear-gradient() built from it), so `background` needs
@@ -256,7 +256,7 @@
      <color>` shorthand (Dashboard docket cards, DilemmaModal record/debt/
      patch sections, PartyDeduction's intro panel + reasoning-option cards,
      PartyVote's option/stake/summary cards, PartyPick's party cards,
-     WidgetCard/MetricPanelWithPatches), so border-width/style/color are
+     WidgetCard), so border-width/style/color are
      contested everywhere and need `!important` — declared as explicit
      longhands (never folded into a `border: … !important` shorthand) for the
      same clobber reason documented in the desktop/newsprint blocks above:
@@ -314,14 +314,14 @@
 .pk-m-federal .pk-btn-primary { background:#2e5d3a !important; color:#f2e9d3 !important; }
 
 /* IV · Great Society — mainframe green-bar printout inner surfaces. Audited the
-   same six screens plus WidgetCard/MetricPanelWithPatches (same grep as prior
+   same six screens plus WidgetCard (same grep as prior
    blocks). Findings:
    - pk-surface: every card sets `background: var(--pk-surface)` inline (or a
      color-mix()/linear-gradient() built from it), so `background` needs
      `!important`, same as every prior medium. PartyPick/PartyVote/
      PartyDeduction/DilemmaModal cards set the full `border: 1px solid <color>`
-     shorthand inline; Dashboard's docket cards and WidgetCard/
-     MetricPanelWithPatches set `borderColor` inline with border-width coming
+     shorthand inline; Dashboard's docket cards and WidgetCard
+     set `borderColor` inline with border-width coming
      from a plain `.border` Tailwind utility (a stylesheet rule this class
      selector already outranks, so no `!important` strictly required there,
      but included anyway for uniformity with the contested cases). So
@@ -353,11 +353,15 @@
      of the `pk-section-head` elements are marked `aria-hidden` in a way this
      changes, so no additional ARIA is required.
    - pk-figure font-family: investigated whether `font-family: VT323,
-     monospace` needs an explicit rule. `MetricPanelWidget.tsx`'s `.pk-figure`
-     div sets `fontFamily: 'var(--pk-font-display, "Playfair Display",
-     serif)'` inline — that inline value is itself a `var()` reference, not a
-     literal font stack, so it resolves through the cascade at compute time
-     rather than freezing a value at render time. `eraThemeVars()`
+     monospace` needs an explicit rule. The `.pk-figure` div (formerly in the
+     now-deleted `MetricPanelWidget.tsx`, part of the removed four-metric
+     system — see Phase G) set `fontFamily: 'var(--pk-font-display, "Playfair
+     Display", serif)'` inline — that inline value is itself a `var()`
+     reference, not a literal font stack, so it resolves through the cascade
+     at compute time rather than freezing a value at render time. No current
+     component renders `.pk-figure`, so this rule is presently dead CSS,
+     kept only as an audited historical record until the hook is either
+     reclaimed by a new consumer or removed outright. `eraThemeVars()`
      (eraThemes.ts) sets `--pk-font-display: theme.fontDisplay` on the same
      root the medium class lives on, and `ERA_THEMES.E_GREAT_SOCIETY.
      fontDisplay` is already `'VT323, monospace'` (eraThemes.ts line 118).
@@ -380,7 +384,7 @@
 .pk-m-greenbar .pk-btn-primary { background:#2f7d32 !important; color:#e6efdd !important; }
 
 /* VI · ACA — modern web dashboard inner surfaces. Audited the same six screens
-   plus WidgetCard/MetricPanelWithPatches (same grep as prior blocks). This medium
+   plus WidgetCard (same grep as prior blocks). This medium
    is the one case in the whole file where two separate redundancy questions had
    to be investigated from scratch rather than assumed from precedent, because
    ERA_THEMES.E_ACA_ERA is the only theme whose `surface` is already literally

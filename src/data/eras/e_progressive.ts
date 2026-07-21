@@ -488,12 +488,6 @@ export const E_PROGRESSIVE: Era = {
           patch_id: 'P_NHI_DEFEAT',
           patch_name: { en: 'National Health Insurance Defeat (1917)', he: 'תבוסת ביטוח הבריאות הלאומי (1917)' },
           penalty_points: 20,
-          metrics_modifiers: {
-            market_capitalization_private: +20,
-            social_cohesion_or_labor_protection: -20,
-            royal_treasury_or_federal_power: -15,
-            institutional_debt_index: +18,
-          },
         },
         world_comparison: {
           framing: {
@@ -738,12 +732,6 @@ export const E_PROGRESSIVE: Era = {
           patch_id: 'P_FLEXNER_MONOPOLY',
           patch_name: { en: 'AMA Licensing Monopoly (1912)', he: 'מונופול רישוי AMA (1912)' },
           penalty_points: 15,
-          metrics_modifiers: {
-            market_capitalization_private: +12,
-            social_cohesion_or_labor_protection: -8,
-            royal_treasury_or_federal_power: -5,
-            institutional_debt_index: +15,
-          },
         },
       },
     },
@@ -944,11 +932,6 @@ export const E_PROGRESSIVE: Era = {
           patch_id: 'P_SHEPPARD_TOWNER_KILLED',
           patch_name: { en: 'Maternal Health Infrastructure Dismantled (1929)', he: 'תשתית בריאות האמהות פורקה (1929)' },
           penalty_points: 15,
-          metrics_modifiers: {
-            royal_treasury_or_federal_power: -8,
-            social_cohesion_or_labor_protection: -12,
-            institutional_debt_index: +12,
-          },
         },
         world_comparison: {
           framing: {

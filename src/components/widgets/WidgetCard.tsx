@@ -1,6 +1,5 @@
 import type { DashboardWidget } from '../../types'
 import { useGame } from '../../store/GameContext'
-import { MetricPanelWidget } from './MetricPanelWidget'
 import { PatchCardWidget } from './PatchCardWidget'
 import { CatalystCardWidget } from './CatalystCardWidget'
 import { StatChartWidget } from './StatChartWidget'
@@ -74,7 +73,6 @@ export function WidgetCard({ widget, fullWidth = false }: { widget: DashboardWid
 
       {/* Widget body */}
       <div className="p-3 flex-1 min-h-0 overflow-hidden">
-        {widget.type === 'metric_panel' && <MetricPanelWidget widget={widget} />}
         {widget.type === 'patch_card' && <PatchCardWidget widget={widget} />}
         {widget.type === 'catalyst_card' && <CatalystCardWidget widget={widget} />}
         {widget.type === 'stat_chart' && <StatChartWidget widget={widget} />}
