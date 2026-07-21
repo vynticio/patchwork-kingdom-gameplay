@@ -685,14 +685,15 @@ function resolveEntityNode(id: string, eraId: string, eraIndex: number): EntityN
     const char = gameData.registry.characters[id]
     if (!char) return null
     const evo = char.evolution_history[eraId]
+    // A missing era entry means this character has been retired for this era — never fall back to an earlier era's identity.
     if (!evo) return null
     const isOrg = char.entity_type === 'organization' || char.entity_type === 'political_party'
     return {
       id: `char_${id}`,
       type: isOrg ? 'organization' : 'character',
-      label: evo?.displayed_name ?? { en: id, he: id },
-      sublabel: evo?.meta_vibe,
-      emoji: evo?.avatar_emoji,
+      label: evo.displayed_name,
+      sublabel: evo.meta_vibe,
+      emoji: evo.avatar_emoji,
       color: isOrg ? '#3b82f6' : '#f59e0b',
       eraIndex,
     }
