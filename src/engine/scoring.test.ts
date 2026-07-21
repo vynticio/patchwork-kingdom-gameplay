@@ -1,0 +1,66 @@
+import { describe, it, expect } from 'vitest'
+import { scorePartyVote, masteryMultiplier, STAKE_TABLE } from './scoring'
+import type { PartyPosition, StructuralDebt, PlayerVote } from '../types'
+
+const debt: StructuralDebt = { patch_id: 'P_X', patch_name: { en: 'X', he: 'X' }, penalty_points: 12, metrics_modifiers: {} }
+const pos: PartyPosition = { advocated_option_id: 'O_RIGHT' } as PartyPosition
+const vote = (choiceId: string, confidence: PlayerVote['confidence']): PlayerVote =>
+  ({ playerId: 'p1', choiceId, confidence } as PlayerVote)
+
+describe('stake multipliers are concave (reward) and convex (penalty)', () => {
+  it('reward multipliers are concave increasing', () => {
+    expect(STAKE_TABLE.hedge.reward).toBeLessThan(STAKE_TABLE.commit.reward)
+    expect(STAKE_TABLE.commit.reward).toBeLessThan(STAKE_TABLE.allin.reward)
+    // concavity: gain from commit→allin is smaller than hedge→commit
+    expect(STAKE_TABLE.allin.reward - STAKE_TABLE.commit.reward)
+      .toBeLessThan(STAKE_TABLE.commit.reward - STAKE_TABLE.hedge.reward)
+  })
+  it('penalty multipliers are convex increasing', () => {
+    expect(STAKE_TABLE.hedge.penalty).toBeLessThan(STAKE_TABLE.commit.penalty)
+    expect(STAKE_TABLE.commit.penalty).toBeLessThan(STAKE_TABLE.allin.penalty)
+    // convexity: jump from commit→allin is larger than hedge→commit
+    expect(STAKE_TABLE.allin.penalty - STAKE_TABLE.commit.penalty)
+      .toBeGreaterThan(STAKE_TABLE.commit.penalty - STAKE_TABLE.hedge.penalty)
+  })
+})
+
+describe('mastery scales BOTH reward and penalty', () => {
+  it('a wrong all-in in era 5 costs more than in era 0', () => {
+    const era0 = scorePartyVote(vote('O_WRONG', 'allin'), pos, debt, 0)
+    const era5 = scorePartyVote(vote('O_WRONG', 'allin'), pos, debt, 5)
+    expect(era5).toBeLessThan(era0) // more negative
+  })
+})
+
+describe('blind late-era all-in is NOT EV-positive on a 3-option dilemma (p=1/3)', () => {
+  it('EV(all-in) at p=1/3 in era 5 is <= 0', () => {
+    const p = 1 / 3
+    const win = scorePartyVote(vote('O_RIGHT', 'allin'), pos, debt, 5)
+    const lose = scorePartyVote(vote('O_WRONG', 'allin'), pos, debt, 5)
+    const ev = p * win + (1 - p) * lose
+    expect(ev).toBeLessThanOrEqual(0)
+  })
+})
+
+describe('the three stake levels each have a confidence band where they are optimal', () => {
+  const evAt = (p: number, conf: PlayerVote['confidence'], eraIndex: number) => {
+    const win = scorePartyVote(vote('O_RIGHT', conf), pos, debt, eraIndex)
+    const lose = scorePartyVote(vote('O_WRONG', conf), pos, debt, eraIndex)
+    return p * win + (1 - p) * lose
+  }
+  it('hedge wins at low confidence (p=0.30)', () => {
+    const p = 0.30
+    expect(evAt(p, 'hedge', 3)).toBeGreaterThanOrEqual(evAt(p, 'commit', 3))
+    expect(evAt(p, 'hedge', 3)).toBeGreaterThanOrEqual(evAt(p, 'allin', 3))
+  })
+  it('commit wins at mid confidence (p=0.55)', () => {
+    const p = 0.55
+    expect(evAt(p, 'commit', 3)).toBeGreaterThanOrEqual(evAt(p, 'hedge', 3))
+    expect(evAt(p, 'commit', 3)).toBeGreaterThanOrEqual(evAt(p, 'allin', 3))
+  })
+  it('all-in wins at high confidence (p=0.80)', () => {
+    const p = 0.80
+    expect(evAt(p, 'allin', 3)).toBeGreaterThanOrEqual(evAt(p, 'hedge', 3))
+    expect(evAt(p, 'allin', 3)).toBeGreaterThanOrEqual(evAt(p, 'commit', 3))
+  })
+})
