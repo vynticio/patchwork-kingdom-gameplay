@@ -348,8 +348,8 @@ export const E_MANAGED_CARE: Era = {
         private_industry: {
           advocated_option_id: 'O_FORPROFIT_ALLOWED',
           rationale: {
-            en: 'Insurance companies saw for-profit HMOs as the vehicle to enter managed care and access federal startup funds. Wall Street capital could build physician networks and hospital contracts far faster than nonprofit cooperatives. The Act as drafted permitted for-profit entities to qualify for federal certification and grants alongside non-profits — a permission the insurance lobby fought to preserve against Kennedy\'s push for a non-profit-only design.',
-            he: 'חברות ביטוח ראו ב-HMOs הרווחיים את הכלי להיכנס לטיפול המנוהל ולגשת לכספי ההפעלה הפדרליים. הון של וול סטריט יכול לבנות רשתות רופאים וחוזי בתי חולים הרבה יותר מהר מאגודות שיתופיות ללא כוונת רווח. החוק כפי שנוסח אפשר לגופים רווחיים להיות זכאים לאישור פדרלי ומענקים לצד ארגונים לא-למטרות-רווח — היתר שלובי הביטוח נאבק לשמר מול דחיפתו של קנדי לעיצוב שכולו לא-למטרות-רווח.',
+            en: 'Insurance companies saw for-profit HMOs as the vehicle to enter managed care and access federal startup funds. Wall Street capital could build physician networks and hospital contracts far faster than nonprofit cooperatives. The Act as drafted permitted for-profit entities to qualify for federal certification and grants alongside non-profits — a permission the insurance lobby fought to preserve against Kennedy\'s push for a non-profit-focused, larger-scale federal program.',
+            he: 'חברות ביטוח ראו ב-HMOs הרווחיים את הכלי להיכנס לטיפול המנוהל ולגשת לכספי ההפעלה הפדרליים. הון של וול סטריט יכול לבנות רשתות רופאים וחוזי בתי חולים הרבה יותר מהר מאגודות שיתופיות ללא כוונת רווח. החוק כפי שנוסח אפשר לגופים רווחיים להיות זכאים לאישור פדרלי ומענקים לצד ארגונים לא-למטרות-רווח — היתר שלובי הביטוח נאבק לשמר מול דחיפתו של קנדי לתוכנית פדרלית ממוקדת-מוסדות-ללא-כוונת-רווח ורחבה יותר בהיקפה.',
           },
         },
         public_health: {
