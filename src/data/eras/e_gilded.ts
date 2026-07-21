@@ -834,46 +834,46 @@ export const E_GILDED: Era = {
         { from: 'ORG_LEGITIMATE_MED', to: 'ORG_PATENT_MED', type: 'opposed' },
       ],
       the_historical_dilemma: {
-        en: "Year: 1906. The jungle of American drug commerce has been exposed. Muckraker Samuel Hopkins Adams documents 264 patent medicine frauds in Collier's Weekly. Upton Sinclair's 'The Jungle' has turned public opinion. Congress is finally ready to act. Two camps form: one wants ingredient disclosure labels (truthful labeling — you can sell poison if you say so). The other demands pre-market safety approval — no drug on the shelf until proven safe. The difference is enormous. What did Congress actually do?",
-        he: 'שנה: 1906. הג\'ונגל של מסחר התרופות האמריקאי נחשף. העיתונאי סמואל הופקינס אדמס תיעד 264 הונאות תרופות פטנט ב-Collier\'s Weekly. ה"ג\'ונגל" של אפטון סינקלייר הפך את דעת הקהל. הקונגרס מוכן סוף סוף לפעול. שני מחנות מתגבשים: האחד רוצה תוויות גילוי רכיבים (תיוג אמיתי — אפשר למכור רעל אם אתה אומר זאת). השני דורש אישור בטיחות לפני השוק — אין תרופה על המדף עד שהוכחה בטוחה. ההבדל עצום. מה הקונגרס עשה בפועל?',
+        en: "Year: 1906. The jungle of American drug commerce has been exposed. Muckraker Samuel Hopkins Adams documents 264 patent medicine frauds in Collier's Weekly. Upton Sinclair's 'The Jungle' has turned public opinion. Congress is finally ready to act. Two camps form: one wants ingredient disclosure labels only (truthful labeling — you can sell poison if you say so). The other, led by Harvey Wiley's Bureau of Chemistry, demands a federal ban on adulterated and misbranded drugs with real teeth — seizure of offending goods and prosecution of sellers, not just a label requirement. The difference is enormous. What did Congress actually do?",
+        he: 'שנה: 1906. הג\'ונגל של מסחר התרופות האמריקאי נחשף. העיתונאי סמואל הופקינס אדמס תיעד 264 הונאות תרופות פטנט ב-Collier\'s Weekly. ה"ג\'ונגל" של אפטון סינקלייר הפך את דעת הקהל. הקונגרס מוכן סוף סוף לפעול. שני מחנות מתגבשים: האחד רוצה רק תוויות גילוי רכיבים (תיוג אמיתי — אפשר למכור רעל אם אתה אומר זאת). השני, בהובלת לשכת הכימיה של הרווי ווילי, דורש איסור פדרלי על סמים מזויפים ומתויגים-לא-נכון עם שיניים אמיתיות — תפיסת סחורה פוגעת והעמדה לדין של מוכרים, לא רק דרישת תיוג. ההבדל עצום. מה הקונגרס עשה בפועל?',
       },
       options: {
         O_DISCLOSURE_ONLY: {
           title: { en: 'Disclosure Labels — Honest Ingredients Required, Safety Not Tested', he: 'תוויות גילוי — רכיבים אמיתיים נדרשים, בטיחות לא נבדקת' },
           represented_interest: { en: "Drug industry, 'Pure Food' compromise coalition", he: "תעשיית התרופות, קואליציית הפשרה של 'מזון טהור'" },
         },
-        O_PRE_MARKET_SAFETY: {
-          title: { en: 'Pre-Market Safety Approval — No Drug Sold Without Proven Safety', he: 'אישור בטיחות מוקדם — לא מוכרים תרופות ללא הוכחת בטיחות' },
-          represented_interest: { en: 'Harvey Wiley (Bureau of Chemistry), public health reformers seeking strong federal enforcement power over adulterated drugs', he: 'הרווי ווילי (לשכת הכימיה), מתקני בריאות הציבור שדחקו לסמכות אכיפה פדרלית חזקה נגד תרופות מזויפות' },
+        O_STRONG_ADULTERATION: {
+          title: { en: 'Federal Adulteration Ban with Seizure Power', he: 'איסור זיוף פדרלי עם סמכות תפיסה' },
+          represented_interest: { en: 'Harvey Wiley (Bureau of Chemistry) — ban and seize adulterated/misbranded goods', he: 'הרווי ווילי (לשכת הכימיה) — לאסור ולתפוס סחורות מזויפות/מתויגות-לא-נכון' },
         },
       },
       party_positions: {
         labor_consumer: {
-          advocated_option_id: 'O_PRE_MARKET_SAFETY',
+          advocated_option_id: 'O_STRONG_ADULTERATION',
           rationale: {
-            en: "Working-class families — the primary buyers of patent medicines — were the main victims of adulterated and dangerous products. They had no time or means to evaluate ingredient lists. What they needed was a guarantee that anything sold as medicine had been tested and found safe. Disclosure labels meant nothing to an illiterate immigrant who just wanted to know if this syrup was safe for her baby.",
-            he: "משפחות מהמעמד הפועל — הקונים העיקריים של תרופות פטנט — היו הקורבנות העיקריים של מוצרים מזויפים ומסוכנים. לא היה להם זמן או אמצעים להעריך רשימות רכיבים. מה שהם היו צריכים היה ערובה שכל מה שנמכר כרפואה נבדק ונמצא בטוח. תוויות גילוי לא אמרו דבר לאזרח מהגר אנאלפביתי שרצה רק לדעת אם הסירופ בטוח לתינוקה.",
+            en: "Working-class families — the primary buyers of patent medicines — were the main victims of adulterated and dangerous products. They had no time or means to evaluate ingredient lists. What they needed was a government with real power to pull dangerous products off the shelf and prosecute the sellers, not merely a rule that the poison be truthfully named. Disclosure labels meant nothing to an illiterate immigrant who just wanted the syrup she gave her baby to actually be gone from the shelves if it was dangerous.",
+            he: "משפחות מהמעמד הפועל — הקונים העיקריים של תרופות פטנט — היו הקורבנות העיקריים של מוצרים מזויפים ומסוכנים. לא היה להם זמן או אמצעים להעריך רשימות רכיבים. מה שהם היו צריכים היה ממשלה עם סמכות אמיתית להסיר מוצרים מסוכנים מהמדף ולהעמיד מוכרים לדין, ולא רק כלל שהרעל יתויג בכנות. תוויות גילוי לא אמרו דבר לאזרח מהגר אנאלפביתי שרצה שהסירופ שנתן לתינוקה פשוט ייעלם מהמדפים אם היה מסוכן.",
           },
         },
         medical_profession: {
-          advocated_option_id: 'O_PRE_MARKET_SAFETY',
+          advocated_option_id: 'O_STRONG_ADULTERATION',
           rationale: {
-            en: "Harvey Wiley, the Bureau of Chemistry's chief and the main author of the Pure Food and Drug Act, fought for pre-market approval. Physicians supported him — their professional authority depended on a sharp line between medicine-proven-safe and poison-still-for-sale. Disclosure alone meant quacks could keep selling as long as they listed their cocaine content honestly.",
-            he: "הרווי ווילי, ראש לשכת הכימיה ומחבר העיקרי של חוק המזון והתרופות הטהורים, נלחם לאישור לפני השוק. רופאים תמכו בו — הסמכות המקצועית שלהם הייתה תלויה בקו חד בין רפואה-מוכחת-בטוחה לרעל-עדיין-למכירה. גילוי לבד אומר שרמאים יכלו להמשיך למכור כל עוד הם מפרטים בכנות את תוכן הקוקאין שלהם.",
+            en: "Harvey Wiley, the Bureau of Chemistry's chief and the main author of the Pure Food and Drug Act, fought for a ban on adulterated and misbranded drugs backed by real seizure and prosecution power. Physicians supported him — their professional authority depended on a sharp line between medicine and poison, enforced by a federal agency willing to act, not just require a label. Disclosure alone meant quacks could keep selling as long as they listed their cocaine content honestly.",
+            he: "הרווי ווילי, ראש לשכת הכימיה ומחבר העיקרי של חוק המזון והתרופות הטהורים, נלחם על איסור סמים מזויפים ומתויגים-לא-נכון מגובה בסמכות תפיסה והעמדה לדין אמיתית. רופאים תמכו בו — הסמכות המקצועית שלהם הייתה תלויה בקו חד בין רפואה לרעל, נאכף על ידי סוכנות פדרלית מוכנה לפעול, לא רק לדרוש תווית. גילוי לבד אומר שרמאים יכלו להמשיך למכור כל עוד הם מפרטים בכנות את תוכן הקוקאין שלהם.",
           },
         },
         private_industry: {
           advocated_option_id: 'O_DISCLOSURE_ONLY',
           rationale: {
-            en: "Patent medicine manufacturers accepted disclosure labels as a survival compromise — they could continue selling alcohol-and-opium tonics as long as the label was honest. Pre-market safety testing would require clinical evidence they did not have and could not afford to produce. The industry preferred the minimal intervention: tell the truth on the label, but let the market decide if people want to buy it.",
-            he: "יצרני תרופות פטנט קיבלו תוויות גילוי כפשרת הישרדות — הם יכלו להמשיך למכור טוניקים אלכוהוליים ואופיומיים כל עוד התווית כנה. בדיקות בטיחות לפני השוק היו דורשות ראיות קליניות שלא היו להם ולא יכלו להרשות לעצמם לייצר. התעשייה העדיפה את ההתערבות המינימלית: אמור אמת על התווית, אבל תן לשוק להחליט אם אנשים רוצים לקנות.",
+            en: "Patent medicine manufacturers accepted disclosure labels as a survival compromise — they could continue selling alcohol-and-opium tonics as long as the label was honest. Wiley's proposed adulteration ban, backed by seizure and prosecution power, would have let the Bureau of Chemistry pull their products from shelves and take them to court — a much greater threat than a labeling rule they could comply with cheaply. The industry preferred the minimal intervention: tell the truth on the label, but let the market decide if people want to buy it, with no agency empowered to stop the sale outright.",
+            he: "יצרני תרופות פטנט קיבלו תוויות גילוי כפשרת הישרדות — הם יכלו להמשיך למכור טוניקים אלכוהוליים ואופיומיים כל עוד התווית כנה. איסור הזיוף שהציע ווילי, מגובה בסמכות תפיסה והעמדה לדין, היה מאפשר ללשכת הכימיה להסיר את מוצריהם מהמדפים ולהעמידם לדין — איום גדול בהרבה מכלל תיוג שיכלו לציית לו בזול. התעשייה העדיפה את ההתערבות המינימלית: אמור אמת על התווית, אבל תן לשוק להחליט אם אנשים רוצים לקנות, ללא סוכנות המוסמכת לעצור את המכירה לחלוטין.",
           },
         },
         public_health: {
-          advocated_option_id: 'O_PRE_MARKET_SAFETY',
+          advocated_option_id: 'O_STRONG_ADULTERATION',
           rationale: {
-            en: "Public health reformers understood the asymmetry: a sick person cannot evaluate whether a cure is safe. The information problem cannot be solved by labeling alone — you need an expert institution to evaluate safety before sale, not after harm. Harvey Wiley's poison squad experiments (1902–1907, where volunteers ate questionable preservatives) were proof-of-concept that government testing of food safety was possible and necessary.",
-            he: "מתקני בריאות הציבור הבינו את האסימטריה: אדם חולה לא יכול להעריך אם תרופה בטוחה. לא ניתן לפתור את בעיית המידע רק על ידי תיוג — צריך מוסד מומחה להעריך בטיחות לפני מכירה, לא אחרי נזק. ניסויי 'כנופיית הרעל' של הרווי ווילי (1902–1907, שבהם התנדבו אנשים לאכול חומרים משמרים מפוקפקים) היו הוכחת-מושג שבדיקות ממשלתיות של בטיחות מזון אפשריות ונחוצות.",
+            en: "Public health reformers understood the asymmetry: a sick person cannot evaluate whether a cure is safe. The information problem cannot be solved by labeling alone — you need an agency with the power to seize adulterated goods and prosecute sellers, not just require a truthful list of ingredients. Harvey Wiley's poison squad experiments (1902–1907, where volunteers ate questionable preservatives) were proof-of-concept that government testing of food and drug safety was possible and necessary — which is exactly why reformers wanted the agency to have enforcement teeth, not just a labeling mandate.",
+            he: "מתקני בריאות הציבור הבינו את האסימטריה: אדם חולה לא יכול להעריך אם תרופה בטוחה. לא ניתן לפתור את בעיית המידע רק על ידי תיוג — צריך סוכנות עם סמכות לתפוס סחורה מזויפת ולהעמיד מוכרים לדין, לא רק לדרוש רשימת רכיבים כנה. ניסויי 'כנופיית הרעל' של הרווי ווילי (1902–1907, שבהם התנדבו אנשים לאכול חומרים משמרים מפוקפקים) היו הוכחת-מושג שבדיקות ממשלתיות של בטיחות מזון ותרופות אפשריות ונחוצות — ובדיוק לכן המתקנים רצו שלסוכנות יהיו שיניים לאכיפה, לא רק מנדט תיוג.",
           },
         },
       },
@@ -979,31 +979,31 @@ export const E_GILDED: Era = {
         },
         public_health: {
           question: {
-            en: "The 1906 Pure Food and Drug Act created a regulator (the Bureau of Chemistry, later FDA) that could police label truthfulness but NOT remove a dangerous drug from the market. What future disaster made Congress fix this structural limitation?",
-            he: "חוק המזון והתרופות הטהורים של 1906 יצר רגולטור (לשכת הכימיה, מאוחר יותר FDA) שיכול לאכוף אמיתות תוויות אבל לא להסיר תרופה מסוכנת מהשוק. איזה אסון עתידי גרם לקונגרס לתקן את המגבלה המבנית הזו?",
+            en: "The 1906 Pure Food and Drug Act empowered the Bureau of Chemistry to police label truthfulness but not to remove a dangerous drug from the market outright. Given only that structure — a truth-in-labeling law with no power to ban a proven-dangerous product — what specific gap did this leave in federal drug regulation?",
+            he: "חוק המזון והתרופות הטהורים של 1906 העניק ללשכת הכימיה סמכות לאכוף אמיתות תוויות אבל לא להסיר תרופה מסוכנת מהשוק לחלוטין. בהינתן רק מבנה זה — חוק אמיתות-בתיוג ללא סמכות לאסור מוצר מוכח-מסוכן — איזה פער ספציפי זה השאיר ברגולציית התרופות הפדרלית?",
           },
           options: [
             {
               thesis_id: 'ph_pm06_a',
               text: {
-                en: "The 1937 Sulfanilamide disaster — a drug company used diethylene glycol (antifreeze) as a solvent and killed 107 people. The FDA could only prosecute for mislabeling, not for the poison itself, exposing the limitation of disclosure-only regulation.",
-                he: "אסון הסולפאנילמיד של 1937 — חברת תרופות השתמשה בדיאתילן גליקול (נוזל קירור) כממס והרגה 107 אנשים. ה-FDA יכול היה רק לתבוע בגין תיוג שגוי, לא בגין הרעל עצמו, וחשף את מגבלת רגולציית גילוי-בלבד.",
+                en: "As long as a manufacturer told the truth about what a drug contained, the Bureau of Chemistry had no authority to keep it off the market — even a compound already known to be dangerous in normal use could be sold legally, provided the label was accurate. The law reached truth-telling, not harm.",
+                he: "כל עוד יצרן אמר את האמת על תוכן התרופה, ללשכת הכימיה לא הייתה סמכות להשאירה מחוץ לשוק — אפילו תרכובת שכבר ידועה כמסוכנת בשימוש רגיל יכלה להימכר באופן חוקי, בתנאי שהתווית הייתה מדויקת. החוק הגיע לאמיתות, לא לנזק.",
               },
               is_correct: true,
             },
             {
               thesis_id: 'ph_pm06_b',
               text: {
-                en: "The 1918 influenza pandemic exposed that patent medicine 'flu cures' were killing patients faster than the disease itself — Congress responded with pre-market approval requirements to prevent future pandemic profiteering.",
-                he: "מגפת השפעת של 1918 חשפה שה'תרופות לשפעת' מתרופות הפטנט הרגו חולים מהר יותר מהמחלה עצמה — הקונגרס הגיב בדרישות אישור לפני השוק כדי למנוע ניצול מגפות עתידי.",
+                en: "The Bureau of Chemistry could ban a dangerous drug outright, but only after a full trial in federal court — a process so slow that manufacturers could sell an entire production run before any ban took effect, making the enforcement power real but too delayed to matter.",
+                he: "ללשכת הכימיה הייתה סמכות לאסור תרופה מסוכנת לחלוטין, אך רק לאחר משפט מלא בבית משפט פדרלי — תהליך איטי כל כך שיצרנים יכלו למכור מהדורת ייצור שלמה לפני שאיסור כלשהו נכנס לתוקף, מה שהפך את סמכות האכיפה לאמיתית אך איטית מדי כדי לשנות משהו.",
               },
               is_correct: false,
             },
             {
               thesis_id: 'ph_pm06_c',
               text: {
-                en: "The Flexner Report's documentation of medical school fraud prompted Congress to extend the same disclosure standard to drug manufacturers — requiring not just honest labeling but proved medical school graduation for drug company executives.",
-                he: "תיעוד דוח פלקסנר על הונאת בית הספר לרפואה הניע את הקונגרס להרחיב את אותו תקן גילוי ליצרני תרופות — דרוש לא רק תיוג כנה אלא גם בוגר בית ספר לרפואה מוכח עבור מנהלי חברות תרופות.",
+                en: "The Act's labeling requirements applied only to drugs marketed to adults — products marketed for infants and children were exempt from the disclosure rule entirely, since Congress assumed parents would consult a physician before use.",
+                he: "דרישות התיוג של החוק חלו רק על תרופות המשווקות למבוגרים — מוצרים המשווקים לתינוקות וילדים היו פטורים לחלוטין מכלל הגילוי, מכיוון שהקונגרס הניח שהורים יתייעצו עם רופא לפני השימוש.",
               },
               is_correct: false,
             },

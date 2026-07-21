@@ -785,10 +785,10 @@ export const E_ACA_ERA: Era = {
           },
         },
         private_industry: {
-          advocated_option_id: 'O_ZERO_MANDATE',
+          advocated_option_id: 'O_KEEP_MANDATE',
           rationale: {
-            en: "Small insurers in thin exchange markets wanted exit — the mandate was compelling them to price in risk pools they couldn't profitably serve. Large Republican donors and the Koch network viewed the mandate as unconstitutional government coercion — the philosophical objection to being required to purchase a private product. The TCJA gave the GOP its only viable ACA repeal option after three full repeal bills failed. Zeroing the mandate was the achievable compromise: ACA stays on the books, but its enforcement backbone is removed.",
-            he: "מבטחים קטנים בשווקי בורסה דקים רצו לצאת — המנדט כפה עליהם לתמחר בקופות סיכון שלא יכלו לשרת ברווחיות. תורמים רפובליקניים גדולים ורשת קוך ראו את המנדט ככפייה ממשלתית בלתי חוקתית — ההתנגדות הפילוסופית לכך שמחייבים לרכוש מוצר פרטי. חוק הורדת המסים נתן לרפובליקנים את אפשרות הביטול היחידה הכדאית לחוק הטיפול הסביר לאחר שלוש הצעות ביטול מלא נכשלו.",
+            en: "AHIP and the Blue Cross Blue Shield Association lobbied to preserve the individual mandate in 2017, for the same actuarial reason they had lobbied for it in the first place back in 2009: it was the enforcement mechanism that made guaranteed-issue coverage and community rating survivable for insurers. Without a penalty compelling healthy people to enroll, insurers were still required to accept every applicant regardless of health status — but with a shrinking, sicker risk pool funding it. A handful of small carriers already exiting thin-margin exchange markets welcomed zeroing the penalty as one less compliance burden on their way out, but the industry's dominant institutional voice fought to keep the mandate intact.",
+            he: "AHIP ואיגוד Blue Cross Blue Shield עשו לובי לשימור המנדט היחיד ב-2017, מאותה סיבה אקטוארית שבגללה עשו לובי בעדו מלכתחילה כבר ב-2009: הוא היה מנגנון האכיפה שהפך כיסוי מובטח ותמחור קהילתי לבני-קיימא עבור מבטחים. ללא קנס שמחייב אנשים בריאים להירשם, מבטחים עדיין נדרשו לקבל כל מועמד ללא קשר למצבו הבריאותי — אך עם קופת סיכון מתכווצת וחולה יותר שמממנת זאת. קומץ מבטחים קטנים שכבר יצאו משווקי בורסה בשוליים דקים קיבלו בברכה את איפוס הקנס כנטל ציות פחות בדרכם החוצה, אך הקול המוסדי הדומיננטי של התעשייה נלחם לשמר את המנדט שלם.",
           },
         },
         public_health: {

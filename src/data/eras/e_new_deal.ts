@@ -565,42 +565,42 @@ export const E_NEW_DEAL: Era = {
         he: 'שנה: 1943. לוח העבודה של המלחמה הקפיא שכרים לשליטה באינפלציה בזמן המלחמה. אבל הטבות בריאות הוחרגו מהגדרת ההקפאה. מס הכנסה חייב כיום לפסוק: האם פרמיות בריאות ששולמו על ידי המעסיק הן הכנסה חייבת לעובדים? אם כן, בום ההטבות בזמן המלחמה מואט. אם לא, ביטוח מעסיק הופך לבעל יתרון קבוע על שכר מזומן. מה פסק מס הכנסה?',
       },
       options: {
-        O_TAXABLE: {
-          title: { en: 'Employer Health Benefits Are Taxable Income', he: 'הטבות בריאות של מעסיק הן הכנסה חייבת' },
-          represented_interest: { en: 'Tax Equity Principle (never seriously advocated)', he: 'עיקרון שוויון מס (מעולם לא הוצע ברצינות)' },
+        O_LEAVE_REVOCABLE: {
+          title: { en: 'Leave the Exclusion a Revocable IRS Ruling', he: 'להשאיר את ההחרגה פסיקת מס הכנסה הפיכה' },
+          represented_interest: { en: 'Treasury revenue staff — preserve flexibility to cap or tax later', he: 'צוות הכנסות האוצר — לשמר גמישות להגביל או למסות בעתיד' },
         },
-        O_TAX_EXEMPT: {
-          title: { en: 'Employer Health Benefits Are Tax-Exempt — Permanently', he: 'הטבות בריאות של מעסיק פטורות ממס — לצמיתות' },
-          represented_interest: { en: 'IRS Administrative Ruling + Congress (1954 codification)', he: 'פסיקה מנהלית של מס הכנסה + קונגרס (קידוד 1954)' },
+        O_CODIFY_PERMANENT: {
+          title: { en: 'Codify the Exclusion Permanently (IRC §106, 1954)', he: 'לקדד את ההחרגה לצמיתות (סעיף 106 לחוק המס, 1954)' },
+          represented_interest: { en: 'Congress + employers + Blue Cross — lock in the wartime settlement', he: 'הקונגרס + מעסיקים + Blue Cross — לנעול את הסדר זמן המלחמה' },
         },
       },
       party_positions: {
         labor_consumer: {
-          advocated_option_id: 'O_TAX_EXEMPT',
+          advocated_option_id: 'O_CODIFY_PERMANENT',
           rationale: {
             en: 'Wartime wage controls made health benefits the only legal mechanism unions could use to win real compensation gains for members. Tax-exempt status amplified the value of those benefits above equivalent cash wages — and the UAW, USW, and CIO unions secured comprehensive health plans through this route. The limitation was invisible at the time: the system only covered union members, excluding the unorganized majority.',
             he: 'בקרות השכר בזמן מלחמה הפכו הטבות בריאות למנגנון החוקי היחיד שאיגודים יכלו להשתמש בו כדי לזכות בהישגי תגמול אמיתיים לחבריהם. הפטור ממס הגביר את ערך אותן הטבות מעל שכר שווה ערך — ואיגודי UAW, USW ו-CIO אבטחו תוכניות בריאות מקיפות בדרך זו. המגבלה הייתה בלתי-נראית באותו הזמן: המערכת כיסתה רק חברי איגוד, ולא את הרוב הלא-מאורגן.',
           },
         },
         medical_profession: {
-          advocated_option_id: 'O_TAX_EXEMPT',
+          advocated_option_id: 'O_CODIFY_PERMANENT',
           rationale: {
             en: 'Tax-exempt employer coverage dramatically expanded the pool of insured, paying patients flowing to physicians. Blue Cross and Blue Shield — backed by hospitals and medical societies — were the primary vehicles for employer-sponsored plans. More insured workers meant more fee-for-service revenue, while the system kept payment in private hands rather than a government administrator who might cap fees.',
             he: 'כיסוי מעסיק פטור ממס הרחיב דרמטית את מאגר המטופלים המבוטחים המשלמים שזרמו לרופאים. Blue Cross ו-Blue Shield — בגיבוי בתי חולים וחברות רפואה — היו הכלים העיקריים לתוכניות ממומנות על ידי מעסיקים. יותר עובדים מבוטחים משמעו יותר הכנסות תשלום-לפי-שירות, בעוד המערכת הותירה את התשלום בידיים פרטיות ולא אצל מנהל ממשלתי שעלול להגביל עמלות.',
           },
         },
         private_industry: {
-          advocated_option_id: 'O_TAX_EXEMPT',
+          advocated_option_id: 'O_CODIFY_PERMANENT',
           rationale: {
             en: 'The wartime wage freeze made health benefits the only legal way for employers to compete for scarce skilled workers. Tax exemption made offering health insurance cost-effective compared to equivalent cash wages. Crucially, an employer-sponsored system gave companies control over benefit design and created workforce loyalty — a far better outcome than a government program that would impose uniform standards.',
             he: 'הקפאת השכר בזמן מלחמה הפכה הטבות בריאות לדרך החוקית היחידה למעסיקים להתחרות על עובדים מיומנים נדירים. הפטור ממס הפך את הצעת ביטוח הבריאות לחסכונית בהשוואה לשכר שווה ערך. בנוסף, מערכת ממומנת על ידי מעסיקים נתנה לחברות שליטה על תכנון ההטבות ויצרה נאמנות כוח העבודה — תוצאה טובה בהרבה מתוכנית ממשלתית שתטיל תקנים אחידים.',
           },
         },
         public_health: {
-          advocated_option_id: 'O_TAXABLE',
+          advocated_option_id: 'O_LEAVE_REVOCABLE',
           rationale: {
-            en: 'Public health economists warned that tying insurance to employment would systematically exclude the most vulnerable — the poor, elderly, unemployed, part-time workers, and self-employed. These were precisely the people with the greatest health needs and the least ability to pay out of pocket. A universal system funded by broad taxation would reach more people at lower administrative cost. These warnings were accurate and they were ignored.',
-            he: 'כלכלני בריאות הציבור הזהירו שקישור ביטוח לתעסוקה יוציא באופן שיטתי את הפגיעים ביותר — עניים, קשישים, מובטלים, עובדים במשרה חלקית ועצמאים. אלה היו בדיוק האנשים עם הצרכים הבריאותיים הגדולים ביותר ועם היכולת הנמוכה ביותר לשלם מכיסם. מערכת אוניברסלית הממומנת על ידי מיסוי רחב הייתה מגיעה ליותר אנשים בעלויות ניהול נמוכות יותר. האזהרות הללו היו מדויקות והן הושתקו.',
+            en: 'Treasury revenue staff and public health economists shared a structural interest in keeping the ruling revocable rather than permanent: a wartime administrative exclusion could still be narrowed, capped, or folded into a broader financing scheme once the war ended. A revocable ruling kept the door open to a universal system funded by broad taxation; a permanent statutory subsidy would foreclose it — locking in employment as the gateway to coverage and leaving the unemployed, elderly, part-time, and self-employed structurally outside it.',
+            he: 'לצוות הכנסות האוצר ולכלכלני בריאות הציבור היה אינטרס מבני משותף לשמר את הפסיקה כהפיכה ולא כקבועה: החרגה מנהלית בזמן מלחמה עדיין ניתנת לצמצום, להגבלה, או לשילוב בתוכנית מימון רחבה יותר לאחר תום המלחמה. פסיקה הפיכה השאירה פתח למערכת אוניברסלית הממומנת על ידי מיסוי רחב; סובסידיה חוקית קבועה הייתה סוגרת אותו — נועלת את התעסוקה כשער לכיסוי ומשאירה את המובטלים, הקשישים, עובדי המשרה החלקית והעצמאים מחוץ למערכת באופן מבני.',
           },
         },
       },
@@ -739,7 +739,7 @@ export const E_NEW_DEAL: Era = {
         },
       },
       historical_truth_node: {
-        historical_choice_id: 'O_TAX_EXEMPT',
+        historical_choice_id: 'O_CODIFY_PERMANENT',
         narrative_reveal: {
           en: "No one voted for this. The IRS issued an administrative ruling in 1943 that employer-paid health premiums were not taxable income. Congress codified it permanently in 1954 — and removed the wartime cap, making the exclusion unlimited. The consequence: employer health benefits are worth more to high-income workers (who face higher marginal tax rates) than to low-income workers. The biggest government subsidy for health insurance flows to those who need it least. By the 2020s, the tax exclusion costs the federal treasury over $300 billion a year — the single largest tax expenditure in the budget, bigger than the mortgage-interest deduction. No politician can remove it because 160 million Americans who have employer coverage would face an immediate tax increase.",
           he: "אף אחד לא הצביע על זה. מס הכנסה הוציא פסיקה מנהלית ב-1943 שפרמיות בריאות ששולמו על ידי המעסיק אינן הכנסה חייבת. הקונגרס קידד אותה לצמיתות ב-1954 — והסיר את תקרת זמן המלחמה, מה שהפך את ההחרגה לבלתי מוגבלת. התוצאה: הטבות בריאות של מעסיק שוות יותר לעובדים בעלי הכנסה גבוהה (שמתמודדים עם שיעורי מס שולי גבוהים יותר) מאשר לעובדים בעלי הכנסה נמוכה. הסובסידיה הממשלתית הגדולה ביותר לביטוח בריאות זורמת לאלה שצריכים אותה פחות. עד שנות ה-2020, ההחרגה ממס עולה לאוצר הפדרלי למעלה מ-300 מיליארד דולר בשנה — הוצאת המס הגדולה ביותר בתקציב, גדולה יותר מניכוי הריבית על משכנתא. אף פוליטיקאי לא יכול להסיר אותה כי 160 מיליון אמריקאים שיש להם כיסוי מעסיק יתמודדו עם העלאת מס מידית.",

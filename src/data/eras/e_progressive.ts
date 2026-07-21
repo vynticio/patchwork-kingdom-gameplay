@@ -316,10 +316,10 @@ export const E_PROGRESSIVE: Era = {
       },
       party_positions: {
         labor_consumer: {
-          advocated_option_id: 'O_PASS_NHI',
+          advocated_option_id: 'O_VOLUNTARY_PLANS',
           rationale: {
-            en: "Industrial workers earning under $1,200 a year had no way to pay for a doctor when sick. The AALL model bill was written explicitly for them — wage replacement during illness, physician coverage, maternity benefits. The AFL leadership under Gompers made a tactical error opposing it (fearing union mutual aid funds would be displaced), but the structural interest of working people was unambiguous: compulsory coverage was the only protection available.",
-            he: "עובדים תעשייתיים שהרוויחו פחות מ-1,200 דולר בשנה לא היו מסוגלים לשלם לרופא בעת מחלה. הצעת החוק של ה-AALL נכתבה עבורם במפורש — החלפת שכר בזמן מחלה, כיסוי רפואי, הטבות לידה. מנהיגות ה-AFL תחת גומפרס טעתה טקטית בהתנגדה (מחשש שקופות הסיוע ההדדי של האיגוד ייעקרו), אך האינטרס המבני של העובדים היה חד-משמעי: כיסוי חובה היה ההגנה היחידה העומדת לרשותם.",
+            en: "Samuel Gompers and the AFL leadership opposed compulsory health insurance on institutional grounds: AFL unions had built mutual aid sick funds — cash benefits paid during illness — into one of the core reasons a worker joined and stayed loyal to a union rather than relying on an employer or the state. A government insurance system would have made those funds redundant, stripping unions of one of their few concrete, member-facing benefits and weakening their hold over the workforce. Individual workers earning under $1,200 a year might well have benefited from compulsory coverage — but the AFL as an institution voted to protect its own organizing tool, which is what the party's position reflects.",
+            he: "סמואל גומפרס ומנהיגות ה-AFL התנגדו לביטוח בריאות חובה מטעמים מוסדיים: איגודי ה-AFL בנו קרנות סיוע הדדי לחולים — הטבות במזומן ששולמו בזמן מחלה — לאחד הנימוקים המרכזיים שבגללם עובד הצטרף ונשאר נאמן לאיגוד במקום להסתמך על מעסיק או על המדינה. מערכת ביטוח ממשלתית הייתה הופכת את הקרנות הללו לאות מתות, שוללת מהאיגודים אחת מההטבות הקונקרטיות המעטות שלהם מול חבריהם ומחלישה את אחיזתם בכוח העבודה. עובדים בודדים שהרוויחו פחות מ-1,200 דולר בשנה אולי בהחלט היו נהנים מכיסוי חובה — אך ה-AFL כמוסד הצביע כדי להגן על כלי הארגון שלו עצמו, וזה מה שעמדת המפלגה משקפת.",
           },
         },
         medical_profession: {
