@@ -24,12 +24,26 @@ for (const [eraId, era] of Object.entries(gameData.timeline.eras)) {
     for (const [partyId, ded] of Object.entries(dilemma.party_deductions ?? {})) {
       for (const opt of Object.values(ded.options)) {
         const pid = opt.is_correct_if_patch_present
-        if (pid == null) continue
-        const patch = PATCH_DEPENDENCIES[pid]
-        if (!patch) {
-          errors.push(`${eraId}/${dilemmaId}/${partyId}: references nonexistent patch ${pid}`)
-        } else if (eraIndex(patch.era) >= thisEraIdx) {
-          errors.push(`${eraId}/${dilemmaId}/${partyId}: patch ${pid} is from ${patch.era} — must be an earlier era than ${eraId}`)
+        if (pid != null) {
+          const patch = PATCH_DEPENDENCIES[pid]
+          if (!patch) {
+            errors.push(`${eraId}/${dilemmaId}/${partyId}: references nonexistent patch ${pid}`)
+          } else if (eraIndex(patch.era) >= thisEraIdx) {
+            errors.push(`${eraId}/${dilemmaId}/${partyId}: patch ${pid} is from ${patch.era} — must be an earlier era than ${eraId}`)
+          }
+        }
+
+        // 2b. Every trap_patch_id must reference an existing patch from a SAME-OR-LATER
+        // era — a trap gated on an earlier (always-active) patch would never score wrong,
+        // defeating the point of the trap (see trap_patch_id doc in types/index.ts).
+        const trapPid = opt.trap_patch_id
+        if (trapPid != null) {
+          const trapPatch = PATCH_DEPENDENCIES[trapPid]
+          if (!trapPatch) {
+            errors.push(`${eraId}/${dilemmaId}/${partyId}: trap_patch_id references nonexistent patch ${trapPid}`)
+          } else if (eraIndex(trapPatch.era) < thisEraIdx) {
+            errors.push(`${eraId}/${dilemmaId}/${partyId}: trap_patch_id ${trapPid} is from EARLIER era ${trapPatch.era} — must be same-era or later than ${eraId} to function as a trap`)
+          }
         }
       }
     }

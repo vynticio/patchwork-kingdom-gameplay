@@ -607,7 +607,6 @@ export const E_PROGRESSIVE: Era = {
                 en: "Railroad and factory company doctor plans — the main healthcare access point for industrial workers — depended on cheaper non-AMA practitioners; monopoly accreditation would shrink the supply of affordable contracted doctors.",
                 he: "תוכניות רופאי חברה של מסילות הרכבת והמפעלים — נקודת הגישה העיקרית לשירותי בריאות לעובדים תעשייתיים — הסתמכו על מטפלים זולים שאינם AMA; הסמכת מונופול הייתה מצמצמת את היצע הרופאים המורשים הזולים.",
               },
-              is_correct: true,
               is_correct_if_patch_present: 'P_EMPLOYER_TIE',
             },
             {
@@ -674,7 +673,6 @@ export const E_PROGRESSIVE: Era = {
                 en: "Company doctor programs — a widespread model for industrial healthcare since the railroad era — contracted practitioners at fixed low rates; AMA accreditation would reduce the supply of willing low-cost practitioners and force renegotiation upward.",
                 he: "תוכניות רופאי חברה — מודל נפוץ לשירותי בריאות תעשייתיים מאז עידן הרכבות — התקשרו עם מטפלים בתעריפים קבועים ונמוכים; הסמכת ה-AMA תצמצם את היצע המטפלים המוכנים בעלות נמוכה ותכריח משא ומתן מחדש כלפי מעלה.",
               },
-              is_correct: true,
               is_correct_if_patch_present: 'P_EMPLOYER_TIE',
             },
             {
@@ -708,7 +706,6 @@ export const E_PROGRESSIVE: Era = {
                 en: "The success of compulsory smallpox vaccination campaigns — administered by licensed physicians and enforced by state health boards — had demonstrated that standardized medical authority reduced mortality rates faster than voluntary alternatives.",
                 he: "הצלחת קמפיינים חיסון אבעבועות שחורות חובה — שניתנו על ידי רופאים מורשים ואכופים על ידי לוחות בריאות המדינה — הוכיחה שסמכות רפואית סטנדרטית הפחיתה את שיעורי התמותה מהר יותר מחלופות וולונטריות.",
               },
-              is_correct: true,
               is_correct_if_patch_present: 'P_VAX_MANDATE',
             },
             {

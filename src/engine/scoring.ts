@@ -77,6 +77,13 @@ export function scoreDeduction(
   activePatchIds: string[]
 ): boolean {
   if (!option) return false;
+  // Trap distractor: correct only if its cited patch is present. Traps are authored
+  // to cite a SAME-ERA or LATER patch, so at deduction time the patch is always
+  // absent and the trap correctly scores wrong — this is what makes the patch
+  // chain mechanically load-bearing (see trap_patch_id doc in types/index.ts).
+  if (option.trap_patch_id != null) {
+    return activePatchIds.includes(option.trap_patch_id);
+  }
   if (option.is_correct_if_patch_present != null) {
     return activePatchIds.includes(option.is_correct_if_patch_present);
   }

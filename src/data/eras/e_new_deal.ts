@@ -400,7 +400,6 @@ export const E_NEW_DEAL: Era = {
                 en: 'Government administration would give bureaucrats authority over clinical decisions — ending the fee-for-service autonomy that physicians had successfully established as the dominant model during the Gilded Age.',
                 he: 'ניהול ממשלתי היה מעניק לביורוקרטים סמכות על החלטות קליניות — ומסיים את אוטונומיית תשלום-לפי-שירות שהרופאים ביססו בהצלחה כמודל הדומיננטי בעידן הזהב.',
               },
-              is_correct: true,
               is_correct_if_patch_present: 'P_FLEXNER_MONOPOLY',
             },
             {

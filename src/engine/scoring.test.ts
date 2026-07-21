@@ -1,6 +1,6 @@
 import { describe, test, expect } from 'bun:test'
-import { scorePartyVote, masteryMultiplier, STAKE_TABLE } from './scoring'
-import type { PartyPosition, StructuralDebt, PlayerVote } from '../types'
+import { scorePartyVote, masteryMultiplier, STAKE_TABLE, scoreDeduction } from './scoring'
+import type { PartyPosition, StructuralDebt, PlayerVote, DeductionOption } from '../types'
 
 const debt: StructuralDebt = { patch_id: 'P_X', patch_name: { en: 'X', he: 'X' }, penalty_points: 12, metrics_modifiers: {} }
 const pos: PartyPosition = { advocated_option_id: 'O_RIGHT' } as PartyPosition
@@ -67,5 +67,20 @@ describe('the three stake levels each have a confidence band where they are opti
     const p = 0.80
     expect(evAt(p, 'allin', 3)).toBeGreaterThanOrEqual(evAt(p, 'hedge', 3))
     expect(evAt(p, 'allin', 3)).toBeGreaterThanOrEqual(evAt(p, 'commit', 3))
+  })
+})
+
+describe('scoreDeduction: trap distractors bind on chain knowledge', () => {
+  const correct: DeductionOption = { thesis_id: 't1', is_correct_if_patch_present: 'P_EARLY' } as DeductionOption
+  const trap: DeductionOption = { thesis_id: 't2', trap_patch_id: 'P_FUTURE' } as DeductionOption
+
+  test('correct option scores true when its earlier patch is active', () => {
+    expect(scoreDeduction(correct, ['P_EARLY'])).toBe(true)
+  })
+  test('trap option scores false when its cited patch is NOT yet active', () => {
+    expect(scoreDeduction(trap, ['P_EARLY'])).toBe(false)
+  })
+  test('trap option would only score true if its patch were present (proves it is a live gate)', () => {
+    expect(scoreDeduction(trap, ['P_EARLY', 'P_FUTURE'])).toBe(true)
   })
 })
