@@ -7,7 +7,17 @@ export const BASE_VOTE_REWARD = 20;
 
 // ─── Engagement Layer · Instrument 1 (predictions are bets) ─────────────────────
 /** Stake table. A confident-and-right bet pays most; a confident-and-wrong bet costs most.
- *  reward/penalty are multipliers applied to the base reward and the patch's penalty. */
+ *  reward/penalty are multipliers applied to the base reward and the patch's penalty.
+ *
+ *  The spacing is deliberately non-linear: reward multipliers are CONCAVE (each step up
+ *  in stake buys a smaller marginal gain — hedge→commit is +0.4, commit→allin is only
+ *  +0.3), while penalty multipliers are CONVEX (each step up costs a larger marginal
+ *  amount — hedge→commit is +0.6, commit→allin is +1.0). This asymmetry is what breaks
+ *  all-in dominance: a purely linear table would make all-in weakly (or strictly)
+ *  EV-superior at every confidence level, collapsing the three stake levels into a
+ *  single dominant strategy. Rebalancing the table back toward even spacing would
+ *  reintroduce that dominance — see scoring.test.ts for the EV-break-even assertions
+ *  this shape is required to satisfy. */
 export const STAKE_TABLE: Record<StakeLevel, { reward: number; penalty: number }> = {
   hedge:  { reward: 0.6, penalty: 0.4 },
   commit: { reward: 1.0, penalty: 1.0 },
