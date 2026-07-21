@@ -376,7 +376,6 @@ export const E_GREAT_SOCIETY: Era = {
                 en: "The employer-based insurance system already taught unions that medical costs were uncontrollable without structural limits — decades of negotiating health benefits had shown that provider pricing set its own ceiling.",
                 he: "מערכת הביטוח מבוסס-המעסיק כבר לימדה את האיגודים שעלויות רפואיות אינן ניתנות לשליטה ללא מגבלות מבניות — עשורים של משא ומתן על הטבות בריאות הראו שתמחור הספקים קובע את התקרה שלו עצמו.",
               },
-              is_correct: true,
               is_correct_if_patch_present: 'P_WAGE_FREEZE_TAX',
             },
             {
@@ -410,7 +409,6 @@ export const E_GREAT_SOCIETY: Era = {
                 en: "Physicians had organized themselves into a professional monopoly through state licensing laws — there was no alternative labor pool, so a doctor boycott of Medicare would have made the program meaningless.",
                 he: "הרופאים ארגנו את עצמם למונופול מקצועי דרך חוקי רישוי ממלכתיים — לא היה מאגר עבודה חלופי, ולכן חרם רופאים על מדיקר היה הופך את התוכנית לחסרת משמעות.",
               },
-              is_correct: true,
               is_correct_if_patch_present: 'P_FLEXNER_MONOPOLY',
             },
             {
@@ -477,7 +475,6 @@ export const E_GREAT_SOCIETY: Era = {
                 en: "The employer-based insurance patch had already produced a decade of data on uncontrolled fee-for-service cost inflation — HEW economists could model the trajectory because it had already happened in private markets.",
                 he: "טלאי הביטוח מבוסס-המעסיק כבר יצר עשור של נתונים על אינפלציית עלויות שכר-לשירות בלתי מבוקרת — כלכלני HEW יכלו לדמות את המסלול מכיוון שכבר קרה בשווקים פרטיים.",
               },
-              is_correct: true,
               is_correct_if_patch_present: 'P_WAGE_FREEZE_TAX',
             },
             {

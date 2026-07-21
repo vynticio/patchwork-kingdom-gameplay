@@ -375,7 +375,6 @@ export const E_ACA_ERA: Era = {
                 en: "P_ERISA_PREEMPTION fragmented labor's healthcare interests — unions in large employer plans were already insulated from the exchange market, reducing their incentive to fight for a public option that mainly helped non-union workers.",
                 he: "P_ERISA_PREEMPTION פיצל את האינטרסים הבריאותיים של העבודה — איגודים בתוכניות מעסיקים גדולים כבר היו מבודדים משוק הבורסה, מה שהפחית את תמריצם להילחם על אפשרות ציבורית שעיקרה עזרה לעובדים לא-מאוגדים.",
               },
-              is_correct: true,
               is_correct_if_patch_present: 'P_ERISA_PREEMPTION',
             },
             {
@@ -409,7 +408,6 @@ export const E_ACA_ERA: Era = {
                 en: "P_FEE_FOR_SERVICE locked physician income to per-procedure commercial rates — a public option paying Medicare rates (80 cents on the dollar) would directly compress physician incomes through the same billing logic that made fee-for-service so lucrative.",
                 he: "P_FEE_FOR_SERVICE נעל את הכנסת הרופאים לתעריפים מסחריים לפי פרוצדורה — אפשרות ציבורית המשלמת תעריפי מדיקר (80 סנט לדולר) הייתה מכווצת ישירות את הכנסות הרופאים דרך אותה לוגיקת חיוב שהפכה שכר-לשירות כל כך משתלם.",
               },
-              is_correct: true,
               is_correct_if_patch_present: 'P_FEE_FOR_SERVICE',
             },
             {
@@ -451,7 +449,6 @@ export const E_ACA_ERA: Era = {
                 en: "P_ERISA_PREEMPTION had built private insurer dominance of employer-sponsored coverage into federal law — a public option threatening that market would undermine the regulatory moat ERISA had created around the most profitable insurance segment.",
                 he: "P_ERISA_PREEMPTION בנה את הדומיננטיות של מבטחים פרטיים בכיסוי הממומן על ידי המעסיק לתוך החוק הפדרלי — אפשרות ציבורית שמאיימת על שוק זה הייתה פוגעת בחפיר הרגולטורי שארי'סא יצרה סביב מגזר הביטוח הרווחי ביותר.",
               },
-              is_correct: true,
               is_correct_if_patch_present: 'P_ERISA_PREEMPTION',
             },
             {
@@ -477,7 +474,6 @@ export const E_ACA_ERA: Era = {
                 en: "P_DUAL_SYSTEM gave states control of Medicaid eligibility — states that kept Medicaid narrow left large pools of near-poor residents uninsured, creating thin exchange markets where private insurers couldn't price premiums actuarially.",
                 he: "P_DUAL_SYSTEM נתן למדינות שליטה על זכאות מדיקייד — מדינות שהשאירו את מדיקייד צר השאירו מאגרים גדולים של תושבים עניים-כמעט ללא ביטוח, מה שיצר שווקי בורסה דקים שבהם מבטחים פרטיים לא יכלו לתמחר פרמיות אקטוארית.",
               },
-              is_correct: true,
               is_correct_if_patch_present: 'P_DUAL_SYSTEM',
             },
             {
@@ -644,7 +640,6 @@ export const E_ACA_ERA: Era = {
                 en: "P_FEE_FOR_SERVICE had structured hospital revenue around insured-patient volume — a payment model that made uncompensated care a direct balance-sheet loss rather than a shared social cost, maximizing exposure when the coverage gap expanded.",
                 he: "P_FEE_FOR_SERVICE מבנה את הכנסות בית החולים סביב נפח מטופלים מבוטחים — מודל תשלום שהפך טיפול ללא פיצוי להפסד ישיר במאזן ולא לעלות חברתית משותפת, ומיקסם את החשיפה כאשר פער הכיסוי התרחב.",
               },
-              is_correct: true,
               is_correct_if_patch_present: 'P_FEE_FOR_SERVICE',
             },
             {
@@ -678,7 +673,6 @@ export const E_ACA_ERA: Era = {
                 en: "P_DUAL_SYSTEM — the 1965 decision to structure Medicaid as a federal-state partnership with state-set eligibility — was the constitutional load-bearing foundation that Roberts' ruling reinforced: Congress had always shared Medicaid control with states, so coercing them now exceeded its authority.",
                 he: "P_DUAL_SYSTEM — החלטת 1965 לבנות מדיקייד כשותפות פדרלית-ממלכתית עם זכאות שנקבעת על ידי המדינה — הייתה יסוד הנשיאה החוקתי שפסיקת רוברטס חיזקה: הקונגרס תמיד חלק שליטת מדיקייד עם המדינות, אז לכפות אותן עכשיו חרגה מסמכותו.",
               },
-              is_correct: true,
               is_correct_if_patch_present: 'P_DUAL_SYSTEM',
             },
             {
@@ -712,7 +706,6 @@ export const E_ACA_ERA: Era = {
                 en: "P_DUAL_SYSTEM embedded state discretion over Medicaid eligibility into the program's founding structure — 45 years of states setting their own income thresholds made it structurally predictable that states with political incentives to keep Medicaid narrow would exercise that option when expansion became voluntary.",
                 he: "P_DUAL_SYSTEM שיבץ את שיקול דעת המדינה על זכאות מדיקייד לתוך המבנה המייסד של התוכנית — 45 שנים של מדינות שקובעות סף הכנסה משלהן הפכו מבחינה מבנית לצפוי שמדינות עם תמריצים פוליטיים לשמור את מדיקייד צר ינצלו את האפשרות הזו כאשר ההרחבה תהפוך לוולונטרית.",
               },
-              is_correct: true,
               is_correct_if_patch_present: 'P_DUAL_SYSTEM',
             },
             {
@@ -819,7 +812,6 @@ export const E_ACA_ERA: Era = {
                 en: "P_ERISA_PREEMPTION had locked employer-based coverage into a federal framework that favored large, stable employment relationships — gig and self-employed workers, excluded from ERISA's protections, were structurally unorganizable and thus unprotected by union bargaining.",
                 he: "P_ERISA_PREEMPTION נעל כיסוי מבוסס-מעסיק למסגרת פדרלית שהעדיפה יחסי העסקה גדולים ויציבים — עובדי ג'יג ועצמאיים, שהוצאו מהגנות ERISA, לא היו ניתנים מבחינה מבנית לאירגון ולכן לא היו מוגנים על ידי מיקוח איגודי.",
               },
-              is_correct: true,
               is_correct_if_patch_present: 'P_ERISA_PREEMPTION',
             },
             {
@@ -853,7 +845,6 @@ export const E_ACA_ERA: Era = {
                 en: "P_ERISA_PREEMPTION had kept healthy workers in stable employer pools — the exchange market inherited only those left outside employer coverage, a systematically sicker and less stable pool that required the mandate to remain actuarially viable.",
                 he: "P_ERISA_PREEMPTION שמר על עובדים בריאים בקופות מעסיק יציבות — שוק הבורסה ירש רק את אלה שנשארו מחוץ לכיסוי המעסיק, קופה חולה ופחות יציבה באופן שיטתי שדרשה את המנדט להישאר בת-קיימא אקטוארית.",
               },
-              is_correct: true,
               is_correct_if_patch_present: 'P_ERISA_PREEMPTION',
             },
             {
@@ -917,8 +908,8 @@ export const E_ACA_ERA: Era = {
             {
               thesis_id: 'ph_mn_a',
               text: {
-                en: "P_MEDICAID_GAP had already removed the lowest-income, often-younger and healthier enrollees from exchange risk pools in non-expansion states — the exchange risk pool was already partially depleted, so removing the mandate's healthy-enrollee compulsion threatened to cascade a pool that was already thinner than intended.",
-                he: "P_MEDICAID_GAP כבר הסיר את הנרשמים בהכנסה הנמוכה ביותר, לעתים קרובות צעירים ובריאים יותר, מקופות סיכון הבורסה במדינות שלא הרחיבו — קופת הסיכון של הבורסה כבר הייתה מדוללת חלקית, כך שהסרת כפיית הנרשמים הבריאים של המנדט איימה להסחף קופה שכבר הייתה דקה יותר ממה שנועד.",
+                en: "P_MEDICAID_GAP had already removed the lowest-income, often-younger and healthier enrollees from exchange risk pools in non-expansion states — the exchange risk pool was already partially depleted, so removing the mandate's healthy-enrollee compulsion threatened to cascade a pool that was already thinner than intended. This depletion was already visible in 2017 enrollment data — three years before COVID-19 would separately stress-test the same fragile pools. The pandemic didn't create this vulnerability; it only later confirmed a weakness the Medicaid gap had already built in.",
+                he: "P_MEDICAID_GAP כבר הסיר את הנרשמים בהכנסה הנמוכה ביותר, לעתים קרובות צעירים ובריאים יותר, מקופות סיכון הבורסה במדינות שלא הרחיבו — קופת הסיכון של הבורסה כבר הייתה מדוללת חלקית, כך שהסרת כפיית הנרשמים הבריאים של המנדט איימה להסחף קופה שכבר הייתה דקה יותר ממה שנועד. דלדול זה כבר היה נראה בנתוני ההרשמה של 2017 — שלוש שנים לפני שקוביד-19 יבחן בנפרד את עמידותן של אותן קופות שבריריות. המגפה לא יצרה את הפגיעות הזו; היא רק אישרה מאוחר יותר חולשה שפער המדיקייד כבר בנה מראש.",
               },
               is_correct: true,
             },
@@ -931,12 +922,19 @@ export const E_ACA_ERA: Era = {
               is_correct: false,
             },
             {
+              // TRAP (exemplar, Phase B): sounds plausible because COVID-19 really did
+              // stress-test thin exchange risk pools — but that stress test (P_COVID_EXPOSED,
+              // 2020) happens three years AFTER this 2017 mandate-zeroing dilemma, and no
+              // dilemma in this era ever generates P_COVID_EXPOSED as structural debt — it
+              // never enters activePatchIds. A public-health researcher in 2017 could not
+              // have cited a pandemic that hadn't happened; rejecting this option requires
+              // tracking that the patch simply isn't on the board yet (and never will be).
               thesis_id: 'ph_mn_c',
               text: {
-                en: "P_CLINTONCARE_FAIL had demonstrated that any market without mandatory participation would immediately experience adverse selection collapse — public health researchers applied this established pattern directly to the ACA mandate fight.",
-                he: "P_CLINTONCARE_FAIL הדגים שכל שוק ללא השתתפות חובה יחווה מיד קריסת ברירה שלילית — חוקרי בריאות ציבור יישמו את הדפוס המבוסס הזה ישירות על מאבק מנדט חוק הטיפול הסביר.",
+                en: "P_COVID_EXPOSED had already demonstrated that thin, subsidy-dependent insurance markets collapse under systemic shock — public health researchers cited the pandemic's stress-test of exchange risk pools as the empirical basis for their 13-million-uninsured projection.",
+                he: "P_COVID_EXPOSED כבר הדגים ששווקי ביטוח דקים ותלויי-סבסוד קורסים תחת זעזוע מערכתי — חוקרי בריאות הציבור ציטטו את מבחן הלחץ של המגפה על קופות סיכון הבורסה כבסיס האמפירי לתחזית 13 מיליון הלא-מבוטחים שלהם.",
               },
-              is_correct: false,
+              trap_patch_id: 'P_COVID_EXPOSED',
             },
           ],
           points_value: 20,

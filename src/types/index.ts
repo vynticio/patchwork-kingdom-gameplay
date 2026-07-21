@@ -64,14 +64,21 @@ export interface StructuralDebt {
 export interface DeductionOption {
   thesis_id: string;
   text: LS;
-  /** Correct when NO patch condition is set. When `is_correct_if_patch_present` is also
-   *  present, the engine uses ONLY the patch condition and IGNORES this field
-   *  (see scoreDeduction() in engine/scoring.ts). Keeping `is_correct: true` alongside a
-   *  patch condition is an intentional defensive fallback, not an unconditional-correct flag. */
+  /** Correct when NO patch condition is set (`is_correct_if_patch_present` and
+   *  `trap_patch_id` are both absent). When either patch condition is present, the
+   *  engine uses ONLY that condition and IGNORES this field (see scoreDeduction() in
+   *  engine/scoring.ts) — do NOT also set `is_correct: true` on a patch-gated option;
+   *  the gate should be the sole, honest determinant of the intended answer. */
   is_correct?: boolean;
   /** Correct only when this patch is active from a PRIOR era (CLAUDE.md sequencing rule).
    *  When set, this takes precedence over `is_correct`. */
   is_correct_if_patch_present?: string;
+  /** A DISTRACTOR trap: this option scores correct ONLY if this patch is present.
+   *  Author it to cite a SAME-ERA or LATER patch, so at deduction time the patch is
+   *  always absent and the option correctly scores WRONG — but a player who hasn't
+   *  tracked which patches exist yet is tempted. This is the ONLY construction that
+   *  makes the patch chain mechanically load-bearing under unconditional resolution. */
+  trap_patch_id?: string;
 }
 
 export interface DeductionChallenge {

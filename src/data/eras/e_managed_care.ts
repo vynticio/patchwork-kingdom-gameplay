@@ -373,7 +373,6 @@ export const E_MANAGED_CARE: Era = {
                 en: 'The WAGE_FREEZE_TAX patch locked health benefits into the employment relationship — so whoever controlled the HMO structure controlled what workers\' negotiated benefits could actually purchase.',
                 he: 'טלאי WAGE_FREEZE_TAX נעל הטבות בריאות לתוך קשר התעסוקה — כך שמי ששלט במבנה ה-HMO שלט במה שהטבות המשא ומתן של העובדים יכלו לרכוש בפועל.',
               },
-              is_correct: true,
               is_correct_if_patch_present: 'P_WAGE_FREEZE_TAX',
             },
             {
@@ -407,7 +406,6 @@ export const E_MANAGED_CARE: Era = {
                 en: 'The FEE_FOR_SERVICE patch had made physician income inseparable from procedure volume — for-profit HMOs threatened that income stream by substituting utilization review for clinical judgment.',
                 he: 'טלאי FEE_FOR_SERVICE הפך את הכנסת הרופא לבלתי נפרדת מנפח ההליכים — HMOs רווחיים איימו על זרם הכנסה זה על ידי החלפת בדיקת ניצול בשיקול דעת קליני.',
               },
-              is_correct: true,
               is_correct_if_patch_present: 'P_FEE_FOR_SERVICE',
             },
             {
@@ -441,7 +439,6 @@ export const E_MANAGED_CARE: Era = {
                 en: 'The EMPLOYER_TIE patch created a captive market of employer groups — for-profit HMOs could compete for those groups using Wall Street capital to undercut nonprofit premium rates before building market dominance.',
                 he: 'טלאי EMPLOYER_TIE יצר שוק שבוי של קבוצות מעסיקים — HMOs רווחיים יכלו להתחרות על אותן קבוצות באמצעות הון של וול סטריט כדי להוריד את תעריפי הפרמיה הלא רווחיים לפני בניית שליטה בשוק.',
               },
-              is_correct: true,
               is_correct_if_patch_present: 'P_EMPLOYER_TIE',
             },
             {
@@ -475,7 +472,6 @@ export const E_MANAGED_CARE: Era = {
                 en: 'The DUAL_SYSTEM patch had already normalized the principle that private markets, not public evidence, set the terms of American healthcare organization.',
                 he: 'טלאי DUAL_SYSTEM כבר ביסס את העיקרון שהשווקים הפרטיים, לא ראיות ציבוריות, קובעים את תנאי ארגון שירותי הבריאות האמריקאי.',
               },
-              is_correct: true,
               is_correct_if_patch_present: 'P_DUAL_SYSTEM',
             },
             {
@@ -582,7 +578,6 @@ export const E_MANAGED_CARE: Era = {
                 en: 'The WAGE_FREEZE_TAX patch had made employer health benefits a key form of compensation — pension protections from ERISA were seen as equally urgent, so unions accepted health preemption as the price of securing pension vesting rights.',
                 he: 'טלאי WAGE_FREEZE_TAX הפך הטבות בריאות למעסיק לצורת פיצוי מרכזית — הגנות פנסיה מ-ERISA נחשבו לדחופות באותה מידה, ולכן האיגודים קיבלו פטור בריאות כמחיר להבטחת זכויות הבשלת פנסיה.',
               },
-              is_correct: true,
               is_correct_if_patch_present: 'P_WAGE_FREEZE_TAX',
             },
             {
@@ -616,7 +611,6 @@ export const E_MANAGED_CARE: Era = {
                 en: 'The EMPLOYER_TIE patch had shifted most private coverage into employer-sponsored plans — once those plans self-insured and invoked ERISA preemption, state mandates physicians had lobbied for became legally unenforceable against the dominant plan type.',
                 he: 'טלאי EMPLOYER_TIE העביר את רוב הכיסוי הפרטי לתוכניות בחסות מעסיק — ברגע שאותן תוכניות ביטחו עצמן והפעילו פטור ERISA, מנדטים ממלכתיים שרופאים לובבו להם הפכו לבלתי אכיפים מבחינה משפטית כנגד סוג התוכנית הדומיננטי.',
               },
-              is_correct: true,
               is_correct_if_patch_present: 'P_EMPLOYER_TIE',
             },
             {
@@ -650,7 +644,6 @@ export const E_MANAGED_CARE: Era = {
                 en: 'The EMPLOYER_TIE patch had created national workforces employed by multistate firms — maintaining 50 different benefit structures for one workforce was administratively impossible, making uniform federal preemption more valuable than any single state win.',
                 he: 'טלאי EMPLOYER_TIE יצר כוחות עבודה לאומיים המועסקים על ידי חברות רב-ממלכתיות — שמירה על 50 מבני הטבות שונים לכוח עבודה אחד הייתה בלתי אפשרית מבחינה ניהולית, מה שהפך פטור פדרלי אחיד לבעל ערך רב יותר מכל ניצחון ממלכתי בודד.',
               },
-              is_correct: true,
               is_correct_if_patch_present: 'P_EMPLOYER_TIE',
             },
             {
@@ -684,7 +677,6 @@ export const E_MANAGED_CARE: Era = {
                 en: 'The EMPLOYER_TIE and WAGE_FREEZE_TAX patches together had made employer-sponsored plans the dominant coverage vehicle for working-age adults — preempting state authority over those plans meant losing regulatory reach over most of the insured population.',
                 he: 'טלאי EMPLOYER_TIE ו-WAGE_FREEZE_TAX יחד הפכו תוכניות בחסות מעסיק לכלי הכיסוי הדומיננטי עבור מבוגרים בגיל עבודה — פטור הסמכות הממלכתית על אותן תוכניות פירושו אובדן טווח רגולטורי על רוב האוכלוסייה המבוטחת.',
               },
-              is_correct: true,
               is_correct_if_patch_present: 'P_EMPLOYER_TIE',
             },
             {
@@ -819,7 +811,6 @@ export const E_MANAGED_CARE: Era = {
                 en: 'The EMPLOYER_TIE patch had bound health coverage to employment itself — meaning workers who struck, were laid off, or changed jobs lost coverage, giving employers structural leverage over labor action that unions needed to break.',
                 he: 'טלאי EMPLOYER_TIE קשר את כיסוי הבריאות לתעסוקה עצמה — כלומר עובדים שעשו שביתה, פוטרו או שינו עבודות איבדו כיסוי, מה שנתן למעסיקים מנוף מבני על פעולת העבודה שהאיגודים היו צריכים לשבור.',
               },
-              is_correct: true,
               is_correct_if_patch_present: 'P_EMPLOYER_TIE',
             },
             {
@@ -853,7 +844,6 @@ export const E_MANAGED_CARE: Era = {
                 en: 'The FEE_FOR_SERVICE patch had protected physician income under Medicare — regional alliances in the Health Security Act would have replaced individual fee negotiation with collective purchasing power that physicians could not bargain around.',
                 he: 'טלאי FEE_FOR_SERVICE הגן על הכנסת הרופא תחת Medicare — הבריתות האזוריות בחוק ביטחון הבריאות היו מחליפות את משא ומתן העמלות האינדיבידואלי בכוח רכישה קולקטיבי שרופאים לא יכלו לנהל סביבו משא ומתן.',
               },
-              is_correct: true,
               is_correct_if_patch_present: 'P_FEE_FOR_SERVICE',
             },
             {
@@ -884,8 +874,8 @@ export const E_MANAGED_CARE: Era = {
             {
               thesis_id: 'pi_cc_a',
               text: {
-                en: 'Regional purchasing alliances would have aggregated the buying power of millions of enrollees, giving them negotiating leverage to compress insurer premiums — destroying the fragmented market structure that allowed for-profit insurers to operate with minimal price competition.',
-                he: 'בריתות רכישה אזוריות היו מצברות את כוח הקנייה של מיליוני עמיתים, ונותנות להן מנוף משא ומתן לכווץ פרמיות המבטח — ומהרסות את מבנה השוק המפוצל שאפשר למבטחים רווחיים לפעול עם תחרות מחירים מינימלית.',
+                en: 'Regional purchasing alliances would have aggregated the buying power of millions of enrollees, giving them negotiating leverage to compress insurer premiums — destroying the fragmented market structure that allowed for-profit insurers to operate with minimal price competition. This mechanism was the alliances\' aggregated bargaining power — not, as it is tempting to assume in hindsight, a federally subsidized guaranteed-issue exchange marketplace. That architecture did not exist yet; it would not arrive until the ACA in 2010.',
+                he: 'בריתות רכישה אזוריות היו מצברות את כוח הקנייה של מיליוני עמיתים, ונותנות להן מנוף משא ומתן לכווץ פרמיות המבטח — ומהרסות את מבנה השוק המפוצל שאפשר למבטחים רווחיים לפעול עם תחרות מחירים מינימלית. המנגנון היה כוח המיקוח המצטבר של הבריתות — לא, כפי שקל להניח בדיעבד, שוק בורסה פדרלי מסובסד עם קבלה מובטחת. מבנה כזה עוד לא היה קיים; הוא לא יגיע עד חוק הטיפול הסביר (ACA) ב-2010.',
               },
               is_correct: true,
             },
@@ -898,12 +888,18 @@ export const E_MANAGED_CARE: Era = {
               is_correct: false,
             },
             {
+              // TRAP (exemplar, Phase B): sounds plausible because guaranteed-issue,
+              // community-rated exchanges subsidized by the federal government are a
+              // real and familiar policy — but that is the ACA's marketplace architecture
+              // (P_ACA_PASSED, 2010), sixteen years after this 1994 vote. At deduction
+              // time P_ACA_PASSED is not yet in activePatchIds, so this scores wrong —
+              // rejecting it requires knowing the patch chain hasn't reached the ACA yet.
               thesis_id: 'pi_cc_c',
               text: {
-                en: 'HIAA opposed managed competition because the bill required insurers to offer community-rated premiums regardless of health status, eliminating the actuarial underwriting that was the core of their business model.',
-                he: 'HIAA התנגדה לתחרות מנוהלת מכיוון שהצעת החוק דרשה ממבטחים להציע פרמיות בדירוג קהילתי ללא קשר למצב הבריאות, ומבטלת את חיתום הביטוח האקטוארי שהיה ליבת מודל העסקי שלהם.',
+                en: 'HIAA opposed managed competition because they saw it as the first step toward a fully federalized marketplace — guaranteed-issue, community-rated exchanges directly subsidized by Washington — the exact architecture the ACA would establish in 2010, which would eliminate actuarial underwriting as the industry\'s core competitive tool.',
+                he: 'HIAA התנגדה לתחרות מנוהלת מכיוון שראתה בה צעד ראשון לקראת שוק בורסה פדרלי מלא — עם קבלה מובטחת ותמחור קהילתי הממומן ישירות על ידי וושינגטון — בדיוק המבנה שחוק הטיפול הסביר (ACA) יקים ב-2010, שיבטל את חיתום הביטוח האקטוארי ככלי התחרות המרכזי של התעשייה.',
               },
-              is_correct: false,
+              trap_patch_id: 'P_ACA_PASSED',
             },
           ],
           points_value: 20,
@@ -920,7 +916,6 @@ export const E_MANAGED_CARE: Era = {
                 en: 'The DUAL_SYSTEM patch had established that single-payer was politically impossible in the US — universal coverage through any vehicle was more achievable than the perfect public system, and nearly 40 million uninsured was an immediate crisis that could not wait for ideal conditions.',
                 he: 'טלאי DUAL_SYSTEM ביסס שתשלום יחיד בלתי אפשרי פוליטית בארה"ב — כיסוי אוניברסלי דרך כל כלי היה ניתן להשגה יותר מהמערכת הציבורית המושלמת, וכמעט 40 מיליון ללא ביטוח היה משבר מיידי שלא יכול היה לחכות לתנאים אידיאליים.',
               },
-              is_correct: true,
               is_correct_if_patch_present: 'P_DUAL_SYSTEM',
             },
             {
