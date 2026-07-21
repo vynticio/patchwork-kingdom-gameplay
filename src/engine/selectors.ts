@@ -684,7 +684,8 @@ function resolveEntityNode(id: string, eraId: string, eraIndex: number): EntityN
   if (id.startsWith('C_')) {
     const char = gameData.registry.characters[id]
     if (!char) return null
-    const evo = char.evolution_history[eraId] ?? Object.values(char.evolution_history)[0]
+    const evo = char.evolution_history[eraId]
+    if (!evo) return null
     const isOrg = char.entity_type === 'organization' || char.entity_type === 'political_party'
     return {
       id: `char_${id}`,

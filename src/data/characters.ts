@@ -42,24 +42,6 @@ export const characters: Record<string, Character> = {
           he: "הוא שלח אלבום תקליטים לכל אשת רופא באמריקה עם הוראות לארח מסיבות קפה ולכתוב מכתבים 'ספונטניים' לקונגרס.",
         },
       },
-      E_MANAGED_CARE: {
-        displayed_name: { en: 'Gerald Mossinghoff, PhRMA President', he: "ג'רלד מוסינהוף, נשיא PhRMA" },
-        avatar_emoji: '💊',
-        meta_vibe: { en: 'Pharmaceutical Industry Separatist', he: 'פורש מהתעשייה הפרמצויטית' },
-        symptom_hint: {
-          en: 'The pharmaceutical industry has separated from the AMA — it now fights its own battles for drug pricing freedom, with no government price anchor.',
-          he: 'תעשיית התרופות נפרדה מה-AMA — כיום היא נלחמת בקרבות עצמאיים למען חופש תמחור תרופות, ללא עוגן מחיר ממשלתי.',
-        },
-      },
-      E_ACA_ERA: {
-        displayed_name: { en: 'Angela Braly, WellPoint / Anthem CEO', he: 'אנג\'לה בראלי, מנכ"לית WellPoint/Anthem' },
-        avatar_emoji: '🏢',
-        meta_vibe: { en: 'Reform Captor', he: 'כובשת הרפורמה' },
-        symptom_hint: {
-          en: "She no longer fights reform — she shapes it. The individual mandate requiring everyone to buy her product is the insurance industry's greatest legislative victory.",
-          he: "היא כבר לא נלחמת ברפורמה — היא מעצבת אותה. מנדט הפרט המחייב כולם לקנות את מוצרה הוא הניצחון החקיקתי הגדול ביותר של תעשיית הביטוח.",
-        },
-      },
     },
   },
 
@@ -78,12 +60,12 @@ export const characters: Record<string, Character> = {
         },
       },
       E_PROGRESSIVE: {
-        displayed_name: { en: 'Samuel Greaves Jr., AALL Health Insurance Advocate', he: "סמואל גריבס ג'וניור, תומך ביטוח בריאות AALL" },
+        displayed_name: { en: 'Samuel Greaves Jr., AFL Union Organizer', he: "סמואל גריבס ג'וניור, מארגן איגוד AFL" },
         avatar_emoji: '📋',
         meta_vibe: { en: 'Progressive Pragmatist', he: 'פרגמטיסט פרוגרסיבי' },
         symptom_hint: {
-          en: 'He now carries a draft bill for compulsory health insurance — a bill that will be buried without a vote.',
-          he: 'הוא נושא כיום טיוטת הצעת חוק לביטוח בריאות חובה — הצעת חוק שתיקבר ללא הצבעה.',
+          en: "He watches the AALL's compulsory-insurance bill with suspicion — his federation fears a state program would make the union's own sick funds, and the union itself, dispensable.",
+          he: 'הוא עוקב בחשדנות אחר הצעת החוק לביטוח חובה של ה-AALL — הפדרציה שלו חוששת שתוכנית ממשלתית תייתר את קרנות החולים של האיגוד עצמו, ואת האיגוד גופו.',
         },
       },
       E_NEW_DEAL: {
@@ -155,33 +137,6 @@ export const characters: Record<string, Character> = {
         symptom_hint: {
           en: 'He accepts Social Security — but only without the health provisions. Voluntary employer benefits are his preferred alternative to government insurance.',
           he: 'הוא מקבל ביטוח סוציאלי — אבל רק ללא הוראות הבריאות. הטבות מעסיק וולונטריות הן החלופה המועדפת לביטוח ממשלתי.',
-        },
-      },
-      E_GREAT_SOCIETY: {
-        displayed_name: { en: 'Dr. Thomas Frist Sr., HCA Co-Founder', he: 'ד"ר תומאס פריסט בכיר, מייסד-שותף HCA' },
-        avatar_emoji: '🏥',
-        meta_vibe: { en: 'Hospital Corporatizer', he: 'מאגד בתי חולים' },
-        symptom_hint: {
-          en: 'He was a heart surgeon who noticed Medicare paid better than private insurance. He founded the Hospital Corporation of America in 1968 and took it public the next year.',
-          he: 'הוא היה מנתח לב שהבחין שמדיקר שילם טוב יותר מביטוח פרטי. הוא ייסד את תאגיד בתי החולים של אמריקה ב-1968 והעביר אותו להנפקה ציבורית בשנה שלאחר מכן.',
-        },
-      },
-      E_MANAGED_CARE: {
-        displayed_name: { en: 'Rick Scott, Columbia / HCA CEO', he: 'ריק סקוט, מנכ"ל Columbia/HCA' },
-        avatar_emoji: '💼',
-        meta_vibe: { en: 'For-Profit Consolidator', he: 'מאחד למטרות-רווח' },
-        symptom_hint: {
-          en: 'His company owned 343 hospitals at its peak — then came the $1.7 billion Medicare fraud settlement. He resigned, was not personally charged, and ran for Governor of Florida.',
-          he: 'חברתו הייתה הבעלים של 343 בתי חולים בשיאה — ואז הגיע הסדר הונאת מדיקר בשווי 1.7 מיליארד דולר. הוא התפטר, לא הואשם אישית, וגר מועמדות לתפקיד מושל פלורידה.',
-        },
-      },
-      E_ACA_ERA: {
-        displayed_name: { en: 'KKR & Blackstone — Healthcare Divisions', he: 'KKR ובלקסטון — חטיבות בריאות' },
-        avatar_emoji: '📊',
-        meta_vibe: { en: 'Financial Engineer', he: 'מהנדס פיננסי' },
-        symptom_hint: {
-          en: "They never built a hospital. They buy the billing companies, the physician groups, the staffing agencies. The patient never sees their name on the door.",
-          he: 'הם מעולם לא בנו בית חולים. הם קונים את חברות החיוב, קבוצות הרופאים, סוכנויות כוח אדם. המטופל לעולם לא רואה את שמם על הדלת.',
         },
       },
     },
