@@ -1,15 +1,20 @@
 import { useGame } from '../store/GameContext'
 import { useScrollLock } from '../hooks/useScrollLock'
 import { WidgetWalkthroughCard } from './WidgetWalkthroughCard'
+import { eraThemeVars } from '../data/eraThemes'
 
 /** On-demand walkthrough opened from a widget's ⓘ button. Renders over any phase (like the
  *  glossary) and closes on backdrop click or the dismiss button — no queue, no flow change. */
 export function WidgetWalkthroughOverlay() {
-  const { state, dispatch, t } = useGame()
+  const { state, dispatch, t, eraList } = useGame()
   const id = state.activeWidgetWalkthroughId
   const widget = id ? state.dashboardWidgets.find(w => w.id === id) ?? null : null
   useScrollLock(!!widget)   // freeze the page behind — only the overlay scrolls
   if (!widget) return null
+
+  // Global overlay reachable regardless of era/medium — same fix as GlossaryPanel/GlossaryQuiz.
+  const viewingIdx = state.viewingEraIndex ?? state.currentEraIndex
+  const themeVars = eraThemeVars(eraList[viewingIdx]?.id ?? eraList[0].id)
 
   return (
     <div
@@ -24,6 +29,7 @@ export function WidgetWalkthroughOverlay() {
         <div onClick={e => e.stopPropagation()} className="w-full max-w-xl flex justify-center">
           <WidgetWalkthroughCard
             widget={widget}
+            themeVars={themeVars}
             footer={
               <button
                 onClick={() => dispatch({ type: 'CLOSE_WIDGET_WALKTHROUGH' })}

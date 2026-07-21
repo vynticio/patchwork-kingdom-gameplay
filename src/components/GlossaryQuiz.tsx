@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
+import type { CSSProperties } from 'react'
 import { useGame } from '../store/GameContext'
 import { useScrollLock } from '../hooks/useScrollLock'
+import { eraThemeVars } from '../data/eraThemes'
 
 type View = 'guess' | 'gloss' | 'inference'
 
@@ -13,9 +15,18 @@ const INFERENCE_POINTS = 10      // rung 4 — the dominant, structural-reasonin
  * → Mastered (structural inference). Comprehension is free; only reasoning is scored.
  */
 export function GlossaryQuiz() {
-  const { state, t, loc, activeGlossaryTermData, actions } = useGame()
+  const { state, t, loc, activeGlossaryTermData, actions, eraList } = useGame()
   const term = activeGlossaryTermData
   const termId = state.activeGlossaryTerm
+
+  // Same fix as GlossaryPanel.tsx/TimelineFooter.tsx: this modal is a globally-mounted
+  // overlay (App.tsx), reachable from any era/medium, but was hardcoded dark
+  // (bg-black/80, bg-ink-900, border-ink-700, text-ink-*) regardless of the active
+  // era's theme, which clashed with light mediums (e.g. ACA's "modern" theme).
+  // Follow whichever era's dashboard is currently being viewed (viewingEraIndex),
+  // same era the header/footer/panel reflect when reviewing a past era.
+  const viewingIdx = state.viewingEraIndex ?? state.currentEraIndex
+  const themeVars = eraThemeVars(eraList[viewingIdx]?.id ?? eraList[0].id)
 
   const [playerId, setPlayerId] = useState<string>(state.players[0]?.id ?? '')
   const player = state.players.find(p => p.id === playerId) ?? state.players[0]
@@ -98,7 +109,8 @@ export function GlossaryQuiz() {
     >
       <div className="min-h-full flex items-center justify-center py-8">
       <div
-        className="w-full max-w-md bg-ink-900 border border-amber-700 p-6"
+        className="w-full max-w-md border border-amber-700 p-6"
+        style={{ ...themeVars, background: 'var(--pk-surface)', color: 'var(--pk-ink)' }}
         onClick={e => e.stopPropagation()}
       >
         {/* ── Rung 2: Read the Room — guess meaning from context ───────────── */}
@@ -107,28 +119,29 @@ export function GlossaryQuiz() {
             <div className="font-mono text-xs text-amber-500 uppercase tracking-widest mb-1">
               📖 {t('lexicon_read_room')}
             </div>
-            <div className="h-px bg-ink-700 mb-4" />
-            <div className="font-mono text-white font-bold text-lg mb-1">
+            <div className="h-px mb-4" style={{ background: 'color-mix(in srgb, var(--pk-ink) 20%, transparent)' }} />
+            <div className="font-mono font-bold text-lg mb-1" style={{ color: 'var(--pk-ink)' }}>
               &ldquo;{loc(term.term)}&rdquo;
             </div>
-            <p className="font-mono text-sm text-ink-300 mb-4">{t('lexicon_guess_prompt')}</p>
+            <p className="font-mono text-sm mb-4" style={{ color: 'color-mix(in srgb, var(--pk-ink) 65%, transparent)' }}>{t('lexicon_guess_prompt')}</p>
 
             <div className="space-y-2 mb-5">
               {term.context_guess!.options.map((opt, i) => (
                 <label
                   key={i}
                   className={`flex items-start gap-3 p-3 border cursor-pointer transition-colors ${
-                    guessIdx === i ? 'border-amber-500 bg-amber-950' : 'border-ink-700 hover:border-ink-500'
+                    guessIdx === i ? 'border-amber-500 bg-amber-950' : 'hover:opacity-80'
                   }`}
+                  style={guessIdx === i ? undefined : { borderColor: 'color-mix(in srgb, var(--pk-ink) 25%, transparent)' }}
                 >
                   <input type="radio" name="lex-guess" checked={guessIdx === i}
                     onChange={() => setGuessIdx(i)} className="mt-0.5 flex-shrink-0 accent-amber-500" />
-                  <span className="font-mono text-sm text-ink-200">{loc(opt.text)}</span>
+                  <span className="font-mono text-sm" style={{ color: 'color-mix(in srgb, var(--pk-ink) 85%, transparent)' }}>{loc(opt.text)}</span>
                 </label>
               ))}
             </div>
 
-            <PlayerSelect state={state} t={t} playerId={playerId} setPlayerId={setPlayerId} />
+            <PlayerSelect state={state} t={t} playerId={playerId} setPlayerId={setPlayerId} themeVars={themeVars} />
 
             <button onClick={submitGuess} disabled={guessIdx === null}
               className="w-full bg-amber-500 hover:bg-amber-400 disabled:opacity-40 disabled:cursor-not-allowed text-ink-950 font-mono font-bold py-2 tracking-wider uppercase transition-colors">
@@ -143,30 +156,31 @@ export function GlossaryQuiz() {
             <div className="font-mono text-xs text-amber-500 uppercase tracking-widest mb-1">
               📖 {t('lexicon_title')}
             </div>
-            <div className="h-px bg-ink-700 mb-4" />
-            <div className="font-mono text-white font-bold text-lg mb-3">
+            <div className="h-px mb-4" style={{ background: 'color-mix(in srgb, var(--pk-ink) 20%, transparent)' }} />
+            <div className="font-mono font-bold text-lg mb-3" style={{ color: 'var(--pk-ink)' }}>
               &ldquo;{loc(term.term)}&rdquo;
             </div>
 
             {/* Did the reading hold up? — teaching note after a guess, never punitive */}
             {guessIdx !== null && (
-              <div className={`font-mono text-xs mb-3 ${guessIdx === plausibleGuessIdx ? 'text-emerald-400' : 'text-ink-400'}`}>
+              <div className={`font-mono text-xs mb-3 ${guessIdx === plausibleGuessIdx ? 'text-emerald-400' : ''}`}
+                style={guessIdx === plausibleGuessIdx ? undefined : { color: 'color-mix(in srgb, var(--pk-ink) 55%, transparent)' }}>
                 {guessIdx === plausibleGuessIdx ? t('lexicon_good_read') : t('lexicon_here_is_meaning')}
               </div>
             )}
 
-            <p className="font-mono text-sm text-ink-100 leading-relaxed mb-4">{loc(term.gloss ?? term.term)}</p>
+            <p className="font-mono text-sm leading-relaxed mb-4" style={{ color: 'color-mix(in srgb, var(--pk-ink) 90%, transparent)' }}>{loc(term.gloss ?? term.term)}</p>
 
             {term.structural_role && (
               <div className="border-s-2 border-amber-700 ps-3 mb-5">
                 <div className="font-mono text-[10px] text-amber-600 uppercase tracking-widest mb-1">
                   {t('lexicon_why_here')}
                 </div>
-                <p className="font-mono text-xs text-ink-300 leading-relaxed">{loc(term.structural_role)}</p>
+                <p className="font-mono text-xs leading-relaxed" style={{ color: 'color-mix(in srgb, var(--pk-ink) 65%, transparent)' }}>{loc(term.structural_role)}</p>
               </div>
             )}
 
-            <PlayerSelect state={state} t={t} playerId={playerId} setPlayerId={setPlayerId} />
+            <PlayerSelect state={state} t={t} playerId={playerId} setPlayerId={setPlayerId} themeVars={themeVars} />
 
             <div className="flex gap-2">
               {liveState === 'mastered' ? (
@@ -180,7 +194,8 @@ export function GlossaryQuiz() {
                 </button>
               )}
               <button onClick={close}
-                className="px-4 font-mono text-xs text-ink-400 border border-ink-700 hover:border-ink-500 transition-colors uppercase">
+                className="px-4 font-mono text-xs border transition-colors uppercase hover:opacity-70"
+                style={{ color: 'color-mix(in srgb, var(--pk-ink) 55%, transparent)', borderColor: 'color-mix(in srgb, var(--pk-ink) 25%, transparent)' }}>
                 {t('glossary_close')}
               </button>
             </div>
@@ -193,21 +208,22 @@ export function GlossaryQuiz() {
             <div className="font-mono text-xs text-amber-500 uppercase tracking-widest mb-1">
               ◆ {t('glossary_quiz_title')}
             </div>
-            <div className="h-px bg-ink-700 mb-4" />
-            <div className="font-mono text-white font-bold text-base mb-1">
+            <div className="h-px mb-4" style={{ background: 'color-mix(in srgb, var(--pk-ink) 20%, transparent)' }} />
+            <div className="font-mono font-bold text-base mb-1" style={{ color: 'var(--pk-ink)' }}>
               &ldquo;{loc(term.term)}&rdquo;
             </div>
-            <p className="font-mono text-sm text-ink-300 mb-4">{loc(term.quiz.question)}</p>
+            <p className="font-mono text-sm mb-4" style={{ color: 'color-mix(in srgb, var(--pk-ink) 65%, transparent)' }}>{loc(term.quiz.question)}</p>
 
             <div className="space-y-2 mb-4">
               {term.quiz.options.map((opt, i) => (
                 <label key={i}
                   className={`flex items-start gap-3 p-3 border cursor-pointer transition-colors ${
-                    quizIdx === i ? 'border-amber-500 bg-amber-950' : 'border-ink-700 hover:border-ink-500'
-                  }`}>
+                    quizIdx === i ? 'border-amber-500 bg-amber-950' : 'hover:opacity-80'
+                  }`}
+                  style={quizIdx === i ? undefined : { borderColor: 'color-mix(in srgb, var(--pk-ink) 25%, transparent)' }}>
                   <input type="radio" name="lex-quiz" checked={quizIdx === i}
                     onChange={() => quizResult === null && setQuizIdx(i)} className="mt-0.5 flex-shrink-0 accent-amber-500" />
-                  <span className="font-mono text-sm text-ink-200">{loc(opt.text)}</span>
+                  <span className="font-mono text-sm" style={{ color: 'color-mix(in srgb, var(--pk-ink) 85%, transparent)' }}>{loc(opt.text)}</span>
                 </label>
               ))}
             </div>
@@ -242,16 +258,23 @@ export function GlossaryQuiz() {
   )
 }
 
-function PlayerSelect({ state, t, playerId, setPlayerId }: {
+function PlayerSelect({ state, t, playerId, setPlayerId, themeVars }: {
   state: ReturnType<typeof useGame>['state']; t: ReturnType<typeof useGame>['t']
   playerId: string; setPlayerId: (id: string) => void
+  themeVars: CSSProperties
 }) {
   if (state.players.length <= 1) return null
   return (
     <div className="mb-4">
-      <div className="font-mono text-xs text-ink-400 uppercase tracking-widest mb-2">{t('lexicon_who')}</div>
+      <div className="font-mono text-xs uppercase tracking-widest mb-2" style={{ color: 'color-mix(in srgb, var(--pk-ink) 55%, transparent)' }}>{t('lexicon_who')}</div>
       <select value={playerId} onChange={e => setPlayerId(e.target.value)}
-        className="w-full bg-ink-800 border border-ink-600 px-3 py-2 font-mono text-sm text-white focus:outline-none focus:border-amber-500">
+        className="w-full px-3 py-2 font-mono text-sm focus:outline-none focus:border-amber-500 border"
+        style={{
+          ...themeVars,
+          background: 'color-mix(in srgb, var(--pk-ink) 8%, var(--pk-surface))',
+          borderColor: 'color-mix(in srgb, var(--pk-ink) 30%, transparent)',
+          color: 'var(--pk-ink)',
+        }}>
         {state.players.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
       </select>
     </div>

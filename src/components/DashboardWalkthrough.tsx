@@ -2,12 +2,13 @@ import { useGame } from '../store/GameContext'
 import { useScrollLock } from '../hooks/useScrollLock'
 import { Dashboard } from './Dashboard'
 import { WidgetWalkthroughCard } from './WidgetWalkthroughCard'
+import { eraThemeVars } from '../data/eraThemes'
 
 /** Auto-sequenced walkthrough shown when the player lands on the dashboard with unseen
  *  analytical widgets. Steps through state.walkthroughQueue one widget at a time, over a live
  *  Dashboard so the player sees the widget being explained in context. */
 export function DashboardWalkthrough() {
-  const { state, dispatch, t } = useGame()
+  const { state, dispatch, t, currentEra } = useGame()
   const queue = state.walkthroughQueue
   const currentId = queue[0]
   const widget = currentId
@@ -16,6 +17,10 @@ export function DashboardWalkthrough() {
   const total = state.walkthroughBatchTotal
   const step = total - queue.length + 1
   const isLast = queue.length <= 1
+
+  // This overlay sits over a live, already-themed Dashboard for every era/medium
+  // (including light ones like ACA) — same fix as GlossaryPanel/GlossaryQuiz.
+  const themeVars = eraThemeVars(currentEra.id)
 
   // Freeze the Dashboard behind the overlay so only the overlay scrolls (no double bar).
   useScrollLock(!!widget)
@@ -31,10 +36,14 @@ export function DashboardWalkthrough() {
           <div className="min-h-full flex items-end justify-center px-4 py-8">
             <WidgetWalkthroughCard
               widget={widget}
+              themeVars={themeVars}
               footer={
                 <>
                   {total > 1 && (
-                    <div className="font-mono text-xs text-ink-500 mb-2 text-center">
+                    <div
+                      className="font-mono text-xs mb-2 text-center"
+                      style={{ ...themeVars, color: 'color-mix(in srgb, var(--pk-ink) 55%, transparent)' }}
+                    >
                       {t('walkthrough_step_label', { n: step, total })}
                     </div>
                   )}
