@@ -515,68 +515,68 @@ export const E_MANAGED_CARE: Era = {
 
     D_E4_ERISA: {
       id: 'D_E4_ERISA',
-      year: 1974,
+      year: 1985,
       topic: { en: 'Should ERISA Preempt State Regulation of Self-Insured Plans?', he: 'האם ERISA צריך לבטל רגולציה ממלכתית על תוכניות שמבטחות-עצמן?' },
       characters_involved: [],
       revealed_relationships: [
         { from: 'IG_LABOR', to: 'ORG_PRIVATE_INSURERS', type: 'opposed' },
       ],
       the_historical_dilemma: {
-        en: "Year: 1974. The Employee Retirement Income Security Act (ERISA) is primarily a pension protection law — triggered by the Studebaker auto company pension collapse. But Section 514 contains a sweeping preemption of state laws for employer benefit plans. The question nobody voted on explicitly: should this preemption extend to employer health plans, shielding self-insured employers from state insurance regulations? What happened?",
-        he: 'שנה: 1974. חוק ביטחון הכנסת פנסיה לעובדים (ERISA) הוא בעיקר חוק הגנת פנסיה — שהופעל על ידי קריסת פנסיית חברת מכוניות סטיידבייקר. אבל סעיף 514 מכיל ביטול נרחב של חוקי מדינה לתוכניות הטבות מעסיק. השאלה שאף אחד לא הצביע עליה במפורש: האם ביטול זה צריך להתרחב לתוכניות בריאות מעסיק, ולהגן על מעסיקים שמבטחים-עצמם מרגולציות ביטוח ממלכתיות? מה קרה?',
+        en: "Year: 1985. Massachusetts law requires health insurance policies to cover mental health treatment on equal terms with physical illness. Metropolitan Life Insurance Co., which underwrites a Massachusetts employer's health plan, refuses to comply — arguing that ERISA's Section 514 preempts state regulation of employer benefit plans entirely. Massachusetts points to ERISA's own savings clause, which lets states keep 'regulating insurance' even for employer-sponsored plans. The case reaches the Supreme Court: does the savings clause preserve state mandated-benefit laws for insured plans, while the deemer clause still shields employers who self-insure from state reach altogether? Both readings have real institutional backers. What did the Court decide?",
+        he: 'שנה: 1985. חוק מסצ\'וסטס מחייב פוליסות ביטוח בריאות לכסות טיפול נפשי בתנאים שווים למחלה גופנית. חברת הביטוח Metropolitan Life, המבטחת תוכנית בריאות של מעסיק במסצ\'וסטס, מסרבת לציית — בטענה שסעיף 514 של ERISA מבטל לחלוטין רגולציה ממלכתית על תוכניות הטבות מעסיק. מסצ\'וסטס מצביעה על סעיף ה"הצלה" של ERISA עצמו, המאפשר למדינות להמשיך "לווסת ביטוח" גם עבור תוכניות בחסות מעסיק. התיק מגיע לבית המשפט העליון: האם סעיף ההצלה משמר חוקי הטבות מנדטוריים ממלכתיים עבור תוכניות מבוטחות, בעוד סעיף ה"התייחסות" (deemer clause) עדיין מגן על מעסיקים שמבטחים-עצמם מפני נגיעה ממלכתית לחלוטין? לשתי הפרשנויות יש תומכים מוסדיים אמיתיים. מה פסק בית המשפט?',
       },
       options: {
         O_STATE_AUTHORITY: {
           title: { en: 'States Retain Authority to Regulate All Employer Health Plans', he: 'מדינות שומרות על סמכות לוויסות כל תוכניות בריאות המעסיק' },
-          represented_interest: { en: 'State Insurance Commissioners, Labor Groups (after 1974)', he: 'נציבי ביטוח ממלכתיים, קבוצות עבודה (לאחר 1974)' },
+          represented_interest: { en: 'NAIC + state legislatures — preserve the savings clause', he: 'NAIC + מחוקקים ממלכתיים — לשמר את סעיף ההצלה' },
         },
         O_ERISA_PREEMPT: {
           title: { en: 'ERISA Preempts All State Regulation of Self-Insured Plans', he: 'ERISA מבטל את כל הרגולציה הממלכתית על תוכניות שמבטחות-עצמן' },
-          represented_interest: { en: 'Large Employer Lobby (unintended consequence of pension protection)', he: 'לובי מעסיקים גדולים (תוצאה בלתי מכוונת של הגנת פנסיה)' },
+          represented_interest: { en: 'Business Roundtable + large self-insured employers — defend the deemer clause', he: 'שולחן הנגולה העסקי + מעסיקים גדולים שמבטחים-עצמם — להגן על סעיף ההתייחסות' },
         },
       },
       party_positions: {
         labor_consumer: {
           advocated_option_id: 'O_ERISA_PREEMPT',
           rationale: {
-            en: 'Unions had fought for decades for pension protections — vesting rights, fiduciary standards, anti-cutback rules — and ERISA delivered them. The health preemption was collateral damage unions accepted because they believed federal pension law was the priority and trusted Congress would eventually strengthen federal health standards to compensate. It was a strategic miscalculation with a 50-year tail.',
-            he: 'האיגודים נלחמו עשרות שנים על הגנות פנסיה — זכויות הבשלה, סטנדרטים נאמנותיים, כללים נגד קיצוץ — ו-ERISA סיפק אותן. הגנת הבריאות הייתה נזק קולטרלי שהאיגודים קיבלו מכיוון שהאמינו שחוק הפנסיה הפדרלי הוא העדיפות וסמכו על הקונגרס לחזק בסופו של דבר תקני הבריאות הפדרליים. זה היה חישוב אסטרטגי שגוי עם זנב של 50 שנה.',
+            en: 'By 1985, many union health plans — especially the multiemployer Taft-Hartley trust funds jointly run by unions and employers in construction, trucking, and other trades where workers moved between jobs and states — had become self-insured. For those funds, the deemer clause was not a defeat but a lifeline: it let one national plan design apply uniformly to a mobile membership, instead of forcing trustees to comply with a different state mandate in every jurisdiction a member happened to work. That structural interest, not a miscalculation about pensions, is what put organized labor\'s largest self-insured funds on the side of broad preemption.',
+            he: 'עד 1985, תוכניות בריאות רבות של איגודים — בעיקר קרנות נאמנות רב-מעסיקיות מסוג Taft-Hartley המנוהלות במשותף על ידי איגודים ומעסיקים בענפי בנייה, הובלה ותחומים נוספים שבהם עובדים עברו בין עבודות ומדינות — הפכו למבטחות-עצמן. עבור קרנות אלה, סעיף ההתייחסות לא היה תבוסה אלא הצלה: הוא אפשר לתוכנית לאומית אחת לחול באופן אחיד על חברות ניידת, במקום לחייב את הנאמנים לציית למנדט ממלכתי שונה בכל תחום שיפוט שבו עבד חבר. אינטרס מבני זה, ולא טעות חישוב לגבי פנסיות, הוא מה שהעמיד את הקרנות הגדולות ביותר המבוטחות-עצמן של העבודה המאורגנת בצד הפטור הרחב.',
           },
         },
         medical_profession: {
           advocated_option_id: 'O_STATE_AUTHORITY',
           rationale: {
-            en: 'State medical societies had cultivated working relationships with state insurance commissioners over decades. State coverage mandates — psychiatric care, chiropractic, maternity — were often won through state-level physician lobbying. ERISA preemption meant self-insured employers could strip those mandates entirely, eliminating guaranteed coverage for services physicians had spent years securing.',
-            he: 'האגודות הרפואיות הממלכתיות פיתחו קשרי עבודה עם נציבי ביטוח ממלכתיים לאורך עשרות שנים. מנדטי כיסוי ממלכתיים — טיפול פסיכיאטרי, כירופרקטיקה, לידה — נוצחו לעתים קרובות דרך לוביינג רופאים ברמה הממלכתית. הפטור מ-ERISA אפשר למעסיקים המבוטחים עצמאית להסיר מנדטים אלה לחלוטין, ובכך לבטל כיסוי מובטח לשירותים שרופאים הקדישו שנים להבטיח.',
+            en: 'State medical societies had cultivated working relationships with state insurance commissioners over decades. State coverage mandates — psychiatric care, chiropractic, maternity — were often won through state-level physician lobbying, and Massachusetts\' mental-health-parity mandate was exactly this kind of win. Physicians backed the savings-clause reading because it kept those mandates enforceable against insured plans; the deemer clause still let self-insured employers strip the same mandates entirely, eliminating guaranteed coverage for services physicians had spent years securing.',
+            he: 'האגודות הרפואיות הממלכתיות פיתחו קשרי עבודה עם נציבי ביטוח ממלכתיים לאורך עשרות שנים. מנדטי כיסוי ממלכתיים — טיפול פסיכיאטרי, כירופרקטיקה, לידה — נוצחו לעתים קרובות דרך לוביינג רופאים ברמה הממלכתית, ומנדט שוויון בריאות הנפש של מסצ\'וסטס היה בדיוק ניצחון כזה. הרופאים תמכו בפרשנות סעיף ההצלה מכיוון שהיא שמרה על אכיפת מנדטים אלה כנגד תוכניות מבוטחות; סעיף ההתייחסות עדיין אפשר למעסיקים המבוטחים עצמאית להסיר את אותם מנדטים לחלוטין, ובכך לבטל כיסוי מובטח לשירותים שרופאים הקדישו שנים להבטיח.',
           },
         },
         private_industry: {
           advocated_option_id: 'O_ERISA_PREEMPT',
           rationale: {
-            en: 'Large multistate employers operating in dozens of states faced a patchwork of conflicting state insurance mandates. ERISA preemption created one uniform national standard — or rather, no standard at all for self-insured plans. The Business Roundtable and Chamber of Commerce championed the broadest possible preemption language precisely because it freed large employers from state-level benefit requirements entirely.',
-            he: 'מעסיקים גדולים הפועלים בעשרות מדינות עמדו בפני פסיפס של מנדטי ביטוח ממלכתיים סותרים. הפטור מ-ERISA יצר תקן לאומי אחיד — או ליתר דיוק, אין תקן כלל לתוכניות המבוטחות עצמאית. שולחן הנגולה העסקי והלשכה לסחר דגלו בשפת הפטור הרחבה ביותר האפשרית בדיוק מכיוון שהיא שחררה מעסיקים גדולים מדרישות הטבות ברמה הממלכתית לחלוטין.',
+            en: 'Large multistate employers operating in dozens of states faced a patchwork of conflicting state insurance mandates. The Business Roundtable filed amicus briefs in Met Life urging the broadest possible deemer-clause reading, precisely because a firm reading of the savings clause would still leave self-insured employers exposed to preemption doubts state by state. A clean national rule — no state mandates reach self-insured plans, period — was worth more than winning any single state\'s case.',
+            he: 'מעסיקים גדולים הפועלים בעשרות מדינות עמדו בפני פסיפס של מנדטי ביטוח ממלכתיים סותרים. שולחן הנגולה העסקי הגיש תזכירי amicus בתיק Met Life שדרשו את הפרשנות הרחבה ביותר האפשרית של סעיף ההתייחסות, בדיוק מכיוון שפרשנות מוצקה של סעיף ההצלה עדיין הייתה משאירה מעסיקים המבוטחים עצמאית חשופים לספקות פטור ממדינה למדינה. כלל לאומי נקי — שום מנדט ממלכתי לא מגיע לתוכניות המבוטחות עצמאית, נקודה — היה שווה יותר מניצחון בתיק בודד של מדינה אחת.',
           },
         },
         public_health: {
           advocated_option_id: 'O_STATE_AUTHORITY',
           rationale: {
-            en: 'State health departments had used insurance regulation as a public health instrument for decades — mandating coverage of vaccines, mental health treatment, and substance abuse services. Self-insured employer plans covered the majority of private-sector workers. ERISA preemption removed the primary regulatory lever over those workers\' coverage, making it impossible to use insurance mandates as a public health tool for most of the working-age population.',
-            he: 'מחלקות בריאות ממלכתיות השתמשו ברגולציה של ביטוח כאמצעי בריאות הציבור עשרות שנים — הורו על כיסוי חיסונים, טיפול בבריאות נפש ושירותי שימוש בסמים. תוכניות מעסיק המבוטחות עצמאית כיסו את רוב העובדים במגזר הפרטי. הפטור מ-ERISA הסיר את המנוף הרגולטורי העיקרי על כיסוי אותם עובדים.',
+            en: 'State health departments had used insurance regulation as a public health instrument for decades — mandating coverage of vaccines, mental health treatment, and substance abuse services, exactly the kind of mandate at stake in Met Life. Self-insured employer plans covered a growing share of private-sector workers. A ruling that the deemer clause reached those plans would remove the primary regulatory lever over their coverage, making it impossible to use insurance mandates as a public health tool for most of the working-age population.',
+            he: 'מחלקות בריאות ממלכתיות השתמשו ברגולציה של ביטוח כאמצעי בריאות הציבור עשרות שנים — הורו על כיסוי חיסונים, טיפול בבריאות נפש ושירותי שימוש בסמים, בדיוק מהסוג שהיה על הפרק בתיק Met Life. תוכניות מעסיק המבוטחות עצמאית כיסו נתח הולך וגדל מהעובדים במגזר הפרטי. פסיקה לפיה סעיף ההתייחסות מגיע גם לתוכניות אלה הייתה מסירה את המנוף הרגולטורי העיקרי על כיסוי אותם עובדים.',
           },
         },
       },
       party_deductions: {
         labor_consumer: {
           question: {
-            en: 'Why did labor unions support ERISA\'s federal preemption of state insurance law, even though it eliminated state benefit mandates they had helped win?',
-            he: 'מדוע תמכו איגודי עבודה בפטור הפדרלי של ERISA מחוק ביטוח ממלכתי, למרות שהוא ביטל מנדטי הטבות ממלכתיים שעזרו לזכות בהם?',
+            en: 'Why did many union health plans end up backing the broad, deemer-clause reading of ERISA in the Met Life case, even though it could strip state benefit mandates unions had fought to win?',
+            he: 'מדוע תוכניות בריאות רבות של איגודים תמכו בפרשנות הרחבה של סעיף ההתייחסות ב-ERISA בתיק Met Life, למרות שהיא עלולה לבטל מנדטי הטבות ממלכתיים שהאיגודים נלחמו לזכות בהם?',
           },
           options: [
             {
               thesis_id: 'lc_erisa_a',
               text: {
-                en: 'The WAGE_FREEZE_TAX patch had made employer health benefits a key form of compensation — pension protections from ERISA were seen as equally urgent, so unions accepted health preemption as the price of securing pension vesting rights.',
-                he: 'טלאי WAGE_FREEZE_TAX הפך הטבות בריאות למעסיק לצורת פיצוי מרכזית — הגנות פנסיה מ-ERISA נחשבו לדחופות באותה מידה, ולכן האיגודים קיבלו פטור בריאות כמחיר להבטחת זכויות הבשלת פנסיה.',
+                en: 'The WAGE_FREEZE_TAX patch had made tax-exempt health benefits central to union bargaining, and by the 1980s many of the resulting multiemployer Taft-Hartley trust funds — covering members who moved between states and employers — had become self-insured. For those funds, the deemer clause meant one uniform national plan design instead of fifty conflicting state mandates.',
+                he: 'טלאי WAGE_FREEZE_TAX הפך הטבות בריאות פטורות ממס למרכזיות במו"מ של האיגודים, ועד שנות ה-80 קרנות נאמנות רב-מעסיקיות רבות מסוג Taft-Hartley — המכסות חברים שעברו בין מדינות ומעסיקים — הפכו למבטחות-עצמן. עבור קרנות אלה, סעיף ההתייחסות משמעו תוכנית לאומית אחידה אחת במקום חמישים מנדטים ממלכתיים סותרים.',
               },
               is_correct_if_patch_present: 'P_WAGE_FREEZE_TAX',
             },
@@ -591,8 +591,8 @@ export const E_MANAGED_CARE: Era = {
             {
               thesis_id: 'lc_erisa_c',
               text: {
-                en: 'Labor unions were excluded from the ERISA drafting process and only discovered the health preemption language after the bill had already passed.',
-                he: 'איגודי עבודה הודרו מתהליך ניסוח ERISA וגילו את שפת פטור הבריאות רק לאחר שהצעת החוק כבר עברה.',
+                en: 'Every union health plan was individually negotiated with a single employer, so state benefit mandates never affected union members and unions had no stake in the preemption question either way.',
+                he: 'כל תוכנית בריאות של איגוד נוהלה במשא ומתן בנפרד מול מעסיק בודד, כך שמנדטים ממלכתיים מעולם לא השפיעו על חברי האיגוד ולאיגודים לא היה אינטרס בשאלת הפטור בכל מקרה.',
               },
               is_correct: false,
             },
@@ -601,15 +601,15 @@ export const E_MANAGED_CARE: Era = {
         },
         medical_profession: {
           question: {
-            en: 'State-level physician lobbying had won benefit mandates over decades. What made those state-level wins suddenly vulnerable in 1974?',
-            he: 'לוביינג רופאים ברמה הממלכתית זכה במנדטי הטבות לאורך עשרות שנים. מה הפך את הניצחונות הממלכתיים האלה לפגיעים פתאום ב-1974?',
+            en: 'State-level physician lobbying had won benefit mandates over decades. What made those state-level wins vulnerable to a broad ERISA deemer-clause ruling in a case like Met Life?',
+            he: 'לוביינג רופאים ברמה הממלכתית זכה במנדטי הטבות לאורך עשרות שנים. מה הפך את הניצחונות הממלכתיים האלה לפגיעים בפני פסיקת סעיף התייחסות רחבה של ERISA בתיק כמו Met Life?',
           },
           options: [
             {
               thesis_id: 'mp_erisa_a',
               text: {
-                en: 'The EMPLOYER_TIE patch had shifted most private coverage into employer-sponsored plans — once those plans self-insured and invoked ERISA preemption, state mandates physicians had lobbied for became legally unenforceable against the dominant plan type.',
-                he: 'טלאי EMPLOYER_TIE העביר את רוב הכיסוי הפרטי לתוכניות בחסות מעסיק — ברגע שאותן תוכניות ביטחו עצמן והפעילו פטור ERISA, מנדטים ממלכתיים שרופאים לובבו להם הפכו לבלתי אכיפים מבחינה משפטית כנגד סוג התוכנית הדומיננטי.',
+                en: 'The EMPLOYER_TIE patch had shifted most private coverage into employer-sponsored plans — once those plans self-insured, a broad deemer-clause reading would make state mandates physicians had lobbied for legally unenforceable against the dominant plan type, even if the savings clause preserved them for insured plans.',
+                he: 'טלאי EMPLOYER_TIE העביר את רוב הכיסוי הפרטי לתוכניות בחסות מעסיק — ברגע שאותן תוכניות ביטחו עצמן, פרשנות רחבה של סעיף ההתייחסות הייתה הופכת מנדטים ממלכתיים שרופאים לובבו להם לבלתי אכיפים מבחינה משפטית כנגד סוג התוכנית הדומיננטי, גם אם סעיף ההצלה שימר אותם עבור תוכניות מבוטחות.',
               },
               is_correct_if_patch_present: 'P_EMPLOYER_TIE',
             },
@@ -702,8 +702,8 @@ export const E_MANAGED_CARE: Era = {
       historical_truth_node: {
         historical_choice_id: 'O_ERISA_PREEMPT',
         narrative_reveal: {
-          en: "ERISA's Section 514 preemption was intended for pension plans — its application to health plans was an unintended consequence nobody debated. The result: large employers who 'self-insure' (pay claims directly from company funds rather than buying insurance) are completely exempt from state insurance regulations. States cannot require self-insured plans to cover mental health, substance abuse treatment, maternity care, contraception, or any other mandated benefit. By 2023, 65% of covered workers are in self-insured plans subject only to federal ERISA — not state insurance law. This is why every state that tries to require comprehensive benefits achieves only partial coverage: the majority of workers escape the mandate.",
-          he: "פטור סעיף 514 של ERISA יועד לתוכניות פנסיה — יישומו לתוכניות בריאות היה תוצאה בלתי מכוונת שאף אחד לא דן בה. התוצאה: מעסיקים גדולים ש'מבטחים-עצמם' (משלמים תביעות ישירות מקרנות החברה במקום לקנות ביטוח) פטורים לחלוטין מרגולציות ביטוח ממלכתיות. מדינות אינן יכולות לדרוש מתוכניות שמבטחות-עצמן לכסות בריאות נפשית, טיפול בשימוש בסמים, טיפול בהיריון, אמצעי מניעה, או כל הטבה מנדטורית אחרת. עד 2023, 65% מהעובדים המכוסים נמצאים בתוכניות שמבטחות-עצמן הכפופות רק ל-ERISA הפדרלי — לא לחוק ביטוח ממלכתי. זו הסיבה שכל מדינה שמנסה לדרוש הטבות מקיפות משיגה כיסוי חלקי בלבד: רוב העובדים נמלטים מהמנדט.",
+          en: "In Metropolitan Life Insurance Co. v. Massachusetts (1985), the Supreme Court ruled unanimously for Massachusetts on the narrow question before it: a mandated-benefit law is a law 'regulating insurance,' saved from preemption by ERISA's own savings clause — so insured employer plans, like the one Met Life underwrote, had to comply. But the same opinion laid out the deemer clause's separate, harsher logic: because a self-insured plan is never 'deemed' an insurance company, the savings clause never reaches it at all. Self-insured employers stayed completely outside state insurance regulation, no matter how comprehensive the state mandate. The practical result was a one-way door: large employers had every incentive to stop buying insurance and self-insure instead — and did so at scale. By 2023, 65% of covered workers are in self-insured plans subject only to federal ERISA, not state insurance law. Every state that has tried to require comprehensive benefits since Met Life wins the legal argument and still achieves only partial coverage: the majority of workers escape the mandate through the deemer clause the case left untouched.",
+          he: "בתיק Metropolitan Life Insurance Co. נגד מסצ'וסטס (1985), בית המשפט העליון פסק פה אחד לטובת מסצ'וסטס בשאלה הצרה שעמדה לפניו: חוק הטבות מנדטורי הוא חוק 'המווסת ביטוח', ומוצל מפני פטור על ידי סעיף ההצלה של ERISA עצמו — כך שתוכניות מעסיק מבוטחות, כמו זו ש-Met Life ביטחה, נדרשו לציית. אבל אותה פסיקה גם פרשה את ההיגיון הנפרד והקשוח יותר של סעיף ההתייחסות: מכיוון שתוכנית שמבטחת-עצמה לעולם אינה 'נחשבת' לחברת ביטוח, סעיף ההצלה כלל לא מגיע אליה. מעסיקים שמבטחים-עצמם נשארו לגמרי מחוץ לרגולציית ביטוח ממלכתית, לא משנה כמה מקיף המנדט הממלכתי. התוצאה המעשית הייתה דלת חד-כיוונית: למעסיקים גדולים היה כל תמריץ להפסיק לקנות ביטוח ולעבור לביטוח-עצמי — וכך עשו בקנה מידה גדול. עד 2023, 65% מהעובדים המכוסים נמצאים בתוכניות שמבטחות-עצמן הכפופות רק ל-ERISA הפדרלי — לא לחוק ביטוח ממלכתי. כל מדינה שניסתה לדרוש הטבות מקיפות מאז Met Life מנצחת בטיעון המשפטי ועדיין משיגה כיסוי חלקי בלבד: רוב העובדים נמלטים מהמנדט דרך סעיף ההתייחסות שהתיק השאיר ללא נגיעה.",
         },
         structural_debt_generated: {
           patch_id: 'P_ERISA_PREEMPTION',
