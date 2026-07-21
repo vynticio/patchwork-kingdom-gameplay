@@ -8,7 +8,7 @@ import { FilmGrain } from './cinematic'
  * patch chain (design handoff "Cinematic Screens v2", section #board).
  *
  * Togglable from any phase via the 📌 dock tab (state.caseBoardOpen /
- * TOGGLE_CASE_BOARD — mirrors the MiniDashboard overlay pattern). One aged-paper
+ * TOGGLE_CASE_BOARD). One aged-paper
  * card per patch in PATCH_DEPENDENCIES, laid out in six era columns; a red-string
  * SVG layer traces every `enables` edge with endpoints derived from the computed
  * card positions (never hardcoded). Card state comes from state.activePatchIds:
