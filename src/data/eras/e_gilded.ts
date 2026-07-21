@@ -969,8 +969,8 @@ export const E_GILDED: Era = {
         },
         public_health: {
           question: {
-            en: "The 1906 Pure Food and Drug Act empowered the Bureau of Chemistry to police label truthfulness but not to remove a dangerous drug from the market outright. Given only that structure — a truth-in-labeling law with no power to ban a proven-dangerous product — what specific gap did this leave in federal drug regulation?",
-            he: "חוק המזון והתרופות הטהורים של 1906 העניק ללשכת הכימיה סמכות לאכוף אמיתות תוויות אבל לא להסיר תרופה מסוכנת מהשוק לחלוטין. בהינתן רק מבנה זה — חוק אמיתות-בתיוג ללא סמכות לאסור מוצר מוכח-מסוכן — איזה פער ספציפי זה השאיר ברגולציית התרופות הפדרלית?",
+            en: "Suppose Congress adopts a truth-in-labeling law — one of the options on the table — that lets the Bureau of Chemistry police whether a label is honest, but gives it no power to ban a proven-dangerous product outright. If that turns out to be the structure federal drug regulation ends up with, what specific gap would it leave?",
+            he: "נניח שהקונגרס מאמץ חוק אמיתות-בתיוג — אחת האפשרויות שעל הפרק — המעניק ללשכת הכימיה סמכות לאכוף אמיתות תוויות, אך ללא סמכות לאסור מוצר מוכח-מסוכן לחלוטין. אם זה יתברר כמבנה שרגולציית התרופות הפדרלית מקבלת, איזה פער ספציפי זה ישאיר?",
           },
           options: [
             {
