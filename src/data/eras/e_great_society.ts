@@ -131,14 +131,14 @@ export const E_GREAT_SOCIETY: Era = {
             he: 'הפער בין העלות בפועל (קו כחול) לתחזית המקורית (קו אפור) הוא החוב המבני שנעשה גלוי. עד 1990, עלויות האשפוז של מדיקר מגיעות ל-67 מיליארד דולר לעומת התחזית של 9 מיליארד דולר שנקבעה ב-1965 — מכיוון שפשרת שכר-לשירות נתנה לרופאים צ\'ק ריק.',
           },
           how: {
-            en: 'Watch the gap widen each year. The notes show Medicare\'s share of the entire federal budget: from 0.4% in 1966 to over 1% by 1968. By 1980 it will be 4.5% of the budget; by 2000, 11%. The UCR decision made in 1965 is still compounding.',
-            he: 'עקבו אחר הפער שמתרחב מדי שנה. ההערות מציגות את חלקו של מדיקר בתקציב הפדרלי כולו: מ-0.4% ב-1966 ליותר מ-1% עד 1968. עד 1980 זה יהיה 4.5% מהתקציב; עד 2000, 11%. החלטת UCR שהתקבלה ב-1965 עדיין מצטברת.',
+            en: 'Watch the gap widen each year. The notes show Medicare\'s share of the entire federal budget: from about 2.5% of the federal budget in 1966 to over 3% by 1968. By 1980 it will be 4.5% of the budget; by 2000, 11%. The UCR decision made in 1965 is still compounding.',
+            he: 'עקבו אחר הפער שמתרחב מדי שנה. ההערות מציגות את חלקו של מדיקר בתקציב הפדרלי כולו: מכ-2.5% מהתקציב הפדרלי ב-1966 ליותר מ-3% עד 1968. עד 1980 זה יהיה 4.5% מהתקציב; עד 2000, 11%. החלטת UCR שהתקבלה ב-1965 עדיין מצטברת.',
           },
         },
         historical_data_up_to_now: {
-          1966: { us_value: 3.4, global_value: 3.1, note: '0.4% of federal budget (Year 1 — 10% above projection)' },
-          1967: { us_value: 4.5, global_value: 3.5, note: '0.7% of federal budget (29% above projection)' },
-          1968: { us_value: 5.7, global_value: 3.8, note: '1.0% of federal budget (50% above projection; fee-for-service unconstrained)' },
+          1966: { us_value: 3.4, global_value: 3.1, note: '~2.5% of federal budget (Year 1 — 10% above projection)' },
+          1967: { us_value: 4.5, global_value: 3.5, note: '~2.9% of federal budget (29% above projection)' },
+          1968: { us_value: 5.7, global_value: 3.8, note: '~3.2% of federal budget (50% above projection; fee-for-service unconstrained)' },
         },
       },
     },
@@ -183,8 +183,8 @@ export const E_GREAT_SOCIETY: Era = {
               reg_id: 'MS_MEDICAID_NARROW',
               title: { en: 'Mississippi Medicaid — Most Restrictive in Nation', he: 'מדיקייד מיסיסיפי — המגביל ביותר באומה' },
               impact_description: {
-                en: "Mississippi sets Medicaid eligibility so narrow that a working-poor family earning above $3,000/year ($17/day) does not qualify. The state design option — intended as 'flexibility' — functions as a tool to exclude Black Mississippians from coverage.",
-                he: "מיסיסיפי קובעת זכאות מדיקייד כל כך צרה עד שמשפחה עניה-עובדת שמרוויחה מעל 3,000 דולר בשנה (17 דולר ליום) לא עומדת בזכאות. אפשרות עיצוב המדינה — המיועדת כ'גמישות' — משמשת ככלי לאי-הכללת שחורי מיסיסיפי מהכיסוי.",
+                en: "Mississippi sets Medicaid eligibility so narrow that a working-poor family earning above $3,000/year (about $8 a day) does not qualify. The state design option — intended as 'flexibility' — functions as a tool to exclude Black Mississippians from coverage.",
+                he: "מיסיסיפי קובעת זכאות מדיקייד כל כך צרה עד שמשפחה עניה-עובדת שמרוויחה מעל 3,000 דולר בשנה (כ-8 דולר ליום) לא עומדת בזכאות. אפשרות עיצוב המדינה — המיועדת כ'גמישות' — משמשת ככלי לאי-הכללת שחורי מיסיסיפי מהכיסוי.",
               },
             },
           ],
@@ -288,8 +288,8 @@ export const E_GREAT_SOCIETY: Era = {
       title: { en: 'BULLETIN: Medicare & Medicaid Enacted', he: 'עדכון: מדיקר ומדיקייד נחקקו' },
       year: 1965,
       narrative_context: {
-        en: "July 30, 1965. LBJ signs Medicare at the Truman Library in Independence, Missouri. The two-bill structure is a political masterpiece: Medicare (Title XVIII) for everyone over 65, Medicaid (Title XIX) for the poor — with states setting their own eligibility rules. The fee-for-service compromise is the structural time bomb: physicians will be paid their 'usual, customary, reasonable' fees with no government price schedule. The AMA accepts Medicare in exchange for this concession. By 1990, Medicare hospital costs will reach $67 billion against the $9 billion forecast made in 1965. The government has written a blank check to the medical profession — and the profession will cash it.",
-        he: "30 ביולי 1965. ג'ונסון חותם על מדיקר בספריית טרומן בעיר העצמאות, מיזורי. מבנה שתי הצעות החוק הוא מופת פוליטי: מדיקר (כותרת XVIII) לכולם מעל גיל 65, מדיקייד (כותרת XIX) לעניים — כאשר המדינות קובעות את כללי הזכאות שלהן. הפשרה בשכר-לשירות היא פצצת הזמן המבנית: לרופאים ישולם שכר 'רגיל, מנהגי, סביר' ללא לוח מחירים ממשלתי. ה-AMA מקבל מדיקר בתמורה לוויתור זה. עד 1990, עלויות האשפוז של מדיקר יגיעו ל-67 מיליארד דולר, לעומת התחזית של 9 מיליארד דולר שנקבעה ב-1965. הממשלה כתבה צ'ק בלתי מוגבל לאנשי המקצוע הרפואי — ואנשי המקצוע יממשו אותו.",
+        en: "July 30, 1965. LBJ signs Medicare at the Truman Library in Independence, Missouri. The three-layer structure of a single bill — Ways and Means chairman Wilbur Mills' famous 'three-layer cake' (H.R. 6675) — is a political masterpiece: Medicare Part A (Title XVIII) for everyone over 65, Part B physician coverage, and Medicaid (Title XIX) for the poor, with states setting their own eligibility rules. The fee-for-service compromise is the structural time bomb: physicians will be paid their 'usual, customary, reasonable' fees with no government price schedule. The AMA accepts Medicare in exchange for this concession. By 1990, Medicare hospital costs will reach $67 billion against the $9 billion forecast made in 1965. The government has written a blank check to the medical profession — and the profession will cash it.",
+        he: "30 ביולי 1965. ג'ונסון חותם על מדיקר בספריית טרומן בעיר העצמאות, מיזורי. המבנה התלת-שכבתי של הצעת חוק אחת — 'עוגת שלוש השכבות' המפורסמת של ווילבור מילס, יו\"ר ועדת דרכים ואמצעים (H.R. 6675) — הוא מופת פוליטי: מדיקר חלק A (כותרת XVIII) לכולם מעל גיל 65, חלק B כיסוי רפואי, ומדיקייד (כותרת XIX) לעניים — כאשר המדינות קובעות את כללי הזכאות שלהן. הפשרה בשכר-לשירות היא פצצת הזמן המבנית: לרופאים ישולם שכר 'רגיל, מנהגי, סביר' ללא לוח מחירים ממשלתי. ה-AMA מקבל מדיקר בתמורה לוויתור זה. עד 1990, עלויות האשפוז של מדיקר יגיעו ל-67 מיליארד דולר, לעומת התחזית של 9 מיליארד דולר שנקבעה ב-1965. הממשלה כתבה צ'ק בלתי מוגבל לאנשי המקצוע הרפואי — ואנשי המקצוע יממשו אותו.",
       },
       widget_unlock: {
         widget_id: 'WIDGET_MEDICARE_COST',
@@ -732,8 +732,8 @@ export const E_GREAT_SOCIETY: Era = {
       historical_truth_node: {
         historical_choice_id: 'O_STATE_MEDICAID',
         narrative_reveal: {
-          en: "Congress created 50 separate Medicaid systems. States set their own eligibility rules, their own benefit designs, their own provider rates. Mississippi immediately set eligibility at levels that excluded most of its poor Black population. This was not an accident — the Southern Democrat coalition that controlled the relevant committees demanded state flexibility precisely to preserve racial eligibility controls. The structural consequence: the 2012 Supreme Court decision (NFIB v. Sebelius) that Medicaid expansion is optional is only possible because state control was embedded from the start. The 'Medicaid gap' — 2 million people in non-expansion states with no coverage option — is a direct descendant of this 1965 decision.",
-          he: "הקונגרס יצר 50 מערכות מדיקייד נפרדות. מדינות קובעות את כללי הזכאות שלהן, עיצובי ההטבות שלהן, תעריפי הספקים שלהן. מיסיסיפי קבעה מיד את הזכאות ברמות שאי-כללו את רוב האוכלוסייה השחורה הענייה שלה. זה לא היה מקרה — הקואליציה הדמוקרטית הדרומית שסיטרה את הוועדות הרלוונטיות דרשה גמישות ממלכתית בדיוק כדי לשמר פיקוח זכאות גזעי. התוצאה המבנית: פסיקת בית המשפט העליון ב-2012 (NFIB נ' סבליוס) שהרחבת מדיקייד היא אופציונלית אפשרית רק מפני ששליטת המדינה הוטמעה מההתחלה. 'פער מדיקייד' — 2 מיליון אנשים במדינות שאינן מרחיבות ללא אפשרות כיסוי — הוא צאצא ישיר של החלטת 1965 זו.",
+          en: "Congress created 50 separate Medicaid systems. States set their own eligibility rules, their own benefit designs, their own provider rates. When Mississippi finally implemented Medicaid at the end of the 1960s, it set eligibility at levels that excluded most of its poor Black population. This was not an accident — the Southern Democrat coalition that controlled the relevant committees demanded state flexibility precisely to preserve racial eligibility controls. The structural consequence: the 2012 Supreme Court decision (NFIB v. Sebelius) that Medicaid expansion is optional is only possible because state control was embedded from the start. The 'Medicaid gap' — 2 million people in non-expansion states with no coverage option — is a direct descendant of this 1965 decision.",
+          he: "הקונגרס יצר 50 מערכות מדיקייד נפרדות. מדינות קובעות את כללי הזכאות שלהן, עיצובי ההטבות שלהן, תעריפי הספקים שלהן. כאשר מיסיסיפי סוף-סוף יישמה את מדיקייד בסוף שנות ה-60, היא קבעה את הזכאות ברמות שאי-כללו את רוב האוכלוסייה השחורה הענייה שלה. זה לא היה מקרה — הקואליציה הדמוקרטית הדרומית ששלטה בוועדות הרלוונטיות דרשה גמישות ממלכתית בדיוק כדי לשמר פיקוח זכאות גזעי. התוצאה המבנית: פסיקת בית המשפט העליון ב-2012 (NFIB נ' סבליוס) שהרחבת מדיקייד היא אופציונלית אפשרית רק מפני ששליטת המדינה הוטמעה מההתחלה. 'פער מדיקייד' — 2 מיליון אנשים במדינות שאינן מרחיבות ללא אפשרות כיסוי — הוא צאצא ישיר של החלטת 1965 זו.",
         },
         structural_debt_generated: {
           patch_id: 'P_DUAL_SYSTEM',

@@ -745,12 +745,12 @@ export const E_GILDED: Era = {
         },
       },
       the_historical_dilemma: {
-        en: "Year: 1887. Railroad accidents kill 2,000 workers and injure 20,000 more per year. The Interstate Commerce Act is debated in Congress. Labor unions demand mandatory workers' compensation for injured railroad employees. The Railroad Syndicate counters that voluntary company plans are sufficient. No federal compensation bill reached a vote — the real decision was made by default. The question is why the default won. What did Congress actually do?",
-        he: 'שנה: 1887. תאונות רכבת הורגות 2,000 עובדים ומחייבות 20,000 נוספים מדי שנה. חוק המסחר הבין-מדינתי נדון בקונגרס. איגודי עובדים דורשים פיצוי חובה לעובדי רכבות שנפצעו. איגוד הרכבות טוען שתוכניות חברה וולונטריות מספיקות. אף הצעת חוק לפיצוי פדרלי לא הגיעה להצבעה — ההחלטה האמיתית התקבלה כברירת מחדל. השאלה היא מדוע ברירת המחדל ניצחה. מה הקונגרס עשה בפועל?',
+        en: "Year: 1887. Railroad accidents kill 2,000 workers and injure 20,000 more per year. The Interstate Commerce Act is debated in Congress. Labor unions demand federal employers'-liability reform — abolishing the fellow-servant rule that let railroads escape injury claims. The Railroad Syndicate counters that voluntary company plans are sufficient. No federal liability bill reached a vote — the real decision was made by default. The question is why the default won. What did Congress actually do?",
+        he: "שנה: 1887. תאונות רכבת הורגות 2,000 עובדים ומחייבות 20,000 נוספים מדי שנה. חוק המסחר הבין-מדינתי נדון בקונגרס. איגודי עובדים דורשים רפורמת אחריות מעסיקים פדרלית — ביטול 'כלל העבד הנלווה' שאפשר לרכבות להתחמק מתביעות פציעה. איגוד הרכבות טוען שתוכניות חברה וולונטריות מספיקות. אף הצעת חוק לאחריות פדרלית לא הגיעה להצבעה — ההחלטה האמיתית התקבלה כברירת מחדל. השאלה היא מדוע ברירת המחדל ניצחה. מה הקונגרס עשה בפועל?",
       },
       options: {
         O_FEDERAL_COMP: {
-          title: { en: "Federal Mandatory Workers' Compensation", he: 'פיצוי פדרלי חובה לעובדים' },
+          title: { en: "Federal Employers'-Liability Reform", he: 'רפורמת אחריות מעסיקים פדרלית' },
           represented_interest: { en: 'Labor Unions & Progressive Reformers', he: 'איגודי עובדים ומתקנים פרוגרסיביים' },
         },
         O_STATE_RIGHTS: {
@@ -807,17 +807,17 @@ export const E_GILDED: Era = {
               country_flag: '🇬🇧',
               years: '1897',
               structural_choice: {
-                en: "The Workmen's Compensation Act of 1897 made employers legally liable for workplace injuries — independent of fault — requiring them to carry insurance or post bonds.",
-                he: 'חוק פיצוי עובדים משנת 1897 הפך מעסיקים לאחראים משפטית לפציעות בעבודה — ללא קשר לאשמה — ודרש מהם לשאת ביטוח או להפקיד ערבויות.',
+                en: "The Workmen's Compensation Act of 1897 made employers legally liable for workplace injuries — independent of fault — in the enumerated dangerous trades.",
+                he: 'חוק פיצוי עובדים משנת 1897 הפך מעסיקים לאחראים משפטית לפציעות בעבודה — ללא קשר לאשמה — בענפים המסוכנים המנויים בחוק.',
               },
               outcome_summary: {
-                en: 'Workplace injury claims became enforceable without litigation; the employer-liability model kept coverage portable rather than tying it to a single company.',
-                he: 'תביעות פציעה בעבודה הפכו לאכיפות ללא ליטיגציה; מודל אחריות המעסיק שמר על ניידות הכיסוי במקום לקשור אותו לחברה בודדת.',
+                en: 'Workplace injury claims became enforceable without litigation in the covered trades; the employer-liability model kept coverage portable rather than tying it to a single company.',
+                he: 'תביעות פציעה בעבודה הפכו לאכיפות ללא ליטיגציה בענפים המכוסים; מודל אחריות המעסיק שמר על ניידות הכיסוי במקום לקשור אותו לחברה בודדת.',
               },
               key_metric: {
-                label: { en: 'Workers with statutory injury coverage (%)', he: 'עובדים עם כיסוי פציעה חובה (%)' },
+                label: { en: 'Workers in the enumerated dangerous trades with statutory injury coverage (%), 1897', he: 'עובדים בענפים המסוכנים המנויים בחוק עם כיסוי פציעה חובה (%), 1897' },
                 us_value: '~2%',
-                their_value: '~60%',
+                their_value: '~40%',
               },
             },
           ],
@@ -844,7 +844,7 @@ export const E_GILDED: Era = {
         },
         O_PRE_MARKET_SAFETY: {
           title: { en: 'Pre-Market Safety Approval — No Drug Sold Without Proven Safety', he: 'אישור בטיחות מוקדם — לא מוכרים תרופות ללא הוכחת בטיחות' },
-          represented_interest: { en: 'Harvey Wiley (Bureau of Chemistry), public health reformers', he: 'הרווי ווילי (לשכת הכימיה), מתקני בריאות הציבור' },
+          represented_interest: { en: 'Harvey Wiley (Bureau of Chemistry), public health reformers seeking strong federal enforcement power over adulterated drugs', he: 'הרווי ווילי (לשכת הכימיה), מתקני בריאות הציבור שדחקו לסמכות אכיפה פדרלית חזקה נגד תרופות מזויפות' },
         },
       },
       party_positions: {
