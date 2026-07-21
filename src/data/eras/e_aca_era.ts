@@ -299,7 +299,7 @@ export const E_ACA_ERA: Era = {
       graph_progression_update: {
         target_chart_id: 'CHART_UNINSURED',
         new_data_points: [
-          { year: 2017, us_value: 8.8, global_value: 0, note: 'Mandate penalty under decision — adverse-selection risk in question' },
+          { year: 2017, us_value: 8.8, global_value: 0, note: 'Mandate penalty zeroed — adverse-selection risk in question' },
           { year: 2019, us_value: 9.2, global_value: 0, note: 'Slight uninsured increase post-mandate zeroing' },
           { year: 2020, us_value: 8.6, global_value: 0, note: 'COVID: an estimated 5.4M lose employer coverage; Medicaid enrollment surges' },
         ],
