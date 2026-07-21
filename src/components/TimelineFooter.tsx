@@ -5,6 +5,7 @@ import {
 } from 'recharts'
 import { useGame } from '../store/GameContext'
 import { eraMeta } from '../data/eraMeta'
+import { eraThemeVars } from '../data/eraThemes'
 import { parseEraYears } from '../utils/eraYears'
 
 const DOT_Y_CATALYST = 93
@@ -26,6 +27,13 @@ export function TimelineFooter() {
   if (hidden) return null
 
   const viewingIdx = state.viewingEraIndex ?? state.currentEraIndex
+
+  // Same fix as Layout.tsx's header: this footer is a persistent chrome bar
+  // that was hardcoded dark regardless of era, which clashed with light
+  // mediums (e.g. ACA's "modern" theme). Follow whichever era's dashboard is
+  // currently being viewed (viewingIdx), same era the header above reflects
+  // when reviewing a past era.
+  const themeVars = eraThemeVars(eraList[viewingIdx]?.id ?? eraList[0].id)
 
   // Era year ranges for bands + click handling
   const eraRanges = eraList.map((era, idx) => {
@@ -63,7 +71,15 @@ export function TimelineFooter() {
   const hasData = timelineChartSeries.length > 0
 
   return (
-    <div className="fixed bottom-0 inset-x-0 z-20 border-t border-ink-700 bg-ink-900/95 backdrop-blur">
+    <div
+      className="fixed bottom-0 inset-x-0 z-20 backdrop-blur"
+      style={{
+        ...themeVars,
+        background: 'color-mix(in srgb, var(--pk-surface) 95%, transparent)',
+        borderTop: '1px solid color-mix(in srgb, var(--pk-ink) 20%, transparent)',
+        color: 'var(--pk-ink)',
+      }}
+    >
 
       {/* Toolbar row — always visible */}
       <div className="flex items-center gap-2 px-3 py-1.5">
@@ -73,8 +89,16 @@ export function TimelineFooter() {
           className={`flex items-center gap-1 font-mono text-[10px] px-2 py-1 border transition-colors ${
             state.glossaryPanelOpen
               ? 'border-amber-500 text-amber-400 bg-amber-950/40'
-              : 'border-ink-700 text-ink-400 hover:border-amber-500 hover:text-amber-400'
+              : 'hover:border-amber-500 hover:text-amber-400'
           }`}
+          style={
+            state.glossaryPanelOpen
+              ? undefined
+              : {
+                  borderColor: 'color-mix(in srgb, var(--pk-ink) 25%, transparent)',
+                  color: 'color-mix(in srgb, var(--pk-ink) 55%, transparent)',
+                }
+          }
         >
           <span>📖</span>
           <span className="hidden sm:inline">{t('glossary_panel_toggle')}</span>
@@ -117,7 +141,11 @@ export function TimelineFooter() {
         {hasData && (
           <button
             onClick={() => setExpanded(e => !e)}
-            className="font-mono text-[9px] px-2 py-1 border border-ink-700 text-ink-500 hover:border-ink-500 hover:text-ink-300 transition-colors"
+            className="font-mono text-[9px] px-2 py-1 border hover:opacity-80 transition-colors"
+            style={{
+              borderColor: 'color-mix(in srgb, var(--pk-ink) 25%, transparent)',
+              color: 'color-mix(in srgb, var(--pk-ink) 50%, transparent)',
+            }}
             title={expanded ? 'Collapse timeline' : 'Expand timeline'}
           >
             {expanded ? '▼ timeline' : '▲ timeline'}
@@ -128,7 +156,13 @@ export function TimelineFooter() {
       {/* Chart + legend — only when expanded */}
       {expanded && hasData && (
         <>
-          <div className="border-t border-ink-800" style={{ height: 'clamp(96px, 18vh, 150px)' }}>
+          <div
+            className="border-t"
+            style={{
+              height: 'clamp(96px, 18vh, 150px)',
+              borderColor: 'color-mix(in srgb, var(--pk-ink) 12%, transparent)',
+            }}
+          >
             <ResponsiveContainer width="100%" height="100%">
               <ComposedChart
                 data={chartData}
@@ -222,20 +256,23 @@ export function TimelineFooter() {
           </div>
 
           {/* Legend row */}
-          <div className="flex items-center gap-3 px-3 pb-1.5 overflow-x-auto border-t border-ink-800">
+          <div
+            className="flex items-center gap-3 px-3 pb-1.5 overflow-x-auto border-t"
+            style={{ borderColor: 'color-mix(in srgb, var(--pk-ink) 12%, transparent)' }}
+          >
             {timelineChartSeries.map(s => (
               <div key={s.chartId + '_' + s.column} className="flex items-center gap-1 flex-shrink-0">
                 <div className="w-3 h-0.5" style={{ backgroundColor: s.color }} />
-                <span className="font-mono text-[9px] text-ink-600">{loc(s.label)}</span>
+                <span className="font-mono text-[9px]" style={{ color: 'color-mix(in srgb, var(--pk-ink) 45%, transparent)' }}>{loc(s.label)}</span>
               </div>
             ))}
             <div className="flex items-center gap-1 flex-shrink-0">
               <div className="w-2 h-2 rounded-full bg-amber-500 opacity-70" />
-              <span className="font-mono text-[9px] text-ink-600">catalyst</span>
+              <span className="font-mono text-[9px]" style={{ color: 'color-mix(in srgb, var(--pk-ink) 45%, transparent)' }}>catalyst</span>
             </div>
             <div className="flex items-center gap-1 flex-shrink-0">
               <div className="w-2 h-2 rounded-full bg-rose-500 opacity-70" />
-              <span className="font-mono text-[9px] text-ink-600">dilemma</span>
+              <span className="font-mono text-[9px]" style={{ color: 'color-mix(in srgb, var(--pk-ink) 45%, transparent)' }}>dilemma</span>
             </div>
           </div>
         </>
