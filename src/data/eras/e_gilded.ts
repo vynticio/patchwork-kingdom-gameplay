@@ -936,8 +936,8 @@ export const E_GILDED: Era = {
         },
         private_industry: {
           question: {
-            en: "Patent medicine manufacturers accepted disclosure labels as a 'survival compromise' in 1906. What specific feature of disclosure-only regulation allowed their most profitable products to survive?",
-            he: "יצרני תרופות פטנט קיבלו תוויות גילוי כ'פשרת הישרדות' ב-1906. אילו תכונה ספציפית של רגולציה-גילוי-בלבד אפשרה למוצריהם הרווחיים ביותר לשרוד?",
+            en: "Suppose patent medicine manufacturers end up accepting disclosure-only labels as a 'survival compromise' — one of the options on the table. If that's the regulation they get, what specific feature of disclosure-only rules would let their most profitable products keep selling?",
+            he: "נניח שיצרני תרופות פטנט מקבלים תוויות גילוי-בלבד כ'פשרת הישרדות' — אחת האפשרויות שעל הפרק. אם זו הרגולציה שהם מקבלים, אילו תכונה ספציפית של כללי גילוי-בלבד תאפשר למוצריהם הרווחיים ביותר להמשיך להימכר?",
           },
           options: [
             {
