@@ -180,8 +180,8 @@ export const E_ACA_ERA: Era = {
               reg_id: 'MS_MEDICAID_GAP',
               title: { en: 'Medicaid Gap — Poorest State, Narrowest Coverage', he: 'פער מדיקייד — המדינה הענייה ביותר, הכיסוי הצר ביותר' },
               impact_description: {
-                en: "Mississippi does not expand Medicaid. The state with the highest poverty rate and worst health outcomes in the US has the narrowest Medicaid eligibility. This is P_DUAL_SYSTEM's direct consequence: state control of eligibility allows the poorest states to provide the least coverage to the poorest residents.",
-                he: "מיסיסיפי לא מרחיבה מדיקייד. המדינה עם שיעור העוני הגבוה ביותר ותוצאות הבריאות הגרועות ביותר בארה\"ב מחזיקה בזכאות מדיקייד הצרה ביותר. זוהי התוצאה הישירה של P_DUAL_SYSTEM: שליטת המדינה בזכאות מאפשרת למדינות הענייה ביותר לספק את הכיסוי הפחות ביותר לתושבים הענייים ביותר.",
+                en: "Mississippi does not expand Medicaid. The state with the highest poverty rate and worst health outcomes in the US has the narrowest Medicaid eligibility — state control of eligibility lets the poorest states cover the least.",
+                he: "מיסיסיפי לא מרחיבה מדיקייד. המדינה עם שיעור העוני הגבוה ביותר ותוצאות הבריאות הגרועות ביותר בארה\"ב מחזיקה בזכאות מדיקייד הצרה ביותר — שליטת המדינה בזכאות מאפשרת למדינות הענייה ביותר לכסות הכי פחות.",
               },
             },
           ],
@@ -195,8 +195,8 @@ export const E_ACA_ERA: Era = {
               reg_id: 'CA_COVERED_CALIFORNIA',
               title: { en: 'Covered California — Full ACA Implementation', he: 'כיסוי קליפורניה — יישום מלא של חוק הטיפול הסביר' },
               impact_description: {
-                en: "California builds a functional exchange (Covered California), expands Medicaid (Medi-Cal) to the ACA maximum, and aggressively outreaches to uninsured populations. By 2019, California's uninsured rate falls to 6.8% — among the lowest for large states. The result shows what full implementation produces.",
-                he: "קליפורניה בונה בורסה פונקציונלית (Covered California), מרחיבה את מדיקייד (Medi-Cal) למקסימום של חוק הטיפול הסביר, ופונה באופן אגרסיבי לאוכלוסיות לא-מבוטחות. עד 2019, שיעור חסרי הביטוח בקליפורניה יורד ל-6.8% — מהנמוכים ביותר במדינות גדולות. התוצאה מראה מה יישום מלא מייצר.",
+                en: "California builds a functional exchange (Covered California), expands Medicaid (Medi-Cal) to the ACA maximum, and aggressively outreaches to uninsured populations. By 2019, California's uninsured rate falls to 6.8% — among the lowest for large states.",
+                he: "קליפורניה בונה בורסה פונקציונלית (Covered California), מרחיבה את מדיקייד (Medi-Cal) למקסימום של חוק הטיפול הסביר, ופונה באופן אגרסיבי לאוכלוסיות לא-מבוטחות. עד 2019, שיעור חסרי הביטוח בקליפורניה יורד ל-6.8% — מהנמוכים ביותר במדינות גדולות.",
               },
             },
           ],
@@ -225,8 +225,8 @@ export const E_ACA_ERA: Era = {
               reg_id: 'VA_EXPANSION_BALLOT',
               title: { en: 'Virginia Expands Medicaid (2018)', he: 'וירג\'יניה מרחיבה מדיקייד (2018)' },
               impact_description: {
-                en: "Virginia, a former non-expansion state, expands Medicaid by ordinary legislation in May 2018 — a Republican-majority legislature yields after Democrats' sweeping 2017 gains. 400,000 Virginians gain coverage. In other holdouts — Maine, Idaho, Nebraska, Utah — voters forced expansion by ballot initiative. SCOTUS's 'optional expansion' ruling created a long-term structural delay, not a permanent block.",
-                he: "וירג'יניה, מדינה שבעבר לא הרחיבה, מרחיבה את מדיקייד בחקיקה רגילה במאי 2018 — בית מחוקקים ברוב רפובליקני נכנע לאחר רווחי הדמוקרטים המרשימים ב-2017. 400,000 וירג'יניאנים זוכים בכיסוי. במדינות מתנגדות אחרות — מיין, איידהו, נברסקה, יוטה — המצביעים כפו הרחבה דרך יוזמת מצביעים. פסיקת בית המשפט העליון בדבר 'הרחבה אופציונלית' יצרה עיכוב מבני ארוך-טווח, לא חסימה קבועה.",
+                en: "Virginia, a former non-expansion state, expands Medicaid by ordinary legislation in May 2018 — a Republican-majority legislature yields after Democrats' sweeping 2017 gains. 400,000 Virginians gain coverage. In other holdouts — Maine, Idaho, Nebraska, Utah — voters forced expansion by ballot initiative.",
+                he: "וירג'יניה, מדינה שבעבר לא הרחיבה, מרחיבה את מדיקייד בחקיקה רגילה במאי 2018 — בית מחוקקים ברוב רפובליקני נכנע לאחר רווחי הדמוקרטים המרשימים ב-2017. 400,000 וירג'יניאנים זוכים בכיסוי. במדינות מתנגדות אחרות — מיין, איידהו, נברסקה, יוטה — המצביעים כפו הרחבה דרך יוזמת מצביעים.",
               },
             },
           ],
@@ -249,8 +249,8 @@ export const E_ACA_ERA: Era = {
           marker_type: 'institution',
           title: { en: 'NFIB v. Sebelius — Medicaid Expansion Made Optional (June 28, 2012)', he: 'NFIB נ\' סבליוס — הרחבת מדיקייד הופכת לאופציונלית (28 ביוני 2012)' },
           description: {
-            en: "Chief Justice Roberts upholds the ACA (5-4), but strikes down mandatory Medicaid expansion — states can choose. Roughly two dozen states initially refuse; 14 were still holding out years later, creating the Medicaid gap. Roberts' ruling reactivates P_DUAL_SYSTEM: state control of Medicaid eligibility, locked in at Great Society, prevents the ACA from achieving its universal coverage design.",
-            he: "השופט הראשי רוברטס מקיים את חוק הטיפול הסביר (5-4), אבל מוחק הרחבת מדיקייד חובה — מדינות יכולות לבחור. כעשרים מדינות בערך מסרבות בתחילה; 14 עדיין מסרבות שנים לאחר מכן, ויוצרות את פער מדיקייד. פסיקת רוברטס מפעילה מחדש את P_DUAL_SYSTEM: שליטת המדינה בזכאות מדיקייד, שננעלה בחברה הגדולה, מונעת מחוק הטיפול הסביר להשיג את עיצוב הכיסוי האוניברסלי שלו.",
+            en: "Chief Justice Roberts upholds the ACA (5-4), but strikes down mandatory Medicaid expansion — states can choose. Roughly two dozen states initially refuse; 14 were still holding out years later, creating the Medicaid gap. Roberts' ruling reactivates P_DUAL_SYSTEM: state control of Medicaid eligibility, locked in at Great Society.",
+            he: "השופט הראשי רוברטס מקיים את חוק הטיפול הסביר (5-4), אבל מוחק הרחבת מדיקייד חובה — מדינות יכולות לבחור. כעשרים מדינות בערך מסרבות בתחילה; 14 עדיין מסרבות שנים לאחר מכן, ויוצרות את פער מדיקייד. פסיקת רוברטס מפעילה מחדש את P_DUAL_SYSTEM: שליטת המדינה בזכאות מדיקייד, שננעלה בחברה הגדולה.",
           },
         },
       ],
@@ -287,8 +287,8 @@ export const E_ACA_ERA: Era = {
       title: { en: 'BULLETIN: Individual Mandate Penalty Zeroed Out', he: 'עדכון: קנס מנדט יחיד מתאפס' },
       year: 2017,
       narrative_context: {
-        en: "December 2017. The Tax Cuts and Jobs Act reduces the individual mandate penalty to $0 — effectively gutting the enforcement mechanism that insurers demanded as the price of accepting pre-existing conditions. This is the only piece of ACA 'repeal' that passes — three full repeal attempts failed in 2017, including the famous John McCain 'thumbs down' vote. Without the mandate, healthy people are no longer required to participate in insurance pools. Adverse selection dynamics return. The actuarial logic of the ACA's private insurance design is undermined. In practice: marketplace enrollment drifted down through 2020 — the collapse economists feared never came — and then grew sharply after the American Rescue Plan's 2021 subsidy expansion. The system now relies on subsidies, not legal compulsion, to hold the risk pool together. The structural instability is real — it just hasn't triggered yet.",
-        he: "דצמבר 2017. חוק קיצוצי מס ומשרות מפחית את קנס המנדט היחיד ל-0 דולר — ומחסל בפועל מנגנון האכיפה שהמבטחים דרשו כמחיר לקבלת מצבים קיימים. זהו החלק היחיד של 'ביטול' חוק הטיפול הסביר שעובר — שלוש ניסיונות ביטול מלא נכשלו ב-2017, כולל הצבעת 'אגודל למטה' המפורסמת של ג'ון מקיין. ללא המנדט, אנשים בריאים אינם נדרשים עוד להשתתף בקופות ביטוח. דינמיקות ברירה שלילית חוזרות. ההיגיון האקטוארי של עיצוב הביטוח הפרטי של חוק הטיפול הסביר נפגע. בפועל: ההרשמה לבורסות ירדה בהדרגה עד 2020 — הקריסה שהכלכלנים חששו ממנה מעולם לא הגיעה — ואז גדלה בחדות לאחר הרחבת הסבסוד של תוכנית ההצלה האמריקאית ב-2021. המערכת כעת מסתמכת על סבסוד, לא על כפייה משפטית, להחזקת קופת הסיכון יחד. חוסר היציבות המבני אמיתי — הוא פשוט לא הופעל עדיין.",
+        en: "December 2017. The Tax Cuts and Jobs Act reduces the individual mandate penalty to $0 — effectively gutting the enforcement mechanism that insurers demanded as the price of accepting pre-existing conditions. This is the only piece of ACA 'repeal' that passes — three full repeal attempts failed in 2017, including the famous John McCain 'thumbs down' vote. Without the penalty, healthy enrollees are no longer required to stay in the pool. Whether adverse selection actually unravels the marketplace — or whether subsidies hold it together — is exactly what remains to be seen.",
+        he: "דצמבר 2017. חוק קיצוצי מס ומשרות מפחית את קנס המנדט היחיד ל-0 דולר — ומחסל בפועל מנגנון האכיפה שהמבטחים דרשו כמחיר לקבלת מצבים קיימים. זהו החלק היחיד של 'ביטול' חוק הטיפול הסביר שעובר — שלוש ניסיונות ביטול מלא נכשלו ב-2017, כולל הצבעת 'אגודל למטה' המפורסמת של ג'ון מקיין. ללא הקנס, נרשמים בריאים אינם נדרשים עוד להישאר בקופה. האם ברירה שלילית אכן תפרק את הבורסה — או שהסבסודים יחזיקו אותה יחד — זו בדיוק השאלה שנותרה פתוחה.",
       },
       widget_unlock: {
         widget_id: 'WIDGET_MANDATE_ZERO',
@@ -299,7 +299,7 @@ export const E_ACA_ERA: Era = {
       graph_progression_update: {
         target_chart_id: 'CHART_UNINSURED',
         new_data_points: [
-          { year: 2017, us_value: 8.8, global_value: 0, note: 'Mandate penalty zeroed — adverse selection risk increases' },
+          { year: 2017, us_value: 8.8, global_value: 0, note: 'Mandate penalty under decision — adverse-selection risk in question' },
           { year: 2019, us_value: 9.2, global_value: 0, note: 'Slight uninsured increase post-mandate zeroing' },
           { year: 2020, us_value: 8.6, global_value: 0, note: 'COVID: an estimated 5.4M lose employer coverage; Medicaid enrollment surges' },
         ],
