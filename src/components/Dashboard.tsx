@@ -1,9 +1,6 @@
 import type { CSSProperties } from 'react'
 import { useGame } from '../store/GameContext'
 import { WidgetCard } from './widgets/WidgetCard'
-import { MetricPanelWithPatches } from './widgets/MetricPanelWithPatches'
-import { listMetrics } from '../data/metrics'
-import { MetricTrajectoryWidget } from './widgets/MetricTrajectoryWidget'
 import { Layout } from './Layout'
 import { ReelFrame, MediumChrome } from './cinematic'
 import { DesktopFieldset } from './cinematic/mediums'
@@ -96,50 +93,6 @@ function DocketCard({
 }
 
 /**
- * Desktop-only 4-up founder-metric tile grid — replaces `<MetricPanelWithPatches>`
- * inside the System Metrics fieldset on the `desktop` medium (Managed Care). Deliberately
- * drops the stacked structural-debt patch cards that `MetricPanelWithPatches` also renders;
- * patches remain visible elsewhere (e.g. the Case Board), so nothing is lost, just not
- * duplicated here — see handoff, which shows a clean 4-tile grid with no patch drawers.
- */
-function DesktopMetricTiles({
-  macroMetrics,
-  loc,
-}: {
-  macroMetrics: Record<string, number>
-  loc: ReturnType<typeof useGame>['loc']
-}) {
-  const founders = listMetrics().filter(m => m.founder)
-  return (
-    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-      {founders.map(metric => {
-        const value = macroMetrics[metric.id] ?? 0
-        const clamped = Math.max(0, Math.min(100, value))
-        return (
-          <div
-            key={metric.id}
-            style={{ background: '#fff', border: '2px solid', borderColor: '#808080 #fff #fff #808080', padding: 9 }}
-          >
-            <div
-              className="font-mono uppercase truncate"
-              style={{ fontSize: 10, letterSpacing: '.1em', color: metric.color }}
-            >
-              {loc(metric.label)}
-            </div>
-            <div className="font-bold" style={{ fontSize: 29, lineHeight: 1.2, color: '#000' }}>
-              {Math.round(value)}
-            </div>
-            <div style={{ height: 14, border: '1px solid #808080', background: '#fff', marginTop: 4 }}>
-              <span style={{ display: 'block', height: '100%', width: `${clamped}%`, background: metric.color }} />
-            </div>
-          </div>
-        )
-      })}
-    </div>
-  )
-}
-
-/**
  * Newsprint section label — bare `pk-section-head` so `mediums.css` supplies the
  * red ink + 3px double underline (do NOT set color/border inline here — the
  * `.pk-m-newsprint .pk-section-head` !important rules own those). The mock uses a
@@ -153,164 +106,8 @@ function NewsprintSectionHead({ glyph = '◆', children }: { glyph?: string; chi
   )
 }
 
-/**
- * Newsprint founder-metric tiles (handoff e1-dash, :1009–1013) — the broadsheet
- * sibling of `DesktopMetricTiles`. Plain divs (NOT `pk-surface`) so the inline
- * ink border / cream track survive — a `pk-surface` element here would be forced
- * transparent + get a competing border by `.pk-m-newsprint .pk-surface`. Metric
- * colour drives the label + bar fill only (data legend, Design Decision 6); the
- * Playfair figure stays ink, `/100` muted, per the mock.
- */
-function NewsprintMetricTiles({
-  macroMetrics,
-  loc,
-}: {
-  macroMetrics: Record<string, number>
-  loc: ReturnType<typeof useGame>['loc']
-}) {
-  const founders = listMetrics().filter(m => m.founder)
-  return (
-    <div className="grid grid-cols-2 gap-2.5">
-      {founders.map(metric => {
-        const value = macroMetrics[metric.id] ?? 0
-        const clamped = Math.max(0, Math.min(100, value))
-        return (
-          <div key={metric.id} style={{ border: '1px solid #221c12', padding: '9px 11px' }}>
-            <div
-              className="font-mono uppercase truncate"
-              style={{ fontSize: 9, letterSpacing: '.1em', color: metric.color }}
-            >
-              {loc(metric.label)}
-            </div>
-            <div style={{ fontFamily: `'Playfair Display', serif`, fontWeight: 800, fontSize: 30, lineHeight: 1.15, color: '#221c12' }}>
-              {Math.round(value)}
-              <span style={{ fontSize: 12, color: '#8a7d63' }}>/100</span>
-            </div>
-            <div style={{ height: 3, background: '#c9bf9f', marginTop: 4 }}>
-              <span style={{ display: 'block', height: '100%', width: `${clamped}%`, background: metric.color }} />
-            </div>
-          </div>
-        )
-      })}
-    </div>
-  )
-}
-
-/**
- * Federal founder-metric tiles (handoff e2-dash, :1234–1239) — the stamped-form
- * sibling of `NewsprintMetricTiles`/`DesktopMetricTiles`. Plain divs (NOT
- * `pk-surface`) so the inline ink border / buff track survive — a `pk-surface`
- * element here would be forced transparent + get a competing border by
- * `.pk-m-federal .pk-surface`. Metric colour drives the label + bar fill only
- * (data legend, Design Decision 6); the Structural Debt tile is the mock's one
- * documented exception — its border/label/figure render in the medium's danger
- * ink (`#8f2c22`) instead of the metric's data-legend rose, matching every
- * other debt-ink treatment on this medium (the rec debt box, the ledger sheet).
- * No trend-caption row (Design Decision 2 — the mock's "▲ Wagner Act" lines are
- * omitted, not translated).
- */
-function FederalMetricTiles({
-  macroMetrics,
-  loc,
-}: {
-  macroMetrics: Record<string, number>
-  loc: ReturnType<typeof useGame>['loc']
-}) {
-  const founders = listMetrics().filter(m => m.founder)
-  return (
-    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-      {founders.map(metric => {
-        const value = macroMetrics[metric.id] ?? 0
-        const clamped = Math.max(0, Math.min(100, value))
-        const isDebt = metric.id === 'institutional_debt_index'
-        const inkColor = isDebt ? '#8f2c22' : '#2a241a'
-        return (
-          <div key={metric.id} style={{ border: '1.5px solid', borderColor: isDebt ? '#8f2c22' : '#2a241a', padding: '11px 12px' }}>
-            <div
-              className="font-mono uppercase truncate"
-              style={{ fontSize: 9, letterSpacing: '.1em', color: isDebt ? '#8f2c22' : metric.color }}
-            >
-              {loc(metric.label)}
-            </div>
-            <div style={{ fontFamily: `'Playfair Display', serif`, fontWeight: 800, fontSize: 32, lineHeight: 1.15, color: inkColor }}>
-              {Math.round(value)}
-            </div>
-            <div style={{ height: 4, background: '#b6a983', marginTop: 4 }}>
-              <span style={{ display: 'block', height: '100%', width: `${clamped}%`, background: metric.color }} />
-            </div>
-          </div>
-        )
-      })}
-    </div>
-  )
-}
-
-/**
- * Greenbar founder-metric tiles (handoff e3-dash, :1462–1465) — the
- * line-printer sibling of `FederalMetricTiles`/`NewsprintMetricTiles`. Unlike
- * those two (plain divs, so their inline border survives), these ARE bare
- * `pk-surface` divs — `.pk-m-greenbar .pk-surface` (mediums.css:370) already
- * supplies the `#edf3e6` background + `#1e2a1c` border `!important` "for
- * free," so no inline background/border here (CSS trap). The Structural Debt
- * tile is the one documented exception every medium makes: since `pk-surface`'s
- * border is `!important`-owned, the red ring rides `outline` instead of
- * `border`/`border-color` — the same escape hatch newsprint/federal already
- * use for a `pk-surface` element that needs a per-instance border override
- * (`PartyPick.tsx:411-418`, selected-card outline). Metric colour drives the
- * label + bar fill only (data legend, Design Decision 16) — the bar fill is
- * never swapped to danger-red, matching `FederalMetricTiles`'s debt tile
- * (label/figure/border go to ink, the fill stays `metric.color`). A
- * continuous 4px fill bar substitutes for the mock's literal `[####....]`
- * ASCII glyphs — the metric colour + numeric figure already carry the same
- * information. No trend-caption row (Design Decision 4 lineage).
- */
-function GreenbarMetricTiles({
-  macroMetrics,
-  loc,
-}: {
-  macroMetrics: Record<string, number>
-  loc: ReturnType<typeof useGame>['loc']
-}) {
-  const founders = listMetrics().filter(m => m.founder)
-  return (
-    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-      {founders.map(metric => {
-        const value = macroMetrics[metric.id] ?? 0
-        const clamped = Math.max(0, Math.min(100, value))
-        const isDebt = metric.id === 'institutional_debt_index'
-        const inkColor = isDebt ? '#a83232' : '#1e2a1c'
-        return (
-          <div
-            key={metric.id}
-            className="pk-surface"
-            style={{
-              padding: '9px 11px',
-              ...(isDebt ? { outline: '1.5px solid #a83232', outlineOffset: '-1.5px' } : {}),
-            }}
-          >
-            <div
-              className="font-mono uppercase truncate"
-              style={{ fontSize: 9, letterSpacing: '.1em', color: isDebt ? '#a83232' : metric.color }}
-            >
-              {loc(metric.label)}
-            </div>
-            <div style={{ fontFamily: 'VT323, monospace', fontSize: 34, lineHeight: 1.1, color: inkColor }}>
-              {Math.round(value)}
-            </div>
-            <div style={{ height: 4, background: '#c4d4b8', marginTop: 4 }}>
-              <span style={{ display: 'block', height: '100%', width: `${clamped}%`, background: metric.color }} />
-            </div>
-          </div>
-        )
-      })}
-    </div>
-  )
-}
-
 export function Dashboard() {
   const { state, currentDilemma, dispatch, t, loc, viewingEra, eraDocket, orgEntityGraph, relevantDashboardWidgets: dashboardWidgets } = useGame()
-  const metricWidget = dashboardWidgets.find(w => w.type === 'metric_panel')
-  const patchWidgets = dashboardWidgets.filter(w => w.type === 'patch_card')
   // The entity graph renders full-width in its own row (below), not in the masonry — but only
   // once there's something to show (≥2 nodes AND ≥1 edge, matching the widget's own "causal
   // graph" threshold). Before then it would just be an empty box, so we omit it entirely.
@@ -364,7 +161,7 @@ export function Dashboard() {
   // catalyst_card widgets surface as violet signal cards on the Case Board (opened
   // from the 📌 tab in the bottom bar) — not in this grid.
   const otherWidgets = dashboardWidgets.filter(w => {
-    if (w.type === 'metric_panel' || w.type === 'patch_card' || w.type === 'catalyst_card' || w.type === 'entity_graph') return false
+    if (w.type === 'patch_card' || w.type === 'catalyst_card' || w.type === 'entity_graph') return false
     if (w.type === 'org_card' && w.orgData && graphNodeIds.has(`org_${w.orgData.entityId}`)) return false
     if (isDesktop && gdpSpendWidget && w.id === gdpSpendWidget.id) return false
     // Newsprint pulls the life-exp chart, entity graph, and trajectory into
@@ -715,15 +512,6 @@ export function Dashboard() {
 
             {isDesktop ? (
               <>
-                {/* ── Row 1: System Metrics — full-width tile grid, first per handoff ── */}
-                {metricWidget && (
-                  <div className="mb-3">
-                    <DesktopFieldset legend={t('desktop_dash_legend_metrics')}>
-                      <DesktopMetricTiles macroMetrics={state.macroMetrics} loc={loc} />
-                    </DesktopFieldset>
-                  </div>
-                )}
-
                 {/* ── Row 2: National Health Spending (wide) beside Case Docket (narrow) ── */}
                 {(gdpSpendWidget || (!isReviewing && eraDocket.length > 0)) && (
                   <div className="flex flex-col lg:flex-row gap-3 mb-3">
@@ -748,22 +536,16 @@ export function Dashboard() {
                   </div>
                 )}
 
-                {/* ── Row 3: Institutional Ties (Entity Graph) beside Structural Metrics
-                    (Era Trajectory) — roughly equal width on lg+. ─────────────────── */}
-                <div className="flex flex-col lg:flex-row gap-3 mb-3">
-                  {entityWidget && (
+                {/* ── Row 3: Institutional Ties (Entity Graph) ──────────────────────── */}
+                {entityWidget && (
+                  <div className="flex flex-col lg:flex-row gap-3 mb-3">
                     <div className="lg:flex-1">
                       <DesktopFieldset legend={t('desktop_dash_legend_entity')}>
                         <WidgetCard widget={entityWidget} fullWidth />
                       </DesktopFieldset>
                     </div>
-                  )}
-                  <div className="lg:flex-1">
-                    <DesktopFieldset legend={t('desktop_dash_legend_trajectory')}>
-                      <MetricTrajectoryWidget />
-                    </DesktopFieldset>
                   </div>
-                </div>
+                )}
 
                 {/* ── Leftover widgets — no handoff equivalent, kept in the established
                     masonry convention, placed after the structured rows above. ────── */}
@@ -800,14 +582,6 @@ export function Dashboard() {
                     >
                       {t('newsprint_dash_headline')}
                     </div>
-
-                    {/* Live Figures — founder-metric tiles. */}
-                    {metricWidget && (
-                      <>
-                        <NewsprintSectionHead>{t('newsprint_dash_live_figures')}</NewsprintSectionHead>
-                        <NewsprintMetricTiles macroMetrics={state.macroMetrics} loc={loc} />
-                      </>
-                    )}
 
                     {/* Chart panel — life expectancy, if a catalyst has surfaced it. */}
                     {lifeExpWidget && (
@@ -919,25 +693,19 @@ export function Dashboard() {
                 </div>
 
                 {/* Full-width bottom graph row (handoff e1-dash, :1043–1091) — the
-                    entity graph beside the era trajectory, each in a bordered panel
-                    under a red section head. Both widgets read the era's --pk-* vars
-                    and their legends/colours are data legends (untouched). */}
-                <div className="flex flex-col lg:flex-row gap-5 mt-6">
-                  {entityWidget && (
+                    entity graph in a bordered panel under a red section head. This widget
+                    reads the era's --pk-* vars and its legend/colours are data legends
+                    (untouched). */}
+                {entityWidget && (
+                  <div className="flex flex-col lg:flex-row gap-5 mt-6">
                     <div className="lg:flex-1">
                       <NewsprintSectionHead>{t('newsprint_dash_entity')}</NewsprintSectionHead>
                       <div style={{ border: '1px solid #221c12', background: 'rgba(255,255,255,.22)', padding: '12px 14px' }}>
                         <WidgetCard widget={entityWidget} fullWidth />
                       </div>
                     </div>
-                  )}
-                  <div className="lg:flex-[1.15]">
-                    <NewsprintSectionHead>{t('newsprint_dash_trajectory')}</NewsprintSectionHead>
-                    <div style={{ border: '1px solid #221c12', background: 'rgba(255,255,255,.22)', padding: '14px 16px' }}>
-                      <MetricTrajectoryWidget />
-                    </div>
                   </div>
-                </div>
+                )}
 
                 {/* Leftover widgets — no handoff analog, kept in the masonry convention. */}
                 {otherWidgets.length > 0 && (
@@ -950,16 +718,6 @@ export function Dashboard() {
               </>
             ) : isFederal ? (
               <>
-                {/* ── §1 System Metrics — full-width tile grid (handoff e2-dash, :1234–1239) ── */}
-                {metricWidget && (
-                  <div className="mb-5">
-                    <div className="pk-section-head font-mono text-[11px] uppercase mb-2" style={{ letterSpacing: '.2em' }}>
-                      §1 · {t('federal_dash_metrics_label')}
-                    </div>
-                    <FederalMetricTiles macroMetrics={state.macroMetrics} loc={loc} />
-                  </div>
-                )}
-
                 {/* ── §2 Certified National Indicators (handoff e2-dash, :1241–1247,
                     Design Decision 7) — omits itself when no demographics exist yet ── */}
                 {federalIndicators.length > 0 && (
@@ -1051,14 +809,13 @@ export function Dashboard() {
                   </div>
                 )}
 
-                {/* ── §5 Institutional Ties (entity graph) beside §6 Structural
-                    Metrics (era trajectory) — full-width row below §3/§4 (handoff
-                    e2-dash, :1271–1319, Design Decision 10). Each in a bordered
-                    stamped-form panel under a red `§N ·` section label. Both
-                    widgets read the era's --pk-* vars; their legends/colours are
-                    data legends (untouched). ────────────────────────────────── */}
-                <div className="flex flex-col lg:flex-row gap-5">
-                  {entityWidget && (
+                {/* ── §5 Institutional Ties (entity graph) — full-width row below
+                    §3/§4 (handoff e2-dash, :1271–1319, Design Decision 10). Bordered
+                    stamped-form panel under a red `§N ·` section label. This widget
+                    reads the era's --pk-* vars; its legend/colours are data legends
+                    (untouched). ────────────────────────────────────────────────── */}
+                {entityWidget && (
+                  <div className="flex flex-col lg:flex-row gap-5">
                     <div className="lg:flex-1">
                       <div className="pk-section-head font-mono text-[11px] uppercase mb-2" style={{ letterSpacing: '.2em' }}>
                         §5 · {t('federal_dash_entity')}
@@ -1067,31 +824,11 @@ export function Dashboard() {
                         <WidgetCard widget={entityWidget} fullWidth />
                       </div>
                     </div>
-                  )}
-                  <div className="lg:flex-[1.15]">
-                    <div className="pk-section-head font-mono text-[11px] uppercase mb-2" style={{ letterSpacing: '.2em' }}>
-                      §6 · {t('federal_dash_trajectory')}
-                    </div>
-                    <div style={{ border: '2px solid #2a241a', background: 'rgba(255,255,255,.14)', padding: '12px 14px' }}>
-                      <MetricTrajectoryWidget />
-                    </div>
                   </div>
-                </div>
+                )}
               </>
             ) : isGreenbar ? (
               <>
-                {/* ── SEC 1 System Metrics — full-width tile grid (handoff e3-dash,
-                    :1462–1465). SEC 5/6 (entity graph, trajectory) land in a later
-                    task — see plan Task 4. ────────────────────────────────────── */}
-                {metricWidget && (
-                  <div className="mb-5">
-                    <div className="pk-section-head font-mono text-[11px] uppercase mb-2" style={{ letterSpacing: '.2em' }}>
-                      SEC 1 · {t('greenbar_dash_metrics_label')}
-                    </div>
-                    <GreenbarMetricTiles macroMetrics={state.macroMetrics} loc={loc} />
-                  </div>
-                )}
-
                 {/* ── SEC 2 National Indicators (handoff e3-dash, :1466–1472, Design
                     Decision 14) — omits itself when no demographics exist yet ────── */}
                 {greenbarIndicators.length > 0 && (
@@ -1183,14 +920,13 @@ export function Dashboard() {
                   </div>
                 )}
 
-                {/* ── SEC 5 Institutional Ties (entity graph) beside SEC 6 Structural
-                    Metrics (era trajectory) — full-width row below SEC3/SEC4 (handoff
-                    e3-dash, :1489–1536, Design Decision 15). Each in a bordered
-                    line-printer panel under a green `SEC N ·` section label. Both
-                    widgets read the era's --pk-* vars; their legends/colours are
-                    data legends (untouched). ────────────────────────────────── */}
-                <div className="flex flex-col lg:flex-row gap-5">
-                  {entityWidget && (
+                {/* ── SEC 5 Institutional Ties (entity graph) — full-width row below
+                    SEC3/SEC4 (handoff e3-dash, :1489–1536, Design Decision 15). Bordered
+                    line-printer panel under a green `SEC N ·` section label. This widget
+                    reads the era's --pk-* vars; its legend/colours are data legends
+                    (untouched). ─────────────────────────────────────────────────── */}
+                {entityWidget && (
+                  <div className="flex flex-col lg:flex-row gap-5">
                     <div className="lg:flex-1">
                       <div className="pk-section-head font-mono text-[11px] uppercase mb-2" style={{ letterSpacing: '.2em' }}>
                         SEC 5 · {t('greenbar_dash_entity')}
@@ -1199,16 +935,8 @@ export function Dashboard() {
                         <WidgetCard widget={entityWidget} fullWidth />
                       </div>
                     </div>
-                  )}
-                  <div className="lg:flex-[1.15]">
-                    <div className="pk-section-head font-mono text-[11px] uppercase mb-2" style={{ letterSpacing: '.2em' }}>
-                      SEC 6 · {t('greenbar_dash_trajectory')}
-                    </div>
-                    <div style={{ border: '1.5px solid #1e2a1c', background: '#f2f6ec', padding: '12px 14px' }}>
-                      <MetricTrajectoryWidget />
-                    </div>
                   </div>
-                </div>
+                )}
               </>
             ) : (
               <>
@@ -1247,39 +975,24 @@ export function Dashboard() {
                   </div>
                 )}
 
-                {/* ── Institutional Ties (entity graph) beside Structural Metrics (era
-                    trajectory) — labeled two-column row (handoff e0-dash, :796–844),
-                    mirroring the newsprint/federal/greenbar §5/§6-style pairing.
-                    `MetricTrajectoryWidget` renders its own internal `trajectory_title`
-                    header — same double-caption convention already used by every other
-                    medium's equivalent row, so no need to suppress it here. `entityWidget`
-                    is absent until a dilemma's patch activates a 2nd graph node/edge —
-                    reachable on the very first Dashboard view of era 0 — so this uses
-                    `flex` (not `grid-cols-2`) to let the trajectory column expand to full
-                    width when the entity-graph column is empty, same as the other three
-                    mediums' equivalent rows. ─────────────────────────────────────────── */}
-                <div className="flex flex-col lg:flex-row gap-x-5 gap-y-3 mb-6">
-                  {entityWidget && (
+                {/* ── Institutional Ties (entity graph) — labeled row (handoff e0-dash,
+                    :796–844). `entityWidget` is absent until a dilemma's patch activates
+                    a 2nd graph node/edge — reachable on the very first Dashboard view of
+                    era 0. ───────────────────────────────────────────────────────────── */}
+                {entityWidget && (
+                  <div className="flex flex-col lg:flex-row gap-x-5 gap-y-3 mb-6">
                     <div className="lg:flex-1">
                       <SectionHeading>{t('greenbar_dash_entity')}</SectionHeading>
                       <WidgetCard widget={entityWidget} fullWidth />
                     </div>
-                  )}
-                  <div className="lg:flex-1">
-                    <SectionHeading>{t('greenbar_dash_trajectory')}</SectionHeading>
-                    <MetricTrajectoryWidget />
                   </div>
-                </div>
+                )}
 
                 {/* ── Widget masonry — uniform-width cards, natural heights, packed with no
                     overlap. One column on phones, more as width allows. Each card is
                     break-inside-avoid so it never splits across a column or covers a
                     neighbour as widgets are added. ─────────────────────────────────── */}
-                <SectionHeading>{t('dash_live_metrics')}</SectionHeading>
                 <div className="columns-1 sm:columns-2 xl:columns-3 gap-3">
-                  {metricWidget && (
-                    <MetricPanelWithPatches metricWidget={metricWidget} patchWidgets={patchWidgets} />
-                  )}
                   {otherWidgets.map(widget => (
                     <WidgetCard key={widget.id} widget={widget} />
                   ))}

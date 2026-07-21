@@ -504,11 +504,6 @@ export const E_MANAGED_CARE: Era = {
           patch_id: 'P_HMO_ACT',
           patch_name: { en: 'For-Profit HMO Market (HMO Act 1973)', he: 'שוק HMO למטרות-רווח (חוק HMO 1973)' },
           penalty_points: 12,
-          metrics_modifiers: {
-            market_capitalization_private: +15,
-            social_cohesion_or_labor_protection: -10,
-            institutional_debt_index: +12,
-          },
         },
       },
     },
@@ -709,12 +704,6 @@ export const E_MANAGED_CARE: Era = {
           patch_id: 'P_ERISA_PREEMPTION',
           patch_name: { en: 'ERISA Self-Insured Plan Preemption (Confirmed 1985)', he: 'פטור תוכנית שמבטחת-עצמה ERISA (אושר 1985)' },
           penalty_points: 15,
-          metrics_modifiers: {
-            market_capitalization_private: +12,
-            social_cohesion_or_labor_protection: -12,
-            royal_treasury_or_federal_power: -8,
-            institutional_debt_index: +15,
-          },
         },
         world_comparison: {
           framing: {
@@ -948,12 +937,6 @@ export const E_MANAGED_CARE: Era = {
           patch_id: 'P_CLINTONCARE_FAIL',
           patch_name: { en: 'Clintoncare Defeat — Reform Paralysis (1994)', he: 'תבוסת תוכנית קלינטון — שיתוק רפורמה (1994)' },
           penalty_points: 18,
-          metrics_modifiers: {
-            royal_treasury_or_federal_power: -20,
-            social_cohesion_or_labor_protection: -10,
-            market_capitalization_private: +15,
-            institutional_debt_index: +18,
-          },
         },
       },
     },

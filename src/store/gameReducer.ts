@@ -3,7 +3,7 @@ import { gameData } from '../data/gameData';
 import { institutionalEntities } from '../data/orgs';
 import { playerColors } from '../data/playerConfig';
 import { scoreVote, scorePartyVote, scoreDeduction } from '../engine/scoring';
-import { applyMetrics, addPoints } from './reducerHelpers';
+import { addPoints } from './reducerHelpers';
 import { widgetHasWalkthrough } from '../utils/widgetWalkthrough';
 import { initialState, buildEraEvents } from './initialState';
 
@@ -81,8 +81,6 @@ function snapshotCheckpoint(s: GameState): Checkpoint {
     currentEraIndex: s.currentEraIndex,
     currentEraEvents: [...s.currentEraEvents],
     currentEraEventIndex: s.currentEraEventIndex,
-    macroMetrics: { ...s.macroMetrics },
-    macroMetricsPrev: { ...s.macroMetricsPrev },
     activePatchIds: [...s.activePatchIds],
     dashboardWidgets: [...s.dashboardWidgets],
     chartData: Object.fromEntries(Object.entries(s.chartData).map(([k, v]) => [k, [...v]])),
@@ -108,7 +106,6 @@ function withCatalystCheckpoint(baseState: GameState, eventIndex: number): GameS
  *  not score players (dev jumps are unscored). Widgets for the target era itself are
  *  intentionally left out so the normal ADVANCE_FROM_ERA_INTRO flow adds them. */
 function reconstructWorldUpToEra(state: GameState, targetEraIndex: number) {
-  let macroMetrics = { ...initialState.macroMetrics };
   let activePatchIds: string[] = [];
   const dashboardWidgets: DashboardWidget[] = [...initialState.dashboardWidgets];
   const chartData: GameState['chartData'] = Object.fromEntries(
@@ -152,20 +149,19 @@ function reconstructWorldUpToEra(state: GameState, targetEraIndex: number) {
       const truth = dilemma.historical_truth_node;
       if (!truth) continue;
       const debt = truth.structural_debt_generated;
-      macroMetrics = applyMetrics(macroMetrics, debt.metrics_modifiers);
       if (!activePatchIds.includes(debt.patch_id)) activePatchIds.push(debt.patch_id);
       addWidget({
         id: `widget_patch_${debt.patch_id}`, type: 'patch_card', title: debt.patch_name,
         description: truth.narrative_reveal, sourceId: debt.patch_id, sourceType: 'patch',
         unlockedAtEraIndex: eraIndex, size: 'medium',
         patchData: {
-          patch_id: debt.patch_id, metrics_modifiers: debt.metrics_modifiers,
+          patch_id: debt.patch_id,
           penalty_points: debt.penalty_points,
         },
       });
     }
   }
-  return { macroMetrics, activePatchIds, dashboardWidgets, chartData };
+  return { activePatchIds, dashboardWidgets, chartData };
 }
 
 // ─── Action Types ──────────────────────────────────────────────────────────────
@@ -186,7 +182,6 @@ export type GameAction =
   | { type: 'ADVANCE_TERM'; playerId: string; termId: string; to: 'understood' | 'mastered'; points: number }
   /** Durably record that a player answered a term's structural-inference quiz incorrectly (kills the first-try reward, survives modal close/reopen). */
   | { type: 'RECORD_LEXICON_WRONG'; playerId: string; termId: string }
-  | { type: 'TOGGLE_MINI_DASHBOARD' }
   | { type: 'TOGGLE_CASE_BOARD' }
   | { type: 'JUMP_TO_ERA_REVIEW'; eraIndex: number }
   | { type: 'EXIT_ERA_REVIEW' }
@@ -361,19 +356,17 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       const dilemma = era.dilemmas[dilemmaKey];
       const truth = dilemma?.historical_truth_node;
 
-      let macroMetrics = state.macroMetrics;
       let activePatchIds = state.activePatchIds;
       let players = state.players;
       let dashboardWidgets = state.dashboardWidgets;
 
       if (truth) {
         const debt = truth.structural_debt_generated;
-        macroMetrics = applyMetrics(macroMetrics, debt.metrics_modifiers);
         if (!activePatchIds.includes(debt.patch_id)) {
           activePatchIds = [...activePatchIds, debt.patch_id];
         }
         // NOTE: vote points are scored at reveal-entry (ADVANCE_TO_NEXT_PARTY_VOTER),
-        // so the reveal header matches its own breakdown. Patch/metrics apply here, on advance.
+        // so the reveal header matches its own breakdown. Patch applies here, on advance.
         const patchWidget: DashboardWidget = {
           id: `widget_patch_${debt.patch_id}`,
           type: 'patch_card',
@@ -385,7 +378,6 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
           size: 'medium',
           patchData: {
             patch_id: debt.patch_id,
-            metrics_modifiers: debt.metrics_modifiers,
             penalty_points: debt.penalty_points,
           },
         }
@@ -399,9 +391,6 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
 
       const baseState: GameState = {
         ...state,
-        macroMetrics,
-        // Snapshot pre-patch values so the dashboard can animate the shift.
-        macroMetricsPrev: truth ? state.macroMetrics : state.macroMetricsPrev,
         activePatchIds,
         players,
         dashboardWidgets,
@@ -456,9 +445,6 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
 
     case 'TOGGLE_GLOSSARY_PANEL':
       return { ...state, glossaryPanelOpen: !state.glossaryPanelOpen };
-
-    case 'TOGGLE_MINI_DASHBOARD':
-      return { ...state, miniDashboardOpen: !state.miniDashboardOpen };
 
     case 'TOGGLE_CASE_BOARD':
       return { ...state, caseBoardOpen: !state.caseBoardOpen };
@@ -674,8 +660,6 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         currentEraIndex: cp.currentEraIndex,
         currentEraEvents: cp.currentEraEvents,
         currentEraEventIndex: cp.currentEraEventIndex,
-        macroMetrics: cp.macroMetrics,
-        macroMetricsPrev: cp.macroMetricsPrev,
         activePatchIds: cp.activePatchIds,
         dashboardWidgets: cp.dashboardWidgets,
         chartData: cp.chartData,
@@ -714,7 +698,6 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       return {
         ...state,
         ...world,
-        macroMetricsPrev: {},
         players,
         currentEraIndex: target,
         currentEraEvents: buildEraEvents(state.eraOrder[target]),

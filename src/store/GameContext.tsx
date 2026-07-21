@@ -26,10 +26,8 @@ import {
   selectRelevantDashboardWidgets,
   selectCatalystChainNodes,
   selectPatchNameById,
-  selectMetricTrajectory,
   selectEraDilemmaDocket,
   selectEraVerdicts,
-  type MetricTrajectoryPoint,
   type DocketEntry,
   type EraVerdictEntry,
   type PatchDetail,
@@ -70,7 +68,6 @@ interface GameContextValue {
   relevantDashboardWidgets: DashboardWidget[];
   catalystChainNodes: CatalystChainNode[];
   patchNameById: Record<string, LS>;
-  metricTrajectory: MetricTrajectoryPoint[];
   eraDocket: DocketEntry[];
   /** The current era's resolved dilemmas as Verdict Dossier case-sheet entries. */
   eraVerdicts: EraVerdictEntry[];
@@ -85,7 +82,6 @@ interface GameContextValue {
     /** Durably flag that a player answered a term's inference quiz wrong (kills the first-try reward across modal close/reopen). */
     recordLexiconWrong: (playerId: string, termId: string) => void;
     closeGlossary: () => void;
-    toggleMiniDashboard: () => void;
     /** Toggle the fullscreen Case Board overlay (cork-board patch chain). */
     toggleCaseBoard: () => void;
   };
@@ -110,9 +106,6 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
     },
     toggleGlossaryPanel() {
       dispatch({ type: 'TOGGLE_GLOSSARY_PANEL' });
-    },
-    toggleMiniDashboard() {
-      dispatch({ type: 'TOGGLE_MINI_DASHBOARD' });
     },
     toggleCaseBoard() {
       dispatch({ type: 'TOGGLE_CASE_BOARD' });
@@ -153,7 +146,6 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
     partyDossiers: selectAllPartyDossiers(state),
     orgsForEra: selectOrgsForCurrentEra(state),
     relevantDashboardWidgets: selectRelevantDashboardWidgets(state),
-    metricTrajectory: selectMetricTrajectory(state),
     eraDocket: selectEraDilemmaDocket(state),
     eraVerdicts: selectEraVerdicts(state),
     // Static — derived from game data, no state dependency; stable across renders

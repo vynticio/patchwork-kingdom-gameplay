@@ -65,14 +65,6 @@ const translations = {
     no_state_selected: 'Select a state to inspect its regulations',
     map_markers_label: 'Historical Sites',
 
-    // Metric Panel
-    metrics_title: 'National Health System Metrics',
-    federal_power: 'Federal Authority',
-    labor_protection: 'Labor Protection',
-    market_cap: 'Private Market Power',
-    debt_index: 'Institutional Debt',
-    active_patches: 'Active Structural Patches',
-
     // Institutional Entity kinds
     entity_kind_organization: 'Organization',
     entity_kind_interest_group: 'Interest Group',
@@ -126,7 +118,6 @@ const translations = {
     what_happened: 'What Actually Happened',
     structural_debt_label: 'Structural Debt Created',
     patch_applied: 'PATCH APPLIED TO THE SYSTEM',
-    metrics_changed: 'National Metrics Shift',
     player_was: 'was',
     correct_guess: 'CORRECT',
     wrong_guess: 'WRONG',
@@ -146,7 +137,6 @@ const translations = {
     game_over_subtitle: 'You have navigated {n} eras of American healthcare history. The patches you allowed define the system future generations inherit.',
     winner_label: 'Historical Champion',
     play_again: 'Start New Game',
-    final_metrics: 'Final System State',
 
     // Verdict Dossier (ERA_SCORE_BOARD cinematic)
     verdict_meta: 'CASE FILE · {years} · VERDICT',
@@ -167,7 +157,6 @@ const translations = {
 
     // Era cinematic
     cinematic_tap_to_continue: '— tap anywhere to continue —',
-    mini_dashboard_toggle: 'Metrics',
 
     // Case Board overlay
     case_board_toggle: 'Case Board',
@@ -228,18 +217,6 @@ const translations = {
     // Step 4: Structural Debt
     wt_s4_title: 'What is Structural Debt?',
     wt_s4_body: 'Every resolved dilemma leaves a "patch" — an institutional residue that shapes what future actors can and cannot do. These patches accumulate across eras. By the end, the system you see today emerges not from any plan, but from the weight of accumulated patches.',
-
-    // Step 5: The Metrics
-    wt_s5_title: 'The Four National Metrics',
-    wt_s5_federal_label: 'Federal Authority',
-    wt_s5_federal_desc: 'How much centralized power the federal government holds over healthcare.',
-    wt_s5_labor_label: 'Labor Protection',
-    wt_s5_labor_desc: 'The strength of worker and patient-side bargaining power.',
-    wt_s5_market_label: 'Private Market Power',
-    wt_s5_market_desc: 'How dominant commercial and private actors are in the system.',
-    wt_s5_debt_label: 'Institutional Debt',
-    wt_s5_debt_desc: 'Accumulated structural weight from all patches applied so far.',
-    wt_s5_tension_note: 'No configuration makes all four metrics good simultaneously. That is the point.',
 
     // World Comparison
     world_compare_title: 'International Comparison',
@@ -371,7 +348,7 @@ const translations = {
     reveal_patch_line: 'Patch {patch} · permanent · −{penalty} penalty',
     desktop_rec_title: 'Historical Record — File #1 ({year})',
     desktop_rec_headline: 'The Record Is Sealed.',
-    desktop_rec_debt: 'Structural Debt Applied · {total}',
+    desktop_rec_debt: 'Structural Debt Applied',
     desktop_rec_positions: 'Party Positions',
     desktop_rec_enacted: 'ENACTED',
     desktop_rec_judgments: 'Player Judgments',
@@ -428,27 +405,17 @@ const translations = {
     dash_meta_situation: 'SITUATION: {years}',
     dash_case_status: 'Case Status',
     dash_patches_on_record: '{n} structural patches on record',
-    dash_live_metrics: 'National Health System — Live Metrics',
     docket_heading: 'Case Docket',
     docket_file_no: 'FILE №{n} · {year}',
     docket_next_up: 'NEXT UP',
     docket_sealed: 'SEALED',
     docket_on_record: '✓ ON RECORD',
 
-    // Era trajectory chart
-    trajectory_title: 'Structural Metrics — Era Trajectory',
-    trajectory_federal: 'Federal Authority',
-    trajectory_labor: 'Labor Protection',
-    trajectory_market: 'Private Market',
-    trajectory_debt: 'Structural Debt',
-
     // Desktop medium (Managed Care) dashboard chrome
     desktop_dash_title: 'Situation Report',
     desktop_dash_h1: 'National Health System',
     desktop_dash_status: 'Status as of {year}',
     desktop_dash_legend_docket: 'Case Docket',
-    desktop_dash_legend_metrics: 'System Metrics',
-    desktop_dash_legend_trajectory: 'Structural Metrics — Era Trajectory',
     desktop_dash_legend_entity: 'Institutional Ties — Entity Graph',
     desktop_dash_legend_spending: 'National Health Spending (% of GDP)',
 
@@ -456,7 +423,6 @@ const translations = {
     newsprint_dash_volume: 'Vol. II — {era}',
     newsprint_dash_report: 'Situation Report · {year}',
     newsprint_dash_headline: 'Reform Surges, Yet No National Insurance Stands',
-    newsprint_dash_live_figures: 'National Health System — Live Figures',
     newsprint_dash_chart_label: 'US Life Expectancy — The Slow Climb',
     newsprint_dash_ind_life_exp: 'LIFE EXPECTANCY · years (US)',
     newsprint_dash_ind_infant: 'INFANT MORTALITY · per 1,000',
@@ -464,20 +430,17 @@ const translations = {
     newsprint_docket_file_no: 'FILE №{n} · {year}',
     newsprint_dash_state_union: 'State Of The Union',
     newsprint_dash_entity: 'Institutional Ties — Causal Entity Graph',
-    newsprint_dash_trajectory: 'Structural Metrics — Era Trajectory',
 
     // Federal medium (New Deal) dashboard chrome
     federal_dash_tab: 'National Situation Schedule',
     federal_dash_form: 'FORM PWK-2 (REV. 1940)',
     federal_dash_h1: 'National Situation Schedule',
     federal_dash_era_line: 'THE NEW DEAL ERA · {years} · FEDERAL AUTHORITY ASCENDANT',
-    federal_dash_metrics_label: 'System Metrics',
     federal_dash_indicators_label: 'Certified National Indicators',
     federal_dash_ind_life_exp: 'LIFE EXPECTANCY · years (US)',
     federal_dash_ind_infant: 'INFANT MORTALITY · per 1,000',
     federal_dash_chart_label: 'Coverage Trend',
     federal_dash_entity: 'Institutional Ties — Causal Entity Graph',
-    federal_dash_trajectory: 'Structural Metrics — Era Trajectory',
 
     // Federal medium (New Deal) party-pick chrome
     federal_party_form: 'FORM PWK-4 · PARTY REGISTRATION',
@@ -500,7 +463,7 @@ const translations = {
 
     // Federal medium (New Deal) reveal (record) chrome
     federal_rec_ruling_line: 'RULING ON RECORD · {patchId}',
-    federal_rec_debt: 'Structural Debt Applied — {total}',
+    federal_rec_debt: 'Structural Debt Applied',
     federal_rec_positions_filed: 'Positions Filed',
     federal_rec_stamp_and_file: 'Stamp & File →',
 
@@ -546,13 +509,11 @@ const translations = {
     greenbar_dash_run_line: 'PATCHWORK KINGDOM /// IBM SYSTEM/360 /// JOB 0965 /// PAGE 001',
     greenbar_dash_box_right: '{era} · {years}',
     greenbar_dash_status_line: '>> STATUS: FEDERAL ROLE IN HEALTH CARE UNDER DEBATE. COVERAGE GAPS PERSIST.',
-    greenbar_dash_metrics_label: 'System Metrics',
     greenbar_dash_indicators_label: 'National Indicators',
     greenbar_dash_ind_life_exp: 'LIFE EXPECTANCY · years (US)',
     greenbar_dash_ind_infant: 'INFANT MORTALITY · per 1,000',
     greenbar_dash_chart_label: 'Medicare Cost Trend',
     greenbar_dash_entity: 'Institutional Ties — Causal Entity Graph',
-    greenbar_dash_trajectory: 'Structural Metrics — Era Trajectory',
 
     // Greenbar medium (Great Society) party pick chrome
     greenbar_party_title: 'Choose Your Party',
@@ -660,14 +621,6 @@ const translations = {
     no_state_selected: 'לחץ על מדינה במפה לפרטים',
     map_markers_label: 'אתרים היסטוריים',
 
-    // Metric Panel
-    metrics_title: 'מדדי מערכת הבריאות הלאומית',
-    federal_power: 'סמכות פדרלית',
-    labor_protection: 'הגנת עבודה',
-    market_cap: 'כוח שוק פרטי',
-    debt_index: 'חוב מבני',
-    active_patches: 'טלאי מבנה פעילים',
-
     // Institutional Entity kinds
     entity_kind_organization: 'ארגון',
     entity_kind_interest_group: 'קבוצת אינטרס',
@@ -721,7 +674,6 @@ const translations = {
     what_happened: 'מה שקרה באמת',
     structural_debt_label: 'חוב מבני שנוצר',
     patch_applied: 'טלאי הוחל על המערכת',
-    metrics_changed: 'שינוי במדדים לאומיים',
     player_was: 'היה',
     correct_guess: 'נכון',
     wrong_guess: 'שגוי',
@@ -741,7 +693,6 @@ const translations = {
     game_over_subtitle: 'ניווטת {n} עידנים של היסטוריית הבריאות האמריקאית. הטלאים שאפשרת מגדירים את המערכת שהדורות הבאים יורשים.',
     winner_label: 'אלוף היסטורי',
     play_again: 'התחל משחק חדש',
-    final_metrics: 'מצב מערכת סופי',
 
     // Verdict Dossier (ERA_SCORE_BOARD cinematic)
     verdict_meta: 'תיק חקירה · {years} · פסק דין',
@@ -762,7 +713,6 @@ const translations = {
 
     // Era cinematic
     cinematic_tap_to_continue: '— הקש כדי להמשיך —',
-    mini_dashboard_toggle: 'מדדים',
 
     // Case Board overlay
     case_board_toggle: 'לוח החקירה',
@@ -823,18 +773,6 @@ const translations = {
     // Step 4: Structural Debt
     wt_s4_title: 'מהו חוב מבני?',
     wt_s4_body: 'כל דילמה שנפתרת משאירה "טלאי" — שאריות מוסדיות המעצבות מה שיכולים ולא יכולים לעשות שחקנים עתידיים. הטלאים הללו מצטברים לאורך עידנים. בסוף, המערכת שאנו רואים היום צמחה לא מתוך תוכנית כלשהי, אלא מכובד הטלאים שהצטברו.',
-
-    // Step 5: The Metrics
-    wt_s5_title: 'ארבעת המדדים הלאומיים',
-    wt_s5_federal_label: 'סמכות פדרלית',
-    wt_s5_federal_desc: 'כמה כוח מרכזי מחזיקה הממשלה הפדרלית על הבריאות.',
-    wt_s5_labor_label: 'הגנת עבודה',
-    wt_s5_labor_desc: 'עוצמת כוח המיקוח מצד עובדים ומטופלים.',
-    wt_s5_market_label: 'כוח שוק פרטי',
-    wt_s5_market_desc: 'עד כמה שחקנים מסחריים ופרטיים שולטים במערכת.',
-    wt_s5_debt_label: 'חוב מבני',
-    wt_s5_debt_desc: 'משקל מבני מצטבר מכל הטלאים שהוחלו עד כה.',
-    wt_s5_tension_note: 'אין תצורה שבה כל ארבעת המדדים טובים בו-זמנית. זה הנקודה.',
 
     // World Comparison
     world_compare_title: 'השוואה בינלאומית',
@@ -966,7 +904,7 @@ const translations = {
     reveal_patch_line: 'טלאי {patch} · קבוע · קנס −{penalty}',
     desktop_rec_title: 'רשומה היסטורית — תיק מס׳ 1 ({year})',
     desktop_rec_headline: 'הרשומה נחתמה.',
-    desktop_rec_debt: 'חוב מבני שהוחל · {total}',
+    desktop_rec_debt: 'חוב מבני שהוחל',
     desktop_rec_positions: 'עמדות המפלגות',
     desktop_rec_enacted: 'התקבל',
     desktop_rec_judgments: 'הכרעות השחקנים',
@@ -1023,27 +961,17 @@ const translations = {
     dash_meta_situation: 'מצב: {years}',
     dash_case_status: 'סטטוס התיק',
     dash_patches_on_record: '{n} טלאים מבניים ברשומות',
-    dash_live_metrics: 'מערכת הבריאות הלאומית — מדדים חיים',
     docket_heading: 'לוח התיקים',
     docket_file_no: 'תיק מס׳ {n} · {year}',
     docket_next_up: 'הבא בתור',
     docket_sealed: 'חתום',
     docket_on_record: '✓ ברשומות',
 
-    // Era trajectory chart
-    trajectory_title: 'מדדים מבניים — מסלול העידנים',
-    trajectory_federal: 'סמכות פדרלית',
-    trajectory_labor: 'הגנת עבודה',
-    trajectory_market: 'שוק פרטי',
-    trajectory_debt: 'חוב מבני',
-
     // Desktop medium (Managed Care) dashboard chrome
     desktop_dash_title: 'דוח מצב',
     desktop_dash_h1: 'מערכת הבריאות הלאומית',
     desktop_dash_status: 'מצב נכון ל-{year}',
     desktop_dash_legend_docket: 'תיק המקרים',
-    desktop_dash_legend_metrics: 'מדדי המערכת',
-    desktop_dash_legend_trajectory: 'מדדים מבניים — מסלול העידן',
     desktop_dash_legend_entity: 'קשרים מוסדיים — גרף ישויות',
     desktop_dash_legend_spending: 'הוצאות בריאות לאומיות (% מהתמ״ג)',
 
@@ -1051,7 +979,6 @@ const translations = {
     newsprint_dash_volume: 'כרך ב׳ — {era}',
     newsprint_dash_report: 'דוח מצב · {year}',
     newsprint_dash_headline: 'הרפורמה גואה — אך ביטוח בריאות לאומי אין',
-    newsprint_dash_live_figures: 'מערכת הבריאות הלאומית — נתונים חיים',
     newsprint_dash_chart_label: 'תוחלת חיים בארה״ב — הטיפוס האיטי',
     newsprint_dash_ind_life_exp: 'תוחלת חיים · שנים (ארה״ב)',
     newsprint_dash_ind_infant: 'תמותת תינוקות · לכל 1,000',
@@ -1059,20 +986,17 @@ const translations = {
     newsprint_docket_file_no: 'תיק מס׳ {n} · {year}',
     newsprint_dash_state_union: 'מצב המדינות',
     newsprint_dash_entity: 'קשרים מוסדיים — גרף ישויות סיבתי',
-    newsprint_dash_trajectory: 'מדדים מבניים — מסלול העידן',
 
     // Federal medium (New Deal) dashboard chrome
     federal_dash_tab: 'לוח המצב הלאומי',
     federal_dash_form: 'טופס PWK-2 (מהדורה 1940)',
     federal_dash_h1: 'לוח המצב הלאומי',
     federal_dash_era_line: 'עידן הניו דיל · {years} · עליית הסמכות הפדרלית',
-    federal_dash_metrics_label: 'מדדי המערכת',
     federal_dash_indicators_label: 'מדדים לאומיים מאושרים',
     federal_dash_ind_life_exp: 'תוחלת חיים · שנים (ארה״ב)',
     federal_dash_ind_infant: 'תמותת תינוקות · לכל 1,000',
     federal_dash_chart_label: 'מגמת הכיסוי הביטוחי',
     federal_dash_entity: 'קשרים מוסדיים — גרף ישויות סיבתי',
-    federal_dash_trajectory: 'מדדים מבניים — מסלול העידן',
 
     // Federal medium (New Deal) party-pick chrome
     federal_party_form: 'טופס PWK-4 · רישום מפלגתי',
@@ -1095,7 +1019,7 @@ const translations = {
 
     // Federal medium (New Deal) reveal (record) chrome
     federal_rec_ruling_line: 'פסיקה במרשם · {patchId}',
-    federal_rec_debt: 'חוב מבני נרשם — {total}',
+    federal_rec_debt: 'חוב מבני נרשם',
     federal_rec_positions_filed: 'עמדות שהוגשו',
     federal_rec_stamp_and_file: '← חתימה ותיוק',
 
@@ -1141,13 +1065,11 @@ const translations = {
     greenbar_dash_run_line: 'PATCHWORK KINGDOM /// IBM SYSTEM/360 /// JOB 0965 /// PAGE 001',
     greenbar_dash_box_right: '{era} · {years}',
     greenbar_dash_status_line: '>> מצב: תפקיד הממשלה הפדרלית בבריאות שנוי במחלוקת. פערי הכיסוי נמשכים.',
-    greenbar_dash_metrics_label: 'מדדי מערכת',
     greenbar_dash_indicators_label: 'מדדים לאומיים',
     greenbar_dash_ind_life_exp: 'תוחלת חיים · שנים (ארה״ב)',
     greenbar_dash_ind_infant: 'תמותת תינוקות · לכל 1,000',
     greenbar_dash_chart_label: 'מגמת עלות מדיקר',
     greenbar_dash_entity: 'קשרים מוסדיים — גרף ישויות סיבתי',
-    greenbar_dash_trajectory: 'מדדים מבניים — מסלול העידן',
 
     // Greenbar medium (Great Society) party pick chrome
     greenbar_party_title: 'בחרו את המפלגה שלכם',

@@ -2,7 +2,7 @@ import { describe, test, expect } from 'bun:test'
 import { scorePartyVote, masteryMultiplier, STAKE_TABLE, scoreDeduction } from './scoring'
 import type { PartyPosition, StructuralDebt, PlayerVote, DeductionOption } from '../types'
 
-const debt: StructuralDebt = { patch_id: 'P_X', patch_name: { en: 'X', he: 'X' }, penalty_points: 12, metrics_modifiers: {} }
+const debt: StructuralDebt = { patch_id: 'P_X', patch_name: { en: 'X', he: 'X' }, penalty_points: 12 }
 const pos: PartyPosition = { advocated_option_id: 'O_RIGHT' } as PartyPosition
 const vote = (choiceId: string, confidence: PlayerVote['confidence']): PlayerVote =>
   ({ playerId: 'p1', choiceId, confidence } as PlayerVote)

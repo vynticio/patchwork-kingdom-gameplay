@@ -506,12 +506,6 @@ export const E_ACA_ERA: Era = {
           patch_id: 'P_ACA_PASSED',
           patch_name: { en: 'ACA Private Market Mandate (2010)', he: 'מנדט שוק פרטי חוק הטיפול הסביר (2010)' },
           penalty_points: 10,
-          metrics_modifiers: {
-            social_cohesion_or_labor_protection: +15,
-            market_capitalization_private: +10,
-            royal_treasury_or_federal_power: +8,
-            institutional_debt_index: +10,
-          },
         },
         world_comparison: {
           framing: {
@@ -738,11 +732,6 @@ export const E_ACA_ERA: Era = {
           patch_id: 'P_MEDICAID_GAP',
           patch_name: { en: 'Medicaid Coverage Gap — Optional Expansion (2012)', he: 'פער כיסוי מדיקייד — הרחבה אופציונלית (2012)' },
           penalty_points: 15,
-          metrics_modifiers: {
-            social_cohesion_or_labor_protection: -15,
-            royal_treasury_or_federal_power: -8,
-            institutional_debt_index: +15,
-          },
         },
       },
     },
@@ -950,11 +939,6 @@ export const E_ACA_ERA: Era = {
           patch_id: 'P_MANDATE_GUTTED',
           patch_name: { en: 'Individual Mandate Zeroed — ACA Structural Fragility (2017)', he: 'מנדט יחיד מתאפס — שבריריות מבנית של חוק הטיפול הסביר (2017)' },
           penalty_points: 12,
-          metrics_modifiers: {
-            social_cohesion_or_labor_protection: -10,
-            market_capitalization_private: +8,
-            institutional_debt_index: +12,
-          },
         },
       },
     },

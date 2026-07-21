@@ -2,7 +2,6 @@ import { useGame } from '../store/GameContext'
 import { GlossaryText } from '../utils/glossary'
 import { WorldComparison } from './WorldComparison'
 import { parties } from '../data/playerConfig'
-import { getMetricConfig } from '../data/metrics'
 import { scoreVote, scorePartyVote } from '../engine/scoring'
 import { getDilemmaImagePath, hideImageContainerOnError } from '../utils/assetPaths'
 import { ReelFrame, MediumChrome } from './cinematic'
@@ -36,8 +35,6 @@ function RevealScreen() {
   const isNewsprint = kind === 'newsprint'
   const isFederal = kind === 'federal'
   const isGreenbar = kind === 'greenbar'
-  const debtTotal = Object.values(debt.metrics_modifiers).reduce((sum: number, v) => sum + (Number(v) || 0), 0)
-  const signedDebtTotal = `${debtTotal > 0 ? '+' : debtTotal < 0 ? '−' : ''}${Math.abs(debtTotal)}`
 
   const sectionLabelStyle = {
     letterSpacing: '.28em',
@@ -793,30 +790,11 @@ function RevealScreen() {
               </p>
             </div>
             <DesktopFieldset
-              legend={<span style={{ color: '#c00000' }}>⚠ {t('desktop_rec_debt', { total: signedDebtTotal })}</span>}
+              legend={<span style={{ color: '#c00000' }}>⚠ {t('desktop_rec_debt')}</span>}
               style={{ borderColor: '#c00000 #ffaaaa #ffaaaa #c00000', background: '#ffe0e0' }}
             >
-              <div className="flex flex-col gap-2">
-                {Object.entries(debt.metrics_modifiers).map(([k, v]) => {
-                  const cfg = getMetricConfig(k)
-                  const label = cfg ? loc(cfg.label) : k.replace(/_/g, ' ')
-                  const val = v as number
-                  return (
-                    <div key={k} className="flex items-center gap-2.5 font-mono text-[13px]">
-                      <span
-                        className="w-2 h-2 rounded-full flex-shrink-0"
-                        style={{ backgroundColor: cfg?.color ?? '#f43f5e' }}
-                      />
-                      <span className="flex-1" style={{ color: '#333' }}>{label}</span>
-                      <span
-                        className="font-bold"
-                        style={{ color: val > 0 ? '#0a7a3d' : '#c00000' }}
-                      >
-                        {val > 0 ? '▲ +' : '▼ '}{val}
-                      </span>
-                    </div>
-                  )
-                })}
+              <div className="font-mono text-[13px]" style={{ color: '#333' }}>
+                {t('reveal_patch_line', { patch: debt.patch_id, penalty: debt.penalty_points })}
               </div>
             </DesktopFieldset>
           </div>
@@ -871,37 +849,13 @@ function RevealScreen() {
                 />
               </div>
 
-              {/* Debt box (mock :1152) — red plate. Metric rows reuse the same
-                  getMetricConfig map as the desktop branch; the dot colours are a
-                  data legend (kept), while the value sign colours stay honest:
-                  positive debt red, reductions muted. */}
+              {/* Debt box (mock :1152) — red plate. */}
               <div style={{ border: '2px solid #a3202c', background: 'rgba(163,32,44,.06)', padding: '14px 16px' }}>
                 <div
                   className="uppercase"
-                  style={{ fontSize: 10, letterSpacing: '.16em', color: '#a3202c', marginBottom: 8 }}
+                  style={{ fontSize: 10, letterSpacing: '.16em', color: '#a3202c' }}
                 >
                   ⚠ {t('newsprint_rec_debt', { patch: debt.patch_id, penalty: debt.penalty_points })}
-                </div>
-                <div className="flex flex-col" style={{ gap: 6 }}>
-                  {Object.entries(debt.metrics_modifiers).map(([k, v]) => {
-                    const cfg = getMetricConfig(k)
-                    const label = cfg ? loc(cfg.label) : k.replace(/_/g, ' ')
-                    const val = v as number
-                    return (
-                      <div key={k} className="flex items-center justify-between font-mono" style={{ fontSize: 12.5 }}>
-                        <span className="flex items-center gap-2">
-                          <span
-                            className="w-2 h-2 rounded-full flex-shrink-0"
-                            style={{ backgroundColor: cfg?.color ?? '#f43f5e' }}
-                          />
-                          {label}
-                        </span>
-                        <span className="font-bold" style={{ color: val > 0 ? '#a3202c' : '#6b5a38' }}>
-                          {val > 0 ? '▲ +' : '▼ '}{val}
-                        </span>
-                      </div>
-                    )
-                  })}
                 </div>
               </div>
             </div>
@@ -1003,37 +957,17 @@ function RevealScreen() {
                 />
               </div>
 
-              {/* Debt box (handoff :1376) — metric rows reuse the same
-                  getMetricConfig map as the desktop/newsprint branches; the
-                  dot colours are a data legend (kept). Value colour is the
-                  box's own alarm red throughout, matching the mock. */}
+              {/* Debt box (handoff :1376) — box's own alarm red throughout,
+                  matching the mock. */}
               <div style={{ border: '2px solid #8f2c22', background: 'rgba(143,44,34,.06)', padding: '14px 16px' }}>
                 <div
                   className="uppercase"
                   style={{ fontSize: 10, letterSpacing: '.16em', color: '#8f2c22', marginBottom: 8 }}
                 >
-                  ⚠ {t('federal_rec_debt', { total: signedDebtTotal })}
+                  ⚠ {t('federal_rec_debt')}
                 </div>
-                <div className="flex flex-col" style={{ gap: 6 }}>
-                  {Object.entries(debt.metrics_modifiers).map(([k, v]) => {
-                    const cfg = getMetricConfig(k)
-                    const label = cfg ? loc(cfg.label) : k.replace(/_/g, ' ')
-                    const val = v as number
-                    return (
-                      <div key={k} className="flex items-center justify-between font-mono" style={{ fontSize: 12.5 }}>
-                        <span className="flex items-center gap-2">
-                          <span
-                            className="w-2 h-2 rounded-full flex-shrink-0"
-                            style={{ backgroundColor: cfg?.color ?? '#f43f5e' }}
-                          />
-                          {label}
-                        </span>
-                        <span className="font-bold" style={{ color: '#8f2c22' }}>
-                          {val > 0 ? '▲ +' : '▼ '}{val}
-                        </span>
-                      </div>
-                    )
-                  })}
+                <div className="font-mono" style={{ fontSize: 12.5, color: '#8f2c22' }}>
+                  {t('reveal_patch_line', { patch: debt.patch_id, penalty: debt.penalty_points })}
                 </div>
               </div>
             </div>
@@ -1090,37 +1024,13 @@ function RevealScreen() {
               </div>
 
               {/* Debt box — header uses `debt.penalty_points` (NOT a summed
-                  total), mirroring newsprint's `newsprint_rec_debt` pattern.
-                  Metric rows reuse the same getMetricConfig map/loop as the
-                  desktop/newsprint/federal branches; dot colours stay a data
-                  legend, value colour is the box's own alarm red. */}
+                  total), mirroring newsprint's `newsprint_rec_debt` pattern. */}
               <div style={{ border: '2px solid #a83232', background: '#f2ecec', padding: '12px 14px' }}>
                 <div
                   className="uppercase"
-                  style={{ fontSize: 10, letterSpacing: '.14em', color: '#a83232', marginBottom: 8 }}
+                  style={{ fontSize: 10, letterSpacing: '.14em', color: '#a83232' }}
                 >
                   {t('greenbar_rec_debt', { penalty: debt.penalty_points })}
-                </div>
-                <div className="flex flex-col" style={{ gap: 6 }}>
-                  {Object.entries(debt.metrics_modifiers).map(([k, v]) => {
-                    const cfg = getMetricConfig(k)
-                    const label = cfg ? loc(cfg.label) : k.replace(/_/g, ' ')
-                    const val = v as number
-                    return (
-                      <div key={k} className="flex items-center justify-between font-mono" style={{ fontSize: 12.5 }}>
-                        <span className="flex items-center gap-2">
-                          <span
-                            className="w-2 h-2 rounded-full flex-shrink-0"
-                            style={{ backgroundColor: cfg?.color ?? '#f43f5e' }}
-                          />
-                          {label}
-                        </span>
-                        <span className="font-bold" style={{ color: val > 0 ? '#a83232' : '#4a5644' }}>
-                          {val > 0 ? '▲ +' : '▼ '}{val}
-                        </span>
-                      </div>
-                    )
-                  })}
                 </div>
               </div>
             </div>
@@ -1264,32 +1174,10 @@ function RevealScreen() {
                   {loc(debt.patch_name)}
                 </div>
                 <div
-                  className="font-mono text-[11px] mt-1 mb-3.5"
+                  className="font-mono text-[11px] mt-1"
                   style={{ color: 'color-mix(in srgb, var(--pk-danger) 55%, var(--pk-ink) 45%)' }}
                 >
                   {t('reveal_patch_line', { patch: debt.patch_id, penalty: debt.penalty_points })}
-                </div>
-                <div className="flex flex-col gap-2">
-                  {Object.entries(debt.metrics_modifiers).map(([k, v]) => {
-                    const cfg = getMetricConfig(k)
-                    const label = cfg ? loc(cfg.label) : k.replace(/_/g, ' ')
-                    const val = v as number
-                    return (
-                      <div key={k} className="flex items-center gap-2.5 font-mono text-[13px]">
-                        <span
-                          className="w-2 h-2 rounded-full flex-shrink-0"
-                          style={{ backgroundColor: cfg?.color ?? '#f43f5e' }}
-                        />
-                        <span className="flex-1" style={{ color: inkMix(80) }}>{label}</span>
-                        <span
-                          className="font-bold"
-                          style={{ color: val > 0 ? 'var(--pk-accent)' : 'var(--pk-danger)' }}
-                        >
-                          {val > 0 ? '▲ +' : '▼ '}{val}
-                        </span>
-                      </div>
-                    )
-                  })}
                 </div>
               </section>
             </div>

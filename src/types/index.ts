@@ -40,24 +40,11 @@ export interface Player {
   lexiconWrongTermIds: string[];
 }
 
-// ─── Metrics ──────────────────────────────────────────────────────────────────
-/** Dynamic metric map. Values clamped 0–100. New metrics may be introduced by catalysts/dilemmas. */
-export type MacroMetrics = Record<string, number>;
-export type MetricModifiers = Partial<Record<string, number>>;
-
-/** String-literal union of the four metrics that exist at game start. */
-export type FounderMetricId =
-  | 'royal_treasury_or_federal_power'
-  | 'social_cohesion_or_labor_protection'
-  | 'market_capitalization_private'
-  | 'institutional_debt_index';
-
 // ─── Patches ──────────────────────────────────────────────────────────────────
 export interface StructuralDebt {
   patch_id: string;
   patch_name: LS;
   penalty_points: number;
-  metrics_modifiers: MetricModifiers;
 }
 
 // ─── Characters ───────────────────────────────────────────────────────────────
@@ -224,7 +211,6 @@ export interface InstitutionalEntity {
 }
 
 export type DashboardWidgetType =
-  | 'metric_panel'
   | 'patch_card'
   | 'catalyst_card'
   | 'stat_chart'
@@ -259,7 +245,6 @@ export interface DashboardWidget {
   // Payload union — only the relevant field is set per widget type
   patchData?: {
     patch_id: string
-    metrics_modifiers: MetricModifiers
     penalty_points: number
   }
   catalystData?: {
@@ -458,8 +443,6 @@ export interface Checkpoint {
   currentEraIndex: number;
   currentEraEvents: EraEventRef[];
   currentEraEventIndex: number;
-  macroMetrics: MacroMetrics;
-  macroMetricsPrev: MacroMetrics;
   activePatchIds: string[];
   dashboardWidgets: DashboardWidget[];
   chartData: Record<string, DataPoint[]>;
@@ -519,10 +502,6 @@ export interface GameState {
   defaultPlayerCount: number;    // set at game start; used as default for each dilemma
   activePatchIds: string[];
   dashboardWidgets: DashboardWidget[];
-  macroMetrics: MacroMetrics;
-  /** Metric values before the most recent patch — drives the delta animation on the
-   *  dashboard so players SEE the system shift. Empty until the first patch applies. */
-  macroMetricsPrev: MacroMetrics;
   chartData: Record<string, DataPoint[]>;
   currentVotes: PlayerVote[];
   votingPlayerIndex: number;     // for hot-seat sequential voting
@@ -535,7 +514,6 @@ export interface GameState {
   selectedStateCode: string | null;
   activeGlossaryTerm: string | null;
   glossaryPanelOpen: boolean;
-  miniDashboardOpen: boolean;
   /** Case Board overlay — fullscreen cork-board view of the patch chain, togglable from any phase. */
   caseBoardOpen: boolean;
   entityGraph: { nodes: EntityNode[]; edges: EntityEdge[] };

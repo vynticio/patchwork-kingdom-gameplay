@@ -88,7 +88,6 @@ export interface PatchDetail {
   id: string;
   name: LS;
   eraId: string;
-  modifiers: Record<string, number>;
 }
 
 export function selectActivePatchDetails(state: GameState): PatchDetail[] {
@@ -102,7 +101,6 @@ export function selectActivePatchDetails(state: GameState): PatchDetail[] {
             id: patchId,
             name: debt.patch_name,
             eraId,
-            modifiers: debt.metrics_modifiers as Record<string, number>,
           });
           break outer;
         }
@@ -451,68 +449,6 @@ export function selectTimelineChartSeries(state: GameState): TimelineChartSeries
   return results
 }
 
-// ─── Metric Trajectory (Era Trajectory chart) ─────────────────────────────────
-
-export interface MetricTrajectoryPoint {
-  /** Era id, or null for the pre-history baseline point. */
-  eraId: string | null
-  eraLabel: LS
-  /** Era end year (baseline uses the first era's start year). */
-  year: number
-  federal: number
-  labor: number
-  market: number
-  debt: number
-}
-
-/**
- * Reconstructs the four macro metrics' values at the END of each elapsed era
- * (baseline → current) by replaying the `metrics_modifiers` of the patches
- * actually in `state.activePatchIds`, in era order. Starts from the initial
- * metric values (50/50/50/0) and clamps 0..100 exactly like `applyMetrics`.
- * Spoiler-safe by construction: only patches already on record contribute,
- * and no point beyond the current era is emitted.
- */
-export function selectMetricTrajectory(state: GameState): MetricTrajectoryPoint[] {
-  const clamp = (v: number) => Math.max(0, Math.min(100, v))
-  const active = new Set(state.activePatchIds)
-
-  // Mirrors initialState.macroMetrics
-  let federal = 50, labor = 50, market = 50, debt = 0
-
-  const points: MetricTrajectoryPoint[] = []
-  const firstEra = gameData.timeline.eras[state.eraOrder[0]]
-  const { start: baselineYear } = parseEraYears(firstEra?.years ?? '')
-  points.push({
-    eraId: null,
-    eraLabel: { en: 'Baseline', he: 'קו בסיס' },
-    year: baselineYear ?? 0,
-    federal, labor, market, debt,
-  })
-
-  for (let i = 0; i <= state.currentEraIndex && i < state.eraOrder.length; i++) {
-    const eraId = state.eraOrder[i]
-    const era = gameData.timeline.eras[eraId]
-    if (!era) continue
-
-    const dilemmas = Object.values(era.dilemmas).sort((a, b) => a.year - b.year)
-    for (const dilemma of dilemmas) {
-      const generated = dilemma.historical_truth_node.structural_debt_generated
-      if (!active.has(generated.patch_id)) continue
-      const mods = generated.metrics_modifiers as Record<string, number | undefined>
-      federal = clamp(federal + (mods.royal_treasury_or_federal_power ?? 0))
-      labor   = clamp(labor   + (mods.social_cohesion_or_labor_protection ?? 0))
-      market  = clamp(market  + (mods.market_capitalization_private ?? 0))
-      debt    = clamp(debt    + (mods.institutional_debt_index ?? 0))
-    }
-
-    const { end } = parseEraYears(era.years)
-    points.push({ eraId, eraLabel: era.name, year: end ?? 0, federal, labor, market, debt })
-  }
-
-  return points
-}
-
 // ─── Case Docket ──────────────────────────────────────────────────────────────
 
 export interface DocketEntry {
@@ -574,7 +510,6 @@ export interface EraVerdictEntry {
   patchId: string
   patchName: LS
   penaltyPoints: number
-  modifiers: Record<string, number>
   worldComparison?: WorldComparison
 }
 
@@ -623,7 +558,6 @@ export function selectEraVerdicts(state: GameState): EraVerdictEntry[] {
         patchId: debt.patch_id,
         patchName: debt.patch_name,
         penaltyPoints: debt.penalty_points,
-        modifiers: debt.metrics_modifiers as Record<string, number>,
         worldComparison: truth.world_comparison,
       }
     })
