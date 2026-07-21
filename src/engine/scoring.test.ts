@@ -30,6 +30,11 @@ describe('mastery scales BOTH reward and penalty', () => {
     const era5 = scorePartyVote(vote('O_WRONG', 'allin'), pos, debt, 5)
     expect(era5).toBeLessThan(era0) // more negative
   })
+  it('a correct vote in era 5 rewards more than in era 0', () => {
+    const era0 = scorePartyVote(vote('O_RIGHT', 'allin'), pos, debt, 0)
+    const era5 = scorePartyVote(vote('O_RIGHT', 'allin'), pos, debt, 5)
+    expect(era5).toBeGreaterThan(era0)
+  })
 })
 
 describe('blind late-era all-in is NOT EV-positive on a 3-option dilemma (p=1/3)', () => {
