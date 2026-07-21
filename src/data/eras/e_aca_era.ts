@@ -908,8 +908,8 @@ export const E_ACA_ERA: Era = {
             {
               thesis_id: 'ph_mn_a',
               text: {
-                en: "P_MEDICAID_GAP had already removed the lowest-income, often-younger and healthier enrollees from exchange risk pools in non-expansion states — the exchange risk pool was already partially depleted, so removing the mandate's healthy-enrollee compulsion threatened to cascade a pool that was already thinner than intended. This depletion was already visible in 2017 enrollment data — three years before COVID-19 would separately stress-test the same fragile pools. The pandemic didn't create this vulnerability; it only later confirmed a weakness the Medicaid gap had already built in.",
-                he: "P_MEDICAID_GAP כבר הסיר את הנרשמים בהכנסה הנמוכה ביותר, לעתים קרובות צעירים ובריאים יותר, מקופות סיכון הבורסה במדינות שלא הרחיבו — קופת הסיכון של הבורסה כבר הייתה מדוללת חלקית, כך שהסרת כפיית הנרשמים הבריאים של המנדט איימה להסחף קופה שכבר הייתה דקה יותר ממה שנועד. דלדול זה כבר היה נראה בנתוני ההרשמה של 2017 — שלוש שנים לפני שקוביד-19 יבחן בנפרד את עמידותן של אותן קופות שבריריות. המגפה לא יצרה את הפגיעות הזו; היא רק אישרה מאוחר יותר חולשה שפער המדיקייד כבר בנה מראש.",
+                en: "P_MEDICAID_GAP had already removed the lowest-income, often-younger and healthier enrollees from exchange risk pools in non-expansion states — the exchange risk pool was already partially depleted, so removing the mandate's healthy-enrollee compulsion threatened to cascade a pool that was already thinner than intended. This depletion was already visible in 2017 enrollment data.",
+                he: "P_MEDICAID_GAP כבר הסיר את הנרשמים בהכנסה הנמוכה ביותר, לעתים קרובות צעירים ובריאים יותר, מקופות סיכון הבורסה במדינות שלא הרחיבו — קופת הסיכון של הבורסה כבר הייתה מדוללת חלקית, כך שהסרת כפיית הנרשמים הבריאים של המנדט איימה להסחף קופה שכבר הייתה דקה יותר ממה שנועד. דלדול זה כבר היה נראה בנתוני ההרשמה של 2017.",
               },
               is_correct: true,
             },
@@ -922,9 +922,9 @@ export const E_ACA_ERA: Era = {
               is_correct: false,
             },
             {
-              // TRAP (exemplar, Phase B): sounds plausible because COVID-19 really did
-              // stress-test thin exchange risk pools — but that stress test (P_COVID_EXPOSED,
-              // 2020) happens three years AFTER this 2017 mandate-zeroing dilemma, and no
+              // TRAP: sounds plausible because COVID-19 really did stress-test thin
+              // exchange risk pools — but that stress test (P_COVID_EXPOSED, 2020)
+              // happens three years AFTER this 2017 mandate-zeroing dilemma, and no
               // dilemma in this era ever generates P_COVID_EXPOSED as structural debt — it
               // never enters activePatchIds. A public-health researcher in 2017 could not
               // have cited a pandemic that hadn't happened; rejecting this option requires
