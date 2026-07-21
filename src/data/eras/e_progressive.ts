@@ -242,8 +242,8 @@ export const E_PROGRESSIVE: Era = {
       title: { en: 'BULLETIN: The Flexner Report Is Published', he: 'עדכון: דוח פלקסנר מתפרסם' },
       year: 1910,
       narrative_context: {
-        en: 'Abraham Flexner, a non-physician hired by the Carnegie Foundation, has spent 18 months visiting every medical school in America. His verdict is devastating: most are diploma mills. His 346-page report recommends closing 124 of 155 schools. The AMA — which secretly commissioned the study — immediately moves to enforce it. Within a decade, the number of medical schools will be cut nearly in half, and per-capita physician supply will fall. Doctors\' incomes will rise. Access to medicine will become stratified by class and race.',
-        he: 'אברהם פלקסנר, לא-רופא שהועסק על ידי קרן קרנגי, בילה 18 חודשים בביקור בכל בית ספר לרפואה באמריקה. פסיקתו מסוכנת: רובם הם מפעלי תארים. דוחו בן 346 עמוד ממליץ לסגור 124 מתוך 155 בתי ספר. ה-AMA — שהזמין בסוד את המחקר — עובר מיידית לאכיפתו. תוך עשור, מספר בתי הספר לרפואה ייחתך כמעט בחצי, והיצע הרופאים לנפש ילך ויירד. הכנסות הרופאים יעלו. הגישה לרפואה תהיה מרובדת לפי מעמד וגזע.',
+        en: 'Abraham Flexner, a non-physician hired by the Carnegie Foundation, has spent 18 months visiting every medical school in America. His verdict is devastating: most are diploma mills. His 346-page report recommends closing 124 of 155 schools. The AMA — which secretly commissioned the study — now has a scientific-sounding mandate for something it has wanted for years: the power to decide which schools, and which doctors, count as legitimate. State medical boards look to the report for guidance. Homeopaths, eclectics, and osteopaths who trained outside the elite model suddenly find their standing in question. How far the AMA is allowed to take that power is still an open fight.',
+        he: 'אברהם פלקסנר, לא-רופא שהועסק על ידי קרן קרנגי, בילה 18 חודשים בביקור בכל בית ספר לרפואה באמריקה. פסיקתו מסוכנת: רובם הם מפעלי תארים. דוחו בן 346 עמוד ממליץ לסגור 124 מתוך 155 בתי ספר. ה-AMA — שהזמין בסוד את המחקר — מחזיק כעת במנדט בעל צליל מדעי למשהו שרצה כבר שנים: הכוח להחליט אילו בתי ספר, ואילו רופאים, נחשבים לגיטימיים. לוחות הרפואה הממלכתיים פונים לדוח לקבלת הנחיה. הומיאופתים, אקלקטיים ואוסטאופתים שהוכשרו מחוץ לדגם העילית מוצאים לפתע את מעמדם מוטל בספק. עד כמה רחוק יורשה ל-AMA לקחת את הכוח הזה — זהו עדיין מאבק פתוח.',
       },
       widget_unlock: {
         widget_id: 'WIDGET_MED_SCHOOLS',
@@ -551,8 +551,8 @@ export const E_PROGRESSIVE: Era = {
         { from: 'ORG_AMA', to: 'ORG_PATENT_MED', type: 'opposed' },
       ],
       the_historical_dilemma: {
-        en: "Year: 1912. The Flexner Report has given the AMA extraordinary power to decide which medical schools — and therefore which doctors — are legitimate. State medical boards now require AMA accreditation. Homeopaths, eclectics, and osteopaths are being driven out. Should state governments retain independent oversight of medical licensing, or defer entirely to the AMA's private accreditation system?",
-        he: 'שנה: 1912. דוח פלקסנר העניק ל-AMA כוח יוצא דופן להחליט אילו בתי ספר לרפואה — ולכן אילו רופאים — הם לגיטימיים. לוחות הרפואה הממלכתיים כיום דורשים הסמכת AMA. הומיאופתים, אקלקטיים ואוסטאופתים מוסרים. האם ממשלות המדינה צריכות לשמור על פיקוח עצמאי על רישוי רפואי, או לדחות לחלוטין למערכת ההסמכה הפרטית של ה-AMA?',
+        en: "Year: 1912. The Flexner Report has handed the AMA a scientific-sounding case for deciding which medical schools — and therefore which doctors — are legitimate. State medical boards are now weighing whether to lean on AMA accreditation when they license physicians. Homeopaths, eclectics, and osteopaths warn they will be driven out if that accreditation becomes the only standard that counts. Should state governments retain independent oversight of medical licensing, or defer to the AMA's private accreditation system?",
+        he: 'שנה: 1912. דוח פלקסנר נתן ל-AMA טיעון בעל צליל מדעי להחליט אילו בתי ספר לרפואה — ולכן אילו רופאים — הם לגיטימיים. לוחות הרפואה הממלכתיים שוקלים כעת אם להסתמך על הסמכת AMA בעת רישוי רופאים. הומיאופתים, אקלקטיים ואוסטאופתים מזהירים שיסולקו אם ההסמכה הזו תהפוך לתקן היחיד שנחשב. האם ממשלות המדינה צריכות לשמור על פיקוח עצמאי על רישוי רפואי, או לדחות למערכת ההסמכה הפרטית של ה-AMA?',
       },
       options: {
         O_STATE_CONTROL: {
