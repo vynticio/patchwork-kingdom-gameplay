@@ -284,7 +284,7 @@ export const E_ACA_ERA: Era = {
     },
     CE_MANDATE_ZEROED: {
       id: 'CE_MANDATE_ZEROED',
-      title: { en: 'BULLETIN: Individual Mandate Penalty Zeroed Out', he: 'עדכון: קנס מנדט יחיד מתאפס' },
+      title: { en: 'BULLETIN: Tax Bill Targets the Individual Mandate', he: 'עדכון: חוק המס מכוון למנדט היחיד' },
       year: 2017,
       narrative_context: {
         en: "December 2017. Three full ACA repeal attempts have already failed this year, including the famous John McCain 'thumbs down' vote. The Tax Cuts and Jobs Act is now moving through Congress as the vehicle for whatever repeal the GOP majority can still salvage — and the individual mandate, the enforcement mechanism insurers demanded as the price of accepting pre-existing conditions, is squarely in their sights. Insurers have made clear they'd rather keep it. Actuaries warn that touching it at all risks adverse selection. Whether the mandate penalty survives this bill intact is still being decided on the floor.",
