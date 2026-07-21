@@ -24,6 +24,14 @@ for (const [eraId, era] of Object.entries(gameData.timeline.eras)) {
     for (const [partyId, ded] of Object.entries(dilemma.party_deductions ?? {})) {
       for (const opt of Object.values(ded.options)) {
         const pid = opt.is_correct_if_patch_present
+
+        // 2a. An option must not set BOTH trap_patch_id and is_correct_if_patch_present —
+        // scoreDeduction() silently prefers trap_patch_id and ignores the other field,
+        // which would hide an authoring mistake rather than surface it.
+        if (opt.trap_patch_id != null && pid != null) {
+          errors.push(`${eraId}/${dilemmaId}/${partyId}: option ${opt.thesis_id} sets both trap_patch_id and is_correct_if_patch_present — scoreDeduction() would silently ignore is_correct_if_patch_present`)
+        }
+
         if (pid != null) {
           const patch = PATCH_DEPENDENCIES[pid]
           if (!patch) {

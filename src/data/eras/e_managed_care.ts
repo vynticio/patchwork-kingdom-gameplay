@@ -874,8 +874,8 @@ export const E_MANAGED_CARE: Era = {
             {
               thesis_id: 'pi_cc_a',
               text: {
-                en: 'Regional purchasing alliances would have aggregated the buying power of millions of enrollees, giving them negotiating leverage to compress insurer premiums — destroying the fragmented market structure that allowed for-profit insurers to operate with minimal price competition. This mechanism was the alliances\' aggregated bargaining power — not, as it is tempting to assume in hindsight, a federally subsidized guaranteed-issue exchange marketplace. That architecture did not exist yet; it would not arrive until the ACA in 2010.',
-                he: 'בריתות רכישה אזוריות היו מצברות את כוח הקנייה של מיליוני עמיתים, ונותנות להן מנוף משא ומתן לכווץ פרמיות המבטח — ומהרסות את מבנה השוק המפוצל שאפשר למבטחים רווחיים לפעול עם תחרות מחירים מינימלית. המנגנון היה כוח המיקוח המצטבר של הבריתות — לא, כפי שקל להניח בדיעבד, שוק בורסה פדרלי מסובסד עם קבלה מובטחת. מבנה כזה עוד לא היה קיים; הוא לא יגיע עד חוק הטיפול הסביר (ACA) ב-2010.',
+                en: 'Regional purchasing alliances would have aggregated the buying power of millions of enrollees, giving them negotiating leverage to compress insurer premiums — destroying the fragmented market structure that allowed for-profit insurers to operate with minimal price competition.',
+                he: 'בריתות רכישה אזוריות היו מצברות את כוח הקנייה של מיליוני עמיתים, ונותנות להן מנוף משא ומתן לכווץ פרמיות המבטח — ומהרסות את מבנה השוק המפוצל שאפשר למבטחים רווחיים לפעול עם תחרות מחירים מינימלית.',
               },
               is_correct: true,
             },
@@ -888,9 +888,9 @@ export const E_MANAGED_CARE: Era = {
               is_correct: false,
             },
             {
-              // TRAP (exemplar, Phase B): sounds plausible because guaranteed-issue,
-              // community-rated exchanges subsidized by the federal government are a
-              // real and familiar policy — but that is the ACA's marketplace architecture
+              // TRAP: sounds plausible because guaranteed-issue, community-rated
+              // exchanges subsidized by the federal government are a real and
+              // familiar policy — but that is the ACA's marketplace architecture
               // (P_ACA_PASSED, 2010), sixteen years after this 1994 vote. At deduction
               // time P_ACA_PASSED is not yet in activePatchIds, so this scores wrong —
               // rejecting it requires knowing the patch chain hasn't reached the ACA yet.
