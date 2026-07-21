@@ -30,14 +30,13 @@ src/
   data/eras/               # One file per era (e_gilded, e_progressive, e_new_deal, etc.)
   data/eraMeta.ts          # UI metadata per era (icon, accentColor)
   data/map.ts              # SVG tilegram grid layout for InteractiveMap
-  data/metrics.ts          # MetricConfig[] for MetricsPanel display
   data/patches.ts          # Static patch dependency graph (drives PatchChain visualization)
   data/playerConfig.ts     # playerColors, maxPlayers
   engine/scoring.ts        # Pure functions: scoreVote(), scorePartyVote(), scoreDeduction()
   engine/selectors.ts      # Pure state derivations: selectCurrentEra(), selectCurrentDilemma(), selectEraList(), etc.
   store/gameReducer.ts     # useReducer action types + switch (action type + phase logic only)
   store/initialState.ts    # initialState constant + buildEraEvents() helper
-  store/reducerHelpers.ts  # Pure helpers: applyMetrics(), addPoints()
+  store/reducerHelpers.ts  # Pure helpers: addPoints()
   store/GameContext.tsx     # Context provider + useGame() hook
   i18n/index.ts            # EN/HE translation strings + useT() hook
   utils/glossary.tsx       # <GlossaryText> component (parses text, wraps terms as clickable)
@@ -50,7 +49,6 @@ src/
 **Components must never import `gameData` directly.** All game content and derived state flows through `useGame()`. Components access:
 - `state` — raw GameState (for indices, flags, arrays)
 - `currentEra`, `currentDilemma`, `currentCatalyst`, `currentVoter`, `nextVoter` — pre-derived by context
-- `charactersForEra` — characters for the **current dilemma** only (scoped by `currentDilemma.characters_involved`)
 - `activePatchDetails`, `sortedPlayers`, `isLastDilemma`, `isLastEra`
 - `eraList` — `{ id, name, years }[]` for all eras in order (use instead of iterating `state.eraOrder` + `gameData` lookup)
 - `actions` — helper methods that wrap dispatch calls
@@ -70,15 +68,17 @@ ERA_INTRO
   ↓ ADVANCE_FROM_ERA_INTRO
 [per EraEventRef, sorted by year:]
   CATALYST_GATE
-    ↓ DISMISS_CATALYST  (if catalyst introduces metric → DASHBOARD_WALKTHROUGH first)
-  DASHBOARD_WALKTHROUGH   ← overlay on Dashboard showing new metric
+    ↓ DISMISS_CATALYST  (if any dashboard widget still needs its walkthrough → DASHBOARD_WALKTHROUGH first)
+  DASHBOARD_WALKTHROUGH   ← overlay on Dashboard, steps through state.walkthroughQueue one analytical
+                            widget (stat_chart / stat_figure) at a time — NOT metrics, which no
+                            longer exist (see "Game Data Structure" note on the removed macro-metric system)
     ↓ DISMISS_WALKTHROUGH
   DASHBOARD
     ↓ START_PARTY_PICK   (if dilemma.party_positions defined)
     ↓ SKIP_GATED_DILEMMA (if dilemma.party_positions absent — "coming soon")
   [per player, hot-seat:]
     PARTY_PICK           ← player selects their institutional party
-      ↓ SELECT_PARTY_FOR_DILEMMA  (if priming_metric new → DASHBOARD_WALKTHROUGH)
+      ↓ SELECT_PARTY_FOR_DILEMMA  (if the dilemma's priming_widget is new/unseen → DASHBOARD_WALKTHROUGH)
     PARTY_DEDUCTION      ← party-specific deduction challenge
       ↓ SUBMIT_PARTY_DEDUCTION
     PARTY_VOTE           ← "what did your party advocate?"
@@ -105,16 +105,30 @@ GAME_OVER
 
 ## Scoring
 
-Predictions are staked bets (Engagement Layer · Instrument 1), scaled by an era mastery curve (Instrument 2). Constants live in `src/engine/scoring.ts`.
+Predictions are staked bets (Engagement Layer · Instrument 1), scaled by an era mastery curve (Instrument 2). Constants live in `src/engine/scoring.ts`; `src/engine/scoring.test.ts` pins the EV-ordering properties described below.
 
-- **Correct party vote**: `+round(BASE_VOTE_REWARD × stake × mastery)`, where `BASE_VOTE_REWARD = 20`, `stake` ∈ {hedge `0.5`, commit `1.0`, all-in `1.75`}, and `mastery = 1 + 0.2 × eraIndex` (0-based: era 0 → ×1.0, era 5 → ×2.0). Net range ≈ +10 to +70.
-- **Wrong party vote**: `-round(debt.penalty_points × stake)` (stake multiplier applies to the penalty too; **no** mastery relief — being confidently wrong is the costly event). `penalty_points` varies per dilemma, usually 10–15.
+- **Correct party vote**: `+round(BASE_VOTE_REWARD × STAKE_TABLE[stake].reward × mastery)`, where `BASE_VOTE_REWARD = 20` and `mastery = 1 + 0.2 × eraIndex` (0-based: era 0 → ×1.0, era 5 → ×2.0).
+- **Wrong party vote**: `-round(debt.penalty_points × STAKE_TABLE[stake].penalty × mastery)`. Mastery now scales the **penalty too** (not just the reward) — a wrong all-in call in a late era costs strictly more than the same wrong call in era 0. `penalty_points` is authored per-dilemma and currently ranges 10–30 across the eras.
+- **`STAKE_TABLE`** (`src/engine/scoring.ts`): `{ hedge: {reward:0.6, penalty:0.4}, commit: {reward:1.0, penalty:1.0}, allin: {reward:1.3, penalty:2.0} }`. The spacing is deliberately asymmetric: reward multipliers are **concave** (hedge→commit is +0.4, commit→allin is only +0.3 — each step up in stake buys a smaller marginal gain), while penalty multipliers are **convex** (hedge→commit is +0.6, commit→allin is +1.0 — each step up costs a larger marginal amount). This asymmetry is what breaks all-in dominance: a linear table would make all-in weakly-or-strictly EV-superior at every confidence level, collapsing the three stake levels into one dominant strategy.
+- **Confidence bands**: because reward is concave and penalty is convex, each stake level has a distinct band of subjective win-probability `p` where it's the EV-optimal choice — hedge is optimal at low `p`, commit in the middle, all-in only at high `p`. For a representative dilemma (`penalty_points = 12`, matching the fixture in `scoring.test.ts`) the hedge↔commit break-even is `p ≈ 0.47` and the commit↔allin break-even is `p ≈ 0.67` (roughly hedge below ~0.46, commit in the middle, all-in above ~0.65) — the exact thresholds shift slightly with each dilemma's `penalty_points`. `scoring.test.ts` asserts the ordering directly at `p = 0.30` (hedge wins), `p = 0.55` (commit wins), and `p = 0.80` (all-in wins), plus that blind late-era all-in on a 3-option dilemma (`p = 1/3`) is not EV-positive.
 - **Skip vote** (`__SKIP__`): `0 pts` (available when `defaultPlayerCount >= 2`).
-- **Correct deduction**: `+challenge.points_value` (usually 20 pts). Deduction correctness can be gated on a prior-era structural patch via `is_correct_if_patch_present` (see `scoreDeduction`) — the patch chain is now mechanically load-bearing.
+- **Correct deduction**: `+challenge.points_value` (usually 20 pts). See "Deduction mechanic" below.
 - **Glossary / Lexicon**: `+2` for a context "Read the Room" guess (flat, comprehension), and `+10` for a correct structural-inference answer **on the first attempt only** — a correct answer after a prior wrong attempt still marks the term "Mastered" but awards 0.
 - **Replay** (unscored): no score change; result written to `state.replayHistory`.
 
 Scoring is in `src/engine/scoring.ts`. `scorePartyVote()` compares `vote.choiceId` against `party_positions[partyId].advocated_option_id`. Historical truth is **never** asked of players — it is only revealed in `DILEMMA_REVEAL`. Only `state.players.slice(0, state.defaultPlayerCount)` participate; all players play every dilemma (no per-dilemma player-count UI). Scores may go **negative** — the old `Math.max(0, …)` floor in `addPoints` was removed so high-stake bets carry real downside (UI progress-bar widths clamp at 0 for display, but the numeric score shown can be negative).
+
+### Deduction mechanic (why the patch gate is real)
+
+`DeductionOption` (in `src/types/index.ts`) has two mutually-exclusive patch-gate fields, resolved by `scoreDeduction()`:
+
+- **`is_correct_if_patch_present?: string`** — the *intended-answer* gate. Correct only when the named patch is active, and that patch must be from a **strictly earlier era** than the deduction (see the sequencing rule below). Under this game's core rule — the world resolves **unconditionally**, regardless of player choice — a strictly-earlier-era patch is *always* active by the time a player reaches the deduction. That means an earlier-era gate never actually discriminates on player knowledge: it always fires the same way no matter what the player does or knows.
+- **`trap_patch_id?: string`** — the fix for that non-discrimination problem. A trap option is a deliberately-wrong distractor that scores correct *only if* its cited patch is present, and it is authored to cite a patch from the **same era or later**. Under unconditional resolution, a same-era-or-later patch is guaranteed **absent** at deduction time (the era hasn't produced it yet, or won't for several eras), so the trap reliably scores wrong — but it's a plausible-sounding wrong answer to a player who hasn't tracked which patches exist yet. This is the only construction that makes the patch chain mechanically load-bearing: a player who has internalized the chain can tell the trap's cited patch doesn't exist yet; a player who hasn't will be tempted by it.
+- If an option sets both fields, `scoreDeduction()` silently prefers `trap_patch_id` and ignores `is_correct_if_patch_present` — `scripts/verify-content.ts` fails loudly on this (rule 2a) so it's caught at authoring time, not at runtime.
+
+`scripts/verify-content.ts` enforces both directions: `is_correct_if_patch_present` must reference a patch from a **strictly earlier** era than the deduction (existing rule); `trap_patch_id` must reference a patch from the **same era or later** (mirroring rule, added alongside the field) — a trap gated on an earlier, always-active patch would never score wrong, defeating the point.
+
+**Current coverage is partial.** Only **2 exemplar traps** exist today: `e_managed_care.ts` (`trap_patch_id: 'P_ACA_PASSED'`) and `e_aca_era.ts` (`trap_patch_id: 'P_COVID_EXPOSED'`). Rolling `trap_patch_id` out to the remaining ~25 gated deduction options is an explicit deferred follow-up, not done in this plan — see the memory file `project-content-fixes-2026-07-21.md` for tracking.
 
 ---
 
@@ -153,8 +167,7 @@ Dilemma = {
     historical_choice_id: string,         // the option that actually happened
     narrative_reveal: string,
     structural_debt_generated: {
-      patch_id, patch_name, penalty_points,
-      metrics_modifiers: Partial<MacroMetrics>   // applied unconditionally on reveal
+      patch_id, patch_name, penalty_points   // applied unconditionally on reveal
     }
   }
 }
@@ -176,7 +189,7 @@ Dilemma = {
 | `PlayerSetup` | `SETUP` | `dispatch CONFIRM_SETUP` |
 | `EraIntro` | `ERA_INTRO` | `currentEra`, `eraMeta[currentEra.id]` |
 | `CatalystGate` | `CATALYST_GATE` | `currentCatalyst`, `actions.dismissCatalyst()` |
-| `DashboardWalkthrough` | `DASHBOARD_WALKTHROUGH` | `state.walkthroughTargetMetricId`, `dispatch DISMISS_WALKTHROUGH` |
+| `DashboardWalkthrough` | `DASHBOARD_WALKTHROUGH` | `state.walkthroughQueue`, `state.walkthroughBatchTotal`, `dispatch DISMISS_WALKTHROUGH` |
 | `Dashboard` | `DASHBOARD` | `viewingEra`, `state.chartData`, `state.dashboardWidgets` |
 | `PartyPick` | `PARTY_PICK` | `currentVoter`, `dispatch SELECT_PARTY_FOR_DILEMMA` |
 | `PartyDeduction` | `PARTY_DEDUCTION` | `currentDilemma.party_deductions`, `state.dilemmaPartyChoices` |
@@ -186,7 +199,6 @@ Dilemma = {
 | `GameOver` | `GAME_OVER` | `sortedPlayers`, `activePatchDetails` |
 | `GlossaryQuiz` | overlay (any phase) | `activeGlossaryTermData` |
 | `GlossaryPanel` | overlay (any phase) | `state.glossaryPanelOpen` |
-| `MiniDashboard` | overlay (any phase) | `state.miniDashboardOpen`, `state.macroMetrics` |
 | `TimelineFooter` | persistent (hidden on ERA_INTRO/PARTY_VOTE) | `eraList`, `state.currentEraIndex`, `state.viewingEraIndex` |
 
 `Layout` wraps Dashboard, DilemmaModal, PartyPick, PartyDeduction, PartyVote, ScoreBoard, GameOver — provides header with era name, player scores + party badges, language toggle.
@@ -230,7 +242,7 @@ Each era is rendered in the visual **medium of its own time**. This is a layered
 
 1. **Colour/font tokens** — `eraThemeVars(eraId)` returns the era's `--pk-*` CSS custom properties (`--pk-bg`, `--pk-surface`, `--pk-ink`, `--pk-accent`, `--pk-accent2`, `--pk-danger`, `--pk-font-body`, `--pk-font-display`, `--pk-radius`) from `ERA_THEMES` in `src/data/eraThemes.ts`. Spread onto each themed screen's root `<div>`.
 2. **Texture class** — `eraMediumClass(eraId)` returns the era's `pk-m-*` class (`pk-m-engraving|newsprint|federal|greenbar|desktop|modern`), applied on that same root. The class paints the era's background texture via `::before`/`::after` (green-bar stripes, newsprint columns, etc.) and — via `.pk-m-<medium> .pk-<hook>` descendant rules — restyles the inner **semantic hooks** below. All medium CSS lives in `src/styles/mediums.css` (imported at the top of `index.css`).
-3. **Semantic inner-surface hooks** (Phase 1) — plain, medium-agnostic class names added on the shared screens so `mediums.css` can target inner surfaces per medium without per-era markup: `pk-surface` (cards/panels), `pk-section-head` (`◈ SECTION` labels), `pk-btn-primary` (primary CTAs), `pk-rule` (horizontal dividers), `pk-figure` (large `/100` metric numbers), plus `pk-surface-sheet` (ScoreBoard's non-interactive "filed sheet" cards, scoped separately so a medium can override their box-shadow without touching selection-glow cards). **Inline `style` always beats a class selector**, so any property a component sets inline (`background`, `color`, `border-*`, `box-shadow`) needs `!important` in `mediums.css` — see the exhaustive audit comments in that file before editing.
+3. **Semantic inner-surface hooks** (Phase 1) — plain, medium-agnostic class names added on the shared screens so `mediums.css` can target inner surfaces per medium without per-era markup: `pk-surface` (cards/panels), `pk-section-head` (`◈ SECTION` labels), `pk-btn-primary` (primary CTAs), `pk-rule` (horizontal dividers), plus `pk-surface-sheet` (ScoreBoard's non-interactive "filed sheet" cards, scoped separately so a medium can override their box-shadow without touching selection-glow cards). **Inline `style` always beats a class selector**, so any property a component sets inline (`background`, `color`, `border-*`, `box-shadow`) needs `!important` in `mediums.css` — see the exhaustive audit comments in that file before editing. (`pk-figure`, formerly the large `/100` metric-gauge number, is **orphaned**: its `mediums.css` rules — e.g. `.pk-m-desktop .pk-figure` — are still present but no component renders a `.pk-figure` element anymore since the four-metric system was removed. Dead CSS, not a live hook; safe to delete next time that file is touched.)
 4. **Outer chrome** — `MediumKind` (typed union) drives `<MediumChrome kind={mediumKind(eraId)} caption title>` (from `./cinematic`), which wraps a screen's content and renders the era's bespoke frame: `DesktopWindow` (Managed Care 90s OS window+taskbar), `NewsprintMasthead` (Progressive), `FederalFolder` (New Deal), `GreenbarShell` (Great Society). `engraving` (Gilded) and `modern` (ACA) are **frameless** — `MediumChrome` renders `children` bare. All four chrome components live in `src/components/cinematic/mediums/`.
 
 **Consuming screens** (Dashboard, PartyPick, PartyVote, PartyDeduction, DilemmaModal, ScoreBoard) all use `useMediumChromeInfo(eraId)` → `{ kind, isFramelessMedium }` and wrap content in `<MediumChrome>`. Because framed chrome renders content in an `absolute inset-0` layer, the screen root **must** use `min-h-screen` (not `min-h-full`, which collapses to 0 and makes content unreachable). Frameless mediums keep the screen's own top padding to clear the reel bar; framed mediums zero it (the chrome provides clearance via `CHROME_TOP_CLEARANCE` in `cinematic/mediums/constants.ts`, derived from `ReelFrame`'s `REEL_BAR_HEIGHT`).
@@ -257,7 +269,7 @@ Two newsprint-scoped `mediums.css` rules back this medium: `.pk-m-newsprint .pk-
 
 ## Known Issues
 
-1. **`CharacterEvolution.deduction_challenge`** — still referenced in `selectCharactersForCurrentEra` (unrelated to the entity graph, which no longer references it as of the recap redesign — see `docs/plans/2026-07-01-entity-graph-recap-intent.md`). Once all eras migrate to `party_deductions`, this field and that selector reference can be removed.
+1. **`characters.ts` is a maintained source of truth for a feature that isn't wired into gameplay.** `selectCharactersForCurrentEra` and `CharacterEvolution.deduction_challenge` do not exist anywhere in the current codebase (verified by grep) — that selector/field pairing was already retired before this plan started. Character resolution today goes entirely through `resolveEntityNode()` in `src/engine/selectors.ts`, which looks up `gameData.registry.characters[id]` keyed off entity-graph node ids (`C_*`) and returns `null` for an era where a retired character (e.g. Phase F's `C_PATENT_DOC`/`C_RAILROAD_CORP`) has no `evolution_history[eraId]` entry. But `characters_involved` is an empty array (`[]`) in **every single dilemma across every era** (confirmed by grep) — it was never migrated to reference real character ids. So in practice, characters currently surface in gameplay only via `revealed_relationships` and `orgs.ts` (the entity/org graph), which never references `C_*` character-registry ids either. Net effect: `characters.ts` and its `evolution_history` per era (including Phase F's retirements) are correct and well-maintained, but presently unreachable from any player-visible screen. Wiring the character registry into `characters_involved` (or some other player-facing surface) is unstarted work, not a bug to fix incrementally.
 
 2. **Glossary quiz has no score feedback** — `CLOSE_GLOSSARY` awards points silently. A brief "+10 pts" toast would close the loop.
 
