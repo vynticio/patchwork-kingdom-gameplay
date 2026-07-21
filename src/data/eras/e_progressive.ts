@@ -597,8 +597,8 @@ export const E_PROGRESSIVE: Era = {
       party_deductions: {
         labor_consumer: {
           question: {
-            en: "Working-class communities in 1912 relied on practitioners like homeopaths and osteopaths who would soon be driven out by AMA accreditation. What structural condition made these practitioners so important to urban workers specifically?",
-            he: "קהילות מעמד הפועלים ב-1912 הסתמכו על מטפלים כמו הומיאופתים ואוסטאופתים שעמדו להיות מגורשים בקרוב על ידי הסמכת ה-AMA. איזה מצב מבני הפך את המטפלים הללו לכה חשובים לעובדים עירוניים במיוחד?",
+            en: "Working-class communities in 1912 relied on practitioners like homeopaths and osteopaths who warn they could be driven out if AMA accreditation becomes the gatekeeper for who can practice medicine. What structural condition made these practitioners so important to urban workers specifically?",
+            he: "קהילות מעמד הפועלים ב-1912 הסתמכו על מטפלים כמו הומיאופתים ואוסטאופתים שמזהירים שהם עלולים להיות מגורשים אם הסמכת ה-AMA תהפוך לשוער היחיד למי שרשאי לעסוק ברפואה. איזה מצב מבני הפך את המטפלים הללו לכה חשובים לעובדים עירוניים במיוחד?",
           },
           options: [
             {

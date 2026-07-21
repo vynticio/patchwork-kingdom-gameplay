@@ -399,8 +399,8 @@ export const E_GREAT_SOCIETY: Era = {
         },
         medical_profession: {
           question: {
-            en: "What structural condition — already in place before 1965 — made the AMA's demand for UCR credible enough that Congress accepted it?",
-            he: "איזה מצב מבני — שכבר היה קיים לפני 1965 — הפך את דרישת ה-AMA ל-UCR לאמינה מספיק שהקונגרס קיבל אותה?",
+            en: "What structural condition — already in place before 1965 — gave the AMA's demand for UCR its political leverage over Congress?",
+            he: "איזה מצב מבני — שכבר היה קיים לפני 1965 — נתן לדרישת ה-AMA ל-UCR את המינוף הפוליטי שלה מול הקונגרס?",
           },
           options: [
             {
@@ -432,8 +432,8 @@ export const E_GREAT_SOCIETY: Era = {
         },
         private_industry: {
           question: {
-            en: "Why did commercial health insurers quietly support UCR pricing in Medicare — even though it would drive program costs higher?",
-            he: "מדוע תמכו מבטחי בריאות מסחריים בשקט בתמחור UCR במדיקר — גם כשהיה ברור שיעלה את עלויות התוכנית?",
+            en: "Why might commercial health insurers have quietly favored UCR pricing over a government fee schedule for Medicare — even though it risked driving program costs higher?",
+            he: "מדוע ייתכן שמבטחי בריאות מסחריים העדיפו בשקט תמחור UCR על פני לוח שכר ממשלתי במדיקר — גם אם זה עלול היה להעלות את עלויות התוכנית?",
           },
           options: [
             {
@@ -631,8 +631,8 @@ export const E_GREAT_SOCIETY: Era = {
         },
         medical_profession: {
           question: {
-            en: "Why did state medical societies prefer state-administered Medicaid — even though a federal program would have meant a larger and more reliable revenue stream?",
-            he: "מדוע העדיפו אגודות רפואה ממלכתיות מדיקייד מנוהל-מדינה — גם כשתוכנית פדרלית הייתה פירושה זרם הכנסות גדול ואמין יותר?",
+            en: "Why might state medical societies have favored state-administered Medicaid over a federal program — even though federal administration would have meant a larger and more reliable revenue stream?",
+            he: "מדוע ייתכן שאגודות רפואה ממלכתיות העדיפו מדיקייד מנוהל-מדינה על פני תוכנית פדרלית — גם כשתוכנית פדרלית הייתה פירושה זרם הכנסות גדול ואמין יותר?",
           },
           options: [
             {
