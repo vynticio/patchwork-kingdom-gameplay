@@ -8,7 +8,7 @@ import { eraThemeVars } from '../data/eraThemes'
 import type { TermState } from '../types'
 
 const BADGE: Record<'new' | TermState, { mark: string; cls: string }> = {
-  new:        { mark: '○', cls: 'text-ink-500' },
+  new:        { mark: '○', cls: 'text-[color-mix(in_srgb,var(--pk-ink)_45%,transparent)]' },
   understood: { mark: '●', cls: 'text-amber-400' },
   mastered:   { mark: '◆', cls: 'text-emerald-400' },
 }

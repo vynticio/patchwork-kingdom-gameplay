@@ -105,7 +105,7 @@ function tierClass(tier: string) {
     B: 'border-amber-600 text-amber-400',
     C: 'border-orange-700 text-orange-400',
     D: 'border-rose-700 text-rose-400',
-  }[tier] ?? 'border-ink-600 text-ink-400'
+  }[tier] ?? 'border-[color-mix(in_srgb,var(--pk-ink)_30%,transparent)] text-[color-mix(in_srgb,var(--pk-ink)_55%,transparent)]'
 }
 
 function Section({ heading, body }: { heading: string; body: string }) {
@@ -114,7 +114,7 @@ function Section({ heading, body }: { heading: string; body: string }) {
       <div className="font-mono text-xs text-amber-400/80 uppercase tracking-widest mb-1">
         {heading}
       </div>
-      <div className="font-mono text-sm text-ink-300 leading-relaxed">{body}</div>
+      <div className="font-mono text-sm leading-relaxed" style={{ color: 'color-mix(in srgb, var(--pk-ink) 80%, transparent)' }}>{body}</div>
     </div>
   )
 }
