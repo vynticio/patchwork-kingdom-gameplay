@@ -208,10 +208,10 @@ export const E_ACA_ERA: Era = {
           active_local_regulations: [
             {
               reg_id: 'TX_NO_EXPANSION_2',
-              title: { en: 'Texas Leads Lawsuit + Refuses Expansion', he: 'טקסס מובילה תביעה + מסרבת להרחבה' },
+              title: { en: 'Texas Joins the Lawsuit + Refuses Expansion', he: 'טקסס מצטרפת לתביעה + מסרבת להרחבה' },
               impact_description: {
-                en: "Texas leads the 26-state coalition that sues to overturn the ACA in NFIB v. Sebelius (2012), and does not expand Medicaid. Texas has the highest uninsured rate in the US throughout the ACA era — 1 in 5 Texans lacks coverage. 'The Baylor Plan state' becomes the state that most resists universal coverage.",
-                he: "טקסס מובילה את קואליציית 26 המדינות שתובעת לביטול חוק הטיפול הסביר ב-NFIB נ' סבליוס (2012), ולא מרחיבה את מדיקייד. לטקסס שיעור חסרי הביטוח הגבוה ביותר בארה\"ב לאורך עידן חוק הטיפול הסביר — 1 מכל 5 טקסנים חסר כיסוי. 'מדינת תוכנית בייטלור' הופכת למדינה שמתנגדת ביותר לכיסוי אוניברסלי.",
+                en: "Texas joins the 26-state coalition — led by Florida — that sues to overturn the ACA in NFIB v. Sebelius (2012); Texas would go on to lead the later 2018 challenge. Texas has the highest uninsured rate in the US throughout the ACA era — 1 in 5 Texans lacks coverage. 'The Baylor Plan state' becomes the state that most resists universal coverage.",
+                he: "טקסס מצטרפת לקואליציית 26 המדינות — בהובלת פלורידה — שתובעת לביטול חוק הטיפול הסביר ב-NFIB נ' סבליוס (2012); טקסס תוביל בהמשך את האתגר המשפטי המאוחר יותר של 2018. לטקסס שיעור חסרי הביטוח הגבוה ביותר בארה\"ב לאורך עידן חוק הטיפול הסביר — 1 מכל 5 טקסנים חסר כיסוי. 'מדינת תוכנית בייטלור' הופכת למדינה שמתנגדת ביותר לכיסוי אוניברסלי.",
               },
             },
           ],
