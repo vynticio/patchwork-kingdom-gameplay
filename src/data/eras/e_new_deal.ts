@@ -618,7 +618,7 @@ export const E_NEW_DEAL: Era = {
           represented_interest: { en: 'Treasury revenue staff — preserve flexibility to cap or tax later', he: 'צוות הכנסות האוצר — לשמר גמישות להגביל או למסות בעתיד' },
         },
         O_CODIFY_PERMANENT: {
-          title: { en: 'Codify the Exclusion Permanently (IRC §106, 1954)', he: 'לקדד את ההחרגה לצמיתות (סעיף 106 לחוק המס, 1954)' },
+          title: { en: 'Codify the Exclusion Permanently in Federal Tax Law', he: 'לקדד את ההחרגה לצמיתות בחוק המס הפדרלי' },
           represented_interest: { en: 'Congress + employers + Blue Cross — lock in the wartime settlement', he: 'הקונגרס + מעסיקים + Blue Cross — לנעול את הסדר זמן המלחמה' },
         },
       },

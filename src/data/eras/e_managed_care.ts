@@ -707,7 +707,7 @@ export const E_MANAGED_CARE: Era = {
         },
         structural_debt_generated: {
           patch_id: 'P_ERISA_PREEMPTION',
-          patch_name: { en: 'ERISA Self-Insured Plan Preemption (1974)', he: 'פטור תוכנית שמבטחת-עצמה ERISA (1974)' },
+          patch_name: { en: 'ERISA Self-Insured Plan Preemption (Confirmed 1985)', he: 'פטור תוכנית שמבטחת-עצמה ERISA (אושר 1985)' },
           penalty_points: 15,
           metrics_modifiers: {
             market_capitalization_private: +12,
