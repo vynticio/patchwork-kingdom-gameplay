@@ -279,10 +279,10 @@ export const E_NEW_DEAL: Era = {
     CE_SS_HEALTH_DROPPED: {
       id: 'CE_SS_HEALTH_DROPPED',
       title: { en: 'BULLETIN: AMA Mobilizes — Social Security Health Debate Reaches Breaking Point', he: 'עדכון: AMA מגייס כוחות — ויכוח הבריאות בביטוח הסוציאלי מגיע לנקודת שבירה' },
-      year: 1934,
+      year: 1935,
       narrative_context: {
-        en: "August 1935: the Social Security Act reaches the president's desk. The Committee on Economic Security's original draft had included compulsory health insurance — Roosevelt cut it in January, and the last study-only reference was struck in committee that spring. The AMA has mobilized every physician in the country. Secretary Perkins is told he wants 'no action in Congress the next year.' Old-age pensions and unemployment insurance will pass. Health insurance will wait — for what turns out to be 30 years. The committee member who drafted the health provisions, Dr. Edgar Sydenstricker, will die before seeing a national health program enacted. The structural void he identified in 1935 — that every other reform would have to work around — will still be visible in the architecture of the ACA in 2010.",
-        he: "אוגוסט 1935: חוק הביטוח הסוציאלי מגיע לשולחנו של הנשיא. הטיוטה המקורית של הוועדה לביטחון כלכלי כללה ביטוח בריאות חובה — רוזוולט השמיט אותו כבר בינואר, וההתייחסות האחרונה שנותרה, שהוגבלה למחקר בלבד, נמחקה בוועדה באותו אביב. ה-AMA גייס כל רופא במדינה. המזכירה פרקינס נאמר לה שהוא רוצה 'שום פעולה בקונגרס בשנה הבאה.' פנסיות גיל זקנה וביטוח אבטלה יאושרו. ביטוח בריאות ימתין — למה שמתברר כ-30 שנה. חבר הוועדה שניסח הוראות הבריאות, ד\"ר אדגר סידנסטריקר, ימות לפני שיראה תוכנית בריאות לאומית שנחקקה. החלל המבני שזיהה ב-1935 — שכל רפורמה אחרת תצטרך לעבוד מסביבו — עדיין יהיה נראה בארכיטקטורה של חוק הטיפול הסביר ב-2010.",
+        en: "August 1935: the Social Security Act reaches the president's desk. The Committee on Economic Security's original draft had included compulsory health insurance — Roosevelt cut it in January, and the last study-only reference was struck in committee that spring. The AMA has mobilized every physician in the country. Secretary Perkins is told he wants 'no action in Congress the next year.' Old-age pensions and unemployment insurance are moving. Health insurance hangs in the balance — the committee's health economist, Dr. Edgar Sydenstricker, has drafted the provisions, and the President must decide whether they survive to the final bill.",
+        he: "אוגוסט 1935: חוק הביטוח הסוציאלי מגיע לשולחנו של הנשיא. הטיוטה המקורית של הוועדה לביטחון כלכלי כללה ביטוח בריאות חובה — רוזוולט השמיט אותו כבר בינואר, וההתייחסות האחרונה שנותרה, שהוגבלה למחקר בלבד, נמחקה בוועדה באותו אביב. ה-AMA גייס כל רופא במדינה. המזכירה פרקינס נאמר לה שהוא רוצה 'שום פעולה בקונגרס בשנה הבאה.' פנסיות גיל זקנה וביטוח אבטלה מתקדמות. ביטוח בריאות תלוי על כף המאזניים — הכלכלן הרפואי של הוועדה, ד\"ר אדגר סידנסטריקר, ניסח את ההוראות, והנשיא חייב להחליט אם הן ישרדו עד להצעת החוק הסופית.",
       },
       widget_unlock: {
         widget_id: 'WIDGET_SS_VOID',
@@ -293,7 +293,7 @@ export const E_NEW_DEAL: Era = {
       graph_progression_update: {
         target_chart_id: 'CHART_INSURED_RATE',
         new_data_points: [
-          { year: 1935, us_value: 8, global_value: 0, note: 'Health excluded from Social Security — no public baseline created' },
+          { year: 1935, us_value: 8, global_value: 0, note: 'Health insurance provisions under decision — outcome pending' },
         ],
       },
       connected_patch_ids: ['P_SOCIAL_SEC_NO_HEALTH'],

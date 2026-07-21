@@ -195,8 +195,8 @@ export const E_MANAGED_CARE: Era = {
               reg_id: 'WA_CLINTONCARE_LAUNCH',
               title: { en: "Clinton Health Security Act — First Presentation (1993)", he: 'חוק ביטחון הבריאות של קלינטון — מצגת ראשונה (1993)' },
               impact_description: {
-                en: "Hillary Clinton presents the 1,342-page Health Security Act to Congress. The bill uses 'managed competition' — private insurance competing within regulated health alliances. The Heritage Foundation had proposed its own mandate-based framework in 1989 — different in structure, but built on the same individual-mandate idea. The bill will die without ever reaching a floor vote.",
-                he: "הילרי קלינטון מציגה לקונגרס את חוק ביטחון הבריאות בן 1,342 העמודים. הצעת החוק משתמשת ב'תחרות מנוהלת' — ביטוח פרטי המתחרה בתוך ברית בריאות מוסדרת. קרן הריטג' הציעה מסגרת מבוססת-מנדט משלה ב-1989 — שונה במבנה, אך בנויה על אותו רעיון של מנדט יחיד. הצעת החוק תמות מבלי להגיע אי פעם להצבעה במליאה.",
+                en: "Hillary Clinton presents the 1,342-page Health Security Act to Congress. The bill uses 'managed competition' — private insurance competing within regulated health alliances. The Heritage Foundation had proposed its own mandate-based framework in 1989 — different in structure, but built on the same individual-mandate idea. Whether it can survive the coming industry mobilization is undecided.",
+                he: "הילרי קלינטון מציגה לקונגרס את חוק ביטחון הבריאות בן 1,342 העמודים. הצעת החוק משתמשת ב'תחרות מנוהלת' — ביטוח פרטי המתחרה בתוך ברית בריאות מוסדרת. קרן הריטג' הציעה מסגרת מבוססת-מנדט משלה ב-1989 — שונה במבנה, אך בנויה על אותו רעיון של מנדט יחיד. האם היא תוכל לשרוד את גיוס התעשייה המתקרב עדיין לא ידוע.",
               },
             },
           ],
@@ -239,18 +239,18 @@ export const E_MANAGED_CARE: Era = {
           marker_type: 'legislation',
           title: { en: 'Nixon Signs the HMO Act (December 29, 1973)', he: 'ניקסון חותם על חוק ה-HMO (29 בדצמבר 1973)' },
           description: {
-            en: "Nixon signs the HMO Act after aide Ehrlichman explains that HMOs profit by providing 'less care.' The Act requires employers with 25+ employees to offer an HMO option. It lets for-profit HMOs qualify alongside non-profits; for-profit dominance arrives later, after the 1981 defunding pushed HMOs toward Wall Street capital — and the managed care backlash of the 1990s follows.",
-            he: "ניקסון חותם על חוק ה-HMO לאחר שהסייע ארליכמן מסביר שה-HMOs מרוויחים על ידי מתן 'פחות טיפול.' החוק מחייב מעסיקים עם 25+ עובדים להציע אפשרות HMO. הוא מאפשר ל-HMOs למטרות-רווח להיות זכאים לצד ארגונים לא-למטרות-רווח; הדומיננטיות של המודל למטרות-רווח מגיעה מאוחר יותר, לאחר שביטול המימון ב-1981 דחף HMOs לעבר הון וול סטריט — ותגובת הנגד על הטיפול המנוהל של שנות ה-90 עוקבת.",
+            en: "Nixon signs the HMO Act after aide Ehrlichman explains that HMOs profit by providing 'less care.' The Act requires employers with 25+ employees to offer an HMO option and provides federal grants — leaving the certification standard for non-profit versus for-profit sponsors, and everything that follows from it, for Congress and regulators to settle in the years ahead.",
+            he: "ניקסון חותם על חוק ה-HMO לאחר שהסייע ארליכמן מסביר שה-HMOs מרוויחים על ידי מתן 'פחות טיפול.' החוק מחייב מעסיקים עם 25+ עובדים להציע אפשרות HMO ומספק מענקים פדרליים — כשהוא משאיר את תקן ההסמכה בין חסויות לא-למטרות-רווח לבין חסויות למטרות-רווח, ואת כל מה שנובע ממנו, להסדרה על ידי הקונגרס והרגולטורים בשנים הבאות.",
           },
         },
         {
           marker_id: 'M_HARRY_LOUISE',
           location_name: { en: 'National TV Broadcast', he: 'שידור טלוויזיה לאומי' },
           marker_type: 'document',
-          title: { en: '"Harry and Louise" Ads Kill Clintoncare (1993–1994)', he: 'פרסומות "הארי ולואיז" הורגות את תוכנית קלינטון (1993–1994)' },
+          title: { en: '"Harry and Louise" Ads Target Clintoncare (1993–1994)', he: 'פרסומות "הארי ולואיז" מכוונות נגד תוכנית קלינטון (1993–1994)' },
           description: {
-            en: "The Health Insurance Association of America spends $14-20 million on TV ads featuring a fictional middle-class couple despairing over Clinton's bill. 'There's got to be a better way.' The ads generate enormous public uncertainty. Clintoncare is declared dead September 26, 1994.",
-            he: "עמותת ביטוח הבריאות של אמריקה מוציאה 14-20 מיליון דולר על פרסומות טלוויזיה המציגות זוג מעמד ביניים בדיוני המיואש מהצעת קלינטון. 'חייב להיות דרך טובה יותר.' הפרסומות יוצרות אי-ודאות ציבורית עצומה. תוכנית קלינטון מוכרזת כמתה ב-26 בספטמבר 1994.",
+            en: "The Health Insurance Association of America spends $14-20 million on TV ads featuring a fictional middle-class couple despairing over Clinton's bill. 'There's got to be a better way.' The ads become the defining outside pressure on the bill.",
+            he: "עמותת ביטוח הבריאות של אמריקה מוציאה 14-20 מיליון דולר על פרסומות טלוויזיה המציגות זוג מעמד ביניים בדיוני המיואש מהצעת קלינטון. 'חייב להיות דרך טובה יותר.' הפרסומות הופכות ללחץ החיצוני המכריע על הצעת החוק.",
           },
         },
       ],
@@ -263,8 +263,8 @@ export const E_MANAGED_CARE: Era = {
       title: { en: 'BULLETIN: Nixon Signs the HMO Act', he: 'עדכון: ניקסון חותם על חוק ה-HMO' },
       year: 1973,
       narrative_context: {
-        en: "February 1971: Nixon aide John Ehrlichman briefs the president on a new idea — 'Health Maintenance Organizations.' The key feature, Ehrlichman explains on tape: they profit by keeping people healthy and providing less care. 'Fine,' Nixon responds — 'not bad.' It's Ehrlichman who names the logic: 'the incentives run the right way.' December 29, 1973: Nixon signs the HMO Act, requiring employers with 25+ workers to offer an HMO option. The Act provides federal grants and overrides state laws restricting HMOs. Within the bill lies a critical structural choice: it allows for-profit HMOs to compete alongside non-profits. The Kaiser Permanente model — 30 years old, non-profit, with a demonstrated track record — is the template. But the Act's strict early standards even kept Kaiser itself from qualifying at first; for-profit HMOs were permitted to qualify, but their market dominance came a decade later, after federal grants were cut in 1981.",
-        he: "פברואר 1971: הסייע של ניקסון ג'ון ארליכמן מבריף את הנשיא על רעיון חדש — 'ארגוני שמירת בריאות.' התכונה המרכזית, ארליכמן מסביר על קלטת: הם מרוויחים על ידי שמירה על בריאות אנשים ומתן פחות טיפול. 'בסדר,' ניקסון משיב — 'לא רע.' ארליכמן הוא זה שמנסח את ההיגיון: 'התמריצים פועלים בכיוון הנכון.' 29 בדצמבר 1973: ניקסון חותם על חוק ה-HMO, המחייב מעסיקים עם 25+ עובדים להציע אפשרות HMO. החוק מספק מענקים פדרליים ומבטל חוקי מדינה המגבילים HMOs. בתוך הצעת החוק טמונה בחירה מבנית קריטית: היא מאפשרת ל-HMOs למטרות-רווח להתחרות לצד ארגונים לא-למטרות-רווח. מודל קייזר פרמננטה — בן 30, לא-למטרות-רווח, עם רקורד מוכח — הוא התבנית. אבל התקנים המחמירים המוקדמים של החוק מנעו אפילו מקייזר עצמה להיות זכאית בתחילה; ל-HMOs למטרות-רווח הותר להיות זכאים, אך הדומיננטיות שלהם בשוק הגיעה רק כעשור לאחר מכן, לאחר שמענקים פדרליים קוצצו ב-1981.",
+        en: "February 1971: Nixon aide John Ehrlichman briefs the president on a new idea — 'Health Maintenance Organizations.' The key feature, Ehrlichman explains on tape: they profit by keeping people healthy and providing less care. 'Fine,' Nixon responds — 'not bad.' It's Ehrlichman who names the logic: 'the incentives run the right way.' December 29, 1973: Nixon signs the HMO Act, requiring employers with 25+ workers to offer an HMO option and authorizing federal grants that override state laws restricting HMOs. The Kaiser Permanente model — 30 years old, non-profit, with a demonstrated track record — is the template Senator Kennedy points to. The bill must still set the terms of certification: whether investor-owned, for-profit HMOs may qualify for federal support alongside the non-profit Kaiser model — or whether federal backing is reserved for non-profits, as Kennedy has pushed for. That choice is still open as the bill's certification rules are finalized.",
+        he: "פברואר 1971: הסייע של ניקסון ג'ון ארליכמן מבריף את הנשיא על רעיון חדש — 'ארגוני שמירת בריאות.' התכונה המרכזית, ארליכמן מסביר על קלטת: הם מרוויחים על ידי שמירה על בריאות אנשים ומתן פחות טיפול. 'בסדר,' ניקסון משיב — 'לא רע.' ארליכמן הוא זה שמנסח את ההיגיון: 'התמריצים פועלים בכיוון הנכון.' 29 בדצמבר 1973: ניקסון חותם על חוק ה-HMO, המחייב מעסיקים עם 25+ עובדים להציע אפשרות HMO ומסמיך מענקים פדרליים המבטלים חוקי מדינה המגבילים HMOs. מודל קייזר פרמננטה — בן 30, לא-למטרות-רווח, עם רקורד מוכח — הוא התבנית שאליה מצביע הסנטור קנדי. הצעת החוק עדיין חייבת לקבוע את תנאי ההסמכה: האם HMOs בבעלות משקיעים, למטרות-רווח, יהיו זכאים לתמיכה פדרלית לצד מודל קייזר הלא-למטרות-רווח — או שהתמיכה הפדרלית תישמר לארגונים ללא כוונת רווח בלבד, כפי שקנדי דוחף. בחירה זו עדיין פתוחה בעת גיבוש כללי ההסמכה של הצעת החוק.",
       },
       widget_unlock: {
         widget_id: 'WIDGET_HEALTH_GDP',
@@ -277,7 +277,7 @@ export const E_MANAGED_CARE: Era = {
         new_data_points: [
           { year: 1973, us_value: 7.6, global_value: 5.7, note: 'HMO Act — market competition as cost control strategy' },
           { year: 1976, us_value: 8.5, global_value: 5.9, note: 'HMO enrollment reaches 6M; costs continue rising' },
-          { year: 1980, us_value: 9.1, global_value: 6.2, note: 'HMOs have not bent the cost curve' },
+          { year: 1980, us_value: 9.1, global_value: 6.2, note: 'HMO structure under decision' },
         ],
       },
       connected_patch_ids: ['P_HMO_ACT'],
@@ -287,8 +287,8 @@ export const E_MANAGED_CARE: Era = {
       title: { en: 'BULLETIN: Insurance Industry Launches $14M TV Campaign Against Healthcare Reform', he: 'עדכון: תעשיית הביטוח משיקה קמפיין טלוויזיה של 14 מיליון דולר נגד רפורמת הבריאות' },
       year: 1993,
       narrative_context: {
-        en: "September 1993. The Health Insurance Association of America (HIAA) launches the 'Harry and Louise' advertising campaign — a fictional middle-class couple poring over the Clinton health plan with increasing despair. 'This is the part where they choose.' 'They choose.' 'We lose.' The tagline: 'There's got to be a better way.' Over 14 months, HIAA spends $14-20 million running the ads. The campaign generates enormous public uncertainty and galvanizes opposition. What the ads don't mention: the Clinton plan preserved private insurance. HIAA's member companies faced a future as regulated utilities under managed competition — and they knew it. September 26, 1994: Senate Majority Leader George Mitchell declares the bill dead. Health reform disappears from the legislative agenda for 15 years.",
-        he: "ספטמבר 1993. עמותת ביטוח הבריאות של אמריקה (HIAA) משיקה את קמפיין הפרסום 'הארי ולואיז' — זוג מעמד ביניים בדיוני שעוסק בתוכנית הבריאות של קלינטון עם ייאוש הולך וגדל. 'זה החלק שבו הם בוחרים.' 'הם בוחרים.' 'אנחנו מפסידים.' הסלוגן: 'חייב להיות דרך טובה יותר.' במשך 14 חודשים, HIAA מוציאה 14-20 מיליון דולר להפעלת הפרסומות. הקמפיין יוצר אי-ודאות ציבורית עצומה ומגייס התנגדות. מה שהפרסומות לא מזכירות: תוכנית קלינטון שמרה על ביטוח פרטי. חברות חברות HIAA עמדו בפני עתיד כחברות שירות מוסדרות תחת תחרות מנוהלת — והן ידעו זאת. 26 בספטמבר 1994: מנהיג רוב הסנאט ג'ורג' מיטשל מכריז שהצעת החוק מתה. רפורמת שירותי הבריאות נעלמת מסדר היום החקיקתי למשך 15 שנה.",
+        en: "September 1993. The Health Insurance Association of America (HIAA) launches the 'Harry and Louise' advertising campaign — a fictional middle-class couple poring over the Clinton health plan with increasing despair. 'This is the part where they choose.' 'They choose.' 'We lose.' The tagline: 'There's got to be a better way.' Over 14 months, HIAA spends $14-20 million running the ads. The campaign generates enormous public uncertainty and galvanizes opposition. What the ads don't mention: the Clinton plan preserved private insurance. HIAA's member companies face a future as regulated utilities under managed competition — and they are spending accordingly. Whether the campaign actually stops the bill is the question now in play.",
+        he: "ספטמבר 1993. עמותת ביטוח הבריאות של אמריקה (HIAA) משיקה את קמפיין הפרסום 'הארי ולואיז' — זוג מעמד ביניים בדיוני שעוסק בתוכנית הבריאות של קלינטון עם ייאוש הולך וגדל. 'זה החלק שבו הם בוחרים.' 'הם בוחרים.' 'אנחנו מפסידים.' הסלוגן: 'חייב להיות דרך טובה יותר.' במשך 14 חודשים, HIAA מוציאה 14-20 מיליון דולר להפעלת הפרסומות. הקמפיין יוצר אי-ודאות ציבורית עצומה ומגייס התנגדות. מה שהפרסומות לא מזכירות: תוכנית קלינטון שמרה על ביטוח פרטי. חברות חברות HIAA עומדות בפני עתיד כחברות שירות מוסדרות תחת תחרות מנוהלת — והן משקיעות בהתאם. האם הקמפיין אכן יעצור את הצעת החוק היא השאלה הפתוחה כעת.",
       },
       widget_unlock: {
         widget_id: 'WIDGET_CLINTONCARE',
@@ -299,7 +299,7 @@ export const E_MANAGED_CARE: Era = {
       graph_progression_update: {
         target_chart_id: 'CHART_HEALTH_SPEND_GDP',
         new_data_points: [
-          { year: 1993, us_value: 13.4, global_value: 7.1, note: 'Clintoncare defeated — cost escalation continues unchecked' },
+          { year: 1993, us_value: 13.4, global_value: 7.1, note: 'Clintoncare under contest — outcome pending' },
         ],
       },
       connected_patch_ids: ['P_CLINTONCARE_FAIL'],
