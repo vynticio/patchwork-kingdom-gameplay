@@ -33,7 +33,7 @@ export function DashboardWalkthrough() {
         // viewport scrolls here instead of clipping while Dashboard scrolls behind
         // it unnoticed. overscroll-contain stops the scroll from chaining through.
         <div className="fixed inset-0 z-30 overflow-y-auto overscroll-contain bg-ink-950/80">
-          <div className="min-h-full flex items-end justify-center px-4 py-8">
+          <div className="min-h-full flex items-center justify-center px-4 py-8">
             <WidgetWalkthroughCard
               widget={widget}
               themeVars={themeVars}
