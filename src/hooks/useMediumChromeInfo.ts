@@ -22,11 +22,20 @@ export interface MediumChromeInfo {
    * (see Layout).
    *
    * Frameless mediums (engraving/modern) render content in normal flow and rely
-   * on `main` as the single scroll region, so they keep `min-h-screen`.
+   * on `main` as the single scroll region, so they keep `min-h-screen` — plus
+   * `h-full`. Without `h-full`, this root is a flex item of Layout's `<main>`
+   * (`flex flex-col`) with no explicit height, so its flex-basis resolves to
+   * `auto` (content-based); when that content is taller than the viewport,
+   * the default `flex-shrink: 1` can shrink the item back down toward
+   * `min-height`'s floor instead of the full content height, visually cutting
+   * the dashboard mid-content even though `main` can still scroll. `h-full`
+   * gives the item a definite flex-basis so it isn't shrunk below its content,
+   * while `min-height: 100vh` still guarantees it's never shorter than the
+   * viewport on short-content screens.
    */
   rootHeightClass: string
   /** Height class for the ReelFrame inside the root — fills the flex root for
-   *  framed mediums, `min-h-screen` for frameless. See {@link rootHeightClass}. */
+   *  framed mediums, `min-h-screen h-full` for frameless. See {@link rootHeightClass}. */
   reelHeightClass: string
 }
 
@@ -40,7 +49,7 @@ export function useMediumChromeInfo(eraId: string): MediumChromeInfo {
   return {
     kind,
     isFramelessMedium,
-    rootHeightClass: isFramelessMedium ? 'min-h-screen' : 'flex-1 min-h-0 flex flex-col',
-    reelHeightClass: isFramelessMedium ? 'min-h-screen' : 'flex-1 min-h-0',
+    rootHeightClass: isFramelessMedium ? 'min-h-screen h-full' : 'flex-1 min-h-0 flex flex-col',
+    reelHeightClass: isFramelessMedium ? 'min-h-screen h-full' : 'flex-1 min-h-0',
   }
 }
